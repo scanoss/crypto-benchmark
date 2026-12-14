@@ -194,6 +194,8 @@ go run ./cmd/cbench adapt cbom --tool NAME --tool-version V --entry ID --input b
 
 Both scripts refuse any other tool version and write the commands they ran to `OUT.command`.
 
+For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonatype.md). The runner records the executable hash. No Sonatype score has been published here.
+
 ### cbench commands
 
 | Command | Does |
