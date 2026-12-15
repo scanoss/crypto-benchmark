@@ -25,7 +25,7 @@ for fixture in golang-jwt-v5 x-crypto-bcrypt x-crypto-ssh go-ethereum-crypto; do
     SCANOSS_PHASE_TIMINGS="$dir/phases" /usr/bin/time -f '%e %U %S %M %x' -o "$dir/time" \
       "$cf" scan --api-url https://api.scanoss.com --scan-dependencies "${flags[@]}" \
       --offline-memory-mb 3072 --offline-cache-dir "$root/$run-$fixture/mined" \
-      --no-remote-rules --rules-dir "$rules/semgrep-rules" --cards-dir "$rules/cards" \
+      --no-remote-rules --rules-dir "$rules/cards" --cards-dir "$rules/cards" \
       --export-callgraph "$dir/cg.json" --output "$dir/report.json" "fixtures/go/$fixture" >"$dir/log" 2>&1
   done
 done

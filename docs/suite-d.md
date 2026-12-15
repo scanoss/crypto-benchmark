@@ -7,7 +7,7 @@ root=work/suite-d
 scripts/prepare-suite-d.sh "$root"
 mkdir "$root/reports"
 scripts/run-sonatype-cbom.sh "$root/inputs" "$root/reports/sonatype.json"
-"$CF" scan --no-remote-rules --rules-dir "$RULESET/semgrep-rules" --cards-dir "$RULESET/cards" --output "$root/reports/cf.json" "$root/inputs"
+"$CF" scan --no-remote-rules --rules-dir "$RULESET/cards" --cards-dir "$RULESET/cards" --output "$root/reports/cf.json" "$root/inputs"
 python3 scripts/suite-d-evidence.py "$root" >"$root/evidence.tsv"
 ```
 
