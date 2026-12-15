@@ -1,6 +1,6 @@
 # crypto-benchmark
 
-A public, reproducible accuracy benchmark for crypto inventory tools. It measures how well a tool finds the cryptographic assets in source code, and whether it can tell which of them an application actually reaches. It compares [SCANOSS crypto-finder](https://github.com/scanoss/crypto-finder), cdxgen and sonar-cryptography on Java, Python, Go, Rust and JavaScript/TypeScript, and publishes every prediction, score and miss.
+A public, reproducible accuracy benchmark for crypto inventory tools. It measures how well a tool finds the cryptographic assets in source code, and whether it can tell which of them an application actually reaches. It compares [SCANOSS crypto-finder](https://github.com/scanoss/crypto-finder), cdxgen and sonar-cryptography on Java, Python, Go, Rust and JavaScript/TypeScript, and publishes every prediction, score and miss for that baseline. See the [separate Sonatype comparison](results/sonatype-comparison/README.md) for newer releases and aggregate scores.
 
 ## Results at a glance
 
@@ -194,7 +194,7 @@ go run ./cmd/cbench adapt cbom --tool NAME --tool-version V --entry ID --input b
 
 Both scripts refuse any other tool version and write the commands they ran to `OUT.command`.
 
-For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonatype.md). The runner records the executable hash. No Sonatype score has been published here.
+For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonatype.md). The runner records the executable hash. See the [December 2026 results](results/sonatype-comparison/README.md).
 
 ### cbench commands
 

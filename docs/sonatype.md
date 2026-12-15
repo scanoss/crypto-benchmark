@@ -1,4 +1,6 @@
-# Compare Sonatype Guide CBOM with the archived baseline
+# Compare Sonatype Guide CBOM with Crypto Finder
+
+See the [December 2026 comparison](../results/sonatype-comparison/README.md) for the measured results.
 
 The [preview](https://help.sonatype.com/en/getting-started-with-sonatype-guide-cbom-cli.html)
 requires a Guide account for download. Install the official package, put
