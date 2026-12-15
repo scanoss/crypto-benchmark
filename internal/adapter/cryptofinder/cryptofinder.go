@@ -24,8 +24,9 @@ const ToolName = "crypto-finder"
 // is decoded and left out of the prediction: it classifies an algorithm for
 // post-quantum risk and no scored field reads it. 1.9 adds rules.lease, the
 // signed lease of a remote ruleset; it is decoded and left out too, since the
-// ruleset version and checksum already identify the rules.
-var interimVersions = []string{"1.5", "1.6", "1.7", "1.8", "1.9"}
+// ruleset version and checksum already identify the rules. The count of
+// skipped cards (1.10) and classical assessment (1.11) do not affect scoring.
+var interimVersions = []string{"1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"}
 
 // Call graph export versions carrying finding_graphs[].reachability (6.8+)
 // and finding_graphs[].dependency (6.17+).
@@ -51,6 +52,7 @@ type rulesInfo struct {
 	Name           string      `json:"name"`
 	Version        string      `json:"version"`
 	ChecksumSHA256 string      `json:"checksum_sha256"`
+	SkippedCards   int         `json:"skipped_cards"`
 	Lease          *rulesLease `json:"lease"`
 }
 
@@ -92,6 +94,7 @@ type asset struct {
 	Source              string             `json:"source"`
 	DependencyInfo      *dependencyInfo    `json:"dependency_info"`
 	PURL                string             `json:"purl"`
+	Classical           *classicalStatus   `json:"classical"`
 	PQC                 *pqcClassification `json:"pqc"`
 }
 
@@ -113,10 +116,27 @@ type pqcDeadline struct {
 	Citation        string `json:"citation"`
 }
 
+type classicalStatus struct {
+	Status         string              `json:"status"`
+	Family         string              `json:"family"`
+	Reason         string              `json:"reason"`
+	Citations      []classicalCitation `json:"citations"`
+	Missing        []string            `json:"missing"`
+	DatasetVersion string              `json:"dataset_version"`
+}
+
+type classicalCitation struct {
+	Document string `json:"document"`
+	Section  string `json:"section"`
+	URL      string `json:"url"`
+}
+
 type dependencyInfo struct {
-	Module  string `json:"module"`
-	Version string `json:"version"`
-	PURL    string `json:"purl"`
+	Markers []string `json:"markers"`
+	Extras  []string `json:"extras"`
+	Module  string   `json:"module"`
+	Version string   `json:"version"`
+	PURL    string   `json:"purl"`
 }
 
 // callgraph holds only what the adapter reads from the export; the rest of

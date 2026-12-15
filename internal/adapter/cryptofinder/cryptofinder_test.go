@@ -143,6 +143,33 @@ func TestInterim19WithLeaseScoresLikeInterim17(t *testing.T) {
 	}
 }
 
+func TestInterimCardReports(t *testing.T) {
+	const report = `{
+	  "version":"1.10", "tool":{"name":"crypto-finder","version":"1.6.3"},
+	  "rules":{"source":"remote","skipped_cards":2},
+	  "findings":[{"file_path":"demo.py","language":"python","cryptographic_assets":[{
+	    "start_line":3,"end_line":3,"source":"dependency",
+	    "dependency_info":{"purl":"pkg:pypi/demo@1.0","markers":["os_name == 'posix'"],"extras":["example"]},
+	    "metadata":{"assetType":"algorithm","algorithmName":"SHA-256","algorithmPrimitive":"hash"}
+	  }]}]} `
+	const assessment = `"classical":{"status":"deprecated","family":"example","reason":"sample",
+	    "citations":[{"document":"example","section":"1","url":"https://example.org"}],
+	    "missing":["key_bits"],"dataset_version":"0.0.0"},`
+	updated := strings.Replace(report, `"1.10"`, `"1.11"`, 1)
+	updated = strings.Replace(updated, `"metadata"`, assessment+`"metadata"`, 1)
+	want := adapt(t, report, "")
+	if len(want.File.Assets) != 1 {
+		t.Fatalf("want one scored asset, got %+v", want)
+	}
+	if got := adapt(t, updated, ""); describeAll(got) != describeAll(want) {
+		t.Fatalf("classical assessment changed the prediction: %s", describeAll(got))
+	}
+	drift := strings.Replace(updated, `"document"`, `"unexpected":1,"document"`, 1)
+	if _, err := Adapt("example", []byte(drift), nil); err == nil || !strings.Contains(err.Error(), `unknown field "unexpected"`) {
+		t.Fatalf("expected strict citation decoding, got %v", err)
+	}
+}
+
 func TestWithoutCallgraphNoReachabilityIsReported(t *testing.T) {
 	res := adapt(t, fixture(t, "go-transitive.interim.json"), "")
 	if res.File.ReachabilityReported {
@@ -276,7 +303,7 @@ func TestContractDriftIsRefused(t *testing.T) {
 		{"undeclared interim field", strings.Replace(interim, `"status": "pending"`, `"status": "pending", "confidence": "high"`, 1), graph,
 			`cryptofinder: interim report: json: unknown field "confidence"`},
 		{"interim version", strings.Replace(interim, `"version": "1.7"`, `"version": "2.0"`, 1), graph,
-			`cryptofinder: interim report version "2.0" is not one of 1.5|1.6|1.7|1.8|1.9`},
+			`cryptofinder: interim report version "2.0" is not one of 1.5|1.6|1.7|1.8|1.9|1.10|1.11`},
 		{"call graph without dependency blocks", interim, strings.Replace(graph, `"schema_version": "6.18"`, `"schema_version": "6.14"`, 1),
 			`cryptofinder: call graph schema_version "6.14" is not one of 6.17|6.18`},
 	}
