@@ -192,13 +192,20 @@ type scorer struct {
 	in       RunInput
 	question string
 	items    []itemInfo
+	// pathPkgs is, for deps, the packages that hold an asset at each path.
+	pathPkgs map[string]map[string]bool
 	st       []*claimState
 }
 
 func newScorer(in RunInput, key Key, claims []suitee.Claim) *scorer {
-	s := &scorer{in: in, question: key.Question}
+	s := &scorer{in: in, question: key.Question, pathPkgs: map[string]map[string]bool{}}
 	for _, it := range key.Items {
-		s.items = append(s.items, newItemInfo(it))
+		info := newItemInfo(it)
+		s.items = append(s.items, info)
+		if s.pathPkgs[info.file] == nil {
+			s.pathPkgs[info.file] = map[string]bool{}
+		}
+		s.pathPkgs[info.file][info.pkg] = true
 	}
 	for i, c := range claims {
 		s.st = append(s.st, &claimState{
@@ -282,7 +289,25 @@ func (s *scorer) inFrame(c suitee.Claim) bool {
 	if s.in.Track == suitee.TrackRepo {
 		return frame.InScope(s.in.Language, c.File)
 	}
-	return componentInScope(c.Component, s.in.Components)
+	if componentInScope(c.Component, s.in.Components) {
+		return true
+	}
+	for _, it := range s.items {
+		if s.byPathAlone(it, c) {
+			return true
+		}
+	}
+	return false
+}
+
+// byPathAlone: a deps claim that names its component in another way than
+// the key does (a Python import name for a distribution, say) still points
+// at the asset's file when only one package of the key holds an asset at
+// that path. The path must have a directory: a bare index.js is in every
+// package. A claim with no component is the application's own code.
+func (s *scorer) byPathAlone(it itemInfo, c suitee.Claim) bool {
+	return strings.TrimSpace(c.Component) != "" && strings.Contains(it.file, "/") &&
+		pathMatches(it.file, c.File) && len(s.pathPkgs[it.file]) == 1
 }
 
 // componentInScope: a claim's component names a scope component by its
@@ -306,7 +331,10 @@ func componentInScope(component string, scope []string) bool {
 
 // sameFile is the file test of the candidate match and of near support.
 func (s *scorer) sameFile(it itemInfo, c suitee.Claim) bool {
-	return fileMatches(s.in.Track, it.file, it.pkg, c.File, c.Component)
+	if fileMatches(s.in.Track, it.file, it.pkg, c.File, c.Component) {
+		return true
+	}
+	return s.in.Track == suitee.TrackDeps && s.byPathAlone(it, c)
 }
 
 // fileMatches: in repo the paths are equal. In deps the claimed path equals
@@ -317,10 +345,11 @@ func fileMatches(track, assetFile, assetPkg, file, component string) bool {
 	if track == suitee.TrackRepo {
 		return assetFile == file
 	}
-	if file != assetFile && !strings.HasSuffix(file, "/"+assetFile) {
-		return false
-	}
-	return assetPkg != "" && strings.Contains(strings.ToLower(component+" "+file), assetPkg)
+	return pathMatches(assetFile, file) && assetPkg != "" && strings.Contains(strings.ToLower(component+" "+file), assetPkg)
+}
+
+func pathMatches(assetFile, file string) bool {
+	return file == assetFile || strings.HasSuffix(file, "/"+assetFile)
 }
 
 // distance is the number of lines between the claim and the nearest of the

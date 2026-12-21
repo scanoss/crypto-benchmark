@@ -332,6 +332,26 @@ func TestScoreRunDepsComponentRuleSeparatesFilesOfOneName(t *testing.T) {
 	}
 }
 
+func TestScoreRunDepsComponentNamedAnotherWay(t *testing.T) {
+	const a, b = "pkg:golang/example.com/cbench/depth3/liba@v1.0.0", "pkg:golang/example.com/cbench/depth3/libb@v1.0.0"
+	gt := groundtruth.File{Entry: "go-b-x", Assets: []groundtruth.Asset{
+		algAsset("gt-b", "codec/codec.go", 12, 12, "HMAC", dep(b, true)),
+		algAsset("gt-a1", "shared.go", 7, 7, "HMAC", dep(a, true)),
+		algAsset("gt-b1", "shared.go", 7, 7, "HMAC", dep(b, true)),
+	}}
+	s := ScoreRun(depsInput(t, gt,
+		suitee.Claim{Component: "codec", File: "codec/codec.go", Start: 12, End: 12, Algorithm: "HMAC", Verdict: "reachable"},
+		suitee.Claim{Component: "codec", File: "codec/codec.go", Start: 40, End: 40, Algorithm: "HMAC"},
+		suitee.Claim{Component: "", File: "codec/codec.go", Start: 12, End: 12, Algorithm: "HMAC"},
+		suitee.Claim{Component: "codec", File: "shared.go", Start: 7, End: 7, Algorithm: "HMAC"},
+	))
+	wantOutcomes(t, s, Matched, UnsupportedRule, Ignored, Ignored)
+
+	bare := groundtruth.File{Entry: "go-b-x", Assets: []groundtruth.Asset{algAsset("gt-b", "index.go", 4, 4, "HMAC", dep(b, true))}}
+	s = ScoreRun(depsInput(t, bare, suitee.Claim{Component: "another", File: "index.go", Start: 9, End: 9, Algorithm: "HMAC"}))
+	wantOutcomes(t, s, Ignored)
+}
+
 func TestScoreRunDepsPathMustEndAtADirectoryBoundary(t *testing.T) {
 	const b = "pkg:golang/example.com/cbench/depth3/libb@v1.0.0"
 	gt := groundtruth.File{Entry: "go-b-x", Assets: []groundtruth.Asset{algAsset("gt-b", "codec.go", 12, 12, "HMAC", dep(b, true))}}

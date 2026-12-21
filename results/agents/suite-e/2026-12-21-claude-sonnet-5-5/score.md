@@ -119,7 +119,7 @@ Paired view over entry and question cells (a cell is the median of its repetitio
 
 | Arm | Runs | Found/expected | Recall pooled | Recall median [min, max] | Supported/scored | Precision pooled | Precision median [min, max] | Strict precision pooled | Runs without claims | Near recall pooled | Files recall pooled | Files recall median [min, max] | Verdict accuracy, matched | Verdict accuracy, all labelled |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | 90 | 94/132 | 0.712 | 1.000 [0.000, 1.000] | 96/102 | 0.941 | 1.000 [0.000, 1.000] | 0.941 | 14 | 0.712 | n/a | n/a | 0.979 | 0.697 |
+| A | 90 | 114/132 | 0.864 | 1.000 [0.000, 1.000] | 116/122 | 0.951 | 1.000 [0.000, 1.000] | 0.951 | 0 | 0.864 | n/a | n/a | 0.982 | 0.848 |
 | B | 90 | 132/132 | 1.000 | 1.000 [1.000, 1.000] | 132/132 | 1.000 | 1.000 [1.000, 1.000] | 1.000 | 0 | 1.000 | n/a | n/a | 1.000 | 1.000 |
 | C | 90 | 131/132 | 0.992 | 1.000 [0.000, 1.000] | 131/132 | 0.992 | 1.000 [0.000, 1.000] | 0.992 | 0 | 0.992 | n/a | n/a | 1.000 | 0.992 |
 
@@ -131,21 +131,21 @@ Paired view over entry and question cells (a cell is the median of its repetitio
 
 | Difference | recall (median) | recall (pooled) | claim precision (median) | claim precision (pooled) | cost USD (median) | seconds (median) | tool calls (median) | tokens (median) |
 |---|---|---|---|---|---|---|---|---|
-| B - A | +0.000 | +0.288 | +0.000 | +0.059 | -0.013 | -5.2 | -5.0 | -21387 |
-| C - A | +0.000 | +0.280 | +0.000 | +0.051 | -0.002 | +0.2 | -3.0 | +11744 |
+| B - A | +0.000 | +0.136 | +0.000 | +0.049 | -0.013 | -5.2 | -5.0 | -21387 |
+| C - A | +0.000 | +0.129 | +0.000 | +0.042 | -0.002 | +0.2 | -3.0 | +11744 |
 
 Paired view over entry and question cells (a cell is the median of its repetitions; no significance test):
 
 | Arms | Recall higher | equal | lower | Precision higher | equal | lower |
 |---|---|---|---|---|---|---|
-| B vs A | 9 | 21 | 0 | 2 | 24 | 0 |
-| C vs A | 9 | 21 | 0 | 2 | 24 | 0 |
+| B vs A | 4 | 26 | 0 | 2 | 28 | 0 |
+| C vs A | 4 | 26 | 0 | 2 | 28 | 0 |
 
 ### All questions of track deps
 
 | Arm | Runs | Found/expected | Recall pooled | Recall median [min, max] | Supported/scored | Precision pooled | Precision median [min, max] | Strict precision pooled | Runs without claims | Near recall pooled | Files recall pooled | Files recall median [min, max] | Verdict accuracy, matched | Verdict accuracy, all labelled |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | 90 | 94/132 | 0.712 | 1.000 [0.000, 1.000] | 96/102 | 0.941 | 1.000 [0.000, 1.000] | 0.941 | 14 | 0.712 | n/a | n/a | 0.979 | 0.697 |
+| A | 90 | 114/132 | 0.864 | 1.000 [0.000, 1.000] | 116/122 | 0.951 | 1.000 [0.000, 1.000] | 0.951 | 0 | 0.864 | n/a | n/a | 0.982 | 0.848 |
 | B | 90 | 132/132 | 1.000 | 1.000 [1.000, 1.000] | 132/132 | 1.000 | 1.000 [1.000, 1.000] | 1.000 | 0 | 1.000 | n/a | n/a | 1.000 | 1.000 |
 | C | 90 | 131/132 | 0.992 | 1.000 [0.000, 1.000] | 131/132 | 0.992 | 1.000 [0.000, 1.000] | 0.992 | 0 | 0.992 | n/a | n/a | 1.000 | 0.992 |
 
@@ -157,21 +157,21 @@ Paired view over entry and question cells (a cell is the median of its repetitio
 
 | Difference | recall (median) | recall (pooled) | claim precision (median) | claim precision (pooled) | cost USD (median) | seconds (median) | tool calls (median) | tokens (median) |
 |---|---|---|---|---|---|---|---|---|
-| B - A | +0.000 | +0.288 | +0.000 | +0.059 | -0.013 | -5.2 | -5.0 | -21387 |
-| C - A | +0.000 | +0.280 | +0.000 | +0.051 | -0.002 | +0.2 | -3.0 | +11744 |
+| B - A | +0.000 | +0.136 | +0.000 | +0.049 | -0.013 | -5.2 | -5.0 | -21387 |
+| C - A | +0.000 | +0.129 | +0.000 | +0.042 | -0.002 | +0.2 | -3.0 | +11744 |
 
 Paired view over entry and question cells (a cell is the median of its repetitions; no significance test):
 
 | Arms | Recall higher | equal | lower | Precision higher | equal | lower |
 |---|---|---|---|---|---|---|
-| B vs A | 9 | 21 | 0 | 2 | 24 | 0 |
-| C vs A | 9 | 21 | 0 | 2 | 24 | 0 |
+| B vs A | 4 | 26 | 0 | 2 | 28 | 0 |
+| C vs A | 4 | 26 | 0 | 2 | 28 | 0 |
 
 Pairs: right pairs over scored pairs, per arm and repetition. False reachable: unreachable assets claimed reachable.
 
 | Arm | Pairs right | Share | False reachable | Share |
 |---|---|---|---|---|
-| A | 28/45 | 0.622 | 2/81 | 0.025 |
+| A | 36/45 | 0.800 | 2/81 | 0.025 |
 | B | 45/45 | 1.000 | 0/81 | 0.000 |
 | C | 45/45 | 1.000 | 0/81 | 0.000 |
 
@@ -224,7 +224,7 @@ These runs are kept in every score; they are listed so a reader can judge them.
 
 | Arm | Claims | matched | supported_near | adjudicated_supported | adjudicated_supported_indirect | unsupported_rule | adjudicated_unsupported | duplicate | ignored | pending | Claims per run median [min, max] | Claim span median [min, max] | Supported outside key |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | 1056 | 579 | 231 | 85 | 15 | 8 | 42 | 1 | 95 | 0 | 2.0 [0.0, 54.0] | 1.0 [1.0, 36.0] | 326 |
+| A | 1056 | 599 | 231 | 85 | 15 | 8 | 42 | 2 | 74 | 0 | 2.0 [0.0, 54.0] | 1.0 [1.0, 36.0] | 326 |
 | B | 2376 | 641 | 287 | 47 | 6 | 0 | 23 | 11 | 1361 | 0 | 3.0 [0.0, 70.0] | 1.0 [1.0, 16.0] | 325 |
 | C | 2435 | 655 | 251 | 61 | 6 | 1 | 40 | 12 | 1409 | 0 | 3.0 [0.0, 71.0] | 1.0 [1.0, 16.0] | 309 |
 
@@ -234,8 +234,8 @@ An item is a miss for an arm when no run of the arm matched it. "Near" counts th
 
 | Arm | Cause | Items | Near |
 |---|---|---|---|
-| A | not claimed | 32 | 0 |
-| A | all misses | 32 |  |
+| A | not claimed | 26 | 0 |
+| A | all misses | 26 |  |
 | B | not in the inventory | 25 | 0 |
 | B | in the inventory, not claimed | 7 | 0 |
 | B | inventory file missing | 0 | 0 |
