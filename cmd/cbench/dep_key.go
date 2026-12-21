@@ -11,7 +11,9 @@ import (
 )
 
 // runDepKey writes the crypto call sites in the dependencies of one Go
-// program, with their reachability, and prints the count per label.
+// program, with their reachability, and prints the count per label. The go
+// command on the PATH must be at least as new as the program asks for: the
+// loader takes the standard library's language version from it.
 func runDepKey(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("cbench dep-key", flag.ContinueOnError)
 	fs.SetOutput(stderr)

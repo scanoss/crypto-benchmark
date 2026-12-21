@@ -331,6 +331,16 @@ The `deps` fixtures are small enough to read whole, and both run sets showed tha
 
 The first five that pass are the entries. At most 60 candidates are examined, each recorded with its outcome.
 
+**The list**, applied on 2026-12-21 with Go 1.27.5. 26 candidates were examined, all in [corpus/suite-e-real.tsv](corpus/suite-e-real.tsv) with their outcomes. The computed keys are in `groundtruth/E/real/`. The undetermined sites are not annotated yet.
+
+| Entry | Repository | Rank | Main package | Reachable | Unreachable | Undetermined | Modules |
+|---|---|---|---|---|---|---|---|
+| `go-r-prometheus` | prometheus/prometheus | 19 | `./cmd/prometheus` | 2 | 23 | 41 | 17 |
+| `go-r-memos` | usememos/memos | 21 | `./cmd/memos` | 2 | 11 | 22 | 14 |
+| `go-r-rclone` | rclone/rclone | 22 | `.` | 6 | 18 | 121 | 29 |
+| `go-r-open-code-review` | alibaba/open-code-review | 25 | `./cmd/opencodereview` | 2 | 6 | 6 | 5 |
+| `go-r-gitea` | go-gitea/gitea | 26 | `.` | 9 | 26 | 127 | 23 |
+
 **Entry.** `app/` is the checkout at its pinned commit. `deps/<module>@<version>/` holds a copy of each module that gives the program a package. No path names a label.
 
 **Key.** `cbench dep-key` lists every call, in the packages the program is built from and outside its own module, whose callee is in `crypto/rsa`, `dsa`, `ecdsa`, `ecdh`, `ed25519`, `elliptic`, `md5`, `sha1`, or `golang.org/x/crypto/curve25519` or `ed25519`. The calls inside `golang.org/x/crypto` itself are left out. Its labels:
@@ -538,3 +548,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-21 | Suite E, a second run set with its rules written before it ran: arms A and C again, each agent in a [container](#suite-e-container-run-set) with a free shell and no network but the model provider. No prompt, entry, key or scoring rule changed. The harness was tried on a suite A fixture only. | The host setting that confined the file tools refused most shell commands of arms A and C in the first run set. That held back the baseline the inventory is compared with. |
 | 2026-12-21 | Suite E, after both run sets were scored: `scripts/suite-e-location-view.py` counts the answers by file, algorithm and verdict with the lines ignored. No rule and no score changed. | With a free shell the code-only arm scored lower, 0.553 against 0.864 on dependencies. Its answers named the same cryptography and gave wrong lines. The view was written after the scores were seen, so the report uses it to explain them only. The report had said that the inventory decides the dependency question, and that reading was withdrawn. |
 | 2026-12-21 | [Suite E real dependencies](#suite-e-real-dependencies): selection, key, question and scoring of a new track, with `cbench dep-key`. No existing rule or score changed. | Written before any candidate was built or measured. The `deps` fixtures did not separate an agent that finds the cryptography from one that is told where it is. |
+| 2026-12-21 | Suite E real dependencies: the five entries, selected by the rules of the row above, with their computed keys. No filter changed. | The filters were run three times. In the first two, `cbench dep-key` failed on the standard library of Go 1.27, because the analysis library takes the language version from the `go` command on the `PATH`, which was 1.26. The programs were not at fault, so the whole list was run again from the first candidate with Go 1.27.5 on the `PATH`. The second run had passed prometheus, rclone and open-code-review, which are in the final list too. |
