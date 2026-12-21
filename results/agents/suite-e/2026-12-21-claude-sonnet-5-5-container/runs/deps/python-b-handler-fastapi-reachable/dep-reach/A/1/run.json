@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "python-b-handler-fastapi-reachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T21:41:36.092661307Z",
+  "seconds": 28.604097676,
+  "api_seconds": 27.634,
+  "turns": 7,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 3803,
+      "cache_write_5m": 0,
+      "cache_write_1h": 13995,
+      "cache_read": 70341
+    }
+  },
+  "cost_usd": 0.10107210000000001,
+  "cost_usd_reported": 0.1010721,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 6
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-cc-switch",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T21:31:45.056974304Z",
+  "seconds": 8.91582769,
+  "api_seconds": 8.215,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 706,
+      "cache_write_5m": 0,
+      "cache_write_1h": 744,
+      "cache_read": 17150
+    }
+  },
+  "cost_usd": 0.011763,
+  "cost_usd_reported": 0.011763,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

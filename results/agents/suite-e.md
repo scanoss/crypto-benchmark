@@ -1,6 +1,6 @@
 # Suite E: an agent with and without the crypto-finder inventory
 
-Suite E asks whether the same agent answers questions about a project's cryptography better, faster and cheaper when it can query a crypto-finder inventory than when it only searches the code. The rules are in [METHODOLOGY.md](../../METHODOLOGY.md#suite-e), frozen before any agent ran. This page reports the first run set, [2026-12-21-claude-sonnet-5-5](suite-e/2026-12-21-claude-sonnet-5-5/README.md): 540 runs of Claude Code 2.1.352 with `claude-sonnet-5-5`.
+Suite E asks whether the same agent answers questions about a project's cryptography better, faster and cheaper when it can query a crypto-finder inventory than when it only searches the code. The rules are in [METHODOLOGY.md](../../METHODOLOGY.md#suite-e), frozen before any agent ran. This page reports the first run set, [2026-12-21-claude-sonnet-5-5](suite-e/2026-12-21-claude-sonnet-5-5/README.md): 540 runs of Claude Code 2.1.352 with `claude-sonnet-5-5`. A second run set, [with a free shell in a container](#second-run-set-a-free-shell), repeats arms A and C with 360 runs. It changed how the dependencies result reads.
 
 ## Summary
 
@@ -19,11 +19,46 @@ Suite E asks whether the same agent answers questions about a project's cryptogr
 - **The inventory makes each question cheaper and faster.** The inventory-only agent costs about half as much per question (USD 0.024 against 0.045) and answers in two thirds of the time, with a third of the tokens.
 - **Claim precision did not fall with the inventory, as far as this judge can tell.** The point estimates are 97.4% and 95.5% against 94.9%. The judge that decides part of them agreed with a second reviewer on 56% of a sample, so it cannot rank the arms.
 - **The inventory alone is not enough for every question.** On "is this repository ready for post-quantum cryptography" the inventory-only arm finds less than the code-only arm (74.5% against 80.1%). It cannot find what the inventory lacks: 25 of the 210 items of the answer key are not in the inventory, and arm B never found any of them.
-- **Dependencies are where the inventory decides.** The arms with the inventory get all 45 reachable and unreachable pairs right. The code-only arm gets 36. These are small fixtures, so this is an upper bound for the inventory and an easy case for the code-only arm.
+- **On dependencies the inventory gives exact lines. It does not find more in fixtures this small.** The arms with the inventory get all 45 pairs right and the code-only arm 36, when a claim must give the right line. By file, algorithm and verdict, the code-only arm gets 43 of 45, and 45 of 45 in the second run set. It knows what the application reaches and often gives the wrong line for it.
 - **The time does not include the scan.** crypto-finder took a median of about 100 seconds per repository to build the inventory. An agent that scans first and answers one question is slower than the code-only agent. The scan pays off when the inventory is already there.
 - **The code-only agent is already at 77% here.** Why the gap is this small was not tested. The questions name things a search finds, and the code arms ran with a restricted shell (below).
 
 Every figure below is from [score.md](suite-e/2026-12-21-claude-sonnet-5-5/score.md). Recall on real repositories is **pool recall**: it counts only the crypto that some tool or a grep found when the suite C answer key was built, and crypto-finder was one of those tools. It favours the arms with the inventory. The files view below does not have that tilt.
+
+## Second run set, a free shell
+
+The first run set refused most shell commands of arms A and C. The [second run set](suite-e/2026-12-21-claude-sonnet-5-5-container/README.md) runs both arms again, each agent in a container where no command is refused and only the model provider can be reached. Its rules were [written before it ran](../../METHODOLOGY.md#suite-e-container-run-set). Arm B has no shell and was not repeated. No shell command was refused in it.
+
+| | A, first run set | A, free shell | C, first run set | C, free shell |
+|---|---|---|---|---|
+| Real repositories, found (pooled recall) | 0.770 (485/630) | 0.684 (431/630) | 0.832 (524/630) | 0.805 (507/630) |
+| Without go-c-caveman | 340 / 414 | 305 / 414 | 333 / 414 | 332 / 414 |
+| Claim precision | 0.949 (814/858) | 0.887 (719/811) | 0.955 (842/882) | 0.967 (871/901) |
+| Cost per question, median | USD 0.045 | USD 0.048 | USD 0.034 | USD 0.035 |
+| Seconds per question, median | 15.1 | 17.2 | 12.8 | 14.0 |
+| Dependencies, found | 0.864 (114/132) | 0.553 (73/132) | 0.992 (131/132) | 1.000 (132/132) |
+| Dependencies, pairs right | 36 / 45 | 27 / 45 | 45 / 45 | 45 / 45 |
+
+**The free shell lowered the score of the code-only arm. Most of that is wrong locations, not missed cryptography.** The answers were read to find out why:
+
+- **Dependencies.** The agent now reads several files with one `cat` or `cat -n`, which numbers the lines across files, and works out the line in each file by itself. It often gets it wrong. It names the right file, algorithm and verdict as often as before.
+- **Real repositories.** One run lost 30 items at once. In `python-c-graphify`, `md5-sha1`, repetition 1, the agent changed directory and wrote its paths relative to the new one. It says so in its answer, and the rules score the paths as written. The other two repetitions found all 30. Without that one run arm A has 431 of 600 (0.718), a precision of 719 / 781 (0.921), and over the nine repositories other than go-c-caveman 305 of 384 (0.794) against 0.802 for arm C.
+
+[scripts/suite-e-location-view.py](../../scripts/suite-e-location-view.py) counts the answers again with the lines ignored. It was written after both scores were seen, so it explains them and does not replace them.
+
+| By file and algorithm, lines ignored | A, first | B, first | C, first | A, free shell | C, free shell |
+|---|---|---|---|---|---|
+| Real repositories, named | 0.817 (515/630) | 0.852 (537/630) | 0.871 (549/630) | 0.767 (483/630) | 0.849 (535/630) |
+| Dependencies, named | 0.909 (120/132) | 1.000 (132/132) | 0.992 (131/132) | 0.909 (120/132) | 1.000 (132/132) |
+| Dependencies, pairs right | 43 / 45 | 45 / 45 | 45 / 45 | 45 / 45 | 45 / 45 |
+
+What holds in both run sets:
+
+- **The inventory makes the agent cheaper and faster.** Arm C costs about a quarter less per question than arm A, without the scan.
+- **The inventory gives locations that can be trusted.** All 132 dependency items have the right line in arm C of the second run set. Someone who acts on the answer needs the line.
+- **The inventory does not show that it finds more cryptography.** On dependencies the arms are close once lines are ignored. On real repositories arm C is ahead in the pool, which favours it, and level with arm A outside go-c-caveman once the one run with wrong paths is set aside.
+
+Two more differences between the run sets. In the first one the work directory of a dependency fixture carried its name, which ends in `reachable` or `unreachable`, so arms A and C could read the answer in a path. In the container every entry is at the same path, and arm A did not get worse at the verdict. And the claims of the second run set were judged by the same adjudicator (47 of 50 against the ground truth), without a second reviewer.
 
 ## Real repositories
 
@@ -177,7 +212,7 @@ The design follows [Snyk's benchmark](https://snyk.io/blog/evo-cbom-post-quantum
 | Judge | Opus; matched hand scoring on 338 of 348 claims | Sonnet; 45 of 50 against the ground truth, 28 of 50 against a second reviewer, no hand scoring |
 | Published | the post | prompts, commands, transcripts, answers, verdicts, inventories and scoring code |
 
-- **Direction.** Both find that the inventory lowers cost and time per question. Snyk finds that it raises coverage in every setting; here it does on the pooled count and on dependencies, and not on nine of the ten repositories.
+- **Direction.** Both find that the inventory lowers cost and time per question. Snyk finds that it raises coverage in every setting; here it does on the pooled count, and not on nine of the ten repositories; on dependencies the difference is mostly in the line numbers.
 - **Size of the effect.** Snyk reports gains of 20 to 30 points. Here they are 4 to 6. The code-only agent starts at 77% here; Snyk's started at 50% to 71% on far larger code.
 - **Precision.** Snyk reports that claim precision fell to 80% to 90% with Evo CBOM in some estate runs. Here it did not fall: 97.4% with the inventory alone against 94.9% without. The adjudicator's low agreement limits how much this says.
 - **Libraries.** Snyk names cryptography inside libraries as its largest gap. The dependencies track shows what an inventory with reachability does for the agent when it is right, on fixtures.
@@ -187,9 +222,10 @@ The design follows [Snyk's benchmark](https://snyk.io/blog/evo-cbom-post-quantum
 - **It is small.** Ten repositories, three questions, three repetitions, one model. One repository carries a third of the items and the whole recall gain.
 - **Pool recall favours the inventory.** crypto-finder helped build the answer key. On the hand-annotated sample files the three arms are within 4 points.
 - **The adjudicator is not reliable enough to rank the arms on precision.** Two readers of the same model agreed on 56% of a sample, and no person scored one.
-- **The code-only arm was held back.** Most of its shell calls were refused, it ran at the agent's default effort, and it stopped after a median of 3 tool calls. A different agent, model or prompt could search further. The arms could not search the web or GitHub either, which Snyk's could.
+- **The code-only arm was held back in the first run set.** Most of its shell calls were refused. The second run set removed that limit. In both it ran at the agent's default effort and stopped after a median of 3 tool calls. A different agent, model or prompt could search further. The arms could not search the web or GitHub either, which Snyk's could.
 - **The inventory is incomplete.** It lacks 12% of the key's items on real repositories, and the key itself is not all the cryptography in them.
 - **The dependencies track is an upper bound.** Its fixtures are small, their libraries are in the checkout, and crypto-finder scores full marks on them in suite B. Its key has the granularity of the tool. Reachability on real dependency trees is not measured here.
+- **Exact lines weigh a lot.** The key needs the line of a call, and an inventory hands the agent that line. Part of what recall and pairs measure is the bookkeeping of lines, as the second run set shows.
 - **Model variance is not controlled.** Claude Code has no temperature setting. Three repetitions give a range, and the ranges overlap in most cells.
 - **Time and cost are for these runs.** A median run took 10 to 20 seconds and cost 2 to 5 cents. Nothing here says how the difference grows with the size of the code.
 - **The rule for dependency claims changed after the first score.** The change is dated, both scores are published, and it raised the code-only arm.
