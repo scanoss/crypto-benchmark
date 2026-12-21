@@ -123,6 +123,7 @@ type Record struct {
 	Denials      int               `json:"permission_denials"`
 	NetworkCalls int               `json:"network_commands"`        // shell commands that call a network program
 	OutsideCalls int               `json:"outside_path_calls"`      // tool calls that name an absolute path outside the run's root
+	Container    string            `json:"container,omitempty"`     // image id of the container the agent ran in
 	ShellSandbox bool              `json:"shell_sandbox,omitempty"` // the agent's shell ran in its sandbox
 	WorkdirDirty bool              `json:"workdir_dirty"`           // the run changed the checkout
 	Inventory    *InventoryRef     `json:"inventory,omitempty"`

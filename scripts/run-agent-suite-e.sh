@@ -67,7 +67,7 @@ repo_ids=$(ids repo)
 deps_ids=$(ids deps)
 [ -n "$repo_ids" ] && [ -n "$deps_ids" ] || { echo "$0: no entries read from corpus/suite-e.yaml" >&2; exit 1; }
 
-[ -x "$cbench" ] || go build -o "$cbench" ./cmd/cbench
+[ -x "$cbench" ] || CGO_ENABLED=0 go build -o "$cbench" ./cmd/cbench
 
 missing=()
 for id in $repo_ids; do

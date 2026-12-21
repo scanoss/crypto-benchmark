@@ -41,8 +41,9 @@ type Config struct {
 	CbenchBin    string
 	Timeout      time.Duration
 	MaxBudgetUSD float64
-	PathDirs     []string // extra directories on the agent's PATH
-	ShellSandbox bool     // confine the agent's shell (needs a host that allows it)
+	PathDirs     []string   // extra directories on the agent's PATH
+	ShellSandbox bool       // confine the agent's shell (needs a host that allows it)
+	Container    *Container // nil: the agent runs on the host
 	// StopAtUsage ends the run set, after the run that reports it, once a
 	// usage window of the provider reaches the given share (0 to 1).
 	StopAtUsage map[string]float64
@@ -326,7 +327,15 @@ func Run(ctx context.Context, cfg Config) error {
 	if err := cfg.Preflight(pending); err != nil {
 		return err
 	}
-	version, err := cfg.Driver.Version(ctx)
+	ask := cfg.Driver.Version
+	if cfg.Container != nil {
+		if err := cfg.Container.Start(ctx); err != nil {
+			return err
+		}
+		defer cfg.Container.Stop()
+		ask = cfg.Container.Version
+	}
+	version, err := ask(ctx)
 	if err != nil {
 		return err
 	}
@@ -374,13 +383,26 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 		spec.Workdir = tmp
 	}
 	argv, env := cfg.Driver.Command(spec)
+	var box, token string
+	if cfg.Container != nil {
+		if token, err = cfg.Container.Token(ctx); err != nil {
+			return err
+		}
+		box = cfg.Container.nextName()
+		argv, env = cfg.Container.Command(cfg.Driver, spec, box, token)
+	}
 
 	runCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 	cmd := exec.CommandContext(runCtx, argv[0], argv[1:]...)
 	cmd.Dir, cmd.Env = spec.Workdir, env
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) } // the MCP server too
+	cmd.Cancel = func() error {
+		if box != "" { // killing the client leaves its container running
+			_, _ = docker(context.Background(), "kill", box)
+		}
+		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) // the MCP server too
+	}
 	cmd.WaitDelay = 5 * time.Second
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
@@ -405,6 +427,12 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 	if outcome.RateLimited {
 		return &RateLimitedError{ResetsAt: outcome.ResetsAt}
 	}
+	if outcome.AuthFailed {
+		return fmt.Errorf("%s: the provider refused the login, so the run is not recorded", k.Dir())
+	}
+	if cfg.Container != nil && !outcome.Started {
+		return fmt.Errorf("%s: the agent did not start in its container: %s", k.Dir(), firstLine(stderr.String()))
+	}
 	if arm.Inventory && outcome.Started && !outcome.InventoryUp {
 		return fmt.Errorf("%s: the inventory tool did not start, so the run is not recorded", k.Dir())
 	}
@@ -423,8 +451,14 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 		}
 		rec.CostUSD += c
 	}
+	if cfg.Container != nil {
+		rec.Container = cfg.Container.imageID
+	}
 	workdirs := []string{spec.Workdir}
-	if real, err := filepath.EvalSymlinks(spec.Workdir); err == nil {
+	if cfg.Container != nil {
+		workdirs = []string{boxProject}
+	}
+	if real, err := filepath.EvalSymlinks(spec.Workdir); err == nil && cfg.Container == nil {
 		workdirs = append(workdirs, real)
 	}
 	rec.NetworkCalls, rec.OutsideCalls = Contamination(outcome.Calls, workdirs)
@@ -462,6 +496,7 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 		invDir = filepath.Dir(spec.InventoryFile)
 	}
 	san := NewSanitizer(
+		[2]string{token, "<token>"}, [2]string{boxProject, "<workdir>"},
 		[2]string{spec.Workdir, "<workdir>"}, [2]string{invDir, "<inventory>"},
 		[2]string{spec.CbenchBin, "<cbench>"}, [2]string{cfg.Out, "<root>"}, [2]string{cfg.Root, "<root>"},
 		[2]string{homeDir(), "<home>"}, [2]string{userName(), "<user>"})

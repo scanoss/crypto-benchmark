@@ -24,6 +24,7 @@ type Spec struct {
 	MaxBudgetUSD  float64
 	PathDirs      []string // extra directories on the agent's PATH
 	ShellSandbox  bool     // run the shell in the agent's sandbox, with no network
+	Contained     bool     // the agent runs in a container, which confines it
 }
 
 type Call struct {
@@ -45,6 +46,7 @@ type Outcome struct {
 	HasResult   bool // the transcript ends in a result
 	IsError     bool
 	RateLimited bool
+	AuthFailed  bool      // the provider refused the login: not a result
 	ResetsAt    time.Time // when a rate limit lifts, if the transcript says
 	// Usage is the highest share (0 to 1) of each usage window of the
 	// provider that the transcript reports, and when that window resets.

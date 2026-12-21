@@ -75,7 +75,7 @@ func (ClaudeCode) Command(s Spec) ([]string, []string) {
 		argv = append(argv, "--mcp-config", string(cfg))
 		allowed = append(allowed, inventoryTools...)
 	}
-	if s.Code {
+	if s.Code && !s.Contained {
 		argv = append(argv, "--settings", settingsJSON(s))
 	}
 	if len(allowed) > 0 {
@@ -169,6 +169,7 @@ type ccEvent struct {
 
 var (
 	rateLimitText = regexp.MustCompile(`(?i)(usage|rate)[ _-]limit|limit reached|hit your limit`)
+	authText      = regexp.MustCompile(`(?i)authentication_error|OAuth token|invalid api key|/login`)
 	// An absolute path starts a word or follows a quote, '=', '(' or ':'; a
 	// URL's "//host" does not match because a path's first byte is not '/'.
 	absPath = regexp.MustCompile(`(?:^|[\s"'=(:])(/[A-Za-z0-9_.+@%~-][^\s"'|;&)<>` + "`" + `]*)`)
@@ -198,6 +199,7 @@ func (ClaudeCode) Parse(r io.Reader) (Outcome, error) {
 	if out.HasResult && out.IsError && rateLimitText.MatchString(out.Answer) {
 		out.RateLimited = true
 	}
+	out.AuthFailed = out.HasResult && out.IsError && authText.MatchString(out.Answer)
 	return out, nil
 }
 

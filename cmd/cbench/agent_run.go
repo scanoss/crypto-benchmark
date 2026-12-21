@@ -52,6 +52,7 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 	var pathDirs dirList
 	fs.Var(&pathDirs, "path-dir", "extra directory on the agent's PATH (repeatable); the agent gets no other environment")
 	sandbox := fs.Bool("shell-sandbox", false, "run the agent's shell in its sandbox (no network, writes confined); fails where the host forbids it")
+	image := fs.String("container", "", "run each agent in a container of this image (docker/suite-e-agent), signed in with this machine's Claude Code login; needs a static cbench")
 	stopAt := fs.String("stop-at-usage", "", "stop the run set once a usage window of the provider reaches a share, e.g. five_hour=0.85,seven_day=0.8; rerun to continue")
 	dry := fs.Bool("dry-run", false, "print the plan and the first command, run nothing")
 	if fs.Parse(args) != nil {
@@ -59,6 +60,10 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 	}
 	if *out == "" || *model == "" {
 		fmt.Fprintln(stderr, "agent-run: --out and --model are required")
+		return 2
+	}
+	if *image != "" && (*sandbox || len(pathDirs) > 0 || *agent != "claude-code") {
+		fmt.Fprintln(stderr, "agent-run: --container runs claude-code only, and excludes --shell-sandbox and --path-dir")
 		return 2
 	}
 	driver, ok := agentrun.Drivers[*agent]
@@ -98,6 +103,10 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 		Pricing: pricing, Protocol: proto, Manifest: manifest, Stdout: stdout, StopAtUsage: caps,
 	}
 
+	if *image != "" {
+		cfg.Container = &agentrun.Container{Image: *image, Cbench: self, Token: agentrun.HostToken()}
+	}
+
 	if *dry {
 		plan, err := agentrun.BuildPlan(proto, cfg.Filter)
 		if err != nil {
@@ -112,6 +121,9 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 			return exitOn(err, stderr)
 		}
 		argv, _ := driver.Command(spec)
+		if cfg.Container != nil {
+			argv, _ = cfg.Container.Command(driver, spec, "NAME", "")
+		}
 		fmt.Fprintf(stdout, "\n%d runs. first command, in %s:\n%s\n", len(plan), orDefault(spec.Workdir, "a fresh empty directory"), agentrun.ShellQuote(argv))
 		return 0
 	}
