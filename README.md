@@ -36,13 +36,14 @@ Each results page starts with a summary like this one. The [Results](#results) s
 
 A crypto inventory (a CBOM) is only useful if it is complete and correct. A missed algorithm hides a migration risk, and a false one costs review time. Much of an application's crypto also sits in its dependencies, so an inventory must say which of that crypto the application can reach.
 
-The benchmark asks three questions, one per suite:
+The benchmark asks one question per suite:
 
 | Suite | Question | Corpus | Scores |
 |---|---|---|---|
 | **A**, library coverage | Does the tool find every crypto operation and name it correctly? | 79 entries in 5 languages: the top 15 crypto packages of each ecosystem plus its standard library, one small program set each. 1,416 assets in 1,015 objects, under `fixtures/` | Detection, attribution, targets |
 | **B**, transitive reachability | Can the tool tell crypto the application reaches through its dependencies from crypto it does not? | 45 pairs (90 entries, 104 assets) over the five languages: app -> lib A -> lib B -> crypto. The reachable and unreachable variant of a pair differ in one change | Reachability, depth, distance, pairs |
 | **C**, real repositories | Do the scores hold on real code that no tool was tuned on? | 10 open-source applications, 2 per language, chosen by a pre-registered rule and fetched at a pinned commit, never vendored | Detection in two scopes |
+| **E**, agents with an inventory | Does an AI agent answer post-quantum questions about a project better, faster and cheaper with the crypto-finder inventory than by searching the code? | The ten suite C repositories and 15 suite B pairs, four fixed questions, three arms (code only, inventory only, both), three repetitions | Recall, claim precision, cost, time, tool calls |
 
 Suite C has two scopes:
 
@@ -196,6 +197,21 @@ Both scripts refuse any other tool version and write the commands they ran to `O
 
 For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonatype.md). The runner records the executable hash. See the [December 2026 results](results/sonatype-comparison/README.md).
 
+### Run the agent suite
+
+Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). The published inventories are in `results/agents/suite-e/inventory/`, so the agent runs need no SCANOSS key. Scanning again does.
+
+```sh
+scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
+WORK/bin/cbench agent-judge --run results/agents/suite-e/RUN_ID --corpus WORK/corpus --model MODEL
+WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/corpus
+```
+
+- `WORK` must be outside this repository: the agents work there, and the ground truth must not be reachable from it.
+- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). Every step is skipped when its output exists.
+- Each run directory holds the exact command, the full transcript, the answer and a record with time, tokens, cost and tool calls.
+- `--stop-at-usage five_hour=0.85` ends the run set before a subscription window fills. Run the script again to continue.
+
 ### cbench commands
 
 | Command | Does |
@@ -206,6 +222,11 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 | `cbench adapt crypto-finder\|cbom ...` | Converts one tool run into a prediction file. |
 | `cbench score --tool NAME [--predictions DIR] [--format json] [--out FILE]` | Validates the benchmark, then scores the predictions. |
 | `cbench unique --run LABEL=DIR/TOOL --run ... [--out FILE]` | Counts, per run, the `pool` assets it matched and those no other compared run matched. |
+| `cbench agent-inventory --entry ID --input INTERIM [--callgraph FILE] --out FILE` | Suite E: turns one crypto-finder scan into the inventory file an agent arm reads, without rule ids. |
+| `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
+| `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
+| `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
+| `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |
 
 ## Repository layout
 
@@ -213,12 +234,18 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 corpus/manifest.yaml              every corpus entry: id, language, suite, split, url+sha or path
 corpus/libraries.yaml             the frozen suite A library list
 corpus/suite-c.yaml               every suite C candidate examined and its outcome
+corpus/suite-e.yaml               the frozen suite E protocol: system prompt, questions, arms, entries
+corpus/suite-e-pricing.yaml       the model price table suite E costs are computed from
 groundtruth/<suite>/<entry>.yaml  annotated crypto assets for one entry
+groundtruth/E/<entry>.yaml        suite E labels on suite C assets (safe or unsafe hash use, flagged or allowed key)
 fixtures/<language>/...           in-repo programs for suites A and B
 cmd/cbench                        the CLI
 internal/score                    the matching rules and metrics
 internal/adapter/<tool>           converters from each tool's output to predictions
+internal/inventory                suite E: the normalized inventory and its read-only tool
+internal/agentrun, agentscore     suite E: the agent runner, the answer key, scoring and adjudication
 results/<tool>/<run>/             published predictions, score reports and run records
+results/agents/suite-e/           suite E: the inventories and, per run set, every transcript, answer and score
 docs/                             annotation guide, annotation log, strict-matching record
 METHODOLOGY.md                    how ground truth is made and how tools are scored
 scripts/                          tool runners, the scoreboard and check-public.sh

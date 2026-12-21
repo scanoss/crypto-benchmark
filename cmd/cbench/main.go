@@ -29,6 +29,11 @@ const usage = `usage:
   cbench adapt cbom --tool NAME --tool-version V --entry ID --input BOM.json --out FILE [--source-root DIR] [--cdxgen] [--root DIR] [--overlay DIR]
   cbench score --tool NAME [--root DIR] [--overlay DIR] [--predictions DIR] [--format md|json] [--out FILE]
   cbench unique --run LABEL=DIR/TOOL [--run ...] [--root DIR] [--overlay DIR] [--format md|json] [--out FILE]
+  cbench agent-inventory --entry ID --input INTERIM.json [--callgraph CALLGRAPH.json] --out FILE
+  cbench agent-mcp --inventory FILE
+  cbench agent-run --out DIR --model M --corpus DIR --deps DIR --inventory DIR [--agent NAME] [--effort E] [--track T,...] [--entry ID,...] [--question Q,...] [--arm A,...] [--repetitions N] [--parallel N] [--timeout D] [--max-budget-usd N] [--root DIR] [--dry-run]
+  cbench agent-judge --run DIR --corpus DIR [--model M] [--parallel N] [--root DIR] [--dry-run]
+  cbench agent-score --run DIR --corpus DIR [--inventory DIR] [--root DIR]
 `
 
 func main() {
@@ -39,6 +44,19 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
 		fmt.Fprint(stderr, usage)
 		return 2
+	}
+	// The suite E commands (METHODOLOGY.md, "Suite E") parse their own flags.
+	switch args[0] {
+	case "agent-inventory":
+		return runAgentInventory(args[1:], stdout, stderr)
+	case "agent-mcp":
+		return runAgentMCP(args[1:], os.Stdin, stdout, stderr)
+	case "agent-run":
+		return runAgentRun(args[1:], stdout, stderr)
+	case "agent-judge":
+		return runAgentJudge(args[1:], stdout, stderr)
+	case "agent-score":
+		return runAgentScore(args[1:], stdout, stderr)
 	}
 	fs := flag.NewFlagSet("cbench "+args[0], flag.ContinueOnError)
 	fs.SetOutput(stderr)
