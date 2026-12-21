@@ -1,0 +1,123 @@
+schema_version: "1"
+entry: python-c-graphify
+labels:
+  - asset: gt-0001
+    question: md5-sha1
+    label: safe
+    notes: "First 4 bytes of SHA-1 feed a MinHash permutation for similarity sketches, _minhash.py:47."
+  - asset: gt-0006
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 suffix makes a collision-avoiding Mermaid node identifier, callflow_html.py:376-383."
+  - asset: gt-0007
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 suffix disambiguates duplicate HTML anchor ids, callflow_html.py:667."
+  - asset: gt-0011
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of file contents is for change detection only, per the docstring and usedforsecurity=False, detect.py:2467-2476."
+  - asset: gt-0014
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 prefix is appended to over-long markdown file names to keep them distinct, export.py:668."
+  - asset: gt-0015
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 of import site names builds a stable placeholder node id for ambiguous imports, extract.py:470."
+  - asset: gt-0017
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 of a dotted namespace name makes a C# namespace node id, engine.py:27."
+  - asset: gt-0018
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt keeps JS member node ids distinct, engine.py:1557."
+  - asset: gt-0019
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt disambiguates C# constructor node ids, engine.py:7411-7416."
+  - asset: gt-0020
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt disambiguates C# constructor overload node ids, engine.py:7415-7416."
+  - asset: gt-0021
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt disambiguates C# indexer node ids, engine.py:8532-8533."
+  - asset: gt-0022
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt disambiguates C# indexer overload node ids, engine.py:8536-8537."
+  - asset: gt-0023
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 of the operator signature forms a C# operator node id, engine.py:8569-8570."
+  - asset: gt-0024
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt disambiguates C# method overload node ids, engine.py:9200-9202."
+  - asset: gt-0025
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt separates Go symbols whose names differ only by case in the node id, go.py:573."
+  - asset: gt-0026
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt keeps remapped graph node ids unique, resolution.py:1129."
+  - asset: gt-0027
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 of a relative path makes an id for an unresolved re-export node, resolution.py:1312."
+  - asset: gt-0028
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 salt makes Rust item node ids distinct, rust.py:456."
+  - asset: gt-0033
+    question: md5-sha1
+    label: safe
+    notes: "decl_salt is a SHA-1 digest appended when two declaration ids collide, ids.py:88-92."
+  - asset: gt-0037
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 derives a node id from a SCIP symbol, documented as an identifier and not a security boundary, scip_ingest.py:333-338."
+  - asset: gt-0038
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 of the URL names the cached downloaded audio file, transcribe.py:61-64."
+  - asset: gt-0040
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the sorted scanned path list stamps the build state for change detection, watch.py:1986-1988."
+  - asset: gt-0041
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the config file bytes is a cache stamp for watch rebuilds, watch.py:2012."
+  - asset: gt-0044
+    question: md5-sha1
+    label: safe
+    notes: "Test recomputes the id salt that the code under test uses for node ids, test_file_id_collision_4854.py:181."
+  - asset: gt-0046
+    question: md5-sha1
+    label: safe
+    notes: "Test recomputes the id salt used for unresolved re-export node ids, test_js_import_resolution.py:26."
+  - asset: gt-0047
+    question: md5-sha1
+    label: safe
+    notes: "Test writes an MD5 file hash into a legacy cache manifest, which the code under test uses for change detection, test_language_override_lifecycle.py:86."
+  - asset: gt-0055
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the clock time is the client nonce (cnonce) of an HTTP Digest authentication response, auth.py:85."
+  - asset: gt-0056
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of username, realm and password is HA1 of the HTTP Digest authentication credentials, auth.py:89."
+  - asset: gt-0057
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of method and path is HA2 of the HTTP Digest authentication response, auth.py:90."
+  - asset: gt-0058
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over HA1, nonce and HA2 is the Digest response proving knowledge of the password, auth.py:91."
