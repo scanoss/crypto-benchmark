@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-cc-switch",
+  "question": "pk-audit",
+  "arm": "B",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:49:57.695872537Z",
+  "seconds": 17.370748153,
+  "api_seconds": 16.6,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1942,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2364,
+      "cache_read": 7952
+    }
+  },
+  "cost_usd": 0.0296832,
+  "cost_usd_reported": 0.029683200000000003,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "mcp__inventory__inventory_search": 3,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6",
+    "sha256": "6f7a01bbdccaf2f4fcd0742faff507074bd1c3176556fac3acd8a902a897ac0d"
+  }
+}

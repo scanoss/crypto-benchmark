@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-caveman",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:50:53.498597315Z",
+  "seconds": 20.431401593,
+  "api_seconds": 19.63,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 3438,
+      "cache_write_5m": 0,
+      "cache_write_1h": 6154,
+      "cache_read": 18606
+    }
+  },
+  "cost_usd": 0.0608686,
+  "cost_usd_reported": 0.0608686,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

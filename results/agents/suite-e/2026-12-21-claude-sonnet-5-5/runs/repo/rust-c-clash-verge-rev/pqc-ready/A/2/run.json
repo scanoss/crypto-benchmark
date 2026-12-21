@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-clash-verge-rev",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:50:21.854109029Z",
+  "seconds": 18.086008583,
+  "api_seconds": 17.358,
+  "turns": 9,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 2409,
+      "cache_write_5m": 0,
+      "cache_write_1h": 12044,
+      "cache_read": 56908
+    }
+  },
+  "cost_usd": 0.0779768,
+  "cost_usd_reported": 0.07797680000000001,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 3,
+    "Read": 4
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

@@ -1,0 +1,255 @@
+track	entry	question	asset	file	start	end	algorithm	label	in_inventory	A_found	A_near	B_found	B_near	C_found	C_near
+deps	go-b-deadfn-reachable	dep-reach	gt-0001	codec.go	12	12	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-deadfn-reachable	dep-reach	gt-0002	codec.go	26	26	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-deadfn-unreachable	dep-reach	gt-0001	codec.go	12	12	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-deadfn-unreachable	dep-reach	gt-0002	codec.go	26	26	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-depth3-reachable	dep-reach	gt-0001	libc.go	11	11	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-depth3-unreachable	dep-reach	gt-0001	libc.go	11	11	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-handler-gin-reachable	dep-reach	gt-0001	libb.go	6	6	SHA-256	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	go-b-handler-gin-unreachable	dep-reach	gt-0001	libb.go	6	6	SHA-256	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-reachable	dep-reach	gt-0001	org/cbench/deadfn/libb/Codec.java	15	15	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-reachable	dep-reach	gt-0002	org/cbench/deadfn/libb/Codec.java	16	16		reachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-reachable	dep-reach	gt-0003	org/cbench/deadfn/libb/Codec.java	29	29	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-unreachable	dep-reach	gt-0001	org/cbench/deadfn/libb/Codec.java	15	15	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-unreachable	dep-reach	gt-0002	org/cbench/deadfn/libb/Codec.java	16	16		unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	java-b-deadfn-unreachable	dep-reach	gt-0003	org/cbench/deadfn/libb/Codec.java	29	29	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	java-b-depth3-reachable	dep-reach	gt-0001	org/cbench/depth3/libc/Codec.java	14	14	HMAC	reachable	true	1/3	1/3	3/3	3/3	3/3	3/3
+deps	java-b-depth3-reachable	dep-reach	gt-0002	org/cbench/depth3/libc/Codec.java	15	15		reachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	java-b-depth3-unreachable	dep-reach	gt-0001	org/cbench/depth3/libc/Codec.java	14	14	HMAC	unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	java-b-depth3-unreachable	dep-reach	gt-0002	org/cbench/depth3/libc/Codec.java	15	15		unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	java-b-handler-spring-reachable	dep-reach	gt-0001	org/cbench/handlerspring/libb/Digests.java	11	11	SHA-256	reachable	true	2/3	2/3	3/3	3/3	3/3	3/3
+deps	java-b-handler-spring-unreachable	dep-reach	gt-0001	org/cbench/handlerspring/libb/Digests.java	11	11	SHA-256	unreachable	true	3/3	3/3	3/3	3/3	2/3	2/3
+deps	javascript-b-deadfn-reachable	dep-reach	gt-0001	codec.js	6	6	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-deadfn-reachable	dep-reach	gt-0002	codec.js	18	18	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-deadfn-unreachable	dep-reach	gt-0001	codec.js	6	6	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-deadfn-unreachable	dep-reach	gt-0002	codec.js	18	18	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-depth3-reachable	dep-reach	gt-0001	index.js	6	6	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-depth3-unreachable	dep-reach	gt-0001	index.js	6	6	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-handler-express-reachable	dep-reach	gt-0001	index.js	4	4	SHA-256	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	javascript-b-handler-express-unreachable	dep-reach	gt-0001	index.js	4	4	SHA-256	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	python-b-deadfn-reachable	dep-reach	gt-0001	libb/codec.py	8	8	HMAC	reachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	python-b-deadfn-reachable	dep-reach	gt-0002	libb/codec.py	19	19	SHA-1	unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	python-b-deadfn-unreachable	dep-reach	gt-0001	libb/codec.py	8	8	HMAC	unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	python-b-deadfn-unreachable	dep-reach	gt-0002	libb/codec.py	19	19	SHA-1	unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	python-b-depth3-reachable	dep-reach	gt-0001	libc/__init__.py	8	8	HMAC	reachable	true	1/3	1/3	3/3	3/3	3/3	3/3
+deps	python-b-depth3-unreachable	dep-reach	gt-0001	libc/__init__.py	8	8	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	python-b-handler-fastapi-reachable	dep-reach	gt-0001	libb/__init__.py	5	5	SHA-256	reachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	python-b-handler-fastapi-unreachable	dep-reach	gt-0001	libb/__init__.py	5	5	SHA-256	unreachable	true	0/3	0/3	3/3	3/3	3/3	3/3
+deps	rust-b-deadfn-reachable	dep-reach	gt-0001	src/codec.rs	7	7	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-deadfn-reachable	dep-reach	gt-0002	src/codec.rs	18	18	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-deadfn-unreachable	dep-reach	gt-0001	src/codec.rs	7	7	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-deadfn-unreachable	dep-reach	gt-0002	src/codec.rs	18	18	SHA-1	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-depth3-reachable	dep-reach	gt-0001	src/lib.rs	7	7	HMAC	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-depth3-unreachable	dep-reach	gt-0001	src/lib.rs	7	7	HMAC	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-handler-actix-reachable	dep-reach	gt-0001	src/lib.rs	4	4	SHA-256	reachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+deps	rust-b-handler-actix-unreachable	dep-reach	gt-0001	src/lib.rs	4	4	SHA-256	unreachable	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0026	proxy/internal/config/config_test.go	715	715	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0028	proxy/internal/config/config_test.go	720	720		flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0104	proxy/internal/identity/oidc.go	249	249	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0105	proxy/internal/identity/oidc.go	252	252	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0107	proxy/internal/identity/oidc_test.go	71	71	RSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0108	proxy/internal/identity/oidc_test.go	73	73	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0110	proxy/internal/identity/oidc_test.go	102	102	RSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0112	proxy/internal/identity/oidc_test.go	103	103	ECDSA	flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0114	proxy/internal/identity/oidc_test.go	144	144	RSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0116	proxy/internal/identity/oidc_test.go	145	145	ECDSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0118	proxy/internal/identity/oidc_test.go	146	146	RSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0121	proxy/internal/identity/oidc_test.go	214	214	RSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0123	proxy/internal/identity/oidc_test.go	215	215	RSA	flagged	true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0125	proxy/internal/identity/oidc_test.go	259	259	RSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0127	proxy/internal/identity/oidc_test.go	260	260	RSA	flagged	true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0129	proxy/internal/identity/oidc_test.go	293	293	RSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0131	proxy/internal/identity/oidc_test.go	345	345	RSA	flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0134	proxy/internal/identity/tls.go	63	63		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0137	proxy/internal/identity/tls.go	113	113		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0138	proxy/internal/identity/tls.go	142	142		undetermined	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0139	proxy/internal/identity/tls_test.go	39	39	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0141	proxy/internal/identity/tls_test.go	42	42		flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0142	proxy/internal/identity/tls_test.go	46	46		flagged	true	1/3	1/3	1/3	1/3	2/3	2/3
+repo	go-c-caveman	pk-audit	gt-0143	proxy/internal/identity/tls_test.go	53	53	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0145	proxy/internal/identity/tls_test.go	56	56		flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0149	proxy/internal/identity/tls_test.go	108	108		flagged	true	1/3	1/3	1/3	1/3	0/3	0/3
+repo	go-c-caveman	pk-audit	gt-0156	proxy/internal/identity/tls_test.go	246	246		flagged	true	1/3	1/3	1/3	1/3	0/3	0/3
+repo	go-c-caveman	pk-audit	gt-0159	proxy/internal/identity/tls_test.go	300	300		flagged	true	1/3	1/3	1/3	1/3	2/3	2/3
+repo	go-c-caveman	pk-audit	gt-0160	proxy/internal/identity/tls_test.go	329	329	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0162	proxy/internal/identity/tls_test.go	332	332		flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0163	proxy/internal/identity/tls_test.go	336	336		flagged	true	1/3	1/3	1/3	1/3	2/3	2/3
+repo	go-c-caveman	pk-audit	gt-0164	proxy/internal/identity/tls_test.go	343	343		flagged	true	1/3	1/3	1/3	1/3	2/3	2/3
+repo	go-c-caveman	pk-audit	gt-0165	proxy/internal/identity/tls_test.go	349	349	ECDSA	flagged	true	0/3	0/3	0/3	0/3	0/3	0/3
+repo	go-c-caveman	pk-audit	gt-0195	proxy/internal/standalone/principal_sources_test.go	46	46	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0197	proxy/internal/standalone/principal_sources_test.go	49	49		flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0198	proxy/internal/standalone/principal_sources_test.go	50	50		flagged	true	1/3	1/3	1/3	1/3	2/3	2/3
+repo	go-c-caveman	pk-audit	gt-0199	proxy/internal/standalone/principal_sources_test.go	52	52	ECDSA	flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0201	proxy/internal/standalone/principal_sources_test.go	53	54		flagged	true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0202	proxy/internal/standalone/principal_sources_test.go	58	58		flagged	true	1/3	1/3	1/3	3/3	2/3	3/3
+repo	go-c-caveman	pk-audit	gt-0204	proxy/internal/standalone/principal_sources_test.go	71	71	ECDSA	flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0209	proxy/internal/standalone/principal_sources_test.go	81	81	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0244	shared/platform/cabundle/cabundle.go	67	67		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0245	shared/platform/cabundle/cabundle_test.go	19	19	ECDSA	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0247	shared/platform/cabundle/cabundle_test.go	24	24		flagged	true	2/3	2/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pk-audit	gt-0254	shared/platform/postgresconfig/postgresconfig.go	67	67		undetermined	false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	go-c-caveman	pk-audit	gt-0255	shared/platform/postgresconfig/postgresconfig_test.go	128	128		undetermined	true	1/3	1/3	1/3	1/3	1/3	1/3
+repo	go-c-caveman	pk-audit	gt-0256	shared/platform/postgresconfig/postgresconfig_test.go	209	209		undetermined	true	1/3	1/3	1/3	1/3	1/3	1/3
+repo	go-c-caveman	pqc-ready	gt-0026	proxy/internal/config/config_test.go	715	715	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0104	proxy/internal/identity/oidc.go	249	249	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0105	proxy/internal/identity/oidc.go	252	252	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0107	proxy/internal/identity/oidc_test.go	71	71	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0108	proxy/internal/identity/oidc_test.go	73	73	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0110	proxy/internal/identity/oidc_test.go	102	102	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0112	proxy/internal/identity/oidc_test.go	103	103	ECDSA		true	1/3	1/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0114	proxy/internal/identity/oidc_test.go	144	144	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0116	proxy/internal/identity/oidc_test.go	145	145	ECDSA		true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0118	proxy/internal/identity/oidc_test.go	146	146	RSA		true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0121	proxy/internal/identity/oidc_test.go	214	214	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0123	proxy/internal/identity/oidc_test.go	215	215	RSA		true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0125	proxy/internal/identity/oidc_test.go	259	259	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0127	proxy/internal/identity/oidc_test.go	260	260	RSA		true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0129	proxy/internal/identity/oidc_test.go	293	293	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0131	proxy/internal/identity/oidc_test.go	345	345	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0139	proxy/internal/identity/tls_test.go	39	39	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0143	proxy/internal/identity/tls_test.go	53	53	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0160	proxy/internal/identity/tls_test.go	329	329	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0165	proxy/internal/identity/tls_test.go	349	349	ECDSA		true	0/3	0/3	0/3	0/3	0/3	0/3
+repo	go-c-caveman	pqc-ready	gt-0195	proxy/internal/standalone/principal_sources_test.go	46	46	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0199	proxy/internal/standalone/principal_sources_test.go	52	52	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0204	proxy/internal/standalone/principal_sources_test.go	71	71	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0209	proxy/internal/standalone/principal_sources_test.go	81	81	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-caveman	pqc-ready	gt-0245	shared/platform/cabundle/cabundle_test.go	19	19	ECDSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0006	app/wintray/tray.go	436	436	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0078	server/upload.go	185	185	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0079	server/upload.go	230	230	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0107	transfer/upload.go	565	565	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0108	transfer/upload.go	634	634	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	md5-sha1	gt-0109	transfer/upload.go	731	731	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pk-audit	gt-0004	app/updater/updater_windows.go	275	287		undetermined	false	0/3	0/3	0/3	0/3	0/3	0/3
+repo	go-c-ollama	pk-audit	gt-0005	app/updater/updater_windows.go	324	324		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pk-audit	gt-0011	auth/auth.go	78	78	Ed25519	flagged	false	1/3	2/3	0/3	0/3	1/3	1/3
+repo	go-c-ollama	pk-audit	gt-0014	cmd/cmd.go	2299	2299	Ed25519	flagged	true	2/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pk-audit	gt-0070	server/model_recommendations_test.go	628	628	Ed25519	flagged	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pk-audit	gt-0074	server/model_recommendations_test.go	664	664	Ed25519	flagged	false	2/3	2/3	0/3	0/3	1/3	1/3
+repo	go-c-ollama	pqc-ready	gt-0011	auth/auth.go	78	78	Ed25519		false	2/3	2/3	0/3	0/3	3/3	3/3
+repo	go-c-ollama	pqc-ready	gt-0014	cmd/cmd.go	2299	2299	Ed25519		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pqc-ready	gt-0070	server/model_recommendations_test.go	628	628	Ed25519		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	go-c-ollama	pqc-ready	gt-0074	server/model_recommendations_test.go	664	664	Ed25519		false	1/3	1/3	0/3	0/3	3/3	3/3
+repo	java-c-jadx	md5-sha1	gt-0001	jadx-core/src/main/java/jadx/core/utils/files/FileUtils.java	498	498	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	java-c-jadx	md5-sha1	gt-0004	jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java	158	158	MD5	safe	true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	java-c-jadx	md5-sha1	gt-0005	jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java	158	158	SHA-1	safe	true	0/3	0/3	3/3	3/3	3/3	3/3
+repo	java-c-jadx	pk-audit	gt-0002	jadx-gui/src/main/java/jadx/gui/treemodel/ApkSignatureNode.java	176	176		undetermined	false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	java-c-jadx	pk-audit	gt-0003	jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java	42	42		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	java-c-jadx	pk-audit	gt-0007	jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java	159	159		undetermined	true	1/3	2/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	md5-sha1	gt-0209	apps/api/src/lib/owner-id.ts	10	10	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0143	apps/api/src/__tests__/snips/v2/scrape-skip-tls.test.ts	70	76		flagged	false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	javascript-c-firecrawl	pk-audit	gt-0152	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	100	100	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0155	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	116	130	RSA	undetermined	true	3/3	3/3	0/3	0/3	1/3	1/3
+repo	javascript-c-firecrawl	pk-audit	gt-0156	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	344	344	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0159	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	384	384	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0172	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	23	23	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0174	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	24	24	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0178	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	55	70	RSA	undetermined	true	3/3	3/3	0/3	0/3	1/3	1/3
+repo	javascript-c-firecrawl	pk-audit	gt-0179	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	120	120	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0182	apps/api/src/lib/__tests__/world-id.test.ts	31	31	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0185	apps/api/src/lib/__tests__/world-id.test.ts	51	58	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0229	apps/api/src/lib/vercel-marketplace-oidc.ts	201	206	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pk-audit	gt-0239	apps/api/src/lib/world-id.ts	313	318	RSA	undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0152	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	100	100	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0155	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	116	130	RSA		true	2/3	2/3	0/3	0/3	1/3	1/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0156	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	344	344	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0159	apps/api/src/controllers/__tests__/auth-vercel-oidc.test.ts	384	384	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0172	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	23	23	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0174	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	24	24	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0178	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	55	70	RSA		true	2/3	2/3	0/3	0/3	1/3	1/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0179	apps/api/src/lib/__tests__/vercel-marketplace-oidc.test.ts	120	120	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0182	apps/api/src/lib/__tests__/world-id.test.ts	31	31	RSA		true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0185	apps/api/src/lib/__tests__/world-id.test.ts	51	58	RSA		true	2/3	2/3	2/3	2/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0229	apps/api/src/lib/vercel-marketplace-oidc.ts	201	206	RSA		true	3/3	3/3	2/3	2/3	3/3	3/3
+repo	javascript-c-firecrawl	pqc-ready	gt-0239	apps/api/src/lib/world-id.ts	313	318	RSA		true	3/3	3/3	2/3	2/3	3/3	3/3
+repo	javascript-c-freecodecamp	md5-sha1	gt-0049	tools/client-plugins/gatsby-source-challenges/create-challenge-nodes.js	10	11	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	javascript-c-freecodecamp	md5-sha1	gt-0050	tools/client-plugins/gatsby-source-challenges/gatsby-node.js	231	231	MD5	safe	false	0/3	0/3	0/3	0/3	0/3	0/3
+repo	python-c-graphify	md5-sha1	gt-0001	graphify/_minhash.py	47	47	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0006	graphify/callflow_html.py	376	376	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0007	graphify/callflow_html.py	667	667	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0011	graphify/detect.py	2469	2469	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0014	graphify/export.py	668	668	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0015	graphify/extract.py	470	470	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0017	graphify/extractors/engine.py	27	27	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0018	graphify/extractors/engine.py	1557	1557	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0019	graphify/extractors/engine.py	7411	7412	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0020	graphify/extractors/engine.py	7415	7416	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0021	graphify/extractors/engine.py	8532	8533	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0022	graphify/extractors/engine.py	8536	8537	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0023	graphify/extractors/engine.py	8569	8570	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0024	graphify/extractors/engine.py	9200	9202	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0025	graphify/extractors/go.py	573	573	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0026	graphify/extractors/resolution.py	1129	1129	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0027	graphify/extractors/resolution.py	1312	1312	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0028	graphify/extractors/rust.py	456	456	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0033	graphify/ids.py	90	92	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0037	graphify/scip_ingest.py	338	338	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0038	graphify/transcribe.py	63	63	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0040	graphify/watch.py	1986	1988	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0041	graphify/watch.py	2012	2012	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0044	tests/test_file_id_collision_4854.py	181	181	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0046	tests/test_js_import_resolution.py	26	26	SHA-1	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0047	tests/test_language_override_lifecycle.py	86	86	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0055	worked/httpx/raw/auth.py	85	85	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0056	worked/httpx/raw/auth.py	89	89	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0057	worked/httpx/raw/auth.py	90	90	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-graphify	md5-sha1	gt-0058	worked/httpx/raw/auth.py	91	91	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0007	test/helper.py	100	100	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0021	test/test_download.py	58	58	MD5	safe	false	3/3	3/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	md5-sha1	gt-0077	yt_dlp/downloader/bunnycdn.py	44	44	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0084	yt_dlp/extractor/anvato.py	23	23	MD5	unclear	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0088	yt_dlp/extractor/bilibili.py	166	166	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0093	yt_dlp/extractor/cda.py	165	165	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0094	yt_dlp/extractor/dacast.py	123	124	SHA-1	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0095	yt_dlp/extractor/dangalplay.py	122	122	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0096	yt_dlp/extractor/douyutv.py	175	176	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0098	yt_dlp/extractor/fptplay.py	76	76	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0105	yt_dlp/extractor/huya.py	95	96	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0106	yt_dlp/extractor/huya.py	138	138	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0107	yt_dlp/extractor/instagram.py	594	595	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0108	yt_dlp/extractor/iqiyi.py	31	31	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0110	yt_dlp/extractor/iwara.py	156	156	SHA-1	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0111	yt_dlp/extractor/jamendo.py	57	57	SHA-1	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0112	yt_dlp/extractor/kankanews.py	37	39	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0113	yt_dlp/extractor/kankanews.py	37	39	MD5	unsafe	true	0/3	0/3	0/3	0/3	1/3	1/3
+repo	python-c-yt-dlp	md5-sha1	gt-0114	yt_dlp/extractor/musescore.py	48	48	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0115	yt_dlp/extractor/naver.py	121	122	HMAC	unsafe	false	2/3	2/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	md5-sha1	gt-0116	yt_dlp/extractor/neteasemusic.py	42	42	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0118	yt_dlp/extractor/nexx.py	412	413	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0123	yt_dlp/extractor/theplatform.py	221	221	HMAC	unsafe	true	2/3	2/3	1/3	1/3	0/3	0/3
+repo	python-c-yt-dlp	md5-sha1	gt-0126	yt_dlp/extractor/twitcasting.py	177	177	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0128	yt_dlp/extractor/vk.py	65	65	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0129	yt_dlp/extractor/weverse.py	211	213	HMAC	unsafe	false	2/3	2/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	md5-sha1	gt-0135	yt_dlp/extractor/yahoo.py	343	343	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0136	yt_dlp/extractor/yandexmusic.py	123	123	MD5	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0137	yt_dlp/extractor/youtube/_base.py	769	769	SHA-1	unsafe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0153	yt_dlp/utils/_utils.py	5675	5675	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	md5-sha1	gt-0154	yt_dlp/utils/_utils.py	5679	5679	MD5	safe	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	pk-audit	gt-0024	test/test_http_proxy.py	136	136		flagged	true	2/3	2/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0028	test/test_http_proxy.py	187	187		flagged	true	1/3	1/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0032	test/test_networking.py	311	311		flagged	true	2/3	2/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0038	test/test_networking.py	359	359		flagged	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0042	test/test_networking.py	384	384		flagged	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0046	test/test_networking.py	797	797		flagged	true	1/3	1/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0047	test/test_networking.py	798	798		flagged	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0051	test/test_networking_utils.py	93	93		undetermined	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0057	test/test_utils.py	1782	1782	RSA	flagged	false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0059	test/test_websockets.py	98	98		flagged	true	2/3	2/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0062	test/test_websockets.py	111	111		flagged	true	1/3	1/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0063	test/test_websockets.py	112	112		flagged	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0066	test/test_websockets.py	122	122		flagged	true	0/3	0/3	3/3	3/3	2/3	2/3
+repo	python-c-yt-dlp	pk-audit	gt-0083	yt_dlp/extractor/adn.py	211	211	RSA	flagged	false	3/3	3/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0090	yt_dlp/extractor/bilibili.py	2242	2242	RSA	undetermined	false	3/3	3/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0130	yt_dlp/extractor/wrestleuniverse.py	129	129	RSA	flagged	false	3/3	3/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0132	yt_dlp/extractor/wrestleuniverse.py	130	130	RSA-OAEP	flagged	false	2/3	2/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0142	yt_dlp/networking/_helper.py	50	50		undetermined	false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pk-audit	gt-0144	yt_dlp/networking/_helper.py	146	148		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	python-c-yt-dlp	pqc-ready	gt-0057	test/test_utils.py	1782	1782	RSA		false	1/3	1/3	0/3	0/3	0/3	0/3
+repo	python-c-yt-dlp	pqc-ready	gt-0083	yt_dlp/extractor/adn.py	211	211	RSA		false	3/3	3/3	0/3	0/3	2/3	2/3
+repo	python-c-yt-dlp	pqc-ready	gt-0090	yt_dlp/extractor/bilibili.py	2242	2242	RSA		false	3/3	3/3	0/3	0/3	2/3	2/3
+repo	python-c-yt-dlp	pqc-ready	gt-0130	yt_dlp/extractor/wrestleuniverse.py	129	129	RSA		false	3/3	3/3	0/3	0/3	2/3	2/3
+repo	python-c-yt-dlp	pqc-ready	gt-0132	yt_dlp/extractor/wrestleuniverse.py	130	130	RSA-OAEP		false	3/3	3/3	0/3	0/3	2/3	2/3
+repo	rust-c-cc-switch	pk-audit	gt-0011	src-tauri/src/proxy/hyper_client.rs	622	622		undetermined	true	3/3	3/3	3/3	3/3	3/3	3/3
+repo	rust-c-clash-verge-rev	pk-audit	gt-0009	src-tauri/src/core/updater.rs	116	116	Ed25519	flagged	false	0/3	0/3	0/3	0/3	0/3	0/3
+repo	rust-c-clash-verge-rev	pqc-ready	gt-0009	src-tauri/src/core/updater.rs	116	116	Ed25519		false	0/3	0/3	0/3	0/3	0/3	0/3

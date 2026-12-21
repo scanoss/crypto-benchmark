@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-cc-switch",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:50:01.492896588Z",
+  "seconds": 25.426926519,
+  "api_seconds": 24.675,
+  "turns": 8,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 2592,
+      "cache_write_5m": 0,
+      "cache_write_1h": 19816,
+      "cache_read": 72376
+    }
+  },
+  "cost_usd": 0.1124416,
+  "cost_usd_reported": 0.11244159999999999,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 2,
+    "Grep": 3,
+    "Read": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}
