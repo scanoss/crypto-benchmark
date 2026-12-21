@@ -164,7 +164,7 @@ func TestQuote(t *testing.T) {
 	}
 }
 
-const cannedOK = `{"type":"system","subtype":"init","cwd":"@WORKDIR@","model":"fake-model","tools":["Bash"],"mcp_servers":[],"plugins":[{"path":"@HOME@/.claude/p"}],"skills":["s"],"session_id":"s1","permissionMode":"dontAsk","claude_code_version":"9"}
+const cannedOK = `{"type":"system","subtype":"init","cwd":"@WORKDIR@","model":"fake-model","tools":["Bash"],"mcp_servers":@SERVERS@,"plugins":[{"path":"@HOME@/.claude/p"}],"skills":["s"],"session_id":"s1","permissionMode":"dontAsk","claude_code_version":"9"}
 {"type":"assistant","message":{"content":[{"type":"tool_use","id":"1","name":"Bash","input":{"command":"grep -r RSA @WORKDIR@"}},{"type":"tool_use","id":"2","name":"Bash","input":{"command":"curl https://example.com"}},{"type":"tool_use","id":"3","name":"Bash","input":{"command":"cat @HOME@/.ssh/id"}}]}}
 {"type":"assistant","message":{"content":[{"type":"tool_use","id":"4","name":"Read","input":{"file_path":"@WORKDIR@/a.go"}},{"type":"tool_use","id":"5","name":"Grep","input":{"pattern":"/abs","path":"/srv/secret"}}]}}
 {"type":"result","subtype":"success","is_error":false,"result":"found it in @WORKDIR@/a.go","duration_api_ms":1000,"num_turns":2,"total_cost_usd":0.9,"permission_denials":[],"modelUsage":{"fake-model":{"inputTokens":1000000,"outputTokens":100000,"cacheReadInputTokens":0,"cacheCreationInputTokens":0,"cacheCreationEphemeral5mInputTokens":0,"cacheCreationEphemeral1hInputTokens":0}}}
@@ -178,7 +178,9 @@ const cannedUnpriced = `{"type":"result","subtype":"success","is_error":false,"r
 `
 
 // fakeAgent prints a canned transcript, with the work directory and the home
-// directory filled in, and counts its invocations.
+// directory filled in, and counts its invocations. Like the real agent, it
+// reports the inventory tool as started only when the inventory file can be
+// read from the run's work directory.
 type fakeAgent struct {
 	ClaudeCode
 	canned, counter string
@@ -187,7 +189,9 @@ type fakeAgent struct {
 func (f fakeAgent) Name() string                            { return "fake" }
 func (f fakeAgent) Version(context.Context) (string, error) { return "1.2.3", nil }
 func (f fakeAgent) Command(s Spec) ([]string, []string) {
-	script := `echo x >>"$COUNTER"; sed "s#@WORKDIR@#$PWD#g; s#@HOME@#$HOME#g" "$CANNED"`
+	script := `echo x >>"$COUNTER"; servers='[]'
+if [ -n "$3" ]; then status=failed; [ -f "$3" ] && status=connected; servers='[{"name":"inventory","status":"'$status'"}]'; fi
+sed "s#@WORKDIR@#$PWD#g; s#@HOME@#$HOME#g; s#@SERVERS@#$servers#g" "$CANNED"`
 	return []string{"sh", "-c", script, "agent", s.UserPrompt, s.CbenchBin, s.InventoryFile}, append(os.Environ(), "COUNTER="+f.counter, "CANNED="+f.canned)
 }
 
@@ -413,6 +417,39 @@ func TestRunRefusesCorpusInsideRoot(t *testing.T) {
 	if err := Run(context.Background(), f.cfg); err == nil {
 		t.Fatal("symlinked corpus directory inside root accepted")
 	}
+}
+
+func TestRunRelativeInventoryDir(t *testing.T) {
+	f := newFixture(t, cannedOK)
+	t.Chdir(filepath.Dir(f.cfg.InventoryDir))
+	f.cfg.InventoryDir = filepath.Base(f.cfg.InventoryDir)
+	if err := Run(context.Background(), f.cfg); err != nil {
+		t.Fatal(err)
+	}
+	if rec := readRecord(t, filepath.Join(f.cfg.Out, "runs/repo/go-x/q1/B/1")); rec.Status != "ok" {
+		t.Errorf("status %q", rec.Status)
+	}
+}
+
+func TestRunInventoryToolDownIsNotRecorded(t *testing.T) {
+	f := newFixture(t, cannedOK)
+	f.cfg.Parallel = 1
+	f.cfg.Filter.Arms = []string{"B"}
+	f.cfg.Driver = lostInventory{f.cfg.Driver.(fakeAgent)}
+	err := Run(context.Background(), f.cfg)
+	if err == nil || !strings.Contains(err.Error(), "inventory tool did not start") {
+		t.Fatalf("got %v", err)
+	}
+	if m, _ := filepath.Glob(filepath.Join(f.cfg.Out, "runs", "*", "*", "*", "*", "*")); len(m) != 0 {
+		t.Errorf("run without its inventory tool left %v", m)
+	}
+}
+
+type lostInventory struct{ fakeAgent }
+
+func (l lostInventory) Command(s Spec) ([]string, []string) {
+	s.InventoryFile = filepath.Join(filepath.Dir(s.InventoryFile), "missing.json")
+	return l.fakeAgent.Command(s)
 }
 
 func TestRunRateLimited(t *testing.T) {

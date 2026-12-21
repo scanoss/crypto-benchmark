@@ -49,6 +49,9 @@ type Outcome struct {
 	// Usage is the highest share (0 to 1) of each usage window of the
 	// provider that the transcript reports, and when that window resets.
 	Usage map[string]Window
+	// Started says the transcript holds the agent's start-up report, and
+	// InventoryUp that the report lists the inventory tool as started.
+	Started, InventoryUp bool
 }
 
 type Window struct {

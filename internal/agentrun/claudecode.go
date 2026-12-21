@@ -43,6 +43,8 @@ func (ClaudeCode) Version(ctx context.Context) (string, error) {
 	return f[0], nil
 }
 
+const inventoryServer = "inventory"
+
 var codeTools = []string{"Bash", "Read", "Grep", "Glob"}
 
 var inventoryTools = []string{"mcp__inventory__inventory_summary", "mcp__inventory__inventory_search", "mcp__inventory__inventory_get"}
@@ -66,7 +68,7 @@ func (ClaudeCode) Command(s Spec) ([]string, []string) {
 		argv = append(argv, "--tools", "")
 	}
 	if s.InventoryFile != "" {
-		cfg, _ := json.Marshal(map[string]any{"mcpServers": map[string]any{"inventory": map[string]any{
+		cfg, _ := json.Marshal(map[string]any{"mcpServers": map[string]any{inventoryServer: map[string]any{
 			"command": s.CbenchBin,
 			"args":    []string{"agent-mcp", "--inventory", s.InventoryFile},
 		}}})
@@ -151,6 +153,10 @@ type ccEvent struct {
 			Input json.RawMessage `json:"input"`
 		} `json:"content"`
 	} `json:"message"`
+	Servers []struct {
+		Name   string `json:"name"`
+		Status string `json:"status"`
+	} `json:"mcp_servers"`
 	RateLimit struct {
 		Status   string  `json:"status"`
 		ResetsAt float64 `json:"resetsAt"`
@@ -197,6 +203,15 @@ func (ClaudeCode) Parse(r io.Reader) (Outcome, error) {
 
 func (o *Outcome) add(ev ccEvent, seen map[string]bool) {
 	switch ev.Type {
+	case "system":
+		if ev.Subtype == "init" {
+			o.Started = true
+			for _, srv := range ev.Servers {
+				if srv.Name == inventoryServer && srv.Status == "connected" {
+					o.InventoryUp = true
+				}
+			}
+		}
 	case "assistant":
 		for _, b := range ev.Message.Content {
 			if b.Type != "tool_use" || (b.ID != "" && seen[b.ID]) {

@@ -288,6 +288,16 @@ func Run(ctx context.Context, cfg Config) error {
 	if cfg.Out, err = filepath.Abs(cfg.Out); err != nil {
 		return err
 	}
+	// The agent and its tool server start in the run's work directory, so
+	// a relative directory would not resolve there.
+	for _, dir := range []*string{&cfg.CorpusDir, &cfg.DepsDir, &cfg.InventoryDir} {
+		if *dir == "" {
+			continue
+		}
+		if *dir, err = filepath.Abs(*dir); err != nil {
+			return err
+		}
+	}
 	for _, d := range []struct{ what, dir string }{{"corpus directory", cfg.CorpusDir}, {"deps directory", cfg.DepsDir}} {
 		if d.dir == "" {
 			continue
@@ -394,6 +404,9 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 	}
 	if outcome.RateLimited {
 		return &RateLimitedError{ResetsAt: outcome.ResetsAt}
+	}
+	if arm.Inventory && outcome.Started && !outcome.InventoryUp {
+		return fmt.Errorf("%s: the inventory tool did not start, so the run is not recorded", k.Dir())
 	}
 
 	rec := suitee.Record{
