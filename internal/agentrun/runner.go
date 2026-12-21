@@ -464,7 +464,7 @@ func runOne(ctx context.Context, cfg Config, version string, k suitee.RunKey, st
 	san := NewSanitizer(
 		[2]string{spec.Workdir, "<workdir>"}, [2]string{invDir, "<inventory>"},
 		[2]string{spec.CbenchBin, "<cbench>"}, [2]string{cfg.Out, "<root>"}, [2]string{cfg.Root, "<root>"},
-		[2]string{homeDir(), "<home>"})
+		[2]string{homeDir(), "<home>"}, [2]string{userName(), "<user>"})
 	if err := writeRun(filepath.Join(cfg.Out, k.Dir()), cfg.Driver, san, argv, env, stdout.Bytes(), outcome.Answer, rec); err != nil {
 		return fmt.Errorf("%s: %w", k.Dir(), err)
 	}

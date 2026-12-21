@@ -144,6 +144,11 @@ func TestSanitize(t *testing.T) {
 	if got != "cd <workdir> && cat <home>/.ssh/x <root>/runs" {
 		t.Errorf("got %q", got)
 	}
+	slug := NewSanitizer([2]string{"/srv/someone/.cache/work/e", "<workdir>"}, [2]string{"/srv/someone", "<home>"}, [2]string{"someone", "<user>"})
+	got = slug.String(`drwxr-xr-x 2 someone someone . saved to /srv/someone/.claude/projects/-srv-someone--cache-work-e/out.txt`)
+	if got != "drwxr-xr-x 2 <user> <user> . saved to <home>/.claude/projects/<workdir>/out.txt" {
+		t.Errorf("got %q", got)
+	}
 	init := `{"type":"system","subtype":"init","cwd":"/w","model":"m","tools":[],"mcp_servers":[],"plugins":[{"path":"/h/p"}],"skills":["s"],"scratchpad_path":"/h/s","session_id":"x","messaging_socket_path":"/h/m"}`
 	var m map[string]any
 	if err := json.Unmarshal(ClaudeCode{}.Sanitize([]byte(init)), &m); err != nil {
