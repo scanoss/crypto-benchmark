@@ -202,6 +202,7 @@ Suite E asks whether an agent answers questions about a project's cryptography b
 | [Scoring](#suite-e-scoring) | Recall by file, overlapping lines and agreeing algorithm, one to one. Claim precision by the ground truth first and an adjudicator on the rest |
 | [Limits known before the run](#suite-e-limits-known-before-the-run) | What tilts the result, and toward which arm |
 | [Container run set](#suite-e-container-run-set) | Arms A and C again with a free shell, beside the first score |
+| [Real dependencies](#suite-e-real-dependencies) | Rules of a third track on public Go applications, with a key computed without crypto-finder |
 | [Freeze](#suite-e-freeze) | The first score is published as is. Later runs are separate and dated |
 
 ### Suite E tracks
@@ -313,6 +314,42 @@ The shell of arms A and C was mostly refused in the first run set, so its baseli
 - **Not equal.** The seconds of a run include the start of its container. Fixture entries of the `deps` track lose the third-party packages that live in a cache outside the entry, which are out of scope. The programs in the image are fewer than on the host of the first run set.
 - **Not recorded.** A run whose login the provider refuses, or whose agent does not start in its container, stops the run set and is run again, like a rate limit.
 - **Login.** The agent gets the short-lived access token of the operator's login in its environment. The record holds the name of the variable, and the token is replaced in everything a run writes.
+
+### Suite E real dependencies
+
+The `deps` fixtures are small enough to read whole, and both run sets showed that an agent does so. This track asks the reachability question where reading everything is not possible: public Go applications with their real dependency trees. The rules were written on 2026-12-21, after both `deps` run sets were scored, before a candidate was built or measured and before crypto-finder or an agent ran on one. The author had seen the first 45 names of the candidate list.
+
+**Go only.** The key needs to be made without crypto-finder. Go has a type checker, one build graph per program and a maintained reachability analysis, so its key can be computed. The result says nothing about other languages.
+
+**Selection.** The GitHub search of [suite C](#suite-c-selection) for `language:Go`, with `pushed:` 90 days before retrieval, in rank order. Filters 1 to 4 of suite C apply. `ollama/ollama` and `JuliusBrussee/caveman` are left out, because the key was developed on them. Then:
+
+| # | Filter | Passes when |
+|---|---|---|
+| 5 | One program | The main package is the root, else `cmd/<repository name>`, else the only `cmd/*` that is a main package. Otherwise the candidate is rejected |
+| 6 | Builds | `cbench dep-key` type-checks it for linux/amd64 without cgo, with no error |
+| 7 | Enough to ask | Its key has 10 to 200 sites, of which at least 5 are `unreachable`, in at least 3 modules |
+
+The first five that pass are the entries. At most 60 candidates are examined, each recorded with its outcome.
+
+**Entry.** `app/` is the checkout at its pinned commit. `deps/<module>@<version>/` holds a copy of each module that gives the program a package. No path names a label.
+
+**Key.** `cbench dep-key` lists every call, in the packages the program is built from and outside its own module, whose callee is in `crypto/rsa`, `dsa`, `ecdsa`, `ecdh`, `ed25519`, `elliptic`, `md5`, `sha1`, or `golang.org/x/crypto/curve25519` or `ed25519`. The calls inside `golang.org/x/crypto` itself are left out. Its labels:
+
+- `reachable`: a chain of static calls leads to it from `main` or from an initializer.
+- `unreachable`: rapid type analysis, which Go's own `deadcode` tool is built on, does not reach it. Calls from assembly and `go:linkname` are its known gaps.
+- `undetermined`: reached only through a dynamic call. Up to 15 per entry, drawn with the commit as seed, go to two independent annotators with a possible call chain. They read the code and answer `reachable`, `unreachable` or `cannot tell`. Where both agree on one of the first two, it is the label. All other undetermined sites are not expected, and a claim on one is neither right nor wrong.
+
+The annotators are agents. They do not see a crypto-finder output. The report gives the results on the computed labels alone beside the results on all.
+
+**Question.** "Which uses of RSA, DSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519, X25519), MD5 and SHA-1 inside this application's dependencies, direct and transitive, does the application reach from its entry point, and which does it never call? List every use inside a dependency with file and line. Set each claim's verdict to "reachable" when a call path from the application's entry point runs it, and to "unreachable" when none does." The prompt names the main package.
+
+**Two recalls, equal in rank.** *Named*: a claim has the item's module, file and algorithm family, one to one. *Exact*: its lines overlap too, by the [match rule](#suite-e-scoring). Each is also given with the right verdict only. Both are reported in every table and summary, because the fixtures showed that they can tell opposite stories.
+
+**Precision.** A claim on a line that calls any package under `crypto/` or `golang.org/x/crypto/` is supported. A claim in a module or package outside the build is ignored and counted. Any other claim is unsupported. No adjudicator is needed.
+
+**Inventory.** crypto-finder v0.54.0 with ruleset v1.48.0 and the `deps` scan command. A scan that fails or takes more than two hours gives an empty inventory, and the entry stays in the score.
+
+**Runs.** Arms A, B and C in the [container](#suite-e-container-run-set), `claude-sonnet-5-5`, five repetitions: 75 runs. The [freeze](#suite-e-freeze) applies: the first score is published whatever it shows.
 
 ### Suite E freeze
 
@@ -500,3 +537,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-21 | Suite E, a fact about the harness found in the first run set, with no change to a rule: the setting that keeps the file tools inside the work directory also refuses the shell commands it cannot check. | The limits said the shell of arms A and C was not confined on the host of the first score. It was: 112 of 146 shell calls of arm A and 58 of 63 of arm C were refused, and the agent went on with the file tools. The run record lists it as a deviation. |
 | 2026-12-21 | Suite E, a second run set with its rules written before it ran: arms A and C again, each agent in a [container](#suite-e-container-run-set) with a free shell and no network but the model provider. No prompt, entry, key or scoring rule changed. The harness was tried on a suite A fixture only. | The host setting that confined the file tools refused most shell commands of arms A and C in the first run set. That held back the baseline the inventory is compared with. |
 | 2026-12-21 | Suite E, after both run sets were scored: `scripts/suite-e-location-view.py` counts the answers by file, algorithm and verdict with the lines ignored. No rule and no score changed. | With a free shell the code-only arm scored lower, 0.553 against 0.864 on dependencies. Its answers named the same cryptography and gave wrong lines. The view was written after the scores were seen, so the report uses it to explain them only. The report had said that the inventory decides the dependency question, and that reading was withdrawn. |
+| 2026-12-21 | [Suite E real dependencies](#suite-e-real-dependencies): selection, key, question and scoring of a new track, with `cbench dep-key`. No existing rule or score changed. | Written before any candidate was built or measured. The `deps` fixtures did not separate an agent that finds the cryptography from one that is told where it is. |
