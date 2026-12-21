@@ -19,7 +19,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 - crypto-finder ran with remote ruleset v1.48.0: v0.54.0 for suites A and B, scored on 2026-11-17, and v0.53.1 for the suite C first score, scored on 2026-11-13. v0.54.0 changes only how the ruleset is downloaded, and gave the same predictions as v0.53.1 on every suite, C included.
 - Suite C shows the **first score**, frozen before any tool ran on it. Most of crypto-finder's suite C misses are test files that its default configuration left out. A later run with `--include-tests` scores 0.929 / 0.860 on `files` and 0.951 / 0.886 on the pool. It is published [beside the first score](#suite-c-real-repositories), never in its place.
 - Pool recall counts only the assets some tool or a grep found. It overstates true recall and is not comparable to suite A or `files` recall.
-- Suite E is one run set of 540 runs with `claude-sonnet-5-5` on 2026-12-21. Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs.
+- Suite E is one run set of 540 runs with `claude-sonnet-5-5` on 2026-12-21. The gain in found crypto comes from one repository; over the other nine the agent with the code alone finds more (82% against 78% and 80%). Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs.
 
 ## Where to read more
 
@@ -132,7 +132,7 @@ The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-qua
 | Dependencies, found | 0.864 | 1.000 | 0.992 |
 | Dependencies, pairs right | 36 / 45 | 45 / 45 | 45 / 45 |
 
-The gains are a few points, and the page says what limits them: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
+The inventory makes a question cheaper and faster, and it decides the dependency question. On real repositories the gain in found crypto is a few points and comes from one repository; over the other nine the code-only agent finds more. The page says what else limits the result: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
 
 ## How scoring works
 

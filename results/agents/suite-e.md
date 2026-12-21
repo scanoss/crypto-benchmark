@@ -15,11 +15,13 @@ Suite E asks whether the same agent answers questions about a project's cryptogr
 | Found, of the crypto inside dependencies | 86.4% (114/132) | **100%** (132/132) | 99.2% (131/132) |
 | Reachable and unreachable twin both right | 36 of 45 pairs | **45 of 45** | **45 of 45** |
 
-- **The inventory helps, by a few points, and it does not cost precision.** On real repositories the agent with the inventory and the code finds 6.2 points more than the agent with the code alone, and its claims are as often right. The agent with the inventory alone finds 3.8 points more, at about half the cost per question.
+- **On real repositories the gain in what the agent finds is small and comes from one repository.** Pooled over all runs, the agent with the inventory and the code finds 6.2 points more than the agent with the code alone, and the agent with the inventory alone 3.8 points more. One repository, go-c-caveman, holds a third of the items and all of that gain. Without it the code-only agent finds more: 82.1% (340/414) against 77.8% with the inventory alone and 80.4% with both.
+- **The inventory makes each question cheaper and faster.** The inventory-only agent costs about half as much per question (USD 0.024 against 0.045) and answers in two thirds of the time, with a third of the tokens.
+- **Claim precision did not fall with the inventory, as far as this judge can tell.** The point estimates are 97.4% and 95.5% against 94.9%. The judge that decides part of them agreed with a second reviewer on 56% of a sample, so it cannot rank the arms.
 - **The inventory alone is not enough for every question.** On "is this repository ready for post-quantum cryptography" the inventory-only arm finds less than the code-only arm (74.5% against 80.1%). It cannot find what the inventory lacks: 25 of the 210 items of the answer key are not in the inventory, and arm B never found any of them.
 - **Dependencies are where the inventory decides.** The arms with the inventory get all 45 reachable and unreachable pairs right. The code-only arm gets 36. These are small fixtures, so this is an upper bound for the inventory and an easy case for the code-only arm.
 - **The time does not include the scan.** crypto-finder took a median of about 100 seconds per repository to build the inventory. An agent that scans first and answers one question is slower than the code-only agent. The scan pays off when the inventory is already there.
-- **The effects are small because the code-only agent is already good here.** These are ten repositories of at most a few thousand files, and questions a `grep` answers well.
+- **The code-only agent is already at 77% here.** Why the gap is this small was not tested. The questions name things a search finds, and the code arms ran with a restricted shell (below).
 
 Every figure below is from [score.md](suite-e/2026-12-21-claude-sonnet-5-5/score.md). Recall on real repositories is **pool recall**: it counts only the crypto that some tool or a grep found when the suite C answer key was built, and crypto-finder was one of those tools. It favours the arms with the inventory. The files view below does not have that tilt.
 
@@ -68,7 +70,7 @@ The median recall of arm B is below that of arm A while its pooled recall is abo
 - **`md5-sha1`.** No difference. `md5` and `sha1` are words a search finds.
 - **`pk-audit`.** The inventory gains 11 to 13 points. This is the broad question: certificates, protocols and keys are spread over many calls, and the code-only agent stops after a median of 3.5 tool calls.
 
-**Verdicts.** For `md5-sha1` the agent says whether each use is safe, and for `pk-audit` whether each algorithm is flagged. Where the claim matched a labelled item, the verdict was right in 90% to 96% of the cases in every arm (A 0.955 and 0.898, B 0.910 and 0.891, C 0.955 and 0.909, for `md5-sha1` and `pk-audit`). The inventory does not make the agent judge better. It makes it find more, so over all labelled items of `pk-audit` the share with a right verdict is 0.489 for A, 0.678 for B and 0.667 for C.
+**Verdicts.** For `md5-sha1` the agent says whether each use is safe, and for `pk-audit` whether each algorithm is flagged. Where the claim matched a labelled item, the verdict was right in 89% to 96% of the cases in every arm (A 0.955 and 0.898, B 0.910 and 0.891, C 0.955 and 0.909, for `md5-sha1` and `pk-audit`). The inventory does not make the agent judge better. It makes it find more, so over all labelled items of `pk-audit` the share with a right verdict is 0.489 for A, 0.678 for B and 0.667 for C.
 
 ### By repository
 
@@ -87,7 +89,7 @@ Counts over the three questions and three repetitions.
 | rust-c-cc-switch | 3 / 3 | 3 / 3 | 3 / 3 | 1 | 12 | 12 |
 | rust-c-clash-verge-rev | 0 / 6 | 0 / 6 | 0 / 6 | 21 | 0 | 0 |
 
-One repository, go-c-caveman, holds a third of the expected items and most of the gain. The inventory arms lose on javascript-c-firecrawl and python-c-yt-dlp. In rust-c-cc-switch the inventory arms make 12 unsupported claims and the code-only arm 1; in rust-c-clash-verge-rev it is the other way round, 0 against 21.
+One repository, go-c-caveman, holds a third of the expected items and all of the gain: over the other nine, arm A finds 340 of 414, arm B 322 and arm C 333. The inventory arms lose on javascript-c-firecrawl and python-c-yt-dlp. In rust-c-cc-switch the inventory arms make 12 unsupported claims and the code-only arm 1; in rust-c-clash-verge-rev it is the other way round, 0 against 21.
 
 ## Dependencies
 
@@ -139,7 +141,7 @@ An item is a miss for an arm when none of its runs found it. The answer key has 
 
 | Arm | Items never found | Cause |
 |---|---|---|
-| A | 26 | 21 on real repositories that the agent did not search far enough to find; 17 of them are in the inventory. 5 in the Java fixtures, with a wrong line number. |
+| A | 26 | 21 on real repositories that no run of arm A reported; 17 of them are in the inventory. 5 in the Java fixtures (see the dependencies section). The transcripts were not read to find out why the 21 were not reported. |
 | B | 32 | 25 are not in the inventory, so the agent could not see them. 7 are in the inventory and the agent did not report them. |
 | C | 22 | 17 are not in the inventory and the agent did not find them in the code either. 5 are in the inventory and the agent did not report them. |
 
@@ -175,14 +177,14 @@ The design follows [Snyk's benchmark](https://snyk.io/blog/evo-cbom-post-quantum
 | Judge | Opus; matched hand scoring on 338 of 348 claims | Sonnet; 45 of 50 against the ground truth, 28 of 50 against a second reviewer, no hand scoring |
 | Published | the post | prompts, commands, transcripts, answers, verdicts, inventories and scoring code |
 
-- **Direction.** Both find that the inventory raises coverage and lowers cost and time per question, and that the inventory with the source does best.
+- **Direction.** Both find that the inventory lowers cost and time per question. Snyk finds that it raises coverage in every setting; here it does on the pooled count and on dependencies, and not on nine of the ten repositories.
 - **Size of the effect.** Snyk reports gains of 20 to 30 points. Here they are 4 to 6. The code-only agent starts at 77% here; Snyk's started at 50% to 71% on far larger code.
 - **Precision.** Snyk reports that claim precision fell to 80% to 90% with Evo CBOM in some estate runs. Here it did not fall: 97.4% with the inventory alone against 94.9% without. The adjudicator's low agreement limits how much this says.
 - **Libraries.** Snyk names cryptography inside libraries as its largest gap. The dependencies track shows what an inventory with reachability does for the agent when it is right, on fixtures.
 
 ## What this does not prove
 
-- **It is small.** Ten repositories, three questions, three repetitions, one model. One repository carries a third of the items.
+- **It is small.** Ten repositories, three questions, three repetitions, one model. One repository carries a third of the items and the whole recall gain.
 - **Pool recall favours the inventory.** crypto-finder helped build the answer key. On the hand-annotated sample files the three arms are within 4 points.
 - **The adjudicator is not reliable enough to rank the arms on precision.** Two readers of the same model agreed on 56% of a sample, and no person scored one.
 - **The code-only arm was held back.** Most of its shell calls were refused, it ran at the agent's default effort, and it stopped after a median of 3 tool calls. A different agent, model or prompt could search further. The arms could not search the web or GitHub either, which Snyk's could.
