@@ -1,0 +1,2192 @@
+{
+  "schema_version": "1",
+  "entry": "java-b-handler-spring-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "ch/qos/logback/classic/net/SimpleSSLSocketServer.java",
+      "start_line": 91,
+      "end_line": 91,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLServerSocketFactory.getDefault",
+      "match": "this.socketFactory = new ConfigurableSSLServerSocketFactory(parameters, sslContext.getServerSocketFactory());",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getServerSocketFactory"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "ch/qos/logback/core/net/AbstractSSLSocketAppender.java",
+      "start_line": 61,
+      "end_line": 61,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLSocketFactory.getDefault",
+      "match": "socketFactory = new ConfigurableSSLSocketFactory(parameters, sslContext.getSocketFactory());",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getSocketFactory"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "ch/qos/logback/core/net/ssl/SSLConfigurableServerSocket.java",
+      "start_line": 53,
+      "end_line": 53,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "delegate.setEnabledCipherSuites(suites);",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLServerSocket.setEnabledCipherSuites"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "ch/qos/logback/core/net/ssl/SSLConfigurableSocket.java",
+      "start_line": 54,
+      "end_line": 54,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "delegate.setEnabledCipherSuites(suites);",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLSocket.setEnabledCipherSuites"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "ch/qos/logback/core/net/ssl/SSLContextFactoryBean.java",
+      "start_line": 80,
+      "end_line": 80,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "SSLContext sslContext = getProvider() != null ? SSLContext.getInstance(getProtocol(), getProvider())",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "ch.qos.logback.core.net.ssl.SSLContextFactoryBean.getProtocol"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "ch/qos/logback/core/net/ssl/SSLContextFactoryBean.java",
+      "start_line": 81,
+      "end_line": 81,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": ": SSLContext.getInstance(getProtocol());",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "ch.qos.logback.core.net.ssl.SSLContextFactoryBean.getProtocol"
+      ]
+    },
+    {
+      "id": 7,
+      "file": "ch/qos/logback/core/net/ssl/SSLParametersConfiguration.java",
+      "start_line": 52,
+      "end_line": 52,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "enabledCipherSuites(socket.getSupportedCipherSuites(), socket.getDefaultCipherSuites()));",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "ch.qos.logback.core.net.ssl.SSLParametersConfiguration.enabledCipherSuites"
+      ]
+    },
+    {
+      "id": 8,
+      "file": "ch/qos/logback/core/net/ssl/SecureRandomFactoryBean.java",
+      "start_line": 49,
+      "end_line": 49,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.getInstance",
+      "match": "return getProvider() != null ? SecureRandom.getInstance(getAlgorithm(), getProvider())",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "ch.qos.logback.core.net.ssl.SecureRandomFactoryBean.getAlgorithm"
+      ]
+    },
+    {
+      "id": 9,
+      "file": "ch/qos/logback/core/net/ssl/SecureRandomFactoryBean.java",
+      "start_line": 50,
+      "end_line": 50,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.getInstance",
+      "match": ": SecureRandom.getInstance(getAlgorithm());",
+      "origin": "dependency",
+      "component": "pkg:maven/ch.qos.logback/logback-core@1.5.38",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.1.2",
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.38",
+        "pkg:maven/ch.qos.logback/logback-core@1.5.38"
+      ],
+      "call_chain": [
+        "ch.qos.logback.core.net.ssl.SecureRandomFactoryBean.getAlgorithm"
+      ]
+    },
+    {
+      "id": 10,
+      "file": "org/apache/catalina/realm/JNDIRealm.java",
+      "start_line": 2764,
+      "end_line": 2764,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "sslContext = SSLContext.getInstance(protocol);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.springframework.boot.SpringApplication.run",
+        "org.springframework.boot.SpringApplication.printBanner",
+        "org.springframework.boot.SpringApplicationBannerPrinter.print",
+        "org.springframework.boot.Banner.printBanner",
+        "org.springframework.core.env.Environment.getProperty",
+        "org.springframework.core.env.ConfigurablePropertyResolver.getProperty",
+        "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.convertValueIfNecessary",
+        "org.springframework.core.convert.ConversionService.convert",
+        "org.springframework.core.convert.support.GenericConversionService.convert",
+        "org.springframework.core.convert.support.ConversionUtils.invokeConverter",
+        "org.springframework.core.convert.converter.GenericConverter.convert",
+        "org.springframework.core.convert.converter.Converter.convert"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 11,
+      "file": "org/apache/catalina/realm/JNDIRealm.java",
+      "start_line": 2769,
+      "end_line": 2769,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLSocketFactory.getDefault",
+      "match": "return sslContext.getSocketFactory();",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.springframework.boot.SpringApplication.run",
+        "org.springframework.boot.SpringApplication.printBanner",
+        "org.springframework.boot.SpringApplicationBannerPrinter.print",
+        "org.springframework.boot.Banner.printBanner",
+        "org.springframework.core.env.Environment.getProperty",
+        "org.springframework.core.env.ConfigurablePropertyResolver.getProperty",
+        "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.convertValueIfNecessary",
+        "org.springframework.core.convert.ConversionService.convert",
+        "org.springframework.core.convert.support.GenericConversionService.convert",
+        "org.springframework.core.convert.support.ConversionUtils.invokeConverter",
+        "org.springframework.core.convert.converter.GenericConverter.convert",
+        "org.springframework.core.convert.converter.Converter.convert"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 12,
+      "file": "org/apache/catalina/realm/JNDIRealm.java",
+      "start_line": 2804,
+      "end_line": 2804,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "tls.setEnabledCipherSuites(getCipherSuitesArray());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.springframework.boot.SpringApplication.run",
+        "org.springframework.boot.SpringApplication.printBanner",
+        "org.springframework.boot.SpringApplicationBannerPrinter.print",
+        "org.springframework.boot.Banner.printBanner",
+        "org.springframework.core.env.Environment.getProperty",
+        "org.springframework.core.env.ConfigurablePropertyResolver.getProperty",
+        "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.convertValueIfNecessary",
+        "org.springframework.core.convert.ConversionService.convert",
+        "org.springframework.core.convert.support.GenericConversionService.convert",
+        "org.springframework.core.convert.support.ConversionUtils.invokeConverter",
+        "org.springframework.core.convert.converter.GenericConverter.convert",
+        "org.springframework.core.convert.converter.Converter.convert"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 13,
+      "file": "org/apache/catalina/realm/SecretKeyCredentialHandler.java",
+      "start_line": 73,
+      "end_line": 73,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2",
+      "family": "PBKDF2",
+      "hash": "SHA1",
+      "operation": "keyderive",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.SecretKeyFactory.getInstance",
+      "match": "this.secretKeyFactory = SecretKeyFactory.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.SecretKeyFactory.getInstance"
+      ]
+    },
+    {
+      "id": 14,
+      "file": "org/apache/catalina/realm/SecretKeyCredentialHandler.java",
+      "start_line": 73,
+      "end_line": 73,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2WithHmacSHA1",
+      "family": "PBKDF2",
+      "operation": "keyderive",
+      "library": "Bouncy Castle",
+      "api": "SecretKeyFactory.getInstance",
+      "match": "this.secretKeyFactory = SecretKeyFactory.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.SecretKeyFactory.getInstance"
+      ]
+    },
+    {
+      "id": 15,
+      "file": "org/apache/catalina/util/SessionIdGeneratorBase.java",
+      "start_line": 233,
+      "end_line": 233,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.nextBytes",
+      "match": "random.nextBytes(bytes);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.nextBytes"
+      ]
+    },
+    {
+      "id": 16,
+      "file": "org/apache/catalina/util/SessionIdGeneratorBase.java",
+      "start_line": 261,
+      "end_line": 261,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.getInstance",
+      "match": "result = SecureRandom.getInstance(secureRandomAlgorithm, secureRandomProvider);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.getInstance"
+      ]
+    },
+    {
+      "id": 17,
+      "file": "org/apache/catalina/util/SessionIdGeneratorBase.java",
+      "start_line": 263,
+      "end_line": 263,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.getInstance",
+      "match": "result = SecureRandom.getInstance(secureRandomAlgorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.getInstance"
+      ]
+    },
+    {
+      "id": 18,
+      "file": "org/apache/catalina/util/SessionIdGeneratorBase.java",
+      "start_line": 279,
+      "end_line": 279,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.getInstance",
+      "match": "result = SecureRandom.getInstance(DEFAULT_SECURE_RANDOM_ALGORITHM);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.getInstance"
+      ]
+    },
+    {
+      "id": 19,
+      "file": "org/apache/catalina/valves/SSLValve.java",
+      "start_line": 251,
+      "end_line": 251,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 20,
+      "file": "org/apache/catalina/valves/SSLValve.java",
+      "start_line": 251,
+      "end_line": 251,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 21,
+      "file": "org/apache/catalina/valves/SSLValve.java",
+      "start_line": 251,
+      "end_line": 251,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 22,
+      "file": "org/apache/catalina/webresources/AbstractResource.java",
+      "start_line": 148,
+      "end_line": 148,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest digest = MessageDigest.getInstance(\"SHA-256\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 23,
+      "file": "org/apache/coyote/ajp/AjpProcessor.java",
+      "start_line": 1184,
+      "end_line": 1184,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 24,
+      "file": "org/apache/coyote/ajp/AjpProcessor.java",
+      "start_line": 1184,
+      "end_line": 1184,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 25,
+      "file": "org/apache/coyote/ajp/AjpProcessor.java",
+      "start_line": 1184,
+      "end_line": 1184,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "X509Certificate cert = (X509Certificate) cf.generateCertificate(bais);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 26,
+      "file": "org/apache/tomcat/util/net/AbstractEndpoint.java",
+      "start_line": 671,
+      "end_line": 671,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.Certificate.getEncoded",
+      "match": "byte[] certBytes = certificate.getEncoded();",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.X509Certificate.getEncoded"
+      ]
+    },
+    {
+      "id": 27,
+      "file": "org/apache/tomcat/util/net/AbstractEndpoint.java",
+      "start_line": 674,
+      "end_line": 674,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest sha256Digest = MessageDigest.getInstance(\"SHA-256\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 28,
+      "file": "org/apache/tomcat/util/net/AbstractEndpoint.java",
+      "start_line": 679,
+      "end_line": 679,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest sha1Digest = MessageDigest.getInstance(\"SHA-1\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 29,
+      "file": "org/apache/tomcat/util/net/AbstractEndpoint.java",
+      "start_line": 722,
+      "end_line": 722,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "engine.setEnabledCipherSuites(sslHostConfig.getEnabledCiphers());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.apache.tomcat.util.net.SSLHostConfig.getEnabledCiphers"
+      ]
+    },
+    {
+      "id": 30,
+      "file": "org/apache/tomcat/util/net/SSLContextWrapper.java",
+      "start_line": 70,
+      "end_line": 70,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLServerSocketFactory.getDefault",
+      "match": "return sslContext.getServerSocketFactory();",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getServerSocketFactory"
+      ]
+    },
+    {
+      "id": 31,
+      "file": "org/apache/tomcat/util/net/SSLHostConfig.java",
+      "start_line": 1559,
+      "end_line": 1559,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate certificate = certificates[0];",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ]
+    },
+    {
+      "id": 32,
+      "file": "org/apache/tomcat/util/net/SSLUtilBase.java",
+      "start_line": 552,
+      "end_line": 552,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.PKIXParameters.\u003cinit\u003e",
+      "match": "PKIXBuilderParameters xparams = new PKIXBuilderParameters(trustStore, new X509CertSelector());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.PKIXBuilderParameters.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 33,
+      "file": "org/apache/tomcat/util/net/SSLUtilBase.java",
+      "start_line": 552,
+      "end_line": 552,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509CertSelector.\u003cinit\u003e",
+      "match": "PKIXBuilderParameters xparams = new PKIXBuilderParameters(trustStore, new X509CertSelector());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.X509CertSelector.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 34,
+      "file": "org/apache/tomcat/util/net/SSLUtilBase.java",
+      "start_line": 556,
+      "end_line": 556,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "CertStore.getInstance",
+      "match": "CertStore store = CertStore.getInstance(\"Collection\", csp);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertStore.getInstance"
+      ]
+    },
+    {
+      "id": 35,
+      "file": "org/apache/tomcat/util/net/SSLUtilBase.java",
+      "start_line": 562,
+      "end_line": 562,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "verify",
+      "library": "JCA/JCE",
+      "api": "CertPathValidator.getInstance",
+      "match": "PKIXRevocationChecker revocationChecker =(PKIXRevocationChecker) CertPathValidator.getInstance(\"PKIX\").getRevocationChecker();",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "getRevocationChecker"
+      ]
+    },
+    {
+      "id": 36,
+      "file": "org/apache/tomcat/util/net/SSLUtilBase.java",
+      "start_line": 596,
+      "end_line": 596,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCRL",
+      "match": "crls = cf.generateCRLs(is);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCRLs"
+      ]
+    },
+    {
+      "id": 37,
+      "file": "org/apache/tomcat/util/net/jsse/JSSESSLContext.java",
+      "start_line": 45,
+      "end_line": 45,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "context = javax.net.ssl.SSLContext.getInstance(protocol);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.apache.tomcat.util.net.SSLContext.getInstance"
+      ]
+    },
+    {
+      "id": 38,
+      "file": "org/apache/tomcat/util/net/jsse/JSSESSLContext.java",
+      "start_line": 71,
+      "end_line": 71,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLServerSocketFactory.getDefault",
+      "match": "return context.getServerSocketFactory();",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getServerSocketFactory"
+      ]
+    },
+    {
+      "id": 39,
+      "file": "org/apache/tomcat/util/net/jsse/JSSESupport.java",
+      "start_line": 132,
+      "end_line": 132,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "x509Certs[i] = (X509Certificate) cf.generateCertificate(stream);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 40,
+      "file": "org/apache/tomcat/util/net/jsse/JSSESupport.java",
+      "start_line": 132,
+      "end_line": 132,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "x509Certs[i] = (X509Certificate) cf.generateCertificate(stream);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 41,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 124,
+      "end_line": 124,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.Certificate.getEncoded",
+      "match": "Base64.getMimeEncoder().encodeToString(certificate.getEncoded()) + Part.END_BOUNDARY +",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.X509Certificate.getEncoded"
+      ]
+    },
+    {
+      "id": 42,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 329,
+      "end_line": 329,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "return (X509Certificate) factory.generateCertificate(new ByteArrayInputStream(decode()));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.apache.tomcat.util.net.jsse.PEMFile.Part.decode"
+      ]
+    },
+    {
+      "id": 43,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 329,
+      "end_line": 329,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "return (X509Certificate) factory.generateCertificate(new ByteArrayInputStream(decode()));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 44,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 406,
+      "end_line": 406,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "secret-key",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.spec.SecretKeySpec.\u003cinit\u003e",
+      "match": "SecretKey secretKey = new SecretKeySpec(key, secretKeyAlgorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.spec.SecretKeySpec.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 45,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 407,
+      "end_line": 407,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "AES-CBC-PKCS5Padding",
+      "family": "AES",
+      "mode": "CBC",
+      "padding": "PKCS5Padding",
+      "library": "JCA/JCE",
+      "api": "Cipher.getInstance",
+      "match": "Cipher cipher = Cipher.getInstance(cipherTransformation);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.Cipher.getInstance"
+      ]
+    },
+    {
+      "id": 46,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 407,
+      "end_line": 407,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "DES-CBC-PKCS5Padding",
+      "family": "DES",
+      "mode": "CBC",
+      "padding": "PKCS5Padding",
+      "library": "JCA/JCE",
+      "api": "Cipher.getInstance",
+      "match": "Cipher cipher = Cipher.getInstance(cipherTransformation);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.Cipher.getInstance"
+      ]
+    },
+    {
+      "id": 47,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 408,
+      "end_line": 408,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "initialization-vector",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.spec.IvParameterSpec.\u003cinit\u003e",
+      "match": "cipher.init(Cipher.DECRYPT_MODE, secretKey, new IvParameterSpec(iv));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.spec.IvParameterSpec.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 48,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 527,
+      "end_line": 527,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.Cipher.getInstance",
+      "match": "Cipher cipher = Cipher.getInstance(algorithm.getTransformation());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "org.apache.tomcat.util.net.jsse.Algorithm.getTransformation"
+      ]
+    },
+    {
+      "id": 49,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 528,
+      "end_line": 528,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "initialization-vector",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.spec.IvParameterSpec.\u003cinit\u003e",
+      "match": "cipher.init(Cipher.DECRYPT_MODE, secretKey, new IvParameterSpec(iv));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.spec.IvParameterSpec.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 50,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 593,
+      "end_line": 593,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest digest = MessageDigest.getInstance(\"MD5\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 51,
+      "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+      "start_line": 615,
+      "end_line": 615,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "operation": "keyderive",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.SecretKeyFactory.getInstance",
+      "match": "SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "javax.crypto.SecretKeyFactory.getInstance"
+      ]
+    },
+    {
+      "id": 52,
+      "file": "org/apache/tomcat/util/net/openssl/OpenSSLContext.java",
+      "start_line": 400,
+      "end_line": 400,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.Certificate.getEncoded",
+      "match": "SSLContext.addClientCACertificateRaw(state.ctx, caCert.getEncoded());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.X509Certificate.getEncoded"
+      ]
+    },
+    {
+      "id": 53,
+      "file": "org/apache/tomcat/util/net/openssl/OpenSSLContext.java",
+      "start_line": 553,
+      "end_line": 553,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "JCA/JCE",
+      "api": "java.security.Key.getEncoded",
+      "match": "Base64.getMimeEncoder(64, new byte[] { '\\n' }).encodeToString(key.getEncoded()) + END_KEY;",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.PrivateKey.getEncoded"
+      ]
+    },
+    {
+      "id": 54,
+      "file": "org/apache/tomcat/util/net/openssl/OpenSSLX509Certificate.java",
+      "start_line": 179,
+      "end_line": 179,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate wrapped = this.wrapped;",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ]
+    },
+    {
+      "id": 55,
+      "file": "org/apache/tomcat/util/net/openssl/OpenSSLX509Certificate.java",
+      "start_line": 182,
+      "end_line": 183,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "wrapped = this.wrapped = (X509Certificate) OpenSSLContext.X509_CERT_FACTORY\n                        .generateCertificate(new ByteArrayInputStream(bytes));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.io.ByteArrayInputStream.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 56,
+      "file": "org/apache/tomcat/util/net/openssl/OpenSSLX509Certificate.java",
+      "start_line": 182,
+      "end_line": 183,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "wrapped = this.wrapped = (X509Certificate) OpenSSLContext.X509_CERT_FACTORY\n                        .generateCertificate(new ByteArrayInputStream(bytes));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "OpenSSLContext.X509_CERT_FACTORY.generateCertificate"
+      ]
+    },
+    {
+      "id": 57,
+      "file": "org/apache/tomcat/util/net/openssl/panama/OpenSSLContext.java",
+      "start_line": 598,
+      "end_line": 598,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.Certificate.getEncoded",
+      "match": "var rawCACertificate = localArena.allocateFrom(ValueLayout.JAVA_BYTE, caCert.getEncoded());",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.cert.X509Certificate.getEncoded"
+      ]
+    },
+    {
+      "id": 58,
+      "file": "org/apache/tomcat/util/net/openssl/panama/OpenSSLLibrary.java",
+      "start_line": 243,
+      "end_line": 243,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.nextBytes",
+      "match": "byte[] randomBytes = random.generateSeed(128);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.generateSeed"
+      ]
+    },
+    {
+      "id": 59,
+      "file": "org/apache/tomcat/util/net/openssl/panama/OpenSSLX509Certificate.java",
+      "start_line": 179,
+      "end_line": 179,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate wrapped = this.wrapped;",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ]
+    },
+    {
+      "id": 60,
+      "file": "org/apache/tomcat/util/net/openssl/panama/OpenSSLX509Certificate.java",
+      "start_line": 182,
+      "end_line": 183,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "wrapped = this.wrapped = (X509Certificate) OpenSSLContext.X509_CERT_FACTORY\n                        .generateCertificate(new ByteArrayInputStream(bytes));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.io.ByteArrayInputStream.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 61,
+      "file": "org/apache/tomcat/util/net/openssl/panama/OpenSSLX509Certificate.java",
+      "start_line": 182,
+      "end_line": 183,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "wrapped = this.wrapped = (X509Certificate) OpenSSLContext.X509_CERT_FACTORY\n                        .generateCertificate(new ByteArrayInputStream(bytes));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "OpenSSLContext.X509_CERT_FACTORY.generateCertificate"
+      ]
+    },
+    {
+      "id": 62,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 134,
+      "end_line": 134,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 63,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 134,
+      "end_line": 134,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 64,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 134,
+      "end_line": 134,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 65,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 172,
+      "end_line": 172,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "java.security.MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 66,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 172,
+      "end_line": 172,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 67,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 172,
+      "end_line": 172,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 68,
+      "file": "org/apache/tomcat/util/security/ConcurrentMessageDigest.java",
+      "start_line": 172,
+      "end_line": 172,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 69,
+      "file": "org/apache/tomcat/websocket/DigestAuthenticator.java",
+      "start_line": 158,
+      "end_line": 158,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    },
+    {
+      "id": 70,
+      "file": "org/apache/tomcat/websocket/Util.java",
+      "start_line": 141,
+      "end_line": 141,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "SHA1PRNG",
+      "family": "SHA1PRNG",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "SecureRandom.getInstance",
+      "match": "sr = SecureRandom.getInstance(\"SHA1PRNG\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.getInstance"
+      ]
+    },
+    {
+      "id": 71,
+      "file": "org/apache/tomcat/websocket/Util.java",
+      "start_line": 150,
+      "end_line": 150,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.nextBytes",
+      "match": "sr.nextBytes(result);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.nextBytes"
+      ]
+    },
+    {
+      "id": 72,
+      "file": "org/apache/tomcat/websocket/WsWebSocketContainer.java",
+      "start_line": 979,
+      "end_line": 979,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "sslContext = SSLContext.getInstance(\"TLS\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getInstance"
+      ]
+    },
+    {
+      "id": 73,
+      "file": "org/apache/tomcat/websocket/WsWebSocketContainer.java",
+      "start_line": 979,
+      "end_line": 979,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "sslContext = SSLContext.getInstance(\"TLS\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.1.2",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getInstance"
+      ]
+    },
+    {
+      "id": 74,
+      "file": "org/cbench/handlerspring/libb/Digests.java",
+      "start_line": 11,
+      "end_line": 11,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.handlerspring/libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:maven/org.cbench.handlerspring/liba@1.0.0",
+        "pkg:maven/org.cbench.handlerspring/libb@1.0.0"
+      ],
+      "call_chain": [
+        "org.cbench.handlerspring.liba.Fingerprint.of",
+        "org.cbench.handlerspring.libb.Digests.digest",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 75,
+      "file": "org/springframework/boot/autoconfigure/ssl/CertificateMatcher.java",
+      "start_line": 54,
+      "end_line": 54,
+      "asset_type": "algorithm",
+      "primitive": "signature",
+      "library": "JCA/JCE",
+      "api": "java.security.Signature.getInstance",
+      "match": "return (algorithm != null) ? Signature.getInstance(algorithm) : null;",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.2"
+      ],
+      "call_chain": [
+        "java.security.Signature.getInstance"
+      ]
+    },
+    {
+      "id": 76,
+      "file": "org/springframework/boot/tomcat/SslConnectorCustomizer.java",
+      "start_line": 138,
+      "end_line": 138,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "javax.net.ssl.SSLParameters.setCipherSuites",
+      "match": "sslHostConfig.setCipherSuites(cipherConfiguration.tls13Ciphers);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.2"
+      ],
+      "call_chain": [
+        "org.apache.tomcat.util.net.SSLHostConfig.setCipherSuites"
+      ]
+    },
+    {
+      "id": 77,
+      "file": "org/springframework/boot/ssl/SslManagerBundle.java",
+      "start_line": 73,
+      "end_line": 73,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "javax.net.ssl",
+      "api": "SSLContext.getInstance",
+      "match": "SSLContext sslContext = SSLContext.getInstance(protocol);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "javax.net.ssl.SSLContext.getInstance"
+      ]
+    },
+    {
+      "id": 78,
+      "file": "org/springframework/boot/ssl/pem/PemCertificateParser.java",
+      "start_line": 77,
+      "end_line": 77,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "consumer.accept((X509Certificate) factory.generateCertificate(inputStream));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "java.util.function.Consumer.accept"
+      ]
+    },
+    {
+      "id": 79,
+      "file": "org/springframework/boot/ssl/pem/PemCertificateParser.java",
+      "start_line": 77,
+      "end_line": 77,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "consumer.accept((X509Certificate) factory.generateCertificate(inputStream));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificate"
+      ]
+    },
+    {
+      "id": 80,
+      "file": "org/springframework/boot/ssl/pem/PemPrivateKeyParser.java",
+      "start_line": 244,
+      "end_line": 244,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "JCA/JCE",
+      "api": "java.security.KeyFactory.generatePrivate",
+      "match": "return keyFactory.generatePrivate(keySpec);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "java.security.KeyFactory.generatePrivate"
+      ]
+    },
+    {
+      "id": 81,
+      "file": "org/springframework/boot/ssl/pem/PemPrivateKeyParser.java",
+      "start_line": 253,
+      "end_line": 253,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "JCA/JCE",
+      "api": "java.security.KeyFactory.generatePrivate",
+      "match": "return keyFactory.generatePrivate(keySpec);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "java.security.KeyFactory.generatePrivate"
+      ]
+    },
+    {
+      "id": 82,
+      "file": "org/springframework/boot/ssl/pem/PemPrivateKeyParser.java",
+      "start_line": 442,
+      "end_line": 442,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.EncryptedPrivateKeyInfo.\u003cinit\u003e",
+      "match": "EncryptedPrivateKeyInfo keyInfo = new EncryptedPrivateKeyInfo(bytes);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "javax.crypto.EncryptedPrivateKeyInfo.\u003cinit\u003e"
+      ]
+    },
+    {
+      "id": 83,
+      "file": "org/springframework/boot/ssl/pem/PemPrivateKeyParser.java",
+      "start_line": 445,
+      "end_line": 445,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "operation": "keyderive",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.SecretKeyFactory.getInstance",
+      "match": "SecretKeyFactory keyFactory = SecretKeyFactory.getInstance(encryptionAlgorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "javax.crypto.SecretKeyFactory.getInstance"
+      ]
+    },
+    {
+      "id": 84,
+      "file": "org/springframework/boot/ssl/pem/PemPrivateKeyParser.java",
+      "start_line": 447,
+      "end_line": 447,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.Cipher.getInstance",
+      "match": "Cipher cipher = Cipher.getInstance(encryptionAlgorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "javax.crypto.Cipher.getInstance"
+      ]
+    },
+    {
+      "id": 85,
+      "file": "org/springframework/boot/ssl/pem/PemSslStoreBundle.java",
+      "start_line": 122,
+      "end_line": 122,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.X509Certificate",
+      "match": "X509Certificate certificate = certificates.get(index);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "java.util.List.get"
+      ]
+    },
+    {
+      "id": 86,
+      "file": "org/springframework/boot/system/ApplicationTemp.java",
+      "start_line": 192,
+      "end_line": 192,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "digest = MessageDigest.getInstance(\"SHA-1\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+      "pqc_status": "not_applicable",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2"
+      ],
+      "call_chain": [
+        "org.springframework.boot.SpringApplication.\u003cinit\u003e",
+        "org.springframework.boot.WebApplicationType.deduce",
+        "org.springframework.core.io.support.SpringFactoriesLoader.load",
+        "org.springframework.boot.BeanDefinitionLoader.findPackage",
+        "org.springframework.core.io.support.ResourcePatternResolver.getResources",
+        "org.springframework.core.io.support.PathMatchingResourcePatternResolver.findPathMatchingResources",
+        "org.springframework.core.io.Resource.createRelative",
+        "org.springframework.core.io.ClassRelativeResourceLoader.ClassRelativeContextResource.getPath",
+        "org.springframework.boot.system.ApplicationTemp.generateHash",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 87,
+      "file": "org/springframework/util/AlternativeJdkIdGenerator.java",
+      "start_line": 42,
+      "end_line": 42,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "operation": "generate",
+      "library": "JCA/JCE",
+      "api": "java.security.SecureRandom.nextBytes",
+      "match": "secureRandom.nextBytes(seed);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework/spring-core@7.0.10",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+        "pkg:maven/org.springframework/spring-core@7.0.10"
+      ],
+      "call_chain": [
+        "java.security.SecureRandom.nextBytes"
+      ]
+    },
+    {
+      "id": 88,
+      "file": "org/springframework/util/DigestUtils.java",
+      "start_line": 115,
+      "end_line": 115,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "return MessageDigest.getInstance(algorithm);",
+      "origin": "dependency",
+      "component": "pkg:maven/org.springframework/spring-core@7.0.10",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2",
+        "pkg:maven/org.springframework.boot/spring-boot@4.1.2",
+        "pkg:maven/org.springframework/spring-core@7.0.10"
+      ],
+      "call_chain": [
+        "java.security.MessageDigest.getInstance"
+      ]
+    }
+  ]
+}

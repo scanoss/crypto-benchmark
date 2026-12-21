@@ -1,0 +1,148 @@
+{
+  "schema_version": "1",
+  "entry": "java-c-jadx",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "jadx-core/src/main/java/jadx/core/utils/files/FileUtils.java",
+      "start_line": 498,
+      "end_line": 498,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "jadx.core.plugins.PluginContext.defaultOptionsHash",
+        "jadx.core.utils.files.FileUtils.md5Sum",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 2,
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "start_line": 42,
+      "end_line": 42,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "JCA/JCE",
+      "api": "CertificateFactory.generateCertificate",
+      "match": "return cf.generateCertificates(in);",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "java.security.cert.CertificateFactory.generateCertificates"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "start_line": 158,
+      "end_line": 158,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(type); // lgtm [java/weak-cryptographic-algorithm]",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "jadx.gui.treemodel.ApkSignatureNode.writeCertificate",
+        "jadx.gui.utils.CertificateManager.generateFingerprint",
+        "jadx.gui.utils.CertificateManager.getThumbPrint",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 4,
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "start_line": 158,
+      "end_line": 158,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(type); // lgtm [java/weak-cryptographic-algorithm]",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "jadx.gui.treemodel.ApkSignatureNode.writeCertificate",
+        "jadx.gui.utils.CertificateManager.generateFingerprint",
+        "jadx.gui.utils.CertificateManager.getThumbPrint",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 5,
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "start_line": 158,
+      "end_line": 158,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "JCA/JCE",
+      "api": "MessageDigest.getInstance",
+      "match": "MessageDigest md = MessageDigest.getInstance(type); // lgtm [java/weak-cryptographic-algorithm]",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "jadx.gui.treemodel.ApkSignatureNode.writeCertificate",
+        "jadx.gui.utils.CertificateManager.generateFingerprint",
+        "jadx.gui.utils.CertificateManager.getThumbPrint",
+        "java.security.MessageDigest.getInstance"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 6,
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "start_line": 159,
+      "end_line": 159,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "JCA/JCE",
+      "api": "java.security.cert.Certificate.getEncoded",
+      "match": "byte[] der = cert.getEncoded();",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "jadx.gui.treemodel.ApkSignatureNode.writeCertificate",
+        "jadx.gui.utils.CertificateManager.generateFingerprint",
+        "jadx.gui.utils.CertificateManager.getThumbPrint",
+        "java.security.cert.X509Certificate.getEncoded"
+      ],
+      "entry_kind": "framework_entry"
+    }
+  ]
+}

@@ -1,0 +1,2021 @@
+{
+  "schema_version": "1",
+  "entry": "python-c-yt-dlp",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "devscripts/generate_third_party_licenses.py",
+      "start_line": 352,
+      "end_line": 352,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "url_hash = hashlib.sha256(dep.license_url.encode('utf-8')).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "devscripts.generate_third_party_licenses.build_output",
+        "devscripts.generate_third_party_licenses.fetch_text",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 2,
+      "file": "test/helper.py",
+      "start_line": 100,
+      "end_line": 100,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "md5 = lambda s: hashlib.md5(s.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "test/test_http_proxy.py",
+      "start_line": 135,
+      "end_line": 135,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "test/test_http_proxy.py",
+      "start_line": 136,
+      "end_line": 136,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "test/test_http_proxy.py",
+      "start_line": 140,
+      "end_line": 140,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "request = sslctx.wrap_socket(request, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "test/test_http_proxy.py",
+      "start_line": 186,
+      "end_line": 186,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 7,
+      "file": "test/test_http_proxy.py",
+      "start_line": 187,
+      "end_line": 187,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 8,
+      "file": "test/test_http_proxy.py",
+      "start_line": 188,
+      "end_line": 188,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "request = sslctx.wrap_socket(request, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 9,
+      "file": "test/test_networking.py",
+      "start_line": 310,
+      "end_line": 310,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 10,
+      "file": "test/test_networking.py",
+      "start_line": 311,
+      "end_line": 311,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 11,
+      "file": "test/test_networking.py",
+      "start_line": 312,
+      "end_line": 312,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "cls.https_httpd.socket = sslctx.wrap_socket(cls.https_httpd.socket, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 12,
+      "file": "test/test_networking.py",
+      "start_line": 338,
+      "end_line": 338,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 13,
+      "file": "test/test_networking.py",
+      "start_line": 339,
+      "end_line": 339,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "https_httpd.socket = sslctx.wrap_socket(https_httpd.socket, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 14,
+      "file": "test/test_networking.py",
+      "start_line": 356,
+      "end_line": 356,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 15,
+      "file": "test/test_networking.py",
+      "start_line": 357,
+      "end_line": 357,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.maximum_version",
+      "match": "sslctx.maximum_version = ssl.TLSVersion.TLSv1_2",
+      "origin": "project",
+      "reachability": "unreachable"
+    },
+    {
+      "id": 16,
+      "file": "test/test_networking.py",
+      "start_line": 358,
+      "end_line": 358,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "sslctx.set_ciphers('SHA1:AESCCM:aDSS:eNULL:aNULL')",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.set_ciphers"
+      ]
+    },
+    {
+      "id": 17,
+      "file": "test/test_networking.py",
+      "start_line": 359,
+      "end_line": 359,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(os.path.join(TEST_DIR, 'testcert.pem'), None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 18,
+      "file": "test/test_networking.py",
+      "start_line": 360,
+      "end_line": 360,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "https_httpd.socket = sslctx.wrap_socket(https_httpd.socket, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 19,
+      "file": "test/test_networking.py",
+      "start_line": 381,
+      "end_line": 381,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 20,
+      "file": "test/test_networking.py",
+      "start_line": 382,
+      "end_line": 382,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.maximum_version",
+      "match": "sslctx.maximum_version = ssl.TLSVersion.TLSv1_2",
+      "origin": "project",
+      "reachability": "unreachable"
+    },
+    {
+      "id": 21,
+      "file": "test/test_networking.py",
+      "start_line": 383,
+      "end_line": 383,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "sslctx.set_ciphers('SHA1:AESCCM:aDSS:eNULL:aNULL')",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.set_ciphers"
+      ]
+    },
+    {
+      "id": 22,
+      "file": "test/test_networking.py",
+      "start_line": 384,
+      "end_line": 384,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(os.path.join(TEST_DIR, 'testcert.pem'), None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 23,
+      "file": "test/test_networking.py",
+      "start_line": 385,
+      "end_line": 385,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "https_httpd.socket = sslctx.wrap_socket(https_httpd.socket, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 24,
+      "file": "test/test_networking.py",
+      "start_line": 795,
+      "end_line": 795,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 25,
+      "file": "test/test_networking.py",
+      "start_line": 796,
+      "end_line": 796,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.verify_mode",
+      "match": "sslctx.verify_mode = ssl.CERT_REQUIRED",
+      "origin": "project",
+      "reachability": "unreachable"
+    },
+    {
+      "id": 26,
+      "file": "test/test_networking.py",
+      "start_line": 797,
+      "end_line": 797,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_verify_locations",
+      "match": "sslctx.load_verify_locations(cafile=cacertfn)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_verify_locations"
+      ]
+    },
+    {
+      "id": 27,
+      "file": "test/test_networking.py",
+      "start_line": 798,
+      "end_line": 798,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 28,
+      "file": "test/test_networking.py",
+      "start_line": 799,
+      "end_line": 799,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_socket",
+      "match": "cls.httpd.socket = sslctx.wrap_socket(cls.httpd.socket, server_side=True)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.wrap_socket"
+      ]
+    },
+    {
+      "id": 29,
+      "file": "test/test_networking_utils.py",
+      "start_line": 92,
+      "end_line": 92,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "context_certifi = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 30,
+      "file": "test/test_networking_utils.py",
+      "start_line": 93,
+      "end_line": 93,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_verify_locations",
+      "match": "context_certifi.load_verify_locations(cafile=certifi.where())",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_verify_locations"
+      ]
+    },
+    {
+      "id": 31,
+      "file": "test/test_networking_utils.py",
+      "start_line": 94,
+      "end_line": 94,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 32,
+      "file": "test/test_networking_utils.py",
+      "start_line": 98,
+      "end_line": 98,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "context_default = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 33,
+      "file": "test/test_networking_utils.py",
+      "start_line": 99,
+      "end_line": 99,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_default_certs",
+      "match": "context_default.load_default_certs()",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_default_certs"
+      ]
+    },
+    {
+      "id": 34,
+      "file": "test/test_networking_utils.py",
+      "start_line": 100,
+      "end_line": 100,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 35,
+      "file": "test/test_pot/test_pot_director.py",
+      "start_line": 581,
+      "end_line": 582,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "assert hashlib.sha256(\n            f\"{{'_dlp_cache': 'v1', '_p': 'ExampleProvider', 'v': '{pot_request.video_id}'}}\".encode()).hexdigest() in memorypcp.cache",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 36,
+      "file": "test/test_pot/test_pot_director.py",
+      "start_line": 595,
+      "end_line": 596,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "assert hashlib.sha256(\n            f\"{{'_dlp_cache': 'v1', '_p': 'ExampleProviderTwo', 'v': '{pot_request.video_id}'}}\".encode()).hexdigest() in memorypcp.cache",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 37,
+      "file": "test/test_websockets.py",
+      "start_line": 97,
+      "end_line": 97,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 38,
+      "file": "test/test_websockets.py",
+      "start_line": 98,
+      "end_line": 98,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 39,
+      "file": "test/test_websockets.py",
+      "start_line": 109,
+      "end_line": 109,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 40,
+      "file": "test/test_websockets.py",
+      "start_line": 110,
+      "end_line": 110,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.verify_mode",
+      "match": "sslctx.verify_mode = ssl.CERT_REQUIRED",
+      "origin": "project",
+      "reachability": "unreachable"
+    },
+    {
+      "id": 41,
+      "file": "test/test_websockets.py",
+      "start_line": 111,
+      "end_line": 111,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_verify_locations",
+      "match": "sslctx.load_verify_locations(cafile=cacertfn)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_verify_locations"
+      ]
+    },
+    {
+      "id": 42,
+      "file": "test/test_websockets.py",
+      "start_line": 112,
+      "end_line": 112,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 43,
+      "file": "test/test_websockets.py",
+      "start_line": 119,
+      "end_line": 119,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "sslctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 44,
+      "file": "test/test_websockets.py",
+      "start_line": 120,
+      "end_line": 120,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.maximum_version",
+      "match": "sslctx.maximum_version = ssl.TLSVersion.TLSv1_2",
+      "origin": "project",
+      "reachability": "unreachable"
+    },
+    {
+      "id": 45,
+      "file": "test/test_websockets.py",
+      "start_line": 121,
+      "end_line": 121,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "sslctx.set_ciphers('SHA1:AESCCM:aDSS:eNULL:aNULL')",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.set_ciphers"
+      ]
+    },
+    {
+      "id": 46,
+      "file": "test/test_websockets.py",
+      "start_line": 122,
+      "end_line": 122,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "sslctx.load_cert_chain(certfn, None)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 47,
+      "file": "test/test_websockets.py",
+      "start_line": 154,
+      "end_line": 154,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "cls.bad_wss_thread, cls.bad_wss_port = create_websocket_server(ssl=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER))",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 48,
+      "file": "yt_dlp/cookies.py",
+      "start_line": 1041,
+      "end_line": 1041,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2-HMAC",
+      "family": "PBKDF2",
+      "operation": "keyderive",
+      "library": "hashlib",
+      "api": "hashlib.pbkdf2_hmac",
+      "match": "return hashlib.pbkdf2_hmac('sha1', password, salt, iterations, key_length)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.cookies.pbkdf2_sha1",
+        "hashlib.pbkdf2_hmac"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 49,
+      "file": "yt_dlp/downloader/bunnycdn.py",
+      "start_line": 44,
+      "end_line": 44,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "md5_hash = hashlib.md5(f'{secret}_{context_id}_{time}_{paused}_{res}'.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.downloader.bunnycdn.BunnyCdnFD.ping_thread",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 50,
+      "file": "yt_dlp/extractor/abc.py",
+      "start_line": 303,
+      "end_line": 305,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "sig = hmac.new(\n            b'android.content.res.Resources',\n            path.encode(), hashlib.sha256).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.hexdigest"
+      ]
+    },
+    {
+      "id": 51,
+      "file": "yt_dlp/extractor/abematv.py",
+      "start_line": 75,
+      "end_line": 78,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "h = hmac.new(\n            binascii.unhexlify(self._HKEY),\n            (license_response['cid'] + self.ie._DEVICE_ID).encode(),\n            digestmod=hashlib.sha256)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.new"
+      ]
+    },
+    {
+      "id": 52,
+      "file": "yt_dlp/extractor/abematv.py",
+      "start_line": 106,
+      "end_line": 106,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "other",
+      "operation": "other",
+      "library": "hmac",
+      "api": "hmac.HMAC.update",
+      "match": "h.update(nonce)",
+      "origin": "project",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.update"
+      ]
+    },
+    {
+      "id": 53,
+      "file": "yt_dlp/extractor/anvato.py",
+      "start_line": 23,
+      "end_line": 23,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "return hashlib.md5(str(s).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.extractor.anvato.md5_text",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 54,
+      "file": "yt_dlp/extractor/aws.py",
+      "start_line": 28,
+      "end_line": 28,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "return hashlib.sha256(s.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 55,
+      "file": "yt_dlp/extractor/aws.py",
+      "start_line": 52,
+      "end_line": 52,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "return hmac.new(key, msg.encode(), hashlib.sha256)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.new"
+      ]
+    },
+    {
+      "id": 56,
+      "file": "yt_dlp/extractor/bilibili.py",
+      "start_line": 166,
+      "end_line": 166,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "params['w_rid'] = hashlib.md5(f'{query}{self._get_wbi_key(video_id)}'.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 57,
+      "file": "yt_dlp/extractor/brilliantpala.py",
+      "start_line": 83,
+      "end_line": 83,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "'http_headers': {'X-Key': hashlib.sha256(username.encode('ascii')).hexdigest()},",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 58,
+      "file": "yt_dlp/extractor/cda.py",
+      "start_line": 162,
+      "end_line": 166,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "password_hash = base64.urlsafe_b64encode(hmac.new(\n            b's01m1Oer5IANoyBXQETzSOLWXgWs01m1Oer5bMg5xrTMMxRZ9Pi4fIPeFgIVRZ9PeXL8mPfXQETZGUAN5StRZ9P',\n            ''.join(f'{bytes((bt \u0026 255, )).hex():0\u003e2}'\n                    for bt in hashlib.md5(password.encode()).digest()).encode(),\n         ",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.digest"
+      ]
+    },
+    {
+      "id": 59,
+      "file": "yt_dlp/extractor/cda.py",
+      "start_line": 165,
+      "end_line": 165,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "for bt in hashlib.md5(password.encode()).digest()).encode(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.digest"
+      ]
+    },
+    {
+      "id": 60,
+      "file": "yt_dlp/extractor/dacast.py",
+      "start_line": 123,
+      "end_line": 124,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "signature = hashlib.sha1(\n                f'{10413792000 - ts}{ts}{self._usp_signing_secret}'.encode()).digest().hex()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "yt_dlp.extractor.dacast.hex"
+      ]
+    },
+    {
+      "id": 61,
+      "file": "yt_dlp/extractor/dangalplay.py",
+      "start_line": 122,
+      "end_line": 122,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "'md5': hashlib.md5(unhashed.encode()).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 62,
+      "file": "yt_dlp/extractor/douyutv.py",
+      "start_line": 175,
+      "end_line": 176,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "params['auth'] = hashlib.md5(\n            f'room/{room_id}?{urllib.parse.urlencode(params)}zNzMV1y4EMxOHS6I5WKm'.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 63,
+      "file": "yt_dlp/extractor/eggs.py",
+      "start_line": 22,
+      "end_line": 22,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "secrets",
+      "api": "secrets.token_hex",
+      "match": "self._API_HEADERS['deviceId'] = secrets.token_hex(8)",
+      "origin": "project",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "call_chain": [
+        "secrets.token_hex"
+      ]
+    },
+    {
+      "id": 64,
+      "file": "yt_dlp/extractor/fptplay.py",
+      "start_line": 76,
+      "end_line": 76,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "t = hashlib.md5(f'WEBv6Dkdsad90dasdjlALDDDS{timestamp}{path}'.encode()).hexdigest().upper()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "yt_dlp.extractor.fptplay.upper"
+      ]
+    },
+    {
+      "id": 65,
+      "file": "yt_dlp/extractor/goplay.py",
+      "start_line": 290,
+      "end_line": 290,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "hmac_obj = hmac.new(hkdf, msg, digestmod=hashlib.sha256)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.new"
+      ]
+    },
+    {
+      "id": 66,
+      "file": "yt_dlp/extractor/goplay.py",
+      "start_line": 338,
+      "end_line": 338,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "prk = hmac.new(salt, ikm, hashlib.sha256).digest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.digest"
+      ]
+    },
+    {
+      "id": 67,
+      "file": "yt_dlp/extractor/goplay.py",
+      "start_line": 340,
+      "end_line": 340,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "hmac_hash = hmac.new(prk, info_bits_update, hashlib.sha256).digest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.digest"
+      ]
+    },
+    {
+      "id": 68,
+      "file": "yt_dlp/extractor/goplay.py",
+      "start_line": 393,
+      "end_line": 393,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "digest = hashlib.sha256(buf).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.extractor.goplay.AwsIdp.__hash_sha256",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 69,
+      "file": "yt_dlp/extractor/goplay.py",
+      "start_line": 418,
+      "end_line": 418,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "os",
+      "api": "os.urandom",
+      "match": "random_hex = binascii.hexlify(os.urandom(nbytes))",
+      "origin": "project",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "call_chain": [
+        "os.urandom"
+      ]
+    },
+    {
+      "id": 70,
+      "file": "yt_dlp/extractor/hotstar.py",
+      "start_line": 60,
+      "end_line": 60,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "auth += '~hmac=' + hmac.new(self._AKAMAI_ENCRYPTION_KEY, auth.encode(), hashlib.sha256).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.hexdigest"
+      ]
+    },
+    {
+      "id": 71,
+      "file": "yt_dlp/extractor/huya.py",
+      "start_line": 95,
+      "end_line": 96,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "params['wsSecret'] = hashlib.md5(\n                        '_'.join([fm, params['u'], stream_name, ss, params['wsTime']]))",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hashlib.md5"
+      ]
+    },
+    {
+      "id": 72,
+      "file": "yt_dlp/extractor/huya.py",
+      "start_line": 138,
+      "end_line": 138,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "ss = hashlib.md5('|'.join([params['seqid'], params['ctype'], params['t']]))",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hashlib.md5"
+      ]
+    },
+    {
+      "id": 73,
+      "file": "yt_dlp/extractor/instagram.py",
+      "start_line": 594,
+      "end_line": 595,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "'X-Instagram-GIS': hashlib.md5(\n                                (f'{gis_tmpl}:{variables}').encode()).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 74,
+      "file": "yt_dlp/extractor/iqiyi.py",
+      "start_line": 31,
+      "end_line": 31,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "return hashlib.md5(text.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.extractor.iqiyi.md5_text",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 75,
+      "file": "yt_dlp/extractor/iwara.py",
+      "start_line": 156,
+      "end_line": 156,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "x_version = hashlib.sha1('_'.join((paths[-1], q['expires'][0], 'mSvL05GfEmeEmsEYfGCnVpEjYgTJraJN')).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 76,
+      "file": "yt_dlp/extractor/jamendo.py",
+      "start_line": 57,
+      "end_line": 57,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "'X-Jam-Call': f'${hashlib.sha1((path + rand).encode()).hexdigest()}*{rand}~',",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 77,
+      "file": "yt_dlp/extractor/kankanews.py",
+      "start_line": 37,
+      "end_line": 39,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "params['sign'] = hashlib.md5((hashlib.md5((\n            urllib.parse.urlencode(params) + '\u002628c8edde3d61a0411511d3b1866f0636'\n        ).encode()).hexdigest()).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 78,
+      "file": "yt_dlp/extractor/kankanews.py",
+      "start_line": 37,
+      "end_line": 39,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "params['sign'] = hashlib.md5((hashlib.md5((\n            urllib.parse.urlencode(params) + '\u002628c8edde3d61a0411511d3b1866f0636'\n        ).encode()).hexdigest()).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 79,
+      "file": "yt_dlp/extractor/musescore.py",
+      "start_line": 48,
+      "end_line": 48,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "return hashlib.md5((video_id + 'mp30gs').encode()).hexdigest()[:4]",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 80,
+      "file": "yt_dlp/extractor/neteasemusic.py",
+      "start_line": 42,
+      "end_line": 42,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "msg_digest = hashlib.md5(message).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 81,
+      "file": "yt_dlp/extractor/nexx.py",
+      "start_line": 412,
+      "end_line": 413,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "request_token = hashlib.md5(\n                ''.join((op, domain_id, secret)).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 82,
+      "file": "yt_dlp/extractor/playsuisse.py",
+      "start_line": 171,
+      "end_line": 171,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "hashlib.sha256(code_verifier.encode()).digest()).decode().rstrip('=')",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.digest"
+      ]
+    },
+    {
+      "id": 83,
+      "file": "yt_dlp/extractor/scrippsnetworks.py",
+      "start_line": 68,
+      "end_line": 68,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "'X-Amz-Content-Sha256': hashlib.sha256(aws_identity_id_json).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 84,
+      "file": "yt_dlp/extractor/theplatform.py",
+      "start_line": 221,
+      "end_line": 221,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-1",
+      "family": "HMAC",
+      "parameter_set": "160",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "checksum = hmac.new(sig_key.encode('ascii'), clear_text, hashlib.sha1).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.hexdigest"
+      ]
+    },
+    {
+      "id": 85,
+      "file": "yt_dlp/extractor/twitcasting.py",
+      "start_line": 177,
+      "end_line": 177,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "'word': hashlib.md5(video_password.encode()).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 86,
+      "file": "yt_dlp/extractor/vice.py",
+      "start_line": 131,
+      "end_line": 131,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-512",
+      "family": "SHA-2",
+      "parameter_set": "512",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha512",
+      "match": "'sign': hashlib.sha512(f'{video_id}:GET:{exp}'.encode()).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 87,
+      "file": "yt_dlp/extractor/vk.py",
+      "start_line": 65,
+      "end_line": 65,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "key_hash = hashlib.md5(f'{challenge_hash}:{salt}'.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 88,
+      "file": "yt_dlp/extractor/yahoo.py",
+      "start_line": 343,
+      "end_line": 343,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "'ak': hashlib.md5('_'.join((space_id, HOST)).encode()).hexdigest() if space_id else '',",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 89,
+      "file": "yt_dlp/extractor/yandexmusic.py",
+      "start_line": 123,
+      "end_line": 123,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "key = hashlib.md5(('XGRlBW9FXlekgbPrRHuSiA' + fd_data['path'][1:] + fd_data['s']).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 90,
+      "file": "yt_dlp/extractor/youtube/_base.py",
+      "start_line": 769,
+      "end_line": 769,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "sidhash = hashlib.sha1(' '.join(hash_parts).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 91,
+      "file": "yt_dlp/extractor/youtube/jsc/_builtin/ejs.py",
+      "start_line": 69,
+      "end_line": 69,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA3-512",
+      "family": "SHA-3",
+      "parameter_set": "512",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha3_512",
+      "match": "return hashlib.sha3_512(self.code.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 92,
+      "file": "yt_dlp/extractor/youtube/pot/_director.py",
+      "start_line": 151,
+      "end_line": 151,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "return hashlib.sha256(binding_string.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 93,
+      "file": "yt_dlp/extractor/zingmp3.py",
+      "start_line": 61,
+      "end_line": 62,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "sha256 = hashlib.sha256(\n            ''.join(f'{k}={v}' for k, v in sorted(params.items())).encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 94,
+      "file": "yt_dlp/extractor/zingmp3.py",
+      "start_line": 66,
+      "end_line": 67,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-512",
+      "family": "HMAC",
+      "parameter_set": "512",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "'sig': hmac.new(b'acOrvUS15XRW2o9JksiK1KgQ6Vbds8ZW',\n                            f'{api_slug}{sha256}'.encode(), hashlib.sha512).hexdigest(),",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.HMAC.hexdigest"
+      ]
+    },
+    {
+      "id": 95,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 110,
+      "end_line": 110,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context",
+        "ssl.SSLContext"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 96,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 119,
+      "end_line": 119,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_alpn_protocols",
+      "match": "context.set_alpn_protocols(['http/1.1'])",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context",
+        "ssl.SSLContext.set_alpn_protocols"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 97,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 125,
+      "end_line": 125,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "context.set_ciphers('DEFAULT')  # compat",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context",
+        "ssl.SSLContext.set_ciphers"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 98,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 140,
+      "end_line": 141,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "context.set_ciphers(\n            '@SECLEVEL=2:ECDH+AESGCM:ECDH+CHACHA20:ECDH+AES:DHE+AES:!aNULL:!eNULL:!aDSS:!SHA1:!AESCCM')",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context",
+        "ssl.SSLContext.set_ciphers"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 99,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 142,
+      "end_line": 142,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.minimum_version",
+      "match": "context.minimum_version = ssl.TLSVersion.TLSv1_2",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 100,
+      "file": "yt_dlp/networking/_helper.py",
+      "start_line": 146,
+      "end_line": 148,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "context.load_cert_chain(\n                client_certificate, keyfile=client_certificate_key,\n                password=client_certificate_password)",
+      "origin": "project",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.networking._helper.make_ssl_context",
+        "ssl.SSLContext.load_cert_chain"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 101,
+      "file": "yt_dlp/postprocessor/sponsorblock.py",
+      "start_line": 95,
+      "end_line": 95,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "video_hash = hashlib.sha256(video_id.encode('ascii')).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 102,
+      "file": "yt_dlp/update.py",
+      "start_line": 531,
+      "end_line": 531,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "elif hashlib.sha256(newcontent).hexdigest() != update_info.checksum:",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.main",
+        "yt_dlp._real_main",
+        "yt_dlp.update.Updater.update",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 103,
+      "file": "yt_dlp/utils/_deprecated.py",
+      "start_line": 45,
+      "end_line": 45,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "h = hmac.new(key.encode(), header_b64 + b'.' + payload_b64, hashlib.sha256)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.new"
+      ]
+    },
+    {
+      "id": 104,
+      "file": "yt_dlp/utils/_utils.py",
+      "start_line": 4452,
+      "end_line": 4452,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "secrets",
+      "api": "secrets.randbelow",
+      "match": "pseudo_random = [secrets.randbelow(255) + 1 for _ in range(length - len(data) - 3)]",
+      "origin": "project",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "call_chain": [
+        "secrets.randbelow"
+      ]
+    },
+    {
+      "id": 105,
+      "file": "yt_dlp/utils/_utils.py",
+      "start_line": 4800,
+      "end_line": 4800,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "h = hmac.new(key.encode(), header_b64 + b'.' + payload_b64, hashlib.sha256)",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "call_chain": [
+        "hmac.new"
+      ]
+    },
+    {
+      "id": 106,
+      "file": "yt_dlp/utils/_utils.py",
+      "start_line": 5675,
+      "end_line": 5675,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "data = hashlib.md5(data).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.utils._utils._request_dump_filename",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 107,
+      "file": "yt_dlp/utils/_utils.py",
+      "start_line": 5679,
+      "end_line": 5679,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "h = '___' + hashlib.md5(basen.encode()).hexdigest()",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "yt_dlp.utils._utils._request_dump_filename",
+        "_hashlib.HASH.hexdigest"
+      ],
+      "entry_kind": "no_callers"
+    }
+  ]
+}

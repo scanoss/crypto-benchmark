@@ -1,0 +1,90 @@
+{
+  "schema_version": "1",
+  "entry": "javascript-b-handler-express-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "index.js",
+      "start_line": 4,
+      "end_line": 4,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "node:crypto",
+      "api": "crypto.createHash",
+      "match": "return crypto.createHash('sha256').update(data).digest();",
+      "origin": "dependency",
+      "component": "pkg:npm/cbench-handler-express-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/cbench-handler-express-liba@1.0.0",
+        "pkg:npm/cbench-handler-express-libb@1.0.0"
+      ],
+      "call_chain": [
+        "cbench-handler-express-libb/index.digest"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "index.js",
+      "start_line": 19,
+      "end_line": 20,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "hash": "SHA-256",
+      "operation": "tag",
+      "library": "node:crypto",
+      "api": "crypto.createHmac",
+      "match": "return val + '.' + crypto\n    .createHmac('sha256', secret)",
+      "origin": "dependency",
+      "component": "pkg:npm/cookie-signature@1.2.2",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/express@5.3.0",
+        "pkg:npm/cookie-signature@1.2.2"
+      ],
+      "call_chain": [
+        "cookie-signature/index.digest"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "index.js",
+      "start_line": 46,
+      "end_line": 47,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "node:crypto",
+      "api": "crypto.createHash",
+      "match": "var hash = crypto\n    .createHash('sha1')",
+      "origin": "dependency",
+      "component": "pkg:npm/etag@1.8.1",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/express@5.3.0",
+        "pkg:npm/etag@1.8.1"
+      ],
+      "call_chain": [
+        "etag/index.update"
+      ]
+    }
+  ]
+}

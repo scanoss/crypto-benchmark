@@ -1,0 +1,64 @@
+{
+  "schema_version": "1",
+  "entry": "java-b-depth3-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "org/cbench/depth3/libc/Codec.java",
+      "start_line": 14,
+      "end_line": 14,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA256",
+      "family": "HMAC",
+      "hash": "SHA256",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "JCA/JCE",
+      "api": "Mac.getInstance",
+      "match": "Mac mac = Mac.getInstance(\"HmacSHA256\");",
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.depth3/libc@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.cbench.depth3/liba@1.0.0",
+        "pkg:maven/org.cbench.depth3/libb@1.0.0",
+        "pkg:maven/org.cbench.depth3/libc@1.0.0"
+      ],
+      "call_chain": [
+        "javax.crypto.Mac.getInstance"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "org/cbench/depth3/libc/Codec.java",
+      "start_line": 15,
+      "end_line": 15,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "secret-key",
+      "library": "JCA/JCE",
+      "api": "javax.crypto.spec.SecretKeySpec.\u003cinit\u003e",
+      "match": "mac.init(new SecretKeySpec(KEY, \"HmacSHA256\"));",
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.depth3/libc@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:maven/org.cbench.depth3/liba@1.0.0",
+        "pkg:maven/org.cbench.depth3/libb@1.0.0",
+        "pkg:maven/org.cbench.depth3/libc@1.0.0"
+      ],
+      "call_chain": [
+        "javax.crypto.spec.SecretKeySpec.\u003cinit\u003e"
+      ]
+    }
+  ]
+}
