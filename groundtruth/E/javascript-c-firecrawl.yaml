@@ -1,0 +1,59 @@
+schema_version: "1"
+entry: javascript-c-firecrawl
+labels:
+  - asset: gt-0143
+    question: pk-audit
+    label: flagged
+    notes: "Test HTTPS server uses an RSA key and certificate fixture embedded in the repository; the key parses as 2048 bits, scrape-skip-tls.test.ts:9-56,70-71."
+  - asset: gt-0152
+    question: pk-audit
+    label: undetermined
+    notes: "Test key from jose generateKeyPair(\"RS256\") with no modulus length given, auth-vercel-oidc.test.ts:100."
+  - asset: gt-0155
+    question: pk-audit
+    label: undetermined
+    notes: "Test signs a JWT with RS256 using a key whose size the repository does not state, auth-vercel-oidc.test.ts:116-130."
+  - asset: gt-0156
+    question: pk-audit
+    label: undetermined
+    notes: "Rotation test key from generateKeyPair(\"RS256\") with no stated size, auth-vercel-oidc.test.ts:344."
+  - asset: gt-0159
+    question: pk-audit
+    label: undetermined
+    notes: "Test key from generateKeyPair(\"RS512\") with no stated size, auth-vercel-oidc.test.ts:384."
+  - asset: gt-0172
+    question: pk-audit
+    label: undetermined
+    notes: "Test key from generateKeyPair(\"RS256\") with no stated size, vercel-marketplace-oidc.test.ts:23."
+  - asset: gt-0174
+    question: pk-audit
+    label: undetermined
+    notes: "Second test key from generateKeyPair(\"RS256\") with no stated size, vercel-marketplace-oidc.test.ts:24."
+  - asset: gt-0178
+    question: pk-audit
+    label: undetermined
+    notes: "Test signs a JWT with RS256 using a generated key whose size is not stated, vercel-marketplace-oidc.test.ts:55-70."
+  - asset: gt-0179
+    question: pk-audit
+    label: undetermined
+    notes: "Test key from generateKeyPair(\"RS512\") with no stated size, vercel-marketplace-oidc.test.ts:120."
+  - asset: gt-0182
+    question: pk-audit
+    label: undetermined
+    notes: "Test key from generateKeyPair(\"RS256\") with no stated size, world-id.test.ts:31."
+  - asset: gt-0185
+    question: pk-audit
+    label: undetermined
+    notes: "Test signs a JWT with RS256 using a generated key whose size is not stated, world-id.test.ts:51-58."
+  - asset: gt-0209
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 builds a name-based UUIDv5 used to normalize non-UUID owner ids into identifiers, owner-id.ts:8-18."
+  - asset: gt-0229
+    question: pk-audit
+    label: undetermined
+    notes: "Verifies RS256 tokens with keys fetched from the Vercel JWKS, so the key size comes from the issuer, vercel-marketplace-oidc.ts:201-206."
+  - asset: gt-0239
+    question: pk-audit
+    label: undetermined
+    notes: "Verifies RS256 id tokens with keys from the World ID issuer JWKS, so the key size comes from the issuer, world-id.ts:313-318."

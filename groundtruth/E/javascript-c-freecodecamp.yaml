@@ -1,0 +1,11 @@
+schema_version: "1"
+entry: javascript-c-freecodecamp
+labels:
+  - asset: gt-0049
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the serialized challenge is the Gatsby node contentDigest used to detect changed content, create-challenge-nodes.js:10-13."
+  - asset: gt-0050
+    question: md5-sha1
+    label: safe
+    notes: "createContentDigest (Gatsby's MD5 content hash) only tags the superblock node for change detection, gatsby-node.js:231."

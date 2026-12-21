@@ -12,12 +12,14 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 | **B**, transitive reachability | Can it tell crypto the app uses from crypto it never calls? | **Yes, 45 of 45 pairs** | No reachability reported | No reachability reported |
 | **C**, real code, sampled files (headline) | Found / right, first score | **50% / 93%**; 86% / 93% scanning test files too | 22% / 100% (3 languages) | 8% / 35% |
 | **C**, real code, whole repositories | Found, of the known crypto / right, first score | **45% / 95%**; 89% / 95% scanning test files too | 29% / 98% (3 languages) | 8% / 10% |
+| **E**, an agent with the inventory | Does an agent answer crypto questions better with the crypto-finder inventory than with the code alone? Found / right | Inventory and code **83% / 96%**, inventory alone 81% / 97%, code alone 77% / 95%. Dependencies: 45 of 45 pairs with the inventory, 36 without when the exact line counts, 43 when it does not | Not run | Not run |
 
 Each results page starts with a summary like this one. The [Results](#results) section below has the exact counts.
 
 - crypto-finder ran with remote ruleset v1.48.0: v0.54.0 for suites A and B, scored on 2026-11-17, and v0.53.1 for the suite C first score, scored on 2026-11-13. v0.54.0 changes only how the ruleset is downloaded, and gave the same predictions as v0.53.1 on every suite, C included.
 - Suite C shows the **first score**, frozen before any tool ran on it. Most of crypto-finder's suite C misses are test files that its default configuration left out. A later run with `--include-tests` scores 0.929 / 0.860 on `files` and 0.951 / 0.886 on the pool. It is published [beside the first score](#suite-c-real-repositories), never in its place.
 - Pool recall counts only the assets some tool or a grep found. It overstates true recall and is not comparable to suite A or `files` recall.
+- Suite E is one run set of 540 runs with `claude-sonnet-5-5` on 2026-12-21. The gain in found crypto comes from one repository; over the other nine the agent with the code alone finds more (82% against 78% and 80%). Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs. A second run set gave the code arms a free shell: the code-only agent then found 68% and got 27 pairs, mostly because it gave wrong lines and paths. By file, algorithm and verdict it got 45 of 45 pairs.
 
 ## Where to read more
 
@@ -26,6 +28,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 | Every suite A table: targets, per language, per asset type, known gaps, run history | [results/README.md](results/README.md) |
 | Suite B by language and scenario, and why the other tools score none | [results/suite-b.md](results/suite-b.md) |
 | Suite C, both scopes, every miss by cause, and the later run | [results/suite-c.md](results/suite-c.md) |
+| Suite E, the agent with and without the inventory: every arm, the deltas, misses by cause, what it does not prove | [results/agents/suite-e.md](results/agents/suite-e.md) |
 | How ground truth is made and how a finding is matched | [METHODOLOGY.md](METHODOLOGY.md) |
 | What counts as an asset | [docs/annotation-guide.md](docs/annotation-guide.md) |
 | Agreement counts and resolutions per annotation round | [docs/annotation-log.md](docs/annotation-log.md) |
@@ -36,13 +39,14 @@ Each results page starts with a summary like this one. The [Results](#results) s
 
 A crypto inventory (a CBOM) is only useful if it is complete and correct. A missed algorithm hides a migration risk, and a false one costs review time. Much of an application's crypto also sits in its dependencies, so an inventory must say which of that crypto the application can reach.
 
-The benchmark asks three questions, one per suite:
+The benchmark asks one question per suite:
 
 | Suite | Question | Corpus | Scores |
 |---|---|---|---|
 | **A**, library coverage | Does the tool find every crypto operation and name it correctly? | 79 entries in 5 languages: the top 15 crypto packages of each ecosystem plus its standard library, one small program set each. 1,416 assets in 1,015 objects, under `fixtures/` | Detection, attribution, targets |
 | **B**, transitive reachability | Can the tool tell crypto the application reaches through its dependencies from crypto it does not? | 45 pairs (90 entries, 104 assets) over the five languages: app -> lib A -> lib B -> crypto. The reachable and unreachable variant of a pair differ in one change | Reachability, depth, distance, pairs |
 | **C**, real repositories | Do the scores hold on real code that no tool was tuned on? | 10 open-source applications, 2 per language, chosen by a pre-registered rule and fetched at a pinned commit, never vendored | Detection in two scopes |
+| **E**, agents with an inventory | Does an AI agent answer post-quantum questions about a project better, faster and cheaper with the crypto-finder inventory than by searching the code? | The ten suite C repositories and 15 suite B pairs, four fixed questions, three arms (code only, inventory only, both), three repetitions | Recall, claim precision, cost, time, tool calls |
 
 Suite C has two scopes:
 
@@ -114,6 +118,21 @@ Details: [results/suite-b.md](results/suite-b.md).
 **The first score and the later run.** The first score is the result. It used the tool versions frozen before any tool ran on suite C, and it is published as is ([first score freeze](METHODOLOGY.md#first-score-freeze)). crypto-finder's recorded configuration kept its default, which leaves test sources out, while the other tools were configured to scan tests. Test files hold 90 of its 106 `files` misses and 436 of its 549 pool misses. The `--include-tests` run changed only that flag, after the first score was seen, so it is a separate, dated run. Outside test paths its findings are identical to the first score.
 
 Details: [results/suite-c.md](results/suite-c.md), with every miss grouped by cause and the [assets only one tool found](results/suite-c-pool-unique/README.md).
+
+### Suite E: an agent with and without the inventory
+
+The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-quantum questions on the 10 suite C repositories and one reachability question on the 30 suite B fixtures, in three arms: the code alone, the crypto-finder inventory alone, and both. 540 runs, scored on 2026-12-21.
+
+| | Code only | Inventory only | Inventory and code |
+|---|---|---|---|
+| Real repositories, found (pooled recall) | 0.770 | 0.808 | 0.832 |
+| Real repositories, right (claim precision) | 0.949 | 0.974 | 0.955 |
+| Real repositories, cost per question, median | USD 0.045 | USD 0.024 | USD 0.034 |
+| Real repositories, seconds per question, median, without the scan | 15.1 | 10.5 | 12.8 |
+| Dependencies, found | 0.864 | 1.000 | 0.992 |
+| Dependencies, pairs right | 36 / 45 | 45 / 45 | 45 / 45 |
+
+The inventory makes a question cheaper and faster, and it gives exact lines. On the dependency fixtures the code-only agent names the same cryptography and the same reachability almost every time (43 of 45 pairs, and 45 of 45 in a second run set with a free shell), and often gives the wrong line. On real repositories the gain in found crypto is a few points and comes from one repository; over the other nine the code-only agent finds more. The page says what else limits the result: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused in the first run set, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
 
 ## How scoring works
 
@@ -196,6 +215,21 @@ Both scripts refuse any other tool version and write the commands they ran to `O
 
 For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonatype.md). The runner records the executable hash. See the [December 2026 results](results/sonatype-comparison/README.md).
 
+### Run the agent suite
+
+Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). The published inventories are in `results/agents/suite-e/inventory/`, so the agent runs need no SCANOSS key. Scanning again does.
+
+```sh
+scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
+WORK/bin/cbench agent-judge --run results/agents/suite-e/RUN_ID --corpus WORK/corpus --model MODEL
+WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/corpus
+```
+
+- `WORK` must be outside this repository: the agents work there, and the ground truth must not be reachable from it.
+- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). Every step is skipped when its output exists.
+- Each run directory holds the exact command, the full transcript, the answer and a record with time, tokens, cost and tool calls.
+- `--stop-at-usage five_hour=0.85` ends the run set before a subscription window fills. Run the script again to continue.
+
 ### cbench commands
 
 | Command | Does |
@@ -206,6 +240,12 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 | `cbench adapt crypto-finder\|cbom ...` | Converts one tool run into a prediction file. |
 | `cbench score --tool NAME [--predictions DIR] [--format json] [--out FILE]` | Validates the benchmark, then scores the predictions. |
 | `cbench unique --run LABEL=DIR/TOOL --run ... [--out FILE]` | Counts, per run, the `pool` assets it matched and those no other compared run matched. |
+| `cbench agent-inventory --entry ID --input INTERIM [--callgraph FILE] --out FILE` | Suite E: turns one crypto-finder scan into the inventory file an agent arm reads, without rule ids. |
+| `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
+| `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
+| `cbench agent-proxy --allow HOST:PORT` | Suite E: the one way out of the network that `agent-run --container IMAGE` puts its agents in. |
+| `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
+| `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |
 
 ## Repository layout
 
@@ -213,12 +253,18 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 corpus/manifest.yaml              every corpus entry: id, language, suite, split, url+sha or path
 corpus/libraries.yaml             the frozen suite A library list
 corpus/suite-c.yaml               every suite C candidate examined and its outcome
+corpus/suite-e.yaml               the frozen suite E protocol: system prompt, questions, arms, entries
+corpus/suite-e-pricing.yaml       the model price table suite E costs are computed from
 groundtruth/<suite>/<entry>.yaml  annotated crypto assets for one entry
+groundtruth/E/<entry>.yaml        suite E labels on suite C assets (safe or unsafe hash use, flagged or allowed key)
 fixtures/<language>/...           in-repo programs for suites A and B
 cmd/cbench                        the CLI
 internal/score                    the matching rules and metrics
 internal/adapter/<tool>           converters from each tool's output to predictions
+internal/inventory                suite E: the normalized inventory and its read-only tool
+internal/agentrun, agentscore     suite E: the agent runner, the answer key, scoring and adjudication
 results/<tool>/<run>/             published predictions, score reports and run records
+results/agents/suite-e/           suite E: the inventories and, per run set, every transcript, answer and score
 docs/                             annotation guide, annotation log, strict-matching record
 METHODOLOGY.md                    how ground truth is made and how tools are scored
 scripts/                          tool runners, the scoreboard and check-public.sh

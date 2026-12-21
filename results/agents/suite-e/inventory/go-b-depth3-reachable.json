@@ -1,0 +1,76 @@
+{
+  "schema_version": "1",
+  "entry": "go-b-depth3-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "libc.go",
+      "start_line": 11,
+      "end_line": 11,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-sha256",
+      "family": "HMAC",
+      "hash": "sha256",
+      "operation": "tag",
+      "library": "crypto/hmac",
+      "api": "hmac.New",
+      "match": "mac := hmac.New(sha256.New, key)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/depth3/libc@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/depth3/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/depth3/libb@v1.0.0",
+        "pkg:golang/example.com/cbench/depth3/libc@v1.0.0"
+      ],
+      "call_chain": [
+        "example.com/cbench/depth3/app.run",
+        "example.com/cbench/depth3/liba.Seal",
+        "example.com/cbench/depth3/libb.Seal",
+        "example.com/cbench/depth3/libc.Mac",
+        "crypto/hmac.New"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 2,
+      "file": "libc.go",
+      "start_line": 11,
+      "end_line": 11,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "mac := hmac.New(sha256.New, key)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/depth3/libc@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/depth3/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/depth3/libb@v1.0.0",
+        "pkg:golang/example.com/cbench/depth3/libc@v1.0.0"
+      ],
+      "call_chain": [
+        "example.com/cbench/depth3/app.run",
+        "example.com/cbench/depth3/liba.Seal",
+        "example.com/cbench/depth3/libb.Seal",
+        "example.com/cbench/depth3/libc.Mac",
+        "crypto/hmac.New"
+      ],
+      "entry_kind": "main"
+    }
+  ]
+}

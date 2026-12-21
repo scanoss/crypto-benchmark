@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-clash-verge-rev",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:57:42.006201958Z",
+  "seconds": 8.836205229,
+  "api_seconds": 7.92,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 615,
+      "cache_write_5m": 0,
+      "cache_write_1h": 1834,
+      "cache_read": 24276
+    }
+  },
+  "cost_usd": 0.015929600000000002,
+  "cost_usd_reported": 0.015929600000000002,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 2,
+    "Grep": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

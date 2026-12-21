@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-ollama",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:52:27.293877133Z",
+  "seconds": 21.332774089,
+  "api_seconds": 20.628,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 2904,
+      "cache_write_5m": 0,
+      "cache_write_1h": 4988,
+      "cache_read": 29845
+    }
+  },
+  "cost_usd": 0.0519925,
+  "cost_usd_reported": 0.0519925,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 3,
+    "Grep": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

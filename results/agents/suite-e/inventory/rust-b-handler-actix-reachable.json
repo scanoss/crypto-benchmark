@@ -1,0 +1,153 @@
+{
+  "schema_version": "1",
+  "entry": "rust-b-handler-actix-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "examples/tls_rustls.rs",
+      "start_line": 46,
+      "end_line": 46,
+      "asset_type": "certificate",
+      "primitive": "signature",
+      "operation": "generate",
+      "library": "rcgen",
+      "api": "rcgen.generate_simple_self_signed",
+      "match": "rcgen::generate_simple_self_signed([\"localhost\".to_owned()]).unwrap();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ],
+      "call_chain": [
+        "actix_http::examples::tls_rustls.unwrap"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "examples/tls_rustls.rs",
+      "start_line": 52,
+      "end_line": 52,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "rustls",
+      "api": "rustls.ServerConfig.builder",
+      "match": "let mut config = rustls::ServerConfig::builder()",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ],
+      "call_chain": [
+        "actix_http::examples::tls_rustls.unwrap"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "examples/ws.rs",
+      "start_line": 86,
+      "end_line": 86,
+      "asset_type": "certificate",
+      "primitive": "signature",
+      "operation": "generate",
+      "library": "rcgen",
+      "api": "rcgen.generate_simple_self_signed",
+      "match": "rcgen::generate_simple_self_signed([\"localhost\".to_owned()]).unwrap();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ],
+      "call_chain": [
+        "actix_http::examples::ws.unwrap"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "examples/ws.rs",
+      "start_line": 92,
+      "end_line": 92,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "rustls",
+      "api": "rustls.ServerConfig.builder",
+      "match": "let mut config = rustls::ServerConfig::builder()",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ],
+      "call_chain": [
+        "actix_http::examples::ws.unwrap"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "src/ws/proto.rs",
+      "start_line": 238,
+      "end_line": 238,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "sha1",
+      "api": "sha1.Sha1",
+      "match": "let mut hasher = sha1::Sha1::new();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ],
+      "call_chain": [
+        "sha1.Sha1.new"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "src/lib.rs",
+      "start_line": 4,
+      "end_line": 4,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "sha2",
+      "api": "sha2.Sha256",
+      "match": "Sha256::digest(data).to_vec()",
+      "origin": "dependency",
+      "component": "pkg:cargo/cbench-handler-actix-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:cargo/cbench-handler-actix-liba@1.0.0",
+        "pkg:cargo/cbench-handler-actix-libb@1.0.0"
+      ],
+      "call_chain": [
+        "cbench_handler_actix_liba.fingerprint",
+        "cbench_handler_actix_libb.digest",
+        "digest.Output.to_vec"
+      ],
+      "entry_kind": "framework_entry"
+    }
+  ]
+}

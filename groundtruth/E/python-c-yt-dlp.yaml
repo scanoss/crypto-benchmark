@@ -1,0 +1,199 @@
+schema_version: "1"
+entry: python-c-yt-dlp
+labels:
+  - asset: gt-0007
+    question: md5-sha1
+    label: safe
+    notes: "md5 helper compares test expectations such as 'md5:' prefixed field values in extraction results, helper.py:100; no security role."
+  - asset: gt-0021
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of a downloaded test file is compared with the expected checksum from the test case to detect a changed or corrupt download, test_download.py:58."
+  - asset: gt-0024
+    question: pk-audit
+    label: flagged
+    notes: "Test proxy loads test/testcert.pem, a committed certificate and key that parse as RSA 2048 bits, test_http_proxy.py:134-136."
+  - asset: gt-0028
+    question: pk-audit
+    label: flagged
+    notes: "Test CONNECT proxy loads the committed test/testcert.pem (RSA 2048 bits), test_http_proxy.py:185-187."
+  - asset: gt-0032
+    question: pk-audit
+    label: flagged
+    notes: "Test HTTPS server loads the committed test/testcert.pem (RSA 2048 bits), test_networking.py:307-311."
+  - asset: gt-0038
+    question: pk-audit
+    label: flagged
+    notes: "Legacy-SSL test server loads the committed test/testcert.pem (RSA 2048 bits), test_networking.py:359."
+  - asset: gt-0042
+    question: pk-audit
+    label: flagged
+    notes: "Legacy-SSL test server loads the committed test/testcert.pem (RSA 2048 bits), test_networking.py:384."
+  - asset: gt-0046
+    question: pk-audit
+    label: flagged
+    notes: "Client-cert test CA is test/testdata/certificate/ca.crt, a committed prime256v1 (P-256) key generated per instructions.md, test_networking.py:797."
+  - asset: gt-0047
+    question: pk-audit
+    label: flagged
+    notes: "Client-cert test server uses the committed test/testcert.pem (RSA 2048 bits), test_networking.py:798."
+  - asset: gt-0051
+    question: pk-audit
+    label: undetermined
+    notes: "Loads the system certifi CA bundle, whose certificates come from outside the repository, test_networking_utils.py:93."
+  - asset: gt-0057
+    question: pk-audit
+    label: flagged
+    notes: "Test uses a fixed 512-bit RSA modulus N written in the test, test_utils.py:1778-1782."
+  - asset: gt-0059
+    question: pk-audit
+    label: flagged
+    notes: "Test WSS server loads the committed test/testcert.pem (RSA 2048 bits), test_websockets.py:96-98."
+  - asset: gt-0062
+    question: pk-audit
+    label: flagged
+    notes: "mTLS test server trusts the committed ca.crt, a prime256v1 (P-256) CA, test_websockets.py:107,111."
+  - asset: gt-0063
+    question: pk-audit
+    label: flagged
+    notes: "mTLS test server loads the committed test/testcert.pem (RSA 2048 bits), test_websockets.py:112."
+  - asset: gt-0066
+    question: pk-audit
+    label: flagged
+    notes: "Legacy WSS test server loads the committed test/testcert.pem (RSA 2048 bits), test_websockets.py:118-122."
+  - asset: gt-0077
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over a secret, context id and time is the hash parameter of the ping URL that the CDN checks, bunnycdn.py:44-45."
+  - asset: gt-0083
+    question: pk-audit
+    label: flagged
+    notes: "The extractor encrypts with a hard-coded RSA public key whose modulus is 1024 bits, adn.py:38 and :210-211."
+  - asset: gt-0084
+    question: md5-sha1
+    label: unclear
+    notes: "md5_text helper feeds both keyed request tokens (anvstk, input_data) and a random request id (anvrid), anvato.py:23,233-249."
+  - asset: gt-0088
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over the query plus a key is the w_rid request signature for the Bilibili API, bilibili.py:166."
+  - asset: gt-0090
+    question: pk-audit
+    label: undetermined
+    notes: "Login password is encrypted with an RSA public key downloaded from the login server, so the size is not fixed here, bilibili.py:2237-2242."
+  - asset: gt-0093
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the user password is the first step of the password hash sent to the CDA login API, cda.py:162-166."
+  - asset: gt-0094
+    question: md5-sha1
+    label: unsafe
+    notes: "SHA-1 over time and a signing secret is the signature on the HLS key URL that the server checks, dacast.py:123-125."
+  - asset: gt-0095
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over catalog, content, user id, time and a secret key is the request authentication field, dangalplay.py:113-122."
+  - asset: gt-0096
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the query plus a hard-coded secret is the auth signature of the room API call, douyutv.py:175-176."
+  - asset: gt-0098
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 with a hard-coded secret over path and timestamp builds the stream token the API checks, fptplay.py:76."
+  - asset: gt-0105
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 builds the wsSecret signature of a Huya stream URL that the CDN checks, huya.py:95-96."
+  - asset: gt-0106
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of seqid, ctype and t is the inner hash that feeds the wsSecret signature, huya.py:138 and :95."
+  - asset: gt-0107
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the GIS template and variables is the X-Instagram-GIS request signature, instagram.py:594-595."
+  - asset: gt-0108
+    question: md5-sha1
+    label: unsafe
+    notes: "md5_text computes the sc request signature from time, a key and the tvid sent to the iQiyi API, iqiyi.py:108-113."
+  - asset: gt-0110
+    question: md5-sha1
+    label: unsafe
+    notes: "SHA-1 over file name, expiry and a hard-coded secret is the X-Version request header the server checks, iwara.py:156-160."
+  - asset: gt-0111
+    question: md5-sha1
+    label: unsafe
+    notes: "SHA-1 of the API path and a random value is the X-Jam-Call header the API validates, jamendo.py:57. Adjudication: unsafe. The digest is a keyless request token; the second annotation called it safe because anyone can compute it. The guide labels a request token a service checks as unsafe, however weak, and the two annotations agreed on that reading for the same pattern in yahoo.py:343."
+  - asset: gt-0112
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the MD5 over the query and a secret is the sign parameter of the Kankan API request, kankanews.py:37-39."
+  - asset: gt-0113
+    question: md5-sha1
+    label: unsafe
+    notes: "The outer MD5 of the double MD5 is the sign parameter of the Kankan API request, kankanews.py:37-39."
+  - asset: gt-0114
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the video id and a constant makes the authorization header of the MuseScore API call, musescore.py:48,56."
+  - asset: gt-0115
+    question: md5-sha1
+    label: unsafe
+    notes: "HMAC-SHA1 with a fixed key signs the API URL and timestamp as the md parameter, naver.py:121-126."
+  - asset: gt-0116
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of path, body and constants is the checksum inside the encrypted request that the NetEase API verifies, neteasemusic.py:41-45."
+  - asset: gt-0118
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over op, domain id and a derived secret is the X-Request-Token the API checks, nexx.py:412-413."
+  - asset: gt-0123
+    question: md5-sha1
+    label: unsafe
+    notes: "HMAC-SHA1 with the signing key is the checksum of the signed theplatform URL, theplatform.py:221-223."
+  - asset: gt-0126
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the video password is sent as the word parameter to unlock a protected stream, twitcasting.py:176-178."
+  - asset: gt-0128
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of the challenge hash and salt is the answer submitted to the JS challenge to obtain access, vk.py:65-71. Adjudication: unsafe. The second annotation called it safe because the challenge is public and unkeyed. The service grants access on this value, so it is a token a service checks."
+  - asset: gt-0129
+    question: md5-sha1
+    label: unsafe
+    notes: "HMAC-SHA1 with the signing key is the wmd request signature of the Weverse API, weverse.py:211-225."
+  - asset: gt-0132
+    question: pk-audit
+    label: flagged
+    notes: "The RSA key pair used with RSA-OAEP is generated in the repository with 2048 bits, wrestleuniverse.py:129-130."
+  - asset: gt-0135
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 of space id and host is the ak access parameter sent to the Yahoo API, yahoo.py:343; keyless."
+  - asset: gt-0136
+    question: md5-sha1
+    label: unsafe
+    notes: "MD5 over a secret, path and salt is the key signing the Yandex Music download URL, yandexmusic.py:123-124."
+  - asset: gt-0137
+    question: md5-sha1
+    label: unsafe
+    notes: "SHA-1 of timestamp, SID cookie and origin is the SAPISIDHASH Authorization value for YouTube requests, _base.py:765-775."
+  - asset: gt-0142
+    question: pk-audit
+    label: undetermined
+    notes: "Loads CA certificates from the Windows certificate store, which are supplied by the host, _helper.py:43-50."
+  - asset: gt-0144
+    question: pk-audit
+    label: undetermined
+    notes: "Loads the client certificate and key the user passes by option, _helper.py:146-148."
+  - asset: gt-0153
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the request body is part of the file name of a debug request dump, _utils.py:5675."
+  - asset: gt-0154
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of a long name is appended to shorten a debug dump file name, _utils.py:5679."
