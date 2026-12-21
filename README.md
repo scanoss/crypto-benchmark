@@ -12,12 +12,14 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 | **B**, transitive reachability | Can it tell crypto the app uses from crypto it never calls? | **Yes, 45 of 45 pairs** | No reachability reported | No reachability reported |
 | **C**, real code, sampled files (headline) | Found / right, first score | **50% / 93%**; 86% / 93% scanning test files too | 22% / 100% (3 languages) | 8% / 35% |
 | **C**, real code, whole repositories | Found, of the known crypto / right, first score | **45% / 95%**; 89% / 95% scanning test files too | 29% / 98% (3 languages) | 8% / 10% |
+| **E**, an agent with the inventory | Does an agent answer crypto questions better with the crypto-finder inventory than with the code alone? Found / right | Inventory and code **83% / 96%**, inventory alone 81% / 97%, code alone 77% / 95%. Dependencies: 45 of 45 pairs with the inventory, 36 without | Not run | Not run |
 
 Each results page starts with a summary like this one. The [Results](#results) section below has the exact counts.
 
 - crypto-finder ran with remote ruleset v1.48.0: v0.54.0 for suites A and B, scored on 2026-11-17, and v0.53.1 for the suite C first score, scored on 2026-11-13. v0.54.0 changes only how the ruleset is downloaded, and gave the same predictions as v0.53.1 on every suite, C included.
 - Suite C shows the **first score**, frozen before any tool ran on it. Most of crypto-finder's suite C misses are test files that its default configuration left out. A later run with `--include-tests` scores 0.929 / 0.860 on `files` and 0.951 / 0.886 on the pool. It is published [beside the first score](#suite-c-real-repositories), never in its place.
 - Pool recall counts only the assets some tool or a grep found. It overstates true recall and is not comparable to suite A or `files` recall.
+- Suite E is one run set of 540 runs with `claude-sonnet-5-5` on 2026-12-21. Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs.
 
 ## Where to read more
 
@@ -26,6 +28,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 | Every suite A table: targets, per language, per asset type, known gaps, run history | [results/README.md](results/README.md) |
 | Suite B by language and scenario, and why the other tools score none | [results/suite-b.md](results/suite-b.md) |
 | Suite C, both scopes, every miss by cause, and the later run | [results/suite-c.md](results/suite-c.md) |
+| Suite E, the agent with and without the inventory: every arm, the deltas, misses by cause, what it does not prove | [results/agents/suite-e.md](results/agents/suite-e.md) |
 | How ground truth is made and how a finding is matched | [METHODOLOGY.md](METHODOLOGY.md) |
 | What counts as an asset | [docs/annotation-guide.md](docs/annotation-guide.md) |
 | Agreement counts and resolutions per annotation round | [docs/annotation-log.md](docs/annotation-log.md) |
@@ -115,6 +118,21 @@ Details: [results/suite-b.md](results/suite-b.md).
 **The first score and the later run.** The first score is the result. It used the tool versions frozen before any tool ran on suite C, and it is published as is ([first score freeze](METHODOLOGY.md#first-score-freeze)). crypto-finder's recorded configuration kept its default, which leaves test sources out, while the other tools were configured to scan tests. Test files hold 90 of its 106 `files` misses and 436 of its 549 pool misses. The `--include-tests` run changed only that flag, after the first score was seen, so it is a separate, dated run. Outside test paths its findings are identical to the first score.
 
 Details: [results/suite-c.md](results/suite-c.md), with every miss grouped by cause and the [assets only one tool found](results/suite-c-pool-unique/README.md).
+
+### Suite E: an agent with and without the inventory
+
+The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-quantum questions on the 10 suite C repositories and one reachability question on the 30 suite B fixtures, in three arms: the code alone, the crypto-finder inventory alone, and both. 540 runs, scored on 2026-12-21.
+
+| | Code only | Inventory only | Inventory and code |
+|---|---|---|---|
+| Real repositories, found (pooled recall) | 0.770 | 0.808 | 0.832 |
+| Real repositories, right (claim precision) | 0.949 | 0.974 | 0.955 |
+| Real repositories, cost per question, median | USD 0.045 | USD 0.024 | USD 0.034 |
+| Real repositories, seconds per question, median, without the scan | 15.1 | 10.5 | 12.8 |
+| Dependencies, found | 0.864 | 1.000 | 0.992 |
+| Dependencies, pairs right | 36 / 45 | 45 / 45 | 45 / 45 |
+
+The gains are a few points, and the page says what limits them: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
 
 ## How scoring works
 
