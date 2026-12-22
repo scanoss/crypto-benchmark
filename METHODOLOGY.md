@@ -363,6 +363,10 @@ The annotators are agents: `claude-sonnet-5-5` sessions with read-only file tool
 
 **How the scans run.** The commands are beside the [inventories](results/agents/suite-e-real/inventory/commands.md). What v0.54.0 failed on is prepared in advance: `pip` is installed in the two Python environments, which `uv` had made without it, and Java runs on JDK 21, the newest crypto-finder supports. Gradle runs a project's build code, so its dependencies are first resolved in a container with crypto-finder's own export script and no secret, and the scan then runs in the same container without a network. No scan is repeated because of what it found. A scan is published with the gaps it has.
 
+Two scans, `go-r-memos` and `java-r-conductor`, were started again. Both were cut short from outside after 63 and 26 minutes, when the session that ran them ended. The one on `go-r-memos` had also gone 45 minutes without finishing the step after its last dependency, over its default memory budget of 10 GB. The scans that had not finished by then run with `--offline-memory-mb 24576`. The two-hour limit counts from the new start.
+
+The default mode, which asks the SCANOSS API, was tried once on four entries to learn whether it runs. On `go-r-memos` and `go-r-prometheus` the API refused the Go request as too large (HTTP 413). Its output is not used.
+
 **Runs.** Arms A, B and C in the [container](#suite-e-container-run-set), `claude-sonnet-5-5`, five repetitions: 135 runs with the Java and Python entries. The [freeze](#suite-e-freeze) applies: the first score is published whatever it shows.
 
 #### Suite E real dependencies in Java and Python
