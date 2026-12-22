@@ -1,0 +1,333 @@
+[
+ {
+  "site": "requests@2.33.1/requests/auth.py:156:hashlib.sha1",
+  "path": "deps/requests@2.33.1/requests/auth.py",
+  "lines": [
+   156,
+   156
+  ],
+  "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "requests:<module>",
+   "requests.packages:<module>",
+   "requests.auth:<module>",
+   "requests.auth:HTTPDigestAuth.__call__",
+   "requests.auth:HTTPDigestAuth.build_digest_header"
+  ]
+ },
+ {
+  "site": "Jinja2@3.1.6/jinja2/loaders.py:661:hashlib.sha1",
+  "path": "deps/Jinja2@3.1.6/jinja2/loaders.py",
+  "lines": [
+   661,
+   661
+  ],
+  "function": "jinja2.loaders.ModuleLoader.get_template_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "pandas.io.formats.style:<module>",
+   "jinja2:<module>",
+   "jinja2.loaders:<module>",
+   "jinja2.loaders:ModuleLoader.load",
+   "jinja2.loaders:ModuleLoader.get_template_key"
+  ]
+ },
+ {
+  "site": "aiohttp@3.14.5/aiohttp/client_middleware_digest_auth.py:332:hashlib.sha1",
+  "path": "deps/aiohttp@3.14.5/aiohttp/client_middleware_digest_auth.py",
+  "lines": [
+   332,
+   341
+  ],
+  "function": "aiohttp.client_middleware_digest_auth.DigestAuthMiddleware._encode",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "boto3:<module>",
+   "boto3.session:<module>",
+   "botocore.session:<module>",
+   "botocore.paginate:<module>",
+   "botocore.paginate:TokenEncoder.encode",
+   "aiohttp.client_middleware_digest_auth:DigestAuthMiddleware._encode"
+  ]
+ },
+ {
+  "site": "PyJWT@2.15.1/jwt/algorithms.py:777:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+  "path": "deps/PyJWT@2.15.1/jwt/algorithms.py",
+  "lines": [
+   777,
+   777
+  ],
+  "function": "jwt.algorithms.ECAlgorithm.verify",
+  "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.proxy.proxy_cli:<module>",
+   "litellm.proxy.proxy_cli:run_server",
+   "litellm.proxy.proxy_server:<module>",
+   "litellm.proxy.auth.handle_jwt:<module>",
+   "jwt.api_jwk:<module>",
+   "jwt.algorithms:<module>",
+   "jwt.algorithms:ECAlgorithm.verify"
+  ]
+ },
+ {
+  "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+  "path": "deps/aiohttp@3.14.5/aiohttp/web_ws.py",
+  "lines": [
+   338,
+   338
+  ],
+  "function": "aiohttp.web_ws.WebSocketResponse._handshake",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "cli:run_cli",
+   "app.services.task:<module>",
+   "app.services.voice:<module>",
+   "edge_tts:<module>",
+   "edge_tts.communicate:<module>",
+   "aiohttp:<module>",
+   "aiohttp:__getattr__",
+   "aiohttp.worker:<module>",
+   "aiohttp.web:<module>",
+   "aiohttp.web_ws:<module>",
+   "aiohttp.web_ws:WebSocketResponse._handshake"
+  ]
+ },
+ {
+  "site": "PyJWT@2.15.1/jwt/algorithms.py:874:cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+  "path": "deps/PyJWT@2.15.1/jwt/algorithms.py",
+  "lines": [
+   874,
+   874
+  ],
+  "function": "jwt.algorithms.ECAlgorithm.from_jwk",
+  "callee": "cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.proxy.proxy_cli:<module>",
+   "litellm.proxy.proxy_cli:run_server",
+   "litellm.proxy.proxy_server:<module>",
+   "litellm.proxy.auth.handle_jwt:<module>",
+   "jwt.api_jwk:<module>",
+   "jwt.algorithms:<module>",
+   "jwt.algorithms:ECAlgorithm.from_jwk"
+  ]
+ },
+ {
+  "site": "websockets@16.0/websockets/utils.py:34:hashlib.sha1",
+  "path": "deps/websockets@16.0/websockets/utils.py",
+  "lines": [
+   34,
+   34
+  ],
+  "function": "websockets.utils.accept_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "websockets:<module>",
+   "websockets.client:<module>",
+   "websockets.utils:accept_key"
+  ]
+ },
+ {
+  "site": "redis@5.2.0/redis/ocsp.py:136:cryptography.hazmat.primitives.hashes.SHA1",
+  "path": "deps/redis@5.2.0/redis/ocsp.py",
+  "lines": [
+   136,
+   136
+  ],
+  "function": "redis.ocsp._get_pubkey_hash",
+  "callee": "cryptography.hazmat.primitives.hashes.SHA1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.connection_factory:<module>",
+   "streamlit.connections:<module>",
+   "streamlit.connections.base_connection:<module>",
+   "streamlit.connections.base_connection:BaseConnection.__init__",
+   "redis.connection:SSLConnection._connect",
+   "redis.connection:SSLConnection._wrap_socket_with_ssl",
+   "redis.ocsp:ocsp_staple_verifier",
+   "redis.ocsp:_check_certificate",
+   "redis.ocsp:_get_certificates",
+   "redis.ocsp:_get_pubkey_hash"
+  ]
+ },
+ {
+  "site": "Jinja2@3.1.6/jinja2/bccache.py:156:hashlib.sha1",
+  "path": "deps/Jinja2@3.1.6/jinja2/bccache.py",
+  "lines": [
+   156,
+   156
+  ],
+  "function": "jinja2.bccache.BytecodeCache.get_cache_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.utils:<module>",
+   "litellm.caching.caching:<module>",
+   "litellm.caching.caching:Cache.get_cache",
+   "jinja2.bccache:BytecodeCache.get_cache_key"
+  ]
+ },
+ {
+  "site": "requests@2.33.1/requests/auth.py:148:hashlib.md5",
+  "path": "deps/requests@2.33.1/requests/auth.py",
+  "lines": [
+   148,
+   148
+  ],
+  "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "requests:<module>",
+   "requests.packages:<module>",
+   "requests.auth:<module>",
+   "requests.auth:HTTPDigestAuth.__call__",
+   "requests.auth:HTTPDigestAuth.build_digest_header"
+  ]
+ },
+ {
+  "site": "botocore@1.43.121/botocore/credentials.py:858:hashlib.sha1",
+  "path": "deps/botocore@1.43.121/botocore/credentials.py",
+  "lines": [
+   858,
+   858
+  ],
+  "function": "botocore.credentials.BaseAssumeRoleCredentialFetcher._create_cache_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.files.main:<module>",
+   "litellm.llms.bedrock.files.handler:<module>",
+   "litellm.llms.bedrock.files.handler:BedrockFilesHandler.afile_content",
+   "botocore.credentials:<module>",
+   "botocore.credentials:CachedCredentialFetcher.__init__",
+   "botocore.credentials:BaseAssumeRoleCredentialFetcher._create_cache_key"
+  ]
+ },
+ {
+  "site": "google-auth@2.55.2/google/auth/crypt/_python_rsa.py:193:rsa.key.PrivateKey.load_pkcs1",
+  "path": "deps/google-auth@2.55.2/google/auth/crypt/_python_rsa.py",
+  "lines": [
+   193,
+   195
+  ],
+  "function": "google.auth.crypt._python_rsa.RSASigner.from_string",
+  "callee": "rsa.key.PrivateKey.load_pkcs1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.main:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+   "google.auth.credentials:<module>",
+   "google.auth.credentials:Signing.signer",
+   "google.auth.crypt:<module>",
+   "google.auth.crypt.rsa:<module>",
+   "google.auth.crypt.rsa:RSAVerifier.__init__",
+   "google.auth.crypt._python_rsa:<module>",
+   "google.auth.crypt._python_rsa:RSASigner.from_string"
+  ]
+ },
+ {
+  "site": "botocore@1.43.121/botocore/utils.py:3406:hashlib.sha1",
+  "path": "deps/botocore@1.43.121/botocore/utils.py",
+  "lines": [
+   3406,
+   3406
+  ],
+  "function": "botocore.utils.SSOTokenLoader._generate_cache_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm:__getattr__",
+   "litellm.llms.bedrock.chat.invoke_handler:<module>",
+   "litellm.llms.bedrock.chat.invoke_handler:AWSEventStreamDecoder.__init__",
+   "botocore.parsers:<module>",
+   "botocore.utils:<module>",
+   "botocore.utils:SSOTokenLoader.__call__",
+   "botocore.utils:SSOTokenLoader._generate_cache_key"
+  ]
+ },
+ {
+  "site": "ImageIO@2.37.3/imageio/plugins/_bsdf.py:644:hashlib.md5",
+  "path": "deps/ImageIO@2.37.3/imageio/plugins/_bsdf.py",
+  "lines": [
+   644,
+   644
+  ],
+  "function": "imageio.plugins._bsdf.Blob._to_file",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "app.launcher:main",
+   "cli:run_cli",
+   "app.services.task:<module>",
+   "app.services.material:<module>",
+   "moviepy:<module>",
+   "moviepy.video.io.ffmpeg_tools:<module>",
+   "moviepy.config:<module>",
+   "imageio.plugins:<module>",
+   "imageio.plugins:__getattr__",
+   "imageio.plugins._bsdf:<module>",
+   "imageio.plugins._bsdf:BsdfSerializer._encode",
+   "imageio.plugins._bsdf:Blob._to_file"
+  ]
+ },
+ {
+  "site": "PyJWT@2.15.1/jwt/algorithms.py:666:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+  "path": "deps/PyJWT@2.15.1/jwt/algorithms.py",
+  "lines": [
+   666,
+   666
+  ],
+  "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+  "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+  "possible_chain": [
+   "app.launcher:main",
+   "streamlit:<module>",
+   "streamlit.runtime.metrics_util:<module>",
+   "litellm:<module>",
+   "litellm.proxy.proxy_cli:<module>",
+   "litellm.proxy.proxy_cli:run_server",
+   "litellm.proxy.proxy_server:<module>",
+   "litellm.proxy.auth.handle_jwt:<module>",
+   "jwt.api_jwk:<module>",
+   "jwt.algorithms:<module>",
+   "jwt.algorithms:RSAAlgorithm.from_jwk"
+  ]
+ }
+]

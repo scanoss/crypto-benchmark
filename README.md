@@ -244,6 +244,7 @@ WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/co
 | `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
 | `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
 | `cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]` | Suite E: lists the crypto calls in a Go program's dependencies and whether the program reaches them, with the Go type checker and no tool under test. |
+| `cbench real-score --run DIR --deps DIR` | Suite E: scores a run set of the real-dependencies track against its key and writes `runs.jsonl` and `score.md`. |
 | `cbench agent-proxy --allow HOST:PORT` | Suite E: the one way out of the network that `agent-run --container IMAGE` puts its agents in. |
 | `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
 | `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |

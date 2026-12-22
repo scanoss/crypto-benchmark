@@ -331,7 +331,7 @@ The `deps` fixtures are small enough to read whole, and both run sets showed tha
 
 The first five that pass are the entries. At most 60 candidates are examined, each recorded with its outcome.
 
-**The list**, applied on 2026-12-21 with Go 1.27.5. 26 candidates were examined, all in [corpus/suite-e-real.tsv](corpus/suite-e-real.tsv) with their outcomes. The computed keys are in `groundtruth/E/real/`. The undetermined sites are not annotated yet.
+**The list**, applied on 2026-12-21 with Go 1.27.5. 26 candidates were examined, all in [corpus/suite-e-real.tsv](corpus/suite-e-real.tsv) with their outcomes. The computed keys are in `groundtruth/E/real/`. The labels of the two annotators are in `groundtruth/E/real/annotation/`; they agreed on `reachable` or `unreachable` for 54 of the 66 sites drawn.
 
 | Entry | Repository | Rank | Main package | Reachable | Unreachable | Undetermined | Modules |
 |---|---|---|---|---|---|---|---|
@@ -355,7 +355,7 @@ The annotators are agents: `claude-sonnet-5-5` sessions with read-only file tool
 
 **Two recalls, equal in rank.** *Named*: a claim has the item's module, file and algorithm family, one to one. *Exact*: its lines overlap too, by the [match rule](#suite-e-scoring). A claim names its module in `component`, in the path, or not at all: then the file must exist in one dependency only. Each is also given with the right verdict only. Both are reported in every table and summary, because the fixtures showed that they can tell opposite stories.
 
-**Precision.** A claim on a line that calls any package under `crypto/` or `golang.org/x/crypto/` is supported. A claim in a module or package outside the build is ignored and counted. Any other claim is unsupported. No adjudicator is needed.
+**Precision.** A claim on a line that calls any package under `crypto/` or `golang.org/x/crypto/` is supported. A claim in a module or package outside the build is ignored and counted. Any other claim is unsupported. No adjudicator is needed. Beside it, the share of claims in a file that has such a call is given, for the same reason as the two recalls. `cbench real-score` implements the scoring.
 
 **Inventory.** crypto-finder v0.54.0 with ruleset v1.48.0 and the `deps` scan command. A scan that fails or takes more than two hours gives an empty inventory, and the entry stays in the score.
 
@@ -374,6 +374,19 @@ Written on 2026-12-22, before a Java or Python candidate was listed, built or me
 | 7 | Enough to ask | As for Go: 10 to 200 sites, at least 5 `unreachable`, at least 3 modules | The same |
 
 The first two that pass are the entries. At most 60 candidates per language are examined.
+
+**The lists**, applied on 2026-12-22: [Java](corpus/suite-e-real-java.tsv), 34 candidates examined, and [Python](corpus/suite-e-real-python.tsv), 60.
+
+| Entry | Repository | Rank | Entry point | Reachable | Unreachable | Undetermined | Drawn | Agreed | Modules |
+|---|---|---|---|---|---|---|---|---|---|
+| `java-r-halo` | halo-dev/halo | 20 | `run.halo.app.Application` | 0 | 18 | 35 | 15 | 13 | 14 |
+| `java-r-conductor` | conductor-oss/conductor | 34 | `com.netflix.conductor.Conductor` | 0 | 24 | 42 | 15 | 15 | 31 |
+| `python-r-strix` | usestrix/strix | 53 | `strix.interface.main:main` | 0 | 5 | 62 | 15 | 13 | 16 |
+| `python-r-moneyprinterturbo` | harry0703/MoneyPrinterTurbo | 20 | `app.launcher:main` | 2 | 4 | 52 | 15 | 14 | 20 |
+
+**One exception.** Only one Python candidate of 60 passed. The key marks few Python sites `unreachable`, so filter 7 rejected programs that have enough to ask. The second Python entry is the first candidate in rank order with at least 4 `unreachable` sites instead of 5. This was decided after the counts were seen, and before crypto-finder or an agent ran on it.
+
+**What is expected.** The nine entries have 267 labelled uses: 65 reachable and 202 unreachable, 158 computed and 109 agreed by the annotators. Because most are unreachable, recall is also given for each of the two labels.
 
 **Entry.** `app/` is the checkout. `deps/` has the published sources of each jar of the runtime classpath (`<group>/<artifact>@<version>/`), or the files each wheel installs (`<name>@<version>/`). A site whose artifact publishes no sources, or whose line is not in them, is left out, because an agent cannot read it.
 
@@ -577,3 +590,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-21 | [Suite E real dependencies](#suite-e-real-dependencies): selection, key, question and scoring of a new track, with `cbench dep-key`. No existing rule or score changed. | Written before any candidate was built or measured. The `deps` fixtures did not separate an agent that finds the cryptography from one that is told where it is. |
 | 2026-12-21 | Suite E real dependencies: the five entries, selected by the rules of the row above, with their computed keys. No filter changed. | The filters were run three times. In the first two, `cbench dep-key` failed on the standard library of Go 1.27, because the analysis library takes the language version from the `go` command on the `PATH`, which was 1.26. The programs were not at fault, so the whole list was run again from the first candidate with Go 1.27.5 on the `PATH`. The second run had passed prometheus, rclone and open-code-review, which are in the final list too. |
 | 2026-12-22 | Suite E real dependencies: two Java and two Python entries added, with their own [rules](#suite-e-real-dependencies-in-java-and-python) and key tools. Go: how the annotators run, and how a claim that names no module is matched. | Requested by the benchmark's owner, because Go alone says nothing about the two languages. Written before a Java or Python candidate was listed and before crypto-finder or an agent ran on an entry. The annotators had started on the Go entries. |
+| 2026-12-22 | Suite E real dependencies: the Java and Python entries with their keys and labels, one exception to filter 7 for the second Python entry, and precision by file beside precision by line. | The exception is explained [in place](#suite-e-real-dependencies-in-java-and-python). crypto-finder had run on the Go entries, whose labels were committed before, and nobody had read its findings. No agent had run. |

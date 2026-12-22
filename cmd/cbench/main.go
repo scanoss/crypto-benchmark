@@ -32,7 +32,8 @@ const usage = `usage:
   cbench agent-inventory --entry ID --input INTERIM.json [--callgraph CALLGRAPH.json] --out FILE
   cbench agent-mcp --inventory FILE
   cbench agent-run --out DIR --model M --corpus DIR --deps DIR --inventory DIR [--agent NAME] [--effort E] [--track T,...] [--entry ID,...] [--question Q,...] [--arm A,...] [--repetitions N] [--parallel N] [--timeout D] [--max-budget-usd N] [--container IMAGE] [--root DIR] [--dry-run]
-  cbench dep-key --dir DIR [--main PACKAGE] [--out FILE]
+  cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]
+  cbench real-score --run DIR --deps DIR
   cbench agent-proxy --allow HOST:PORT [--listen ADDR]
   cbench agent-judge --run DIR --corpus DIR [--model M] [--parallel N] [--root DIR] [--dry-run]
   cbench agent-score --run DIR --corpus DIR [--inventory DIR] [--root DIR]
@@ -55,6 +56,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runAgentMCP(args[1:], os.Stdin, stdout, stderr)
 	case "agent-run":
 		return runAgentRun(args[1:], stdout, stderr)
+	case "real-score":
+		return runRealScore(args[1:], stdout, stderr)
 	case "dep-key":
 		return runDepKey(args[1:], stdout, stderr)
 	case "agent-proxy":

@@ -1,0 +1,299 @@
+[
+ {
+  "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/gen/RSAKeyGenerator.java:91:java.security.KeyPairGenerator.getInstance",
+  "path": "deps/com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/gen/RSAKeyGenerator.java",
+  "lines": [
+   91,
+   91
+  ],
+  "function": "com.nimbusds.jose.jwk.gen.RSAKeyGenerator.generate",
+  "callee": "java.security.KeyPairGenerator.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.impl.RsaKeyService",
+   "run.halo.app.security.authentication.impl.RsaKeyService.getRsaKeyPairOrCreate",
+   "com.nimbusds.jose.jwk.gen.RSAKeyGenerator.generate"
+  ]
+ },
+ {
+  "site": "com.h2database:h2@2.5.252/org/h2/security/CipherFactory.java:158:java.security.KeyFactory.getInstance",
+  "path": "deps/com.h2database:h2@2.5.252/org/h2/security/CipherFactory.java",
+  "lines": [
+   158,
+   158
+  ],
+  "function": "org.h2.security.CipherFactory.getKeyStore",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.h2.server.TcpServer.start",
+   "org.h2.util.NetUtils.createServerSocket",
+   "org.h2.util.NetUtils.createServerSocketTry",
+   "org.h2.security.CipherFactory.createServerSocket",
+   "org.h2.security.CipherFactory.setKeystore",
+   "org.h2.security.CipherFactory.getKeyStore"
+  ]
+ },
+ {
+  "site": "org.springframework.security:spring-security-crypto@7.2.0/org/springframework/security/crypto/password/LdapShaPasswordEncoder.java:113:java.security.MessageDigest.getInstance",
+  "path": "deps/org.springframework.security:spring-security-crypto@7.2.0/org/springframework/security/crypto/password/LdapShaPasswordEncoder.java",
+  "lines": [
+   113,
+   113
+  ],
+  "function": "org.springframework.security.crypto.password.LdapShaPasswordEncoder.getSha",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.twofactor.TwoFactorAuthEndpoint",
+   "run.halo.app.security.authentication.twofactor.TwoFactorAuthEndpoint.lambda$configureTotp$25",
+   "org.springframework.security.crypto.password.AbstractValidatingPasswordEncoder.matches",
+   "org.springframework.security.crypto.password.LdapShaPasswordEncoder.matchesNonNull",
+   "org.springframework.security.crypto.password.LdapShaPasswordEncoder.encode",
+   "org.springframework.security.crypto.password.LdapShaPasswordEncoder.getSha"
+  ]
+ },
+ {
+  "site": "org.springframework.security:spring-security-web@7.2.0/org/springframework/security/web/authentication/www/DigestAuthUtils.java:183:java.security.MessageDigest.getInstance",
+  "path": "deps/org.springframework.security:spring-security-web@7.2.0/org/springframework/security/web/authentication/www/DigestAuthUtils.java",
+  "lines": [
+   183,
+   183
+  ],
+  "function": "org.springframework.security.web.authentication.www.DigestAuthUtils.md5Hex",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.springframework.security.config.annotation.web.builders.HttpSecurity.<init>",
+   "org.springframework.security.config.annotation.web.builders.FilterOrderRegistration.<init>",
+   "org.springframework.security.web.authentication.www.DigestAuthenticationFilter.doFilter",
+   "org.springframework.security.web.authentication.www.DigestAuthenticationFilter.doFilter",
+   "org.springframework.security.web.authentication.www.DigestAuthenticationFilter$DigestData.validateAndDecode",
+   "org.springframework.security.web.authentication.www.DigestAuthUtils.md5Hex"
+  ]
+ },
+ {
+  "site": "org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/message/client/NativePasswordPacket.java:35:java.security.MessageDigest.getInstance",
+  "path": "deps/org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/message/client/NativePasswordPacket.java",
+  "lines": [
+   35,
+   35
+  ],
+  "function": "org.mariadb.r2dbc.message.client.NativePasswordPacket.encrypt",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.mariadb.r2dbc.MariadbConnectionFactoryProvider.create",
+   "org.mariadb.r2dbc.MariadbConnectionFactory.<clinit>",
+   "org.mariadb.r2dbc.MariadbConnectionFactory.create",
+   "org.mariadb.r2dbc.MariadbConnectionFactory.connectToSocket",
+   "org.mariadb.r2dbc.client.SimpleClient.<clinit>",
+   "org.mariadb.r2dbc.client.SimpleClient.<init>",
+   "org.mariadb.r2dbc.client.MariadbPacketEncoder.encodeFlux",
+   "org.mariadb.r2dbc.message.client.NativePasswordPacket.encode",
+   "org.mariadb.r2dbc.message.client.NativePasswordPacket.encrypt"
+  ]
+ },
+ {
+  "site": "org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/authentication/standard/ParsecPasswordPlugin.java:102:java.security.KeyFactory.getInstance",
+  "path": "deps/org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/authentication/standard/ParsecPasswordPlugin.java",
+  "lines": [
+   102,
+   102
+  ],
+  "function": "org.mariadb.r2dbc.authentication.standard.ParsecPasswordPlugin.next",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.mariadb.r2dbc.authentication.standard.ParsecPasswordPlugin.next"
+  ]
+ },
+ {
+  "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java:1702:java.security.KeyFactory.getInstance",
+  "path": "deps/com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java",
+  "lines": [
+   1702,
+   1702
+  ],
+  "function": "com.nimbusds.jose.jwk.ECKey.toECPublicKey",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.token.TokenSecurityConfigurer",
+   "run.halo.app.security.authentication.token.TokenSecurityConfigurer.configure",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.build",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.processor",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$1",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$3",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder.createClaimsSet",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jose.crypto.factories.DefaultJWEDecrypterFactory.createJWEDecrypter",
+   "com.nimbusds.jose.crypto.ECDHDecrypter.decrypt",
+   "com.nimbusds.jose.crypto.ECDHDecrypter.decrypt",
+   "com.nimbusds.jose.jwk.ECKey.toECPublicKey",
+   "com.nimbusds.jose.jwk.ECKey.toECPublicKey"
+  ]
+ },
+ {
+  "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/crypto/impl/ECDH.java:169:javax.crypto.KeyAgreement.getInstance",
+  "path": "deps/com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/crypto/impl/ECDH.java",
+  "lines": [
+   169,
+   169
+  ],
+  "function": "com.nimbusds.jose.crypto.impl.ECDH.deriveSharedSecret",
+  "callee": "javax.crypto.KeyAgreement.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.token.TokenSecurityConfigurer",
+   "run.halo.app.security.authentication.token.TokenSecurityConfigurer.configure",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.build",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.processor",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$1",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$3",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder.createClaimsSet",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jose.crypto.factories.DefaultJWEDecrypterFactory.createJWEDecrypter",
+   "com.nimbusds.jose.crypto.ECDHDecrypter.decrypt",
+   "com.nimbusds.jose.crypto.ECDHDecrypter.decrypt",
+   "com.nimbusds.jose.crypto.impl.ECDH.deriveSharedSecret"
+  ]
+ },
+ {
+  "site": "com.j256.two-factor-auth:two-factor-auth@1.3/com/j256/twofactorauth/TimeBasedOneTimePasswordUtil.java:559:javax.crypto.Mac.getInstance",
+  "path": "deps/com.j256.two-factor-auth:two-factor-auth@1.3/com/j256/twofactorauth/TimeBasedOneTimePasswordUtil.java",
+  "lines": [
+   559,
+   559
+  ],
+  "function": "com.j256.twofactorauth.TimeBasedOneTimePasswordUtil.generateNumberFromKeyValue",
+  "callee": "javax.crypto.Mac.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.twofactor.totp.DefaultTotpAuthService",
+   "run.halo.app.security.authentication.twofactor.totp.DefaultTotpAuthService.validateTotp",
+   "com.j256.twofactorauth.TimeBasedOneTimePasswordUtil.validateCurrentNumber",
+   "com.j256.twofactorauth.TimeBasedOneTimePasswordUtil.validateCurrentNumber",
+   "com.j256.twofactorauth.TimeBasedOneTimePasswordUtil.validateCurrentNumber",
+   "com.j256.twofactorauth.TimeBasedOneTimePasswordUtil.generateNumberFromKeyValue"
+  ]
+ },
+ {
+  "site": "org.springframework.security:spring-security-core@7.2.0/org/springframework/security/converter/RsaKeyConverters.java:154:java.security.KeyFactory.getInstance",
+  "path": "deps/org.springframework.security:spring-security-core@7.2.0/org/springframework/security/converter/RsaKeyConverters.java",
+  "lines": [
+   154,
+   154
+  ],
+  "function": "org.springframework.security.converter.RsaKeyConverters.rsaFactory",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.infra.properties.JwtProperties",
+   "run.halo.app.infra.properties.JwtProperties.readPublicKey",
+   "org.springframework.security.converter.RsaKeyConverters.x509",
+   "org.springframework.security.converter.RsaKeyConverters.rsaFactory"
+  ]
+ },
+ {
+  "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java:1767:java.security.KeyFactory.getInstance",
+  "path": "deps/com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java",
+  "lines": [
+   1767,
+   1767
+  ],
+  "function": "com.nimbusds.jose.jwk.ECKey.toECPrivateKey",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.token.TokenSecurityConfigurer",
+   "run.halo.app.security.authentication.token.TokenSecurityConfigurer.configure",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.build",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.processor",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$1",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder$JwkSourceReactiveJwtDecoderBuilder.lambda$processor$3",
+   "org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder.createClaimsSet",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.process",
+   "com.nimbusds.jwt.proc.DefaultJWTProcessor.selectKeys",
+   "com.nimbusds.jose.proc.JWSVerificationKeySelector.selectJWSKeys",
+   "com.nimbusds.jose.jwk.KeyConverter.toJavaKeys",
+   "com.nimbusds.jose.jwk.ECKey.toKeyPair",
+   "com.nimbusds.jose.jwk.ECKey.toKeyPair",
+   "com.nimbusds.jose.jwk.ECKey.toECPrivateKey"
+  ]
+ },
+ {
+  "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/RSAKey.java:2811:java.security.KeyFactory.getInstance",
+  "path": "deps/com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/RSAKey.java",
+  "lines": [
+   2811,
+   2811
+  ],
+  "function": "com.nimbusds.jose.jwk.RSAKey.toRSAPublicKey",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.security.authentication.impl.RsaKeyService",
+   "run.halo.app.security.authentication.impl.RsaKeyService.getRsaKeyPairOrCreate",
+   "com.nimbusds.jose.jwk.RSAKey.toRSAPublicKey"
+  ]
+ },
+ {
+  "site": "io.asyncer:r2dbc-mysql@1.4.3/io/asyncer/r2dbc/mysql/authentication/MySqlAuthProvider.java:174:javax.crypto.Cipher.getInstance",
+  "path": "deps/io.asyncer:r2dbc-mysql@1.4.3/io/asyncer/r2dbc/mysql/authentication/MySqlAuthProvider.java",
+  "lines": [
+   174,
+   174
+  ],
+  "function": "io.asyncer.r2dbc.mysql.authentication.MySqlAuthProvider.rsaEncryption",
+  "callee": "javax.crypto.Cipher.getInstance",
+  "possible_chain": [
+   "(application) run.halo.app.infra.actuator.DatabaseInfoContributor",
+   "run.halo.app.infra.actuator.DatabaseInfoContributor.afterPropertiesSet",
+   "io.asyncer.r2dbc.mysql.MySqlConnectionFactory.create",
+   "io.asyncer.r2dbc.mysql.MySqlConnectionFactory.create",
+   "io.asyncer.r2dbc.mysql.MySqlConnectionFactory.getMySqlConnection",
+   "io.asyncer.r2dbc.mysql.MySqlConnectionFactory.lambda$getMySqlConnection$5",
+   "io.asyncer.r2dbc.mysql.InitFlow.initHandshake",
+   "io.asyncer.r2dbc.mysql.HandshakeExchangeable.accept",
+   "io.asyncer.r2dbc.mysql.HandshakeExchangeable.createHandshakeResponse",
+   "io.asyncer.r2dbc.mysql.authentication.MySqlAuthProvider.rsaEncryption"
+  ]
+ },
+ {
+  "site": "org.eclipse.angus:angus-mail@2.0.5/org/eclipse/angus/mail/auth/Ntlm.java:224:javax.crypto.Mac.getInstance",
+  "path": "deps/org.eclipse.angus:angus-mail@2.0.5/org/eclipse/angus/mail/auth/Ntlm.java",
+  "lines": [
+   224,
+   224
+  ],
+  "function": "org.eclipse.angus.mail.auth.Ntlm.hmacMD5",
+  "callee": "javax.crypto.Mac.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.eclipse.angus.mail.pop3.Protocol.authenticate",
+   "org.eclipse.angus.mail.pop3.Protocol$Authenticator.authenticate",
+   "org.eclipse.angus.mail.pop3.Protocol$NtlmAuthenticator.doAuth",
+   "org.eclipse.angus.mail.auth.Ntlm.generateType3Msg",
+   "org.eclipse.angus.mail.auth.Ntlm.calcV2Response",
+   "org.eclipse.angus.mail.auth.Ntlm.hmacMD5"
+  ]
+ },
+ {
+  "site": "org.postgresql:postgresql@42.7.14/org/postgresql/util/MD5Digest.java:33:java.security.MessageDigest.getInstance",
+  "path": "deps/org.postgresql:postgresql@42.7.14/org/postgresql/util/MD5Digest.java",
+  "lines": [
+   33,
+   33
+  ],
+  "function": "org.postgresql.util.MD5Digest.encode",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.postgresql.Driver.connect",
+   "org.postgresql.Driver.makeConnection",
+   "org.postgresql.jdbc.PgConnection.<init>",
+   "org.postgresql.core.ConnectionFactory.openConnection",
+   "org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl",
+   "org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect",
+   "org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication",
+   "org.postgresql.core.v3.ConnectionFactoryImpl.lambda$doAuthentication$2",
+   "org.postgresql.util.MD5Digest.encode"
+  ]
+ }
+]

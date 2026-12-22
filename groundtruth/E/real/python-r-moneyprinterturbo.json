@@ -1,0 +1,1426 @@
+[
+  {
+    "module": "ImageIO",
+    "version": "2.37.3",
+    "file": "imageio/plugins/_bsdf.py",
+    "lines": [
+      644,
+      644
+    ],
+    "function": "imageio.plugins._bsdf.Blob._to_file",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.material:<module>",
+      "moviepy:<module>",
+      "moviepy.video.io.ffmpeg_tools:<module>",
+      "moviepy.config:<module>",
+      "imageio.plugins:<module>",
+      "imageio.plugins:__getattr__",
+      "imageio.plugins._bsdf:<module>",
+      "imageio.plugins._bsdf:BsdfSerializer._encode",
+      "imageio.plugins._bsdf:Blob._to_file"
+    ]
+  },
+  {
+    "module": "ImageIO",
+    "version": "2.37.3",
+    "file": "imageio/plugins/_bsdf.py",
+    "lines": [
+      770,
+      770
+    ],
+    "function": "imageio.plugins._bsdf.Blob.update_checksum",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "Jinja2",
+    "version": "3.1.6",
+    "file": "jinja2/bccache.py",
+    "lines": [
+      156,
+      156
+    ],
+    "function": "jinja2.bccache.BytecodeCache.get_cache_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.utils:<module>",
+      "litellm.caching.caching:<module>",
+      "litellm.caching.caching:Cache.get_cache",
+      "jinja2.bccache:BytecodeCache.get_cache_key"
+    ]
+  },
+  {
+    "module": "Jinja2",
+    "version": "3.1.6",
+    "file": "jinja2/bccache.py",
+    "lines": [
+      165,
+      165
+    ],
+    "function": "jinja2.bccache.BytecodeCache.get_source_checksum",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "pandas.io.formats.style:<module>",
+      "jinja2:<module>",
+      "jinja2.loaders:<module>",
+      "jinja2.loaders:BaseLoader.load",
+      "jinja2.bccache:BytecodeCache.get_bucket",
+      "jinja2.bccache:BytecodeCache.get_source_checksum"
+    ]
+  },
+  {
+    "module": "Jinja2",
+    "version": "3.1.6",
+    "file": "jinja2/loaders.py",
+    "lines": [
+      661,
+      661
+    ],
+    "function": "jinja2.loaders.ModuleLoader.get_template_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "pandas.io.formats.style:<module>",
+      "jinja2:<module>",
+      "jinja2.loaders:<module>",
+      "jinja2.loaders:ModuleLoader.load",
+      "jinja2.loaders:ModuleLoader.get_template_key"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      658,
+      660
+    ],
+    "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_recover_prime_factors",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:RSAAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      666,
+      666
+    ],
+    "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:RSAAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      667,
+      667
+    ],
+    "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmq1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:RSAAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      668,
+      668
+    ],
+    "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:RSAAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      761,
+      761
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.sign",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.sign"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      777,
+      777
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.verify",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.verify"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      860,
+      860
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.SECP256R1",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      867,
+      867
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.SECP384R1",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      874,
+      874
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      881,
+      881
+    ],
+    "function": "jwt.algorithms.ECAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.SECP256K1",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:ECAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      1104,
+      1104
+    ],
+    "function": "jwt.algorithms.OKPAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey.from_public_bytes",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:OKPAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "PyJWT",
+    "version": "2.15.1",
+    "file": "jwt/algorithms.py",
+    "lines": [
+      1109,
+      1109
+    ],
+    "function": "jwt.algorithms.OKPAlgorithm.from_jwk",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.from_private_bytes",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy.auth.handle_jwt:<module>",
+      "jwt.api_jwk:<module>",
+      "jwt.algorithms:<module>",
+      "jwt.algorithms:OKPAlgorithm.from_jwk"
+    ]
+  },
+  {
+    "module": "aiohttp",
+    "version": "3.14.5",
+    "file": "aiohttp/client.py",
+    "lines": [
+      1357,
+      1357
+    ],
+    "function": "aiohttp.client.ClientSession._ws_connect",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "unreachable"
+  },
+  {
+    "module": "aiohttp",
+    "version": "3.14.5",
+    "file": "aiohttp/client_middleware_digest_auth.py",
+    "lines": [
+      332,
+      341
+    ],
+    "function": "aiohttp.client_middleware_digest_auth.DigestAuthMiddleware._encode",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "boto3:<module>",
+      "boto3.session:<module>",
+      "botocore.session:<module>",
+      "botocore.paginate:<module>",
+      "botocore.paginate:TokenEncoder.encode",
+      "aiohttp.client_middleware_digest_auth:DigestAuthMiddleware._encode"
+    ]
+  },
+  {
+    "module": "aiohttp",
+    "version": "3.14.5",
+    "file": "aiohttp/web_ws.py",
+    "lines": [
+      338,
+      338
+    ],
+    "function": "aiohttp.web_ws.WebSocketResponse._handshake",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.voice:<module>",
+      "edge_tts:<module>",
+      "edge_tts.communicate:<module>",
+      "aiohttp:<module>",
+      "aiohttp:__getattr__",
+      "aiohttp.worker:<module>",
+      "aiohttp.web:<module>",
+      "aiohttp.web_ws:<module>",
+      "aiohttp.web_ws:WebSocketResponse._handshake"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/compat.py",
+    "lines": [
+      146,
+      146
+    ],
+    "function": "botocore.compat.<module>",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "reachable",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.llm:<module>",
+      "app.services.llm:generate_script",
+      "app.services.llm:_generate_response",
+      "app.providers.llm.adapters.litellm:generate",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.secret_managers.aws_secret_manager:decrypt_env_var",
+      "litellm.secret_managers.aws_secret_manager:AWSKeyManagementService_V2.__init__",
+      "litellm.secret_managers.aws_secret_manager:AWSKeyManagementService_V2.load_aws_kms",
+      "boto3:<module>",
+      "boto3.compat:<module>",
+      "s3transfer:<module>",
+      "botocore.compat:<module>"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/compat.py",
+    "lines": [
+      162,
+      162
+    ],
+    "function": "botocore.compat.get_md5",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm:__getattr__",
+      "litellm.llms.bedrock.chat.invoke_handler:<module>",
+      "litellm.llms.bedrock.chat.invoke_handler:AWSEventStreamDecoder.__init__",
+      "botocore.parsers:<module>",
+      "botocore.utils:<module>",
+      "botocore.compat:get_md5"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/credentials.py",
+    "lines": [
+      858,
+      858
+    ],
+    "function": "botocore.credentials.BaseAssumeRoleCredentialFetcher._create_cache_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.files.main:<module>",
+      "litellm.llms.bedrock.files.handler:<module>",
+      "litellm.llms.bedrock.files.handler:BedrockFilesHandler.afile_content",
+      "botocore.credentials:<module>",
+      "botocore.credentials:CachedCredentialFetcher.__init__",
+      "botocore.credentials:BaseAssumeRoleCredentialFetcher._create_cache_key"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/credentials.py",
+    "lines": [
+      2310,
+      2310
+    ],
+    "function": "botocore.credentials.SSOCredentialFetcher._create_cache_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.files.main:<module>",
+      "litellm.llms.bedrock.files.handler:<module>",
+      "litellm.llms.bedrock.files.handler:BedrockFilesHandler.afile_content",
+      "botocore.credentials:<module>",
+      "botocore.credentials:CachedCredentialFetcher.__init__",
+      "botocore.credentials:SSOCredentialFetcher._create_cache_key"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/httpchecksum.py",
+    "lines": [
+      169,
+      169
+    ],
+    "function": "botocore.httpchecksum.Sha1Checksum.__init__",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "boto3:<module>",
+      "boto3.session:<module>",
+      "botocore.client:<module>",
+      "botocore.httpchecksum:<module>",
+      "botocore.httpchecksum:Sha1Checksum.__init__"
+    ]
+  },
+  {
+    "module": "botocore",
+    "version": "1.43.121",
+    "file": "botocore/utils.py",
+    "lines": [
+      3406,
+      3406
+    ],
+    "function": "botocore.utils.SSOTokenLoader._generate_cache_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm:__getattr__",
+      "litellm.llms.bedrock.chat.invoke_handler:<module>",
+      "litellm.llms.bedrock.chat.invoke_handler:AWSEventStreamDecoder.__init__",
+      "botocore.parsers:<module>",
+      "botocore.utils:<module>",
+      "botocore.utils:SSOTokenLoader.__call__",
+      "botocore.utils:SSOTokenLoader._generate_cache_key"
+    ]
+  },
+  {
+    "module": "fsspec",
+    "version": "2026.9.0",
+    "file": "fsspec/utils.py",
+    "lines": [
+      321,
+      321
+    ],
+    "function": "fsspec.utils.tokenize",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "huggingface_hub:<module>",
+      "huggingface_hub.hf_file_system:<module>",
+      "fsspec.utils:<module>",
+      "fsspec.utils:tokenize"
+    ]
+  },
+  {
+    "module": "fsspec",
+    "version": "2026.9.0",
+    "file": "fsspec/utils.py",
+    "lines": [
+      324,
+      324
+    ],
+    "function": "fsspec.utils.tokenize",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "huggingface_hub:<module>",
+      "huggingface_hub.hf_file_system:<module>",
+      "fsspec.utils:<module>",
+      "fsspec.utils:tokenize"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      94,
+      94
+    ],
+    "function": "google.auth.crypt._python_rsa.RSAVerifier.verify",
+    "callee": "rsa.pkcs1.verify",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSAVerifier.verify"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      118,
+      118
+    ],
+    "function": "google.auth.crypt._python_rsa.RSAVerifier.from_string",
+    "callee": "rsa.pem.load_pem",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSAVerifier.from_string"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      125,
+      125
+    ],
+    "function": "google.auth.crypt._python_rsa.RSAVerifier.from_string",
+    "callee": "rsa.PublicKey.load_pkcs1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSAVerifier.from_string"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      127,
+      127
+    ],
+    "function": "google.auth.crypt._python_rsa.RSAVerifier.from_string",
+    "callee": "rsa.PublicKey.load_pkcs1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSAVerifier.from_string"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      162,
+      162
+    ],
+    "function": "google.auth.crypt._python_rsa.RSASigner.sign",
+    "callee": "rsa.pkcs1.sign",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSASigner.sign"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      186,
+      186
+    ],
+    "function": "google.auth.crypt._python_rsa.RSASigner.from_string",
+    "callee": "rsa.key.PrivateKey.load_pkcs1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSASigner.from_string"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/_python_rsa.py",
+    "lines": [
+      193,
+      195
+    ],
+    "function": "google.auth.crypt._python_rsa.RSASigner.from_string",
+    "callee": "rsa.key.PrivateKey.load_pkcs1",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.rsa:<module>",
+      "google.auth.crypt.rsa:RSAVerifier.__init__",
+      "google.auth.crypt._python_rsa:<module>",
+      "google.auth.crypt._python_rsa:RSASigner.from_string"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/es.py",
+    "lines": [
+      98,
+      98
+    ],
+    "function": "google.auth.crypt.es.EsVerifier.verify",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.es:<module>",
+      "google.auth.crypt.es:EsVerifier.verify"
+    ]
+  },
+  {
+    "module": "google-auth",
+    "version": "2.55.2",
+    "file": "google/auth/crypt/es.py",
+    "lines": [
+      170,
+      170
+    ],
+    "function": "google.auth.crypt.es.EsSigner.sign",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.main:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+      "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+      "google.auth.credentials:<module>",
+      "google.auth.credentials:Signing.signer",
+      "google.auth.crypt:<module>",
+      "google.auth.crypt.es:<module>",
+      "google.auth.crypt.es:EsSigner.sign"
+    ]
+  },
+  {
+    "module": "google-genai",
+    "version": "2.11.0",
+    "file": "google/genai/_local_tokenizer_loader.py",
+    "lines": [
+      167,
+      167
+    ],
+    "function": "google.genai._local_tokenizer_loader._load",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.useapi_music:<module>",
+      "app.services.useapi_music:_acemusic_payload",
+      "app.providers.llm.adapters.gemini:generate",
+      "google.genai:<module>",
+      "google.genai.client:<module>",
+      "google.genai._api_client:<module>",
+      "google.genai._api_client:BaseApiClient.__init__",
+      "google.genai._api_client:BaseApiClient._use_google_auth_async",
+      "google.genai._local_tokenizer_loader:<module>",
+      "google.genai._local_tokenizer_loader:_load"
+    ]
+  },
+  {
+    "module": "httpx",
+    "version": "0.28.1",
+    "file": "httpx/_auth.py",
+    "lines": [
+      309,
+      309
+    ],
+    "function": "httpx._auth.DigestAuth._get_client_nonce",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "httpx:<module>",
+      "httpx._auth:<module>",
+      "httpx._auth:BasicAuth.__init__",
+      "httpx._auth:DigestAuth._build_auth_header",
+      "httpx._auth:DigestAuth._get_client_nonce"
+    ]
+  },
+  {
+    "module": "huggingface_hub",
+    "version": "1.8.0",
+    "file": "huggingface_hub/_local_folder.py",
+    "lines": [
+      451,
+      451
+    ],
+    "function": "huggingface_hub._local_folder._short_hash",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "huggingface_hub:<module>",
+      "huggingface_hub.file_download:<module>",
+      "huggingface_hub.file_download:hf_hub_download",
+      "huggingface_hub.file_download:_hf_hub_download_to_local_dir",
+      "huggingface_hub._local_folder:LocalDownloadFilePaths.incomplete_path",
+      "huggingface_hub._local_folder:_short_hash"
+    ]
+  },
+  {
+    "module": "itsdangerous",
+    "version": "2.2.0",
+    "file": "itsdangerous/signer.py",
+    "lines": [
+      45,
+      45
+    ],
+    "function": "itsdangerous.signer._lazy_sha1",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "itsdangerous:<module>",
+      "itsdangerous.signer:<module>",
+      "itsdangerous.signer:_lazy_sha1"
+    ]
+  },
+  {
+    "module": "litellm",
+    "version": "1.103.1",
+    "file": "litellm/integrations/s3_v2.py",
+    "lines": [
+      372,
+      372
+    ],
+    "function": "litellm.integrations.s3_v2.S3Logger.async_upload_data_to_s3",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm:__getattr__",
+      "litellm._service_logger:<module>",
+      "litellm.integrations.datadog.datadog:<module>",
+      "litellm.integrations.datadog.datadog:DataDogLogger.flush_queue",
+      "litellm.integrations.s3_v2:S3Logger.async_send_batch",
+      "litellm.integrations.s3_v2:S3Logger.async_upload_data_to_s3"
+    ]
+  },
+  {
+    "module": "litellm",
+    "version": "1.103.1",
+    "file": "litellm/integrations/s3_v2.py",
+    "lines": [
+      529,
+      529
+    ],
+    "function": "litellm.integrations.s3_v2.S3Logger.upload_data_to_s3",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "litellm",
+    "version": "1.103.1",
+    "file": "litellm/litellm_core_utils/get_model_cost_map.py",
+    "lines": [
+      58,
+      58
+    ],
+    "function": "litellm.litellm_core_utils.get_model_cost_map.git_blob_id",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "reachable",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.llm:<module>",
+      "app.services.llm:generate_script",
+      "app.services.llm:_generate_response",
+      "app.providers.llm.adapters.litellm:generate",
+      "litellm:<module>",
+      "litellm.litellm_core_utils.get_model_cost_map:get_model_cost_map",
+      "litellm.litellm_core_utils.get_model_cost_map:GetModelCostMap.load_local_model_cost_map_with_revision",
+      "litellm.litellm_core_utils.get_model_cost_map:git_blob_id"
+    ]
+  },
+  {
+    "module": "litellm",
+    "version": "1.103.1",
+    "file": "litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py",
+    "lines": [
+      155,
+      158
+    ],
+    "function": "litellm.proxy.guardrails.guardrail_hooks.mcp_jwt_signer.mcp_jwt_signer._generate_rsa_key_pair",
+    "callee": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "litellm:<module>",
+      "litellm.proxy.proxy_cli:<module>",
+      "litellm.proxy.proxy_cli:run_server",
+      "litellm.proxy.proxy_server:<module>",
+      "litellm.proxy._lazy_features:<module>",
+      "litellm.proxy._experimental.mcp_server.discoverable_endpoints:<module>",
+      "litellm.proxy._experimental.mcp_server.discoverable_endpoints:openid_configuration",
+      "litellm.proxy.guardrails.guardrail_hooks.mcp_jwt_signer.mcp_jwt_signer:<module>",
+      "litellm.proxy.guardrails.guardrail_hooks.mcp_jwt_signer.mcp_jwt_signer:MCPJWTSigner.__init__",
+      "litellm.proxy.guardrails.guardrail_hooks.mcp_jwt_signer.mcp_jwt_signer:_generate_rsa_key_pair"
+    ]
+  },
+  {
+    "module": "protobuf",
+    "version": "5.29.6",
+    "file": "google/protobuf/proto_builder.py",
+    "lines": [
+      68,
+      68
+    ],
+    "function": "google.protobuf.proto_builder.MakeSimpleProtoClass",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "unreachable"
+  },
+  {
+    "module": "redis",
+    "version": "5.2.0",
+    "file": "redis/commands/core.py",
+    "lines": [
+      5480,
+      5480
+    ],
+    "function": "redis.commands.core.Script.__init__",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "redis:<module>",
+      "redis.client:<module>",
+      "redis.commands:<module>",
+      "redis.commands.core:<module>",
+      "redis.commands.core:Script.__init__"
+    ]
+  },
+  {
+    "module": "redis",
+    "version": "5.2.0",
+    "file": "redis/commands/core.py",
+    "lines": [
+      5551,
+      5551
+    ],
+    "function": "redis.commands.core.AsyncScript.__init__",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "redis:<module>",
+      "redis.client:<module>",
+      "redis.commands:<module>",
+      "redis.commands.core:<module>",
+      "redis.commands.core:AsyncScript.__init__"
+    ]
+  },
+  {
+    "module": "redis",
+    "version": "5.2.0",
+    "file": "redis/ocsp.py",
+    "lines": [
+      41,
+      41
+    ],
+    "function": "redis.ocsp._verify_response",
+    "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "cli:run_cli",
+      "app.services.task:<module>",
+      "app.services.useapi_music:<module>",
+      "app.services.useapi_music:_acemusic_payload",
+      "app.providers.llm.adapters.gemini:generate",
+      "google.genai:<module>",
+      "google.genai.client:<module>",
+      "google.genai.batches:<module>",
+      "google.genai.batches:Batches._create",
+      "redis.ocsp:_verify_response"
+    ]
+  },
+  {
+    "module": "redis",
+    "version": "5.2.0",
+    "file": "redis/ocsp.py",
+    "lines": [
+      136,
+      136
+    ],
+    "function": "redis.ocsp._get_pubkey_hash",
+    "callee": "cryptography.hazmat.primitives.hashes.SHA1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.connection_factory:<module>",
+      "streamlit.connections:<module>",
+      "streamlit.connections.base_connection:<module>",
+      "streamlit.connections.base_connection:BaseConnection.__init__",
+      "redis.connection:SSLConnection._connect",
+      "redis.connection:SSLConnection._wrap_socket_with_ssl",
+      "redis.ocsp:ocsp_staple_verifier",
+      "redis.ocsp:_check_certificate",
+      "redis.ocsp:_get_certificates",
+      "redis.ocsp:_get_pubkey_hash"
+    ]
+  },
+  {
+    "module": "requests",
+    "version": "2.33.1",
+    "file": "requests/auth.py",
+    "lines": [
+      148,
+      148
+    ],
+    "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "requests:<module>",
+      "requests.packages:<module>",
+      "requests.auth:<module>",
+      "requests.auth:HTTPDigestAuth.__call__",
+      "requests.auth:HTTPDigestAuth.build_digest_header"
+    ]
+  },
+  {
+    "module": "requests",
+    "version": "2.33.1",
+    "file": "requests/auth.py",
+    "lines": [
+      156,
+      156
+    ],
+    "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "requests:<module>",
+      "requests.packages:<module>",
+      "requests.auth:<module>",
+      "requests.auth:HTTPDigestAuth.__call__",
+      "requests.auth:HTTPDigestAuth.build_digest_header"
+    ]
+  },
+  {
+    "module": "requests",
+    "version": "2.33.1",
+    "file": "requests/auth.py",
+    "lines": [
+      205,
+      205
+    ],
+    "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "requests:<module>",
+      "requests.packages:<module>",
+      "requests.auth:<module>",
+      "requests.auth:HTTPDigestAuth.__call__",
+      "requests.auth:HTTPDigestAuth.build_digest_header"
+    ]
+  },
+  {
+    "module": "starlette",
+    "version": "1.3.1",
+    "file": "starlette/responses.py",
+    "lines": [
+      334,
+      334
+    ],
+    "function": "starlette.responses.FileResponse.set_stat_headers",
+    "callee": "hashlib.md5",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "fastapi:<module>",
+      "fastapi.applications:<module>",
+      "starlette.responses:<module>",
+      "starlette.responses:FileResponse.__init__",
+      "starlette.responses:FileResponse.set_stat_headers"
+    ]
+  },
+  {
+    "module": "streamlit",
+    "version": "1.66.1",
+    "file": "streamlit/util.py",
+    "lines": [
+      84,
+      84
+    ],
+    "function": "streamlit.util.create_fast_hasher",
+    "callee": "hashlib.new",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.delta_generator:<module>",
+      "streamlit.elements.widgets.data_editor:<module>",
+      "streamlit.util:create_fast_hasher"
+    ]
+  },
+  {
+    "module": "tiktoken",
+    "version": "0.12.0",
+    "file": "tiktoken/load.py",
+    "lines": [
+      52,
+      52
+    ],
+    "function": "tiktoken.load.read_file_cached",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "tiktoken:<module>",
+      "tiktoken.registry:list_encoding_names",
+      "tiktoken.registry:_find_constructors",
+      "tiktoken.load:<module>",
+      "tiktoken.load:load_tiktoken_bpe",
+      "tiktoken.load:read_file_cached"
+    ]
+  },
+  {
+    "module": "websocket-client",
+    "version": "1.9.0",
+    "file": "websocket/_handshake.py",
+    "lines": [
+      200,
+      200
+    ],
+    "function": "websocket._handshake._validate",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.starlette:<module>",
+      "streamlit.web.server.starlette.starlette_app:<module>",
+      "streamlit.web.server.starlette.starlette_app:App.__call__",
+      "websocket:<module>",
+      "websocket._core:<module>",
+      "websocket._handshake:<module>",
+      "websocket._handshake:_validate"
+    ]
+  },
+  {
+    "module": "websockets",
+    "version": "16.0",
+    "file": "websockets/utils.py",
+    "lines": [
+      34,
+      34
+    ],
+    "function": "websockets.utils.accept_key",
+    "callee": "hashlib.sha1",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "app.launcher:main",
+      "streamlit:<module>",
+      "streamlit.runtime.metrics_util:<module>",
+      "websockets:<module>",
+      "websockets.client:<module>",
+      "websockets.utils:accept_key"
+    ]
+  }
+]
