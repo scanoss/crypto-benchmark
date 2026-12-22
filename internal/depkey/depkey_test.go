@@ -78,9 +78,13 @@ func (Unused) Sum(b []byte) []byte {
 }
 `,
 	})
-	sites, err := Build(filepath.Join(dir, "app"), ".", "GOFLAGS=-mod=mod", "GOWORK=off", "GOPROXY=off")
+	key, err := Build(filepath.Join(dir, "app"), ".", "GOFLAGS=-mod=mod", "GOWORK=off", "GOPROXY=off")
 	if err != nil {
 		t.Fatal(err)
+	}
+	sites := key.Sites
+	if len(key.Calls) != 6 || len(key.Packages) != 1 { // the sites and the SHA-256
+		t.Errorf("calls %v, packages %v", key.Calls, key.Packages)
 	}
 	got := map[string]Site{}
 	for _, s := range sites {

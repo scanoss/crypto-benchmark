@@ -1,0 +1,149 @@
+[
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go",
+  "lines": [
+   149,
+   149
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair",
+  "callee": "(crypto/elliptic.Curve).ScalarBaseMult",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "fmt.Fprintf",
+   "(*fmt.pp).doPrintf",
+   "(*fmt.pp).printArg",
+   "(*fmt.pp).handleMethods",
+   "(*google.golang.org/protobuf/internal/filedesc.EnumValues).Format",
+   "google.golang.org/protobuf/internal/descfmt.FormatList",
+   "google.golang.org/protobuf/internal/descfmt.formatListOpt",
+   "(reflect.Value).Call",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.getIdentityMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.CredentialsProviderAdapter).GetIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SymmetricCredentialAdaptor).RetrievePrivateKey",
+   "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/ssocreds/sso_cached_token.go",
+  "lines": [
+   32,
+   32
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath",
+  "callee": "crypto/sha1.New",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "github.com/alibaba/open-code-review/internal/telemetry.ShutdownWithTimeout",
+   "(*github.com/aws/aws-sdk-go-v2/internal/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).Retrieve$1",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).singleRetrieve",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/ssocreds.Provider).Retrieve",
+   "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:108:(crypto/elliptic.Curve).Params",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go",
+  "lines": [
+   108,
+   108
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair",
+  "callee": "(crypto/elliptic.Curve).Params",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "fmt.Fprintf",
+   "(*fmt.pp).doPrintf",
+   "(*fmt.pp).printArg",
+   "(*fmt.pp).handleMethods",
+   "(*google.golang.org/protobuf/internal/filedesc.EnumValues).Format",
+   "google.golang.org/protobuf/internal/descfmt.FormatList",
+   "google.golang.org/protobuf/internal/descfmt.formatListOpt",
+   "(reflect.Value).Call",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.getIdentityMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.CredentialsProviderAdapter).GetIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SymmetricCredentialAdaptor).RetrievePrivateKey",
+   "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/logincreds/dpop.go",
+  "lines": [
+   65,
+   65
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/credentials/logincreds.mkdpop",
+  "callee": "crypto/ecdsa.Sign",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "github.com/alibaba/open-code-review/internal/telemetry.ShutdownWithTimeout",
+   "(*github.com/aws/aws-sdk-go-v2/internal/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).Retrieve$1",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).singleRetrieve",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/stscreds.WebIdentityRoleProvider).Retrieve",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.Client).AssumeRoleWithWebIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.Client).invokeOperation",
+   "(github.com/aws/smithy-go/middleware.decoratedHandler).Handle",
+   "(*github.com/aws/smithy-go/middleware.FinalizeStep).HandleMiddleware",
+   "(github.com/aws/smithy-go/middleware.decoratedFinalizeHandler).HandleFinalize",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/logincreds.signDPOP).HandleFinalize",
+   "github.com/aws/aws-sdk-go-v2/credentials/logincreds.mkdpop"
+  ]
+ },
+ {
+  "site": "github.com/pkoukk/tiktoken-go@v0.1.8/load.go:53:crypto/sha1.Sum",
+  "path": "deps/github.com/pkoukk/tiktoken-go@v0.1.8/load.go",
+  "lines": [
+   53,
+   53
+  ],
+  "function": "github.com/pkoukk/tiktoken-go.readFileCached",
+  "callee": "crypto/sha1.Sum",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "github.com/alibaba/open-code-review/internal/telemetry.ShutdownWithTimeout",
+   "(*github.com/alibaba/open-code-review/internal/llmloop.Runner).triggerAsyncCompression$1",
+   "(*github.com/alibaba/open-code-review/internal/llmloop.Runner).runCompression",
+   "github.com/alibaba/open-code-review/internal/llm.CountTokens",
+   "github.com/alibaba/open-code-review/internal/llm.CountTokensForModel",
+   "github.com/alibaba/open-code-review/internal/llm.countTokensWithEncoding",
+   "(*github.com/alibaba/open-code-review/internal/llm.modelTokenizerCache).getOrLoad",
+   "github.com/pkoukk/tiktoken-go.GetEncoding",
+   "github.com/pkoukk/tiktoken-go.getEncoding",
+   "github.com/pkoukk/tiktoken-go.initEncoding",
+   "github.com/pkoukk/tiktoken-go.o200k_base",
+   "(*github.com/pkoukk/tiktoken-go.defaultBpeLoader).LoadTiktokenBpe",
+   "github.com/pkoukk/tiktoken-go.loadTiktokenBpe",
+   "github.com/pkoukk/tiktoken-go.readFileCached"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:485:(*crypto/ecdsa.PrivateKey).Sign",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go",
+  "lines": [
+   485,
+   485
+  ],
+  "function": "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature",
+  "callee": "(*crypto/ecdsa.PrivateKey).Sign",
+  "possible_chain": [
+   "github.com/alibaba/open-code-review/cmd/opencodereview.main",
+   "github.com/alibaba/open-code-review/cmd/opencodereview.run",
+   "github.com/alibaba/open-code-review/internal/telemetry.ShutdownWithTimeout",
+   "(*github.com/aws/aws-sdk-go-v2/internal/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.signRequestMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SignerAdapter).SignRequest",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.Signer).SignHTTP",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).Build",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature"
+  ]
+ }
+]

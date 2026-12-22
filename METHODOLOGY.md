@@ -317,11 +317,11 @@ The shell of arms A and C was mostly refused in the first run set, so its baseli
 
 ### Suite E real dependencies
 
-The `deps` fixtures are small enough to read whole, and both run sets showed that an agent does so. This track asks the reachability question where reading everything is not possible: public Go applications with their real dependency trees. The rules were written on 2026-12-21, after both `deps` run sets were scored, before a candidate was built or measured and before crypto-finder or an agent ran on one. The author had seen the first 45 names of the candidate list.
+The `deps` fixtures are small enough to read whole, and both run sets showed that an agent does so. This track asks the reachability question where reading everything is not possible: public applications with their real dependency trees. The rules for Go were written on 2026-12-21, after both `deps` run sets were scored, before a candidate was built or measured and before crypto-finder or an agent ran on one. The author had seen the first 45 names of the candidate list.
 
-**Go only.** The key needs to be made without crypto-finder. Go has a type checker, one build graph per program and a maintained reachability analysis, so its key can be computed. The result says nothing about other languages.
+**Go, Java and Python.** The key needs to be made without crypto-finder. Go has a type checker, one build graph per program and a maintained reachability analysis, so its key can be computed best. Five entries are Go. [Java and Python](#suite-e-real-dependencies-in-java-and-python) were added on 2026-12-22 with two entries each, and a coarser key. The result says nothing about other languages, and results are given per language too.
 
-**Selection.** The GitHub search of [suite C](#suite-c-selection) for `language:Go`, with `pushed:` 90 days before retrieval, in rank order. Filters 1 to 4 of suite C apply. `ollama/ollama` and `JuliusBrussee/caveman` are left out, because the key was developed on them. Then:
+**Selection, Go.** The GitHub search of [suite C](#suite-c-selection) for `language:Go`, with `pushed:` 90 days before retrieval, in rank order. Filters 1 to 4 of suite C apply. `ollama/ollama` and `JuliusBrussee/caveman` are left out, because the key was developed on them. Then:
 
 | # | Filter | Passes when |
 |---|---|---|
@@ -343,23 +343,50 @@ The first five that pass are the entries. At most 60 candidates are examined, ea
 
 **Entry.** `app/` is the checkout at its pinned commit. `deps/<module>@<version>/` holds a copy of each module that gives the program a package. No path names a label.
 
-**Key.** `cbench dep-key` lists every call, in the packages the program is built from and outside its own module, whose callee is in `crypto/rsa`, `dsa`, `ecdsa`, `ecdh`, `ed25519`, `elliptic`, `md5`, `sha1`, or `golang.org/x/crypto/curve25519` or `ed25519`. The calls inside `golang.org/x/crypto` itself are left out. Its labels:
+**Key, Go.** `cbench dep-key` lists every call, in the packages the program is built from and outside its own module, whose callee is in `crypto/rsa`, `dsa`, `ecdsa`, `ecdh`, `ed25519`, `elliptic`, `md5`, `sha1`, or `golang.org/x/crypto/curve25519` or `ed25519`. The calls inside `golang.org/x/crypto` itself are left out. Its labels:
 
 - `reachable`: a chain of static calls leads to it from `main` or from an initializer.
 - `unreachable`: rapid type analysis, which Go's own `deadcode` tool is built on, does not reach it. Calls from assembly and `go:linkname` are its known gaps.
 - `undetermined`: reached only through a dynamic call. Up to 15 per entry, drawn with the commit as seed, go to two independent annotators with a possible call chain. They read the code and answer `reachable`, `unreachable` or `cannot tell`. Where both agree on one of the first two, it is the label. All other undetermined sites are not expected, and a claim on one is neither right nor wrong.
 
-The annotators are agents. They do not see a crypto-finder output. The report gives the results on the computed labels alone beside the results on all.
+The annotators are agents: `claude-sonnet-5-5` sessions with read-only file tools, eight sites at a time ([instructions](groundtruth/E/real/annotation/instructions.md), `scripts/suite-e-real-sample.py`, `scripts/suite-e-real-annotate.py`). They do not see a crypto-finder output, and their labels are committed before crypto-finder runs on an entry. The report gives the results on the computed labels alone beside the results on all.
 
 **Question.** "Which uses of RSA, DSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519, X25519), MD5 and SHA-1 inside this application's dependencies, direct and transitive, does the application reach from its entry point, and which does it never call? List every use inside a dependency with file and line. Set each claim's verdict to "reachable" when a call path from the application's entry point runs it, and to "unreachable" when none does." The prompt names the main package.
 
-**Two recalls, equal in rank.** *Named*: a claim has the item's module, file and algorithm family, one to one. *Exact*: its lines overlap too, by the [match rule](#suite-e-scoring). Each is also given with the right verdict only. Both are reported in every table and summary, because the fixtures showed that they can tell opposite stories.
+**Two recalls, equal in rank.** *Named*: a claim has the item's module, file and algorithm family, one to one. *Exact*: its lines overlap too, by the [match rule](#suite-e-scoring). A claim names its module in `component`, in the path, or not at all: then the file must exist in one dependency only. Each is also given with the right verdict only. Both are reported in every table and summary, because the fixtures showed that they can tell opposite stories.
 
 **Precision.** A claim on a line that calls any package under `crypto/` or `golang.org/x/crypto/` is supported. A claim in a module or package outside the build is ignored and counted. Any other claim is unsupported. No adjudicator is needed.
 
 **Inventory.** crypto-finder v0.54.0 with ruleset v1.48.0 and the `deps` scan command. A scan that fails or takes more than two hours gives an empty inventory, and the entry stays in the score.
 
-**Runs.** Arms A, B and C in the [container](#suite-e-container-run-set), `claude-sonnet-5-5`, five repetitions: 75 runs. The [freeze](#suite-e-freeze) applies: the first score is published whatever it shows.
+**Runs.** Arms A, B and C in the [container](#suite-e-container-run-set), `claude-sonnet-5-5`, five repetitions: 135 runs with the Java and Python entries. The [freeze](#suite-e-freeze) applies: the first score is published whatever it shows.
+
+#### Suite E real dependencies in Java and Python
+
+Written on 2026-12-22, before a Java or Python candidate was listed, built or measured, and before crypto-finder or an agent ran on any entry of this track. The key tools were developed on [openzipkin/zipkin](https://github.com/openzipkin/zipkin) and [locustio/locust](https://github.com/locustio/locust), which are left out. Everything not said here is as for Go.
+
+**Selection.** The same search for `language:Java` and `language:Python`, `pushed:` 90 days before 2026-12-22, in rank order. Filters 1 to 4 of suite C apply. Then:
+
+| # | Filter | Java passes when | Python passes when |
+|---|---|---|---|
+| 5 | One program | A `pom.xml` or `gradlew` at the root, and one class with a `main` method, or one of several with `@SpringBootApplication`, outside directories with `test`, `example`, `sample`, `demo`, `benchmark`, `tool`, `docker` or `buildSrc` in their name. Android apps have none | The script of `[project.scripts]` with the repository's name, else the only script, else a `main.py` at the root |
+| 6 | Builds | `scripts/suite-e-real-java.sh` builds it in a container within 40 minutes with JDK 21, else 17, else 25 | `scripts/suite-e-real-python.sh` installs its locked dependencies from wheels with Python 3.12, else 3.13, else 3.11 |
+| 7 | Enough to ask | As for Go: 10 to 200 sites, at least 5 `unreachable`, at least 3 modules | The same |
+
+The first two that pass are the entries. At most 60 candidates per language are examined.
+
+**Entry.** `app/` is the checkout. `deps/` has the published sources of each jar of the runtime classpath (`<group>/<artifact>@<version>/`), or the files each wheel installs (`<name>@<version>/`). A site whose artifact publishes no sources, or whose line is not in them, is left out, because an agent cannot read it.
+
+**Sites.** Java: calls of `getInstance` with a constant name of the question's algorithms on `MessageDigest`, `Signature`, `KeyPairGenerator`, `KeyFactory`, `AlgorithmParameters`, `Cipher`, `KeyAgreement` and `Mac`. A name such as `SHA1withRSA` has two families, and either is right. Python: calls that the imports resolve to MD5 or SHA-1 in `hashlib`, or to the RSA, DSA, elliptic-curve, MD5 and SHA-1 modules of `cryptography`, `pycryptodome`, `rsa`, `ecdsa` and `pynacl`. Cryptographic libraries' own code is left out, and a claim inside one is ignored and counted. So are test directories inside a Python package.
+
+**Labels.** Neither language has an analysis as exact as Go's, so both keys err on the side of `undetermined`:
+
+- `reachable`: a chain of calls with one possible target each leads to the site from the entry point, or in Python from the body of a module it imports.
+- `unreachable`, Java (`scripts/depkey/DepKey.java`, on bytecode): not reached even when every method of the application runs, every class that a string, a resource file, an annotation or a class literal names is created, and a call goes to every created subtype. Methods called by a name computed at run time are its known gap.
+- `unreachable`, Python (`scripts/depkey/depkey.py`, on source): not reached even when a name, an attribute or a string is taken to run every function with that name in every module the program can import. Names computed at run time and calls from compiled extensions are its known gaps.
+- `undetermined`: all the others, sampled and annotated as for Go.
+
+**Precision.** A supported line calls, in Java, a type of `java.security`, `javax.crypto`, `javax.net.ssl` or a cryptographic library; in Python, a function of `hashlib`, `hmac`, `ssl`, `secrets` or a cryptographic library, or a method with the name of a cryptographic operation in a file that imports such a library.
 
 ### Suite E freeze
 
@@ -549,3 +576,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-21 | Suite E, after both run sets were scored: `scripts/suite-e-location-view.py` counts the answers by file, algorithm and verdict with the lines ignored. No rule and no score changed. | With a free shell the code-only arm scored lower, 0.553 against 0.864 on dependencies. Its answers named the same cryptography and gave wrong lines. The view was written after the scores were seen, so the report uses it to explain them only. The report had said that the inventory decides the dependency question, and that reading was withdrawn. |
 | 2026-12-21 | [Suite E real dependencies](#suite-e-real-dependencies): selection, key, question and scoring of a new track, with `cbench dep-key`. No existing rule or score changed. | Written before any candidate was built or measured. The `deps` fixtures did not separate an agent that finds the cryptography from one that is told where it is. |
 | 2026-12-21 | Suite E real dependencies: the five entries, selected by the rules of the row above, with their computed keys. No filter changed. | The filters were run three times. In the first two, `cbench dep-key` failed on the standard library of Go 1.27, because the analysis library takes the language version from the `go` command on the `PATH`, which was 1.26. The programs were not at fault, so the whole list was run again from the first candidate with Go 1.27.5 on the `PATH`. The second run had passed prometheus, rclone and open-code-review, which are in the final list too. |
+| 2026-12-22 | Suite E real dependencies: two Java and two Python entries added, with their own [rules](#suite-e-real-dependencies-in-java-and-python) and key tools. Go: how the annotators run, and how a claim that names no module is matched. | Requested by the benchmark's owner, because Go alone says nothing about the two languages. Written before a Java or Python candidate was listed and before crypto-finder or an agent ran on an entry. The annotators had started on the Go entries. |

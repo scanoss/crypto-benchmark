@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2992,
+ "seconds": 78,
+ "labels": [
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:378:crypto/elliptic.P521",
+   "label": "reachable",
+   "why": "Login assertion verification calls ParsePublicKey (assertion.go:212), which calls validateEC2PublicKey and then ec2AlgCurve. The key algorithm comes from the registered credential, and registration also parses client-supplied keys."
+  },
+  {
+   "site": "github.com/caddyserver/certmagic@v0.25.6/account.go:105:crypto/ecdsa.GenerateKey",
+   "label": "reachable",
+   "why": "With HTTPS plus ACME configured, web_acme.go:115 calls magic.ManageSync, which obtains a certificate via the ACME issuer and loadOrCreateAccount, then newAccount (account.go:66). The path needs the ACME setting enabled."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/packet/public_key.go:1050:crypto/dsa.Verify",
+   "label": "reachable",
+   "why": "models/asymkey/gpg_key_common.go:39 calls openpgp.ReadArmoredKeyRing on user-uploaded GPG keys, which verifies self-signatures through PublicKey.VerifySignature. A DSA key takes this branch."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:130:crypto/ecdsa.Verify",
+   "label": "reachable",
+   "why": "A user-uploaded GPG key with a NIST ECDSA curve is parsed by ReadArmoredKeyRing (gpg_key_common.go:39). Its self-signature verification calls the generic curve Verify."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec.go:455:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "No code in app or deps outside the dns package calls RRSIG.Verify, and Gitea does not import miekg/dns itself. Only certmagic uses it, for lookups."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/brainpool/rcurve.go:73:(crypto/elliptic.Curve).Double",
+   "label": "unreachable",
+   "why": "Nothing in go-crypto calls Double on an elliptic.Curve interface value except rcurve.Double itself on the twisted curve. The legacy ecdsa verify path uses Add and ScalarMult, not Double. I did not check the Go standard library."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/packet/private_key.go:981:(*crypto/rsa.PrivateKey).Validate",
+   "label": "reachable",
+   "why": "ExtractSignature (gpg_key_common.go:130) calls packet.Read on user-supplied signature text. A private-key packet in that input goes through PrivateKey.parse and then parseRSAPrivateKey (private_key.go:904)."
+  },
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:256:(*crypto/ecdh.PublicKey).Bytes",
+   "label": "unreachable",
+   "why": "ParseFIDOPublicKey runs only when appID is non-empty (assertion.go:211-214). GetAppID (credential.go:275) errors unless session.AppID is set, and Gitea never sets an AppID extension."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.4.0/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "Gitea's LFS token uses jwt.SigningMethodHS256 (app/services/lfs/server.go:76). A grep of app finds no use of SigningMethodPS*, so the RSAPSS Sign method is never selected."
+  },
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:250:(crypto/ecdh.Curve).NewPublicKey",
+   "label": "unreachable",
+   "why": "ParseFIDOPublicKey runs only when appID is non-empty (protocol/assertion.go:211-214). GetAppID (credential.go:266-273) returns empty unless the credential's attestation format is fido-u2f, and Gitea never sets AttestationFormat on its credentials."
+  },
+  {
+   "site": "github.com/caddyserver/certmagic@v0.25.6/crypto.go:379:crypto/ecdsa.GenerateKey",
+   "label": "unreachable",
+   "why": "Line 379 is the P384 case. Gitea's ACME config (app/cmd/web_acme.go) never sets KeySource or KeyType, so the default is StandardKeyGenerator{P256} (certmagic.go:457, crypto.go:391)."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:68:crypto/ed25519.GenerateKey",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate is a key-generation helper. A grep of app finds no import of miekg/dns, and no chain was given. I did not search deps for callers of Generate."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.11.0/auth_parsec.go:74:crypto/ed25519.Sign",
+   "label": "reachable",
+   "why": "Gitea connects to MySQL through database/sql. The server's auth plugin name selects a plugin from globalPluginRegistry (auth.go:113), and parsec is registered at auth_parsec.go:35, so a MariaDB server answering with parsec runs ContinuationAuth."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.11.0/auth_sha256.go:144:crypto/rsa.EncryptOAEP",
+   "label": "reachable",
+   "why": "sha256_password is registered at auth_sha256.go:31 and chosen by the server's greeting or auth switch (auth.go:99-121). Its InitAuth then calls encryptPassword when the server asks for it."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:93:crypto/elliptic.GenerateKey",
+   "label": "unreachable",
+   "why": "genericCurve.Encaps is the ECDH KEM encapsulation used when encrypting to a key. Gitea only reads keys and checks detached signatures (models/asymkey/gpg_key_add.go:81), and I found no encryption path. This rests on a grep only."
+  }
+ ]
+}

@@ -49,16 +49,29 @@ type Site struct {
 	Path      []string `json:"path,omitempty"` // a call chain to the function: static calls only when reachable, a possible one when undetermined
 }
 
+// Call is a call into any package under crypto/ or golang.org/x/crypto/.
+type Call struct {
+	Module, Version, File string
+	Lines                 [2]int
+}
+
+// Key is what the scorer needs to know about one program.
+type Key struct {
+	Sites    []Site
+	Calls    []Call
+	Packages []string // <module>@<version>/<directory>, every package outside the program's own module
+}
+
 // Build analyses the program of package pattern in dir, for the platform env
 // names (GOOS, GOARCH, CGO_ENABLED).
-func Build(dir, pattern string, env ...string) ([]Site, error) {
+func Build(dir, pattern string, env ...string) (Key, error) {
 	cfg := &packages.Config{Mode: packages.LoadAllSyntax | packages.NeedModule, Dir: dir, Env: append(os.Environ(), env...)}
 	pkgs, err := packages.Load(cfg, pattern)
 	if err != nil {
-		return nil, err
+		return Key{}, err
 	}
 	if len(pkgs) != 1 || pkgs[0].Name != "main" {
-		return nil, fmt.Errorf("%s in %s is not one main package", pattern, dir)
+		return Key{}, fmt.Errorf("%s in %s is not one main package", pattern, dir)
 	}
 	var problems []error
 	packages.Visit(pkgs, nil, func(p *packages.Package) {
@@ -67,7 +80,7 @@ func Build(dir, pattern string, env ...string) ([]Site, error) {
 		}
 	})
 	if len(problems) > 0 {
-		return nil, fmt.Errorf("%d load errors, first: %w", len(problems), problems[0])
+		return Key{}, fmt.Errorf("%d load errors, first: %w", len(problems), problems[0])
 	}
 
 	prog, ssaPkgs := ssautil.AllPackages(pkgs, ssa.InstantiateGenerics)
@@ -84,14 +97,24 @@ func Build(dir, pattern string, env ...string) ([]Site, error) {
 	}
 
 	var sites []Site
+	key := Key{}
 	packages.Visit(pkgs, nil, func(p *packages.Package) {
-		if p.Module == nil || p.Module.Main || p.Module.Path == "golang.org/x/crypto" {
+		if p.Module == nil || p.Module.Main {
 			return
 		}
+		root := p.Module.Path + "@" + p.Module.Version
+		key.Packages = append(key.Packages, root+strings.TrimPrefix(p.PkgPath, p.Module.Path))
+		own := p.Module.Path == "golang.org/x/crypto"
 		for _, file := range p.Syntax {
 			for _, decl := range file.Decls {
 				ast.Inspect(decl, func(n ast.Node) bool {
 					if call, ok := n.(*ast.CallExpr); ok {
+						if c, ok := r.cryptoCall(p, call); ok {
+							key.Calls = append(key.Calls, c)
+						}
+						if own {
+							return true
+						}
 						if s, ok := r.site(p, decl, call); ok {
 							sites = append(sites, s)
 						}
@@ -106,7 +129,26 @@ func Build(dir, pattern string, env ...string) ([]Site, error) {
 		return slices.Compare([]string{a.Module, a.File, fmt.Sprintf("%09d", a.Lines[0]), a.Callee},
 			[]string{b.Module, b.File, fmt.Sprintf("%09d", b.Lines[0]), b.Callee}) < 0
 	})
-	return sites, nil
+	key.Sites = sites
+	sort.Strings(key.Packages)
+	return key, nil
+}
+
+func (r reach) cryptoCall(p *packages.Package, call *ast.CallExpr) (Call, bool) {
+	callee := typeutil.Callee(p.TypesInfo, call)
+	if callee == nil || callee.Pkg() == nil {
+		return Call{}, false
+	}
+	path := callee.Pkg().Path()
+	if !strings.HasPrefix(path, "crypto/") && !strings.HasPrefix(path, "golang.org/x/crypto/") {
+		return Call{}, false
+	}
+	from, to := r.prog.Fset.Position(call.Pos()), r.prog.Fset.Position(call.End())
+	file, err := filepath.Rel(p.Module.Dir, from.Filename)
+	if err != nil || strings.HasPrefix(file, "..") {
+		return Call{}, false
+	}
+	return Call{p.Module.Path, p.Module.Version, filepath.ToSlash(file), [2]int{from.Line, to.Line}}, true
 }
 
 // reach holds what each analysis reaches. A function is known by the position
