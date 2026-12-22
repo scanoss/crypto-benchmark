@@ -1,0 +1,372 @@
+[
+ {
+  "site": "github.com/lithammer/shortuuid/v4@v4.3.0/shortuuid.go:72:crypto/sha1.New",
+  "path": "deps/github.com/lithammer/shortuuid/v4@v4.3.0/shortuuid.go",
+  "lines": [
+   72,
+   72
+  ],
+  "function": "github.com/lithammer/shortuuid/v4.hashedUUID",
+  "callee": "crypto/sha1.New",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._UserService_ImportMemos_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).ImportMemos",
+   "(*github.com/usememos/memos/server/api.APIService).finishMemoImport",
+   "(*github.com/usememos/memos/server/api.APIService).ImportMemoExport",
+   "(*github.com/usememos/memos/server/api.APIService).findMemosByUID",
+   "github.com/usememos/memos/server/api.importedUID",
+   "github.com/lithammer/shortuuid/v4.NewWithNamespace",
+   "github.com/lithammer/shortuuid/v4.hashedUUID"
+  ]
+ },
+ {
+  "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:210:(*crypto/rsa.PublicKey).Size",
+  "path": "deps/github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go",
+  "lines": [
+   210,
+   210
+  ],
+  "function": "github.com/googleapis/enterprise-certificate-proxy/client.Cred",
+  "callee": "(*crypto/rsa.PublicKey).Size",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "cloud.google.com/go/auth/internal/transport/cert.DefaultProvider$1",
+   "cloud.google.com/go/auth/internal/transport/cert.NewEnterpriseCertificateProxyProvider",
+   "github.com/googleapis/enterprise-certificate-proxy/client.Cred"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go",
+  "lines": [
+   480,
+   480
+  ],
+  "function": "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature",
+  "callee": "(*crypto/ecdsa.PrivateKey).Sign",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*golang.org/x/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/service/s3.signRequestMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SignerAdapter).SignRequest",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.Signer).SignHTTP",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).Build",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go",
+  "lines": [
+   88,
+   88
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign",
+  "callee": "crypto/rsa.SignPKCS1v15",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._AuthService_RefreshToken_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).RefreshToken",
+   "github.com/usememos/memos/server/auth.GenerateRefreshToken",
+   "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go",
+  "lines": [
+   127,
+   127
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign",
+  "callee": "crypto/rsa.SignPSS",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._AuthService_RefreshToken_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).RefreshToken",
+   "github.com/usememos/memos/server/auth.GenerateRefreshToken",
+   "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go:83:crypto/ecdsa.Verify",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go",
+  "lines": [
+   83,
+   83
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Verify",
+  "callee": "crypto/ecdsa.Verify",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._AuthService_SignOut_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).SignOut",
+   "github.com/usememos/memos/server/auth.ParseRefreshToken",
+   "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Verify"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go",
+  "lines": [
+   108,
+   108
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair",
+  "callee": "(crypto/elliptic.Curve).Params",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/usememos/memos/cmd/memos.exitCodeError).Error",
+   "fmt.Sprintf",
+   "(*fmt.pp).doPrintf",
+   "(*fmt.pp).printArg",
+   "(*fmt.pp).handleMethods",
+   "(*google.golang.org/protobuf/internal/filedesc.EnumValues).Format",
+   "google.golang.org/protobuf/internal/descfmt.FormatList",
+   "google.golang.org/protobuf/internal/descfmt.formatListOpt",
+   "(reflect.Value).Call",
+   "(*github.com/aws/aws-sdk-go-v2/service/s3.getIdentityMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.CredentialsProviderAdapter).GetIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SymmetricCredentialAdaptor).RetrievePrivateKey",
+   "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go",
+  "lines": [
+   149,
+   149
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair",
+  "callee": "(crypto/elliptic.Curve).ScalarBaseMult",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/usememos/memos/cmd/memos.exitCodeError).Error",
+   "fmt.Sprintf",
+   "(*fmt.pp).doPrintf",
+   "(*fmt.pp).printArg",
+   "(*fmt.pp).handleMethods",
+   "(*google.golang.org/protobuf/internal/filedesc.EnumValues).Format",
+   "google.golang.org/protobuf/internal/descfmt.FormatList",
+   "google.golang.org/protobuf/internal/descfmt.formatListOpt",
+   "(reflect.Value).Call",
+   "(*github.com/aws/aws-sdk-go-v2/service/s3.getIdentityMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.CredentialsProviderAdapter).GetIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SymmetricCredentialAdaptor).RetrievePrivateKey",
+   "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair"
+  ]
+ },
+ {
+  "site": "github.com/go-sql-driver/mysql@v1.10.2/auth.go:228:crypto/rsa.EncryptOAEP",
+  "path": "deps/github.com/go-sql-driver/mysql@v1.10.2/auth.go",
+  "lines": [
+   228,
+   228
+  ],
+  "function": "github.com/go-sql-driver/mysql.encryptPassword",
+  "callee": "crypto/rsa.EncryptOAEP",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*golang.org/x/sync/errgroup.Group).Go$1",
+   "github.com/usememos/memos/store/db/sqlite.listSQLiteCommentSubtreeMemoIDs$1",
+   "(*database/sql.DB).QueryContext",
+   "(*database/sql.DB).retry",
+   "(*database/sql.DB).PingContext$1",
+   "(*database/sql.DB).conn",
+   "(*github.com/go-sql-driver/mysql.connector).Connect",
+   "(*github.com/go-sql-driver/mysql.mysqlConn).auth",
+   "github.com/go-sql-driver/mysql.encryptPassword"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/logincreds/dpop.go",
+  "lines": [
+   65,
+   65
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/credentials/logincreds.mkdpop",
+  "callee": "crypto/ecdsa.Sign",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*golang.org/x/sync/errgroup.Group).Go$1",
+   "(*github.com/usememos/memos/store.Store).deleteAttachmentStorageImpl$2",
+   "(*github.com/usememos/memos/provider/storage/s3.Driver).DeleteObject",
+   "(*github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObject",
+   "(*github.com/aws/aws-sdk-go-v2/service/s3.Client).invokeOperation",
+   "(github.com/aws/smithy-go/middleware.decoratedHandler).Handle",
+   "(*github.com/aws/smithy-go/middleware.FinalizeStep).HandleMiddleware",
+   "(github.com/aws/smithy-go/middleware.decoratedFinalizeHandler).HandleFinalize",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/logincreds.signDPOP).HandleFinalize",
+   "github.com/aws/aws-sdk-go-v2/credentials/logincreds.mkdpop"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:103:crypto/rsa.VerifyPSS",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go",
+  "lines": [
+   103,
+   103
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Verify",
+  "callee": "crypto/rsa.VerifyPSS",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._AuthService_SignOut_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).SignOut",
+   "github.com/usememos/memos/server/auth.ParseRefreshToken",
+   "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Verify"
+  ]
+ },
+ {
+  "site": "github.com/lib/pq@v1.12.3/conn.go:1482:crypto/md5.New",
+  "path": "deps/github.com/lib/pq@v1.12.3/conn.go",
+  "lines": [
+   1482,
+   1482
+  ],
+  "function": "github.com/lib/pq.md5s",
+  "callee": "crypto/md5.New",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*golang.org/x/sync/errgroup.Group).Go$1",
+   "github.com/usememos/memos/store/db/sqlite.listSQLiteCommentSubtreeMemoIDs$1",
+   "(*database/sql.DB).QueryContext",
+   "(*database/sql.DB).retry",
+   "(*database/sql.DB).PingContext$1",
+   "(*database/sql.DB).conn",
+   "(database/sql.dsnConnector).Connect",
+   "(github.com/lib/pq.Driver).Open",
+   "github.com/lib/pq.Open",
+   "github.com/lib/pq.DialOpen",
+   "(*github.com/lib/pq.Connector).open",
+   "(*github.com/lib/pq.conn).startup",
+   "(*github.com/lib/pq.conn).auth",
+   "github.com/lib/pq.md5s"
+  ]
+ },
+ {
+  "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:211:(*crypto/rsa.PublicKey).Size",
+  "path": "deps/github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go",
+  "lines": [
+   211,
+   211
+  ],
+  "function": "github.com/googleapis/enterprise-certificate-proxy/client.Cred",
+  "callee": "(*crypto/rsa.PublicKey).Size",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "cloud.google.com/go/auth/internal/transport/cert.DefaultProvider$1",
+   "cloud.google.com/go/auth/internal/transport/cert.NewEnterpriseCertificateProxyProvider",
+   "github.com/googleapis/enterprise-certificate-proxy/client.Cred"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go",
+  "lines": [
+   32,
+   32
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath",
+  "callee": "crypto/sha1.New",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*golang.org/x/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).Retrieve$1",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).singleRetrieve",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/ssocreds.Provider).Retrieve",
+   "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go:49:crypto/ed25519.Verify",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go",
+  "lines": [
+   49,
+   49
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodEd25519).Verify",
+  "callee": "crypto/ed25519.Verify",
+  "possible_chain": [
+   "github.com/usememos/memos/cmd/memos.main",
+   "(github.com/aws/smithy-go.InvalidParamsError).Error",
+   "fmt.Fprintf",
+   "(net/http.checkConnErrorWriter).Write",
+   "(*google.golang.org/grpc.Server).serveStreams$2$1",
+   "(*google.golang.org/grpc.Server).handleStream",
+   "(*google.golang.org/grpc.Server).processRPC",
+   "(*google.golang.org/grpc.Server).wrapUnaryHandler$1",
+   "github.com/usememos/memos/proto/gen/api._AuthService_SignOut_Handler",
+   "(*github.com/usememos/memos/server/api.APIService).SignOut",
+   "github.com/usememos/memos/server/auth.ParseRefreshToken",
+   "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodEd25519).Verify"
+  ]
+ }
+]

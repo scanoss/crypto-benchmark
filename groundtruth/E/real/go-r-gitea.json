@@ -1,0 +1,3135 @@
+[
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      231,
+      231
+    ],
+    "function": "(*github.com/42wim/httpsig.rsaAlgorithm).Sign",
+    "callee": "crypto/rsa.SignPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runDumpRepository",
+      "gitea.dev/services/migrations.DumpRepository",
+      "gitea.dev/services/migrations.migrateRepository",
+      "(*gitea.dev/services/migrations.GiteaDownloader).GetRepoInfo",
+      "(*gitea.dev/sdk.RepositoriesService).GetRepo",
+      "(*gitea.dev/sdk.Client).getParsedResponse",
+      "(*gitea.dev/sdk.Client).getParsedResponseWithAuth",
+      "(*gitea.dev/sdk.Client).getResponseWithAuth",
+      "(*gitea.dev/sdk.Client).doRequestWithAuth",
+      "(*gitea.dev/sdk.Client).doRootRequest",
+      "(*gitea.dev/sdk.Client).signRequest",
+      "(*github.com/42wim/httpsig.asymmSSHSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).signSignature",
+      "(*github.com/42wim/httpsig.rsaAlgorithm).Sign"
+    ]
+  },
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      243,
+      243
+    ],
+    "function": "(*github.com/42wim/httpsig.rsaAlgorithm).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web.newWebAuthMiddleware$2",
+      "gitea.dev/routers/common.AuthShared",
+      "(*gitea.dev/services/auth.HTTPSign).Verify",
+      "gitea.dev/services/auth.VerifyPubKey",
+      "gitea.dev/services/auth.doVerify",
+      "(*github.com/42wim/httpsig.verifier).Verify",
+      "(*github.com/42wim/httpsig.verifier).asymmVerify",
+      "(*github.com/42wim/httpsig.rsaAlgorithm).Verify"
+    ]
+  },
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      269,
+      269
+    ],
+    "function": "(*github.com/42wim/httpsig.ed25519Algorithm).Sign",
+    "callee": "golang.org/x/crypto/ed25519.Sign",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runDumpRepository",
+      "gitea.dev/services/migrations.DumpRepository",
+      "gitea.dev/services/migrations.migrateRepository",
+      "(*gitea.dev/services/migrations.GiteaDownloader).GetRepoInfo",
+      "(*gitea.dev/sdk.RepositoriesService).GetRepo",
+      "(*gitea.dev/sdk.Client).getParsedResponse",
+      "(*gitea.dev/sdk.Client).getParsedResponseWithAuth",
+      "(*gitea.dev/sdk.Client).getResponseWithAuth",
+      "(*gitea.dev/sdk.Client).doRequestWithAuth",
+      "(*gitea.dev/sdk.Client).doRootRequest",
+      "(*gitea.dev/sdk.Client).signRequest",
+      "(*github.com/42wim/httpsig.asymmSSHSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).signSignature",
+      "(*github.com/42wim/httpsig.ed25519Algorithm).Sign"
+    ]
+  },
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      278,
+      278
+    ],
+    "function": "(*github.com/42wim/httpsig.ed25519Algorithm).Verify",
+    "callee": "golang.org/x/crypto/ed25519.Verify",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web.newWebAuthMiddleware$2",
+      "gitea.dev/routers/common.AuthShared",
+      "(*gitea.dev/services/auth.HTTPSign).Verify",
+      "gitea.dev/services/auth.VerifyPubKey",
+      "gitea.dev/services/auth.doVerify",
+      "(*github.com/42wim/httpsig.verifier).Verify",
+      "(*github.com/42wim/httpsig.verifier).asymmVerify",
+      "(*github.com/42wim/httpsig.ed25519Algorithm).Verify"
+    ]
+  },
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      338,
+      338
+    ],
+    "function": "(*github.com/42wim/httpsig.ecdsaAlgorithm).Sign",
+    "callee": "crypto/ecdsa.Sign",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runDumpRepository",
+      "gitea.dev/services/migrations.DumpRepository",
+      "gitea.dev/services/migrations.migrateRepository",
+      "(*gitea.dev/services/migrations.GiteaDownloader).GetRepoInfo",
+      "(*gitea.dev/sdk.RepositoriesService).GetRepo",
+      "(*gitea.dev/sdk.Client).getParsedResponse",
+      "(*gitea.dev/sdk.Client).getParsedResponseWithAuth",
+      "(*gitea.dev/sdk.Client).getResponseWithAuth",
+      "(*gitea.dev/sdk.Client).doRequestWithAuth",
+      "(*gitea.dev/sdk.Client).doRootRequest",
+      "(*gitea.dev/sdk.Client).signRequest",
+      "(*github.com/42wim/httpsig.asymmSSHSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).SignRequest",
+      "(*github.com/42wim/httpsig.asymmSigner).signSignature",
+      "(*github.com/42wim/httpsig.ecdsaAlgorithm).Sign"
+    ]
+  },
+  {
+    "module": "github.com/42wim/httpsig",
+    "version": "v1.3.0",
+    "file": "algorithms.go",
+    "lines": [
+      365,
+      365
+    ],
+    "function": "(*github.com/42wim/httpsig.ecdsaAlgorithm).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web.newWebAuthMiddleware$2",
+      "gitea.dev/routers/common.AuthShared",
+      "(*gitea.dev/services/auth.HTTPSign).Verify",
+      "gitea.dev/services/auth.VerifyPubKey",
+      "gitea.dev/services/auth.doVerify",
+      "(*github.com/42wim/httpsig.verifier).Verify",
+      "(*github.com/42wim/httpsig.verifier).asymmVerify",
+      "(*github.com/42wim/httpsig.ecdsaAlgorithm).Verify"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "brainpool/rcurve.go",
+    "lines": [
+      63,
+      63
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).IsOnCurve",
+    "callee": "(crypto/elliptic.Curve).IsOnCurve",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "sync.OnceValue[error]$1$1",
+      "gitea.dev/modules/ssh.Init",
+      "gitea.dev/modules/ssh.Listen",
+      "golang.org/x/crypto/ssh.ParsePrivateKey",
+      "golang.org/x/crypto/ssh.ParseRawPrivateKey",
+      "golang.org/x/crypto/ssh.parseOpenSSHPrivateKey",
+      "crypto/elliptic.Unmarshal",
+      "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).IsOnCurve"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "brainpool/rcurve.go",
+    "lines": [
+      69,
+      69
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).Add",
+    "callee": "(crypto/elliptic.Curve).Add",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runCert",
+      "crypto/x509.CreateCertificate",
+      "crypto/x509.signTBS",
+      "crypto/x509.checkSignature",
+      "crypto/ecdsa.VerifyASN1",
+      "crypto/ecdsa.verifyLegacy",
+      "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).Add"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "brainpool/rcurve.go",
+    "lines": [
+      73,
+      73
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).Double",
+    "callee": "(crypto/elliptic.Curve).Double",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "brainpool/rcurve.go",
+    "lines": [
+      78,
+      78
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarMult",
+    "callee": "(crypto/elliptic.Curve).ScalarMult",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runCert",
+      "crypto/ecdsa.GenerateKey",
+      "crypto/ecdsa.generateLegacy",
+      "(*crypto/elliptic.CurveParams).ScalarBaseMult",
+      "(*crypto/elliptic.CurveParams).ScalarMult",
+      "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarMult"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "brainpool/rcurve.go",
+    "lines": [
+      82,
+      82
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarBaseMult",
+    "callee": "(crypto/elliptic.Curve).ScalarBaseMult",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runCert",
+      "crypto/ecdsa.GenerateKey",
+      "crypto/ecdsa.generateLegacy",
+      "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarBaseMult"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/curve_info.go",
+    "lines": [
+      26,
+      26
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp/internal/ecc.init",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/curve_info.go",
+    "lines": [
+      32,
+      32
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp/internal/ecc.init",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/curve_info.go",
+    "lines": [
+      38,
+      38
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp/internal/ecc.init",
+    "callee": "crypto/elliptic.P521",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      24,
+      24
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GetCurveName",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.NewSignerPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.NewECDSAPublicKey",
+      "github.com/ProtonMail/go-crypto/openpgp/internal/ecc.FindByCurve",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GetCurveName"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      36,
+      36
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).MarshalIntegerPoint",
+    "callee": "crypto/elliptic.Marshal",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.NewSignerPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.NewECDSAPublicKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/ecdsa.PublicKey).MarshalPoint",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).MarshalIntegerPoint"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      40,
+      40
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).UnmarshalIntegerPoint",
+    "callee": "crypto/elliptic.Unmarshal",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).parseECDSA",
+      "(*github.com/ProtonMail/go-crypto/openpgp/ecdsa.PublicKey).UnmarshalPoint",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).UnmarshalIntegerPoint"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      60,
+      60
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).MarshalFieldInteger",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      69,
+      69
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDH",
+    "callee": "crypto/elliptic.GenerateKey",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp.Entity).addEncryptionSubkey",
+      "github.com/ProtonMail/go-crypto/openpgp.newDecrypter",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdh.GenerateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDH"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      74,
+      74
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDH",
+    "callee": "crypto/elliptic.Marshal",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp.Entity).addEncryptionSubkey",
+      "github.com/ProtonMail/go-crypto/openpgp.newDecrypter",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdh.GenerateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDH"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      79,
+      79
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDSA",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp.newSigner",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.GenerateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).GenerateECDSA"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "crypto/elliptic.Unmarshal",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      90,
+      90
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      93,
+      93
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "crypto/elliptic.GenerateKey",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      98,
+      98
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "crypto/elliptic.Marshal",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      99,
+      99
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "(crypto/elliptic.Curve).ScalarMult",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      101,
+      101
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      110,
+      110
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Decaps",
+    "callee": "crypto/elliptic.Unmarshal",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      112,
+      112
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Decaps",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      114,
+      114
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Decaps",
+    "callee": "(crypto/elliptic.Curve).ScalarMult",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      115,
+      115
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Decaps",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      125,
+      125
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Sign",
+    "callee": "crypto/ecdsa.Sign",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*net/http.transferWriter).writeBody$1",
+      "(*github.com/ProtonMail/go-crypto/openpgp/clearsign.dashEscaper).Close",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.Signature).Sign",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.Sign",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Sign"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      130,
+      130
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/api/packages/arch.UploadPackageFile",
+      "gitea.dev/services/packages/arch.SignData",
+      "github.com/ProtonMail/go-crypto/openpgp.ReadEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifyDirectKeySignature",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifySignature",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.Verify",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Verify"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      137,
+      137
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseECDSAPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.Validate",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDSA",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      142,
+      142
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate",
+    "callee": "(crypto/elliptic.Curve).ScalarBaseMult",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseECDSAPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.Validate",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDSA",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      144,
+      144
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseECDSAPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdsa.Validate",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDSA",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).validate"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      155,
+      155
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDH",
+    "callee": "crypto/elliptic.Unmarshal",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseECDHPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdh.Validate",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDH"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/internal/ecc/generic.go",
+    "lines": [
+      157,
+      157
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDH",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseECDHPrivateKey",
+      "github.com/ProtonMail/go-crypto/openpgp/ecdh.Validate",
+      "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).ValidateECDH"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/key_generation.go",
+    "lines": [
+      424,
+      424
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp.generateRSAKey",
+    "callee": "crypto/rsa.GenerateKey",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp.newSigner",
+      "github.com/ProtonMail/go-crypto/openpgp.generateRSAKey"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/key_generation.go",
+    "lines": [
+      441,
+      441
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp.enforceRSAPrimeOrder",
+    "callee": "(*crypto/rsa.PrivateKey).Precompute",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp.newSigner",
+      "github.com/ProtonMail/go-crypto/openpgp.generateRSAKey",
+      "github.com/ProtonMail/go-crypto/openpgp.enforceRSAPrimeOrder"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/key_generation.go",
+    "lines": [
+      534,
+      534
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp.generateRSAKeyWithPrimes",
+    "callee": "(*crypto/rsa.PrivateKey).Precompute",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "github.com/ProtonMail/go-crypto/openpgp.newSigner",
+      "github.com/ProtonMail/go-crypto/openpgp.generateRSAKeyWithPrimes"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/encrypted_key.go",
+    "lines": [
+      471,
+      471
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp/packet.serializeEncryptedKeyRSA",
+    "callee": "crypto/rsa.EncryptPKCS1v15",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/private_key.go",
+    "lines": [
+      616,
+      616
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).decrypt",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/private_key.go",
+    "lines": [
+      773,
+      773
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).encrypt",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/private_key.go",
+    "lines": [
+      981,
+      981
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseRSAPrivateKey",
+    "callee": "(*crypto/rsa.PrivateKey).Validate",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseRSAPrivateKey"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/private_key.go",
+    "lines": [
+      984,
+      984
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseRSAPrivateKey",
+    "callee": "(*crypto/rsa.PrivateKey).Precompute",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/models/asymkey.VerifyGPGKey$1",
+      "gitea.dev/models/asymkey.ExtractSignature",
+      "github.com/ProtonMail/go-crypto/openpgp/packet.Read",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parse",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parsePrivateKey",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PrivateKey).parseRSAPrivateKey"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/public_key.go",
+    "lines": [
+      378,
+      378
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).setFingerprintAndKeyId",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/services/packages/arch.generateKeypair",
+      "github.com/ProtonMail/go-crypto/openpgp.NewEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).UpgradeToV6",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).setFingerprintAndKeyId"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/public_key.go",
+    "lines": [
+      1038,
+      1038
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifySignature",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/api/packages/arch.UploadPackageFile",
+      "gitea.dev/services/packages/arch.SignData",
+      "github.com/ProtonMail/go-crypto/openpgp.ReadEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifyDirectKeySignature",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifySignature"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/public_key.go",
+    "lines": [
+      1050,
+      1050
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifySignature",
+    "callee": "crypto/dsa.Verify",
+    "algorithm": "DSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/api/packages/arch.UploadPackageFile",
+      "gitea.dev/services/packages/arch.SignData",
+      "github.com/ProtonMail/go-crypto/openpgp.ReadEntity",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifyDirectKeySignature",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.PublicKey).VerifySignature"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/signature.go",
+    "lines": [
+      1016,
+      1016
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.Signature).Sign",
+    "callee": "crypto/dsa.Sign",
+    "algorithm": "DSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*net/http.transferWriter).writeBody$1",
+      "(*github.com/ProtonMail/go-crypto/openpgp/clearsign.dashEscaper).Close",
+      "(*github.com/ProtonMail/go-crypto/openpgp/packet.Signature).Sign"
+    ]
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/symmetrically_encrypted_mdc.go",
+    "lines": [
+      62,
+      62
+    ],
+    "function": "(*github.com/ProtonMail/go-crypto/openpgp/packet.SymmetricallyEncrypted).decryptMdc",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "file": "openpgp/packet/symmetrically_encrypted_mdc.go",
+    "lines": [
+      251,
+      251
+    ],
+    "function": "github.com/ProtonMail/go-crypto/openpgp/packet.serializeSymmetricallyEncryptedMdc",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "account.go",
+    "lines": [
+      105,
+      105
+    ],
+    "function": "(*github.com/caddyserver/certmagic.ACMEIssuer).newAccount",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).PreCheck",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).setEmail",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).mostRecentAccountEmail",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).loadOrCreateAccount",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).newAccount"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "account.go",
+    "lines": [
+      105,
+      105
+    ],
+    "function": "(*github.com/caddyserver/certmagic.ACMEIssuer).newAccount",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).PreCheck",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).setEmail",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).mostRecentAccountEmail",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).loadOrCreateAccount",
+      "(*github.com/caddyserver/certmagic.ACMEIssuer).newAccount"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      374,
+      374
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/ed25519.GenerateKey",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      377,
+      377
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      377,
+      377
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      379,
+      379
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      379,
+      379
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      381,
+      381
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/rsa.GenerateKey",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      383,
+      383
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/rsa.GenerateKey",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/caddyserver/certmagic",
+    "version": "v0.25.6",
+    "file": "crypto.go",
+    "lines": [
+      385,
+      385
+    ],
+    "function": "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey",
+    "callee": "crypto/rsa.GenerateKey",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.microcmdAuthAddOauth$1",
+      "(*gitea.dev/cmd.authService).runAddOauth",
+      "(*github.com/caddyserver/certmagic.Config).obtainCert$2",
+      "(github.com/caddyserver/certmagic.StandardKeyGenerator).GenerateKey"
+    ]
+  },
+  {
+    "module": "github.com/coder/websocket",
+    "version": "v1.8.16",
+    "file": "accept.go",
+    "lines": [
+      392,
+      392
+    ],
+    "function": "github.com/coder/websocket.secWebSocketAccept",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/websocket.Serve",
+      "github.com/coder/websocket.Accept",
+      "github.com/coder/websocket.accept",
+      "github.com/coder/websocket.secWebSocketAccept"
+    ]
+  },
+  {
+    "module": "github.com/go-ldap/ldap/v3",
+    "version": "v3.4.15",
+    "file": "bind.go",
+    "lines": [
+      455,
+      455
+    ],
+    "function": "github.com/go-ldap/ldap/v3.md5Hash",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/go-sql-driver/mysql",
+    "version": "v1.11.0",
+    "file": "auth_mysql_native.go",
+    "lines": [
+      42,
+      42
+    ],
+    "function": "(*github.com/go-sql-driver/mysql.nativePasswordPlugin).scramblePassword",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/go-sql-driver/mysql.connector).Connect",
+      "(*github.com/go-sql-driver/mysql.nativePasswordPlugin).InitAuth",
+      "(*github.com/go-sql-driver/mysql.nativePasswordPlugin).scramblePassword"
+    ]
+  },
+  {
+    "module": "github.com/go-sql-driver/mysql",
+    "version": "v1.11.0",
+    "file": "auth_parsec.go",
+    "lines": [
+      68,
+      68
+    ],
+    "function": "(*github.com/go-sql-driver/mysql.parsecPlugin).ContinuationAuth",
+    "callee": "crypto/ed25519.NewKeyFromSeed",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/go-sql-driver/mysql.connector).Connect",
+      "(*github.com/go-sql-driver/mysql.mysqlConn).handleAuthResult",
+      "(*github.com/go-sql-driver/mysql.parsecPlugin).ContinuationAuth"
+    ]
+  },
+  {
+    "module": "github.com/go-sql-driver/mysql",
+    "version": "v1.11.0",
+    "file": "auth_parsec.go",
+    "lines": [
+      74,
+      74
+    ],
+    "function": "(*github.com/go-sql-driver/mysql.parsecPlugin).ContinuationAuth",
+    "callee": "crypto/ed25519.Sign",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/go-sql-driver/mysql.connector).Connect",
+      "(*github.com/go-sql-driver/mysql.mysqlConn).handleAuthResult",
+      "(*github.com/go-sql-driver/mysql.parsecPlugin).ContinuationAuth"
+    ]
+  },
+  {
+    "module": "github.com/go-sql-driver/mysql",
+    "version": "v1.11.0",
+    "file": "auth_sha256.go",
+    "lines": [
+      143,
+      143
+    ],
+    "function": "github.com/go-sql-driver/mysql.encryptPassword",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/go-sql-driver/mysql.connector).Connect",
+      "(*github.com/go-sql-driver/mysql.sha256PasswordPlugin).InitAuth",
+      "github.com/go-sql-driver/mysql.encryptPassword"
+    ]
+  },
+  {
+    "module": "github.com/go-sql-driver/mysql",
+    "version": "v1.11.0",
+    "file": "auth_sha256.go",
+    "lines": [
+      144,
+      144
+    ],
+    "function": "github.com/go-sql-driver/mysql.encryptPassword",
+    "callee": "crypto/rsa.EncryptOAEP",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/go-sql-driver/mysql.connector).Connect",
+      "(*github.com/go-sql-driver/mysql.sha256PasswordPlugin).InitAuth",
+      "github.com/go-sql-driver/mysql.encryptPassword"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/attestation_fido_u2f.go",
+    "lines": [
+      135,
+      135
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerFIDOU2F",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerFIDOU2F"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/metadata.go",
+    "lines": [
+      265,
+      265
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol.metadataKeyIdentifiers",
+    "callee": "crypto/sha1.Sum",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerFIDOU2F",
+      "github.com/go-webauthn/webauthn/protocol.u2fAttestationType",
+      "github.com/go-webauthn/webauthn/protocol.metadataKeyIdentifiers"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      86,
+      86
+    ],
+    "function": "(*github.com/go-webauthn/webauthn/protocol/webauthncose.OKPPublicKeyData).Verify",
+    "callee": "crypto/ed25519.Verify",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.keyVerifySignature",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.VerifySignature",
+      "(*github.com/go-webauthn/webauthn/protocol/webauthncose.OKPPublicKeyData).Verify"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      136,
+      136
+    ],
+    "function": "(*github.com/go-webauthn/webauthn/protocol/webauthncose.EC2PublicKeyData).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.keyVerifySignature",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.VerifySignature",
+      "(*github.com/go-webauthn/webauthn/protocol/webauthncose.EC2PublicKeyData).Verify"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      178,
+      178
+    ],
+    "function": "(*github.com/go-webauthn/webauthn/protocol/webauthncose.RSAPublicKeyData).Verify",
+    "callee": "crypto/rsa.VerifyPSS",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.keyVerifySignature",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.VerifySignature",
+      "(*github.com/go-webauthn/webauthn/protocol/webauthncose.RSAPublicKeyData).Verify"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      182,
+      182
+    ],
+    "function": "(*github.com/go-webauthn/webauthn/protocol/webauthncose.RSAPublicKeyData).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.keyVerifySignature",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.VerifySignature",
+      "(*github.com/go-webauthn/webauthn/protocol/webauthncose.RSAPublicKeyData).Verify"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      250,
+      250
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey",
+    "callee": "(crypto/ecdh.Curve).NewPublicKey",
+    "algorithm": "ECDH",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.WebAuthnLoginAssertionPost",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).ValidateLogin",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).validateLogin",
+      "(*github.com/go-webauthn/webauthn/protocol.ParsedCredentialAssertionData).Verify",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      250,
+      250
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey",
+    "callee": "crypto/ecdh.P256",
+    "algorithm": "ECDH",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.WebAuthnLoginAssertionPost",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).ValidateLogin",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).validateLogin",
+      "(*github.com/go-webauthn/webauthn/protocol.ParsedCredentialAssertionData).Verify",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      256,
+      256
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey",
+    "callee": "(*crypto/ecdh.PublicKey).Bytes",
+    "algorithm": "ECDH",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.WebAuthnLoginAssertionPost",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).ValidateLogin",
+      "(*github.com/go-webauthn/webauthn/webauthn.WebAuthn).validateLogin",
+      "(*github.com/go-webauthn/webauthn/protocol.ParsedCredentialAssertionData).Verify",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParseFIDOPublicKey"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      378,
+      378
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve",
+    "callee": "crypto/elliptic.P521",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.verifyAttestationPublicKeyMatch",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParsePublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      380,
+      380
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.verifyAttestationPublicKeyMatch",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParsePublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      382,
+      382
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.verifyAttestationPublicKeyMatch",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParsePublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ec2AlgCurve"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      499,
+      499
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.verifyAttestationPublicKeyMatch",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParsePublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey"
+    ]
+  },
+  {
+    "module": "github.com/go-webauthn/webauthn",
+    "version": "v0.18.2",
+    "file": "protocol/webauthncose/webauthncose.go",
+    "lines": [
+      519,
+      519
+    ],
+    "function": "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey",
+    "callee": "(crypto/elliptic.Curve).IsOnCurve",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "github.com/go-webauthn/webauthn/protocol.attestationFormatValidationHandlerAndroidKey",
+      "github.com/go-webauthn/webauthn/protocol.verifyAttestationPublicKeyMatch",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.ParsePublicKey",
+      "github.com/go-webauthn/webauthn/protocol/webauthncose.validateEC2PublicKey"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "ecdsa.go",
+    "lines": [
+      83,
+      83
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.IntrospectOAuth",
+      "gitea.dev/services/oauth2_provider.ParseToken",
+      "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Verify"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "ecdsa.go",
+    "lines": [
+      111,
+      111
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Sign",
+    "callee": "crypto/ecdsa.Sign",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runServ",
+      "gitea.dev/services/lfs.GetLFSAuthTokenWithBearer",
+      "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Sign"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "ecdsa.go",
+    "lines": [
+      112,
+      112
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Sign",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runServ",
+      "gitea.dev/services/lfs.GetLFSAuthTokenWithBearer",
+      "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodECDSA).Sign"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "ed25519.go",
+    "lines": [
+      49,
+      49
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodEd25519).Verify",
+    "callee": "crypto/ed25519.Verify",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.IntrospectOAuth",
+      "gitea.dev/services/oauth2_provider.ParseToken",
+      "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodEd25519).Verify"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "rsa.go",
+    "lines": [
+      65,
+      65
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.IntrospectOAuth",
+      "gitea.dev/services/oauth2_provider.ParseToken",
+      "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Verify"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "rsa.go",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign",
+    "callee": "crypto/rsa.SignPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runServ",
+      "gitea.dev/services/lfs.GetLFSAuthTokenWithBearer",
+      "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "rsa_pss.go",
+    "lines": [
+      103,
+      103
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Verify",
+    "callee": "crypto/rsa.VerifyPSS",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "gitea.dev/routers/web/auth.IntrospectOAuth",
+      "gitea.dev/services/oauth2_provider.ParseToken",
+      "github.com/golang-jwt/jwt/v5.ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Verify"
+    ]
+  },
+  {
+    "module": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0",
+    "file": "rsa_pss.go",
+    "lines": [
+      127,
+      127
+    ],
+    "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign",
+    "callee": "crypto/rsa.SignPSS",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/urfave/cli/v3.Command).run$2",
+      "gitea.dev/cmd.runServ",
+      "gitea.dev/services/lfs.GetLFSAuthTokenWithBearer",
+      "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+      "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign"
+    ]
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "legacy/tpm2/constants.go",
+    "lines": [
+      436,
+      436
+    ],
+    "function": "github.com/google/go-tpm/legacy/tpm2.init",
+    "callee": "crypto/elliptic.P224",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "legacy/tpm2/constants.go",
+    "lines": [
+      437,
+      437
+    ],
+    "function": "github.com/google/go-tpm/legacy/tpm2.init",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "legacy/tpm2/constants.go",
+    "lines": [
+      438,
+      438
+    ],
+    "function": "github.com/google/go-tpm/legacy/tpm2.init",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "legacy/tpm2/constants.go",
+    "lines": [
+      439,
+      439
+    ],
+    "function": "github.com/google/go-tpm/legacy/tpm2.init",
+    "callee": "crypto/elliptic.P521",
+    "algorithm": "EC",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      46,
+      46
+    ],
+    "function": "github.com/google/go-tpm/tpm2.Priv",
+    "callee": "(*crypto/rsa.PrivateKey).Precompute",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      139,
+      139
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECDSAPub",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      141,
+      141
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECDSAPub",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      143,
+      143
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECDSAPub",
+    "callee": "crypto/elliptic.P521",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      165,
+      165
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECDHPub",
+    "callee": "(*crypto/ecdsa.PublicKey).ECDH",
+    "algorithm": "ECDSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      170,
+      170
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECCPoint",
+    "callee": "(*crypto/ecdh.PublicKey).Bytes",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      171,
+      171
+    ],
+    "function": "github.com/google/go-tpm/tpm2.ECCPoint",
+    "callee": "(*crypto/ecdh.PublicKey).Curve",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      181,
+      181
+    ],
+    "function": "github.com/google/go-tpm/tpm2.elementLength",
+    "callee": "crypto/ecdh.P256",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      184,
+      184
+    ],
+    "function": "github.com/google/go-tpm/tpm2.elementLength",
+    "callee": "crypto/ecdh.P384",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/crypto.go",
+    "lines": [
+      187,
+      187
+    ],
+    "function": "github.com/google/go-tpm/tpm2.elementLength",
+    "callee": "crypto/ecdh.P521",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_ecc.go",
+    "lines": [
+      52,
+      52
+    ],
+    "function": "github.com/google/go-tpm/tpm2.getXY",
+    "callee": "(*crypto/ecdh.PublicKey).Bytes",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_ecc.go",
+    "lines": [
+      62,
+      62
+    ],
+    "function": "(*github.com/google/go-tpm/tpm2.eccKey).Encapsulate",
+    "callee": "(*crypto/ecdh.PublicKey).Curve",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_ecc.go",
+    "lines": [
+      62,
+      62
+    ],
+    "function": "(*github.com/google/go-tpm/tpm2.eccKey).Encapsulate",
+    "callee": "(crypto/ecdh.Curve).GenerateKey",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_ecc.go",
+    "lines": [
+      79,
+      79
+    ],
+    "function": "(*github.com/google/go-tpm/tpm2.eccKey).encapsulateDerandomized",
+    "callee": "(*crypto/ecdh.PrivateKey).PublicKey",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_ecc.go",
+    "lines": [
+      83,
+      83
+    ],
+    "function": "(*github.com/google/go-tpm/tpm2.eccKey).encapsulateDerandomized",
+    "callee": "(*crypto/ecdh.PrivateKey).ECDH",
+    "algorithm": "ECDH",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/labeled_kem_rsa.go",
+    "lines": [
+      97,
+      97
+    ],
+    "function": "(*github.com/google/go-tpm/tpm2.rsaKey).encapsulateDerandomized",
+    "callee": "crypto/rsa.EncryptOAEP",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).Curve",
+    "callee": "crypto/elliptic.P224",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      90,
+      90
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).Curve",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      92,
+      92
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).Curve",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      94,
+      94
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).Curve",
+    "callee": "crypto/elliptic.P521",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      104,
+      104
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).ECDHCurve",
+    "callee": "crypto/ecdh.P256",
+    "algorithm": "ECDH",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      106,
+      106
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).ECDHCurve",
+    "callee": "crypto/ecdh.P384",
+    "algorithm": "ECDH",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/go-tpm",
+    "version": "v0.9.8",
+    "file": "tpm2/structures.go",
+    "lines": [
+      108,
+      108
+    ],
+    "function": "(github.com/google/go-tpm/tpm2.TPMECCCurve).ECDHCurve",
+    "callee": "crypto/ecdh.P521",
+    "algorithm": "ECDH",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/google/uuid",
+    "version": "v1.6.0",
+    "file": "hash.go",
+    "lines": [
+      50,
+      50
+    ],
+    "function": "github.com/google/uuid.NewMD5",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/google/uuid",
+    "version": "v1.6.0",
+    "file": "hash.go",
+    "lines": [
+      58,
+      58
+    ],
+    "function": "github.com/google/uuid.NewSHA1",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/lib/pq",
+    "version": "v1.12.3",
+    "file": "conn.go",
+    "lines": [
+      1482,
+      1482
+    ],
+    "function": "github.com/lib/pq.md5s",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(database/sql.dsnConnector).Connect",
+      "(github.com/lib/pq.Driver).Open",
+      "github.com/lib/pq.Open",
+      "github.com/lib/pq.DialOpen",
+      "(*github.com/lib/pq.Connector).open",
+      "(*github.com/lib/pq.conn).startup",
+      "(*github.com/lib/pq.conn).auth",
+      "github.com/lib/pq.md5s"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "acme/jws.go",
+    "lines": [
+      136,
+      136
+    ],
+    "function": "github.com/mholt/acmez/v3/acme.jwkEncode",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/mholt/acmez/v3.Client).solveChallenges$1",
+      "(*github.com/mholt/acmez/v3/acme.Client).DeactivateAuthorization",
+      "(*github.com/mholt/acmez/v3/acme.Client).httpPostJWS",
+      "github.com/mholt/acmez/v3/acme.jwsEncodeJSON",
+      "github.com/mholt/acmez/v3/acme.jwsHead",
+      "github.com/mholt/acmez/v3/acme.jwkEncode"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "acme/jws.go",
+    "lines": [
+      211,
+      211
+    ],
+    "function": "github.com/mholt/acmez/v3/acme.jwsSign",
+    "callee": "crypto/ecdsa.Sign",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/mholt/acmez/v3.Client).solveChallenges$1",
+      "(*github.com/mholt/acmez/v3/acme.Client).DeactivateAuthorization",
+      "(*github.com/mholt/acmez/v3/acme.Client).httpPostJWS",
+      "github.com/mholt/acmez/v3/acme.jwsEncodeJSON",
+      "github.com/mholt/acmez/v3/acme.jwsSign"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "acme/jws.go",
+    "lines": [
+      216,
+      216
+    ],
+    "function": "github.com/mholt/acmez/v3/acme.jwsSign",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/mholt/acmez/v3.Client).solveChallenges$1",
+      "(*github.com/mholt/acmez/v3/acme.Client).DeactivateAuthorization",
+      "(*github.com/mholt/acmez/v3/acme.Client).httpPostJWS",
+      "github.com/mholt/acmez/v3/acme.jwsEncodeJSON",
+      "github.com/mholt/acmez/v3/acme.jwsSign"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "acme/jws.go",
+    "lines": [
+      236,
+      236
+    ],
+    "function": "github.com/mholt/acmez/v3/acme.jwsHasher",
+    "callee": "(crypto/elliptic.Curve).Params",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/mholt/acmez/v3.Client).solveChallenges$1",
+      "(*github.com/mholt/acmez/v3/acme.Client).DeactivateAuthorization",
+      "(*github.com/mholt/acmez/v3/acme.Client).httpPostJWS",
+      "github.com/mholt/acmez/v3/acme.jwsEncodeJSON",
+      "github.com/mholt/acmez/v3/acme.jwsHasher"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "tlsalpn01.go",
+    "lines": [
+      67,
+      67
+    ],
+    "function": "github.com/mholt/acmez/v3.TLSALPN01ChallengeCert",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificate$bound",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificate",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificateWithContext",
+      "(*github.com/caddyserver/certmagic.Config).getTLSALPNChallengeCert",
+      "github.com/mholt/acmez/v3.TLSALPN01ChallengeCert"
+    ]
+  },
+  {
+    "module": "github.com/mholt/acmez/v3",
+    "version": "v3.1.7",
+    "file": "tlsalpn01.go",
+    "lines": [
+      67,
+      67
+    ],
+    "function": "github.com/mholt/acmez/v3.TLSALPN01ChallengeCert",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificate$bound",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificate",
+      "(*github.com/caddyserver/certmagic.Config).GetCertificateWithContext",
+      "(*github.com/caddyserver/certmagic.Config).getTLSALPNChallengeCert",
+      "github.com/mholt/acmez/v3.TLSALPN01ChallengeCert"
+    ]
+  },
+  {
+    "module": "github.com/microsoft/go-mssqldb",
+    "version": "v1.12.0",
+    "file": "integratedauth/channel_binding.go",
+    "lines": [
+      109,
+      109
+    ],
+    "function": "(*github.com/microsoft/go-mssqldb/integratedauth.ChannelBindings).Md5Hash",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/microsoft/go-mssqldb.Connector).Connect",
+      "(*github.com/microsoft/go-mssqldb.Driver).connect",
+      "github.com/microsoft/go-mssqldb.connect",
+      "(*github.com/microsoft/go-mssqldb/integratedauth/ntlm.Auth).SetChannelBinding",
+      "(*github.com/microsoft/go-mssqldb/integratedauth.ChannelBindings).Md5Hash"
+    ]
+  },
+  {
+    "module": "github.com/microsoft/go-mssqldb",
+    "version": "v1.12.0",
+    "file": "integratedauth/ntlm/ntlm.go",
+    "lines": [
+      200,
+      200
+    ],
+    "function": "github.com/microsoft/go-mssqldb/integratedauth/ntlm.ntlmSessionResponse",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/go-co-op/gocron/v2.executor).callJobWithRecover$1",
+      "github.com/go-co-op/gocron/v2.callJobFuncWithParams",
+      "(reflect.Value).Call",
+      "(*database/sql.DB).Conn$1",
+      "(*database/sql.DB).conn",
+      "(*github.com/microsoft/go-mssqldb.Connector).Connect",
+      "(*github.com/microsoft/go-mssqldb.Driver).connect",
+      "github.com/microsoft/go-mssqldb.connect",
+      "(*github.com/microsoft/go-mssqldb/integratedauth/ntlm.Auth).NextBytes",
+      "github.com/microsoft/go-mssqldb/integratedauth/ntlm.negotiateExtendedSessionSecurity",
+      "github.com/microsoft/go-mssqldb/integratedauth/ntlm.ntlmSessionResponse"
+    ]
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec.go",
+    "lines": [
+      441,
+      441
+    ],
+    "function": "(*github.com/miekg/dns.RRSIG).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec.go",
+    "lines": [
+      455,
+      455
+    ],
+    "function": "(*github.com/miekg/dns.RRSIG).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec.go",
+    "lines": [
+      466,
+      466
+    ],
+    "function": "(*github.com/miekg/dns.RRSIG).Verify",
+    "callee": "crypto/ed25519.Verify",
+    "algorithm": "Ed25519",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec.go",
+    "lines": [
+      565,
+      565
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).publicKeyECDSA",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec.go",
+    "lines": [
+      571,
+      571
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).publicKeyECDSA",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keygen.go",
+    "lines": [
+      47,
+      47
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+    "callee": "crypto/rsa.GenerateKey",
+    "algorithm": "RSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keygen.go",
+    "lines": [
+      57,
+      57
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+    "callee": "crypto/elliptic.P256",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keygen.go",
+    "lines": [
+      59,
+      59
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+    "callee": "crypto/elliptic.P384",
+    "algorithm": "EC",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keygen.go",
+    "lines": [
+      61,
+      61
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+    "callee": "crypto/ecdsa.GenerateKey",
+    "algorithm": "ECDSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keygen.go",
+    "lines": [
+      68,
+      68
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+    "callee": "crypto/ed25519.GenerateKey",
+    "algorithm": "Ed25519",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_keyscan.go",
+    "lines": [
+      140,
+      140
+    ],
+    "function": "github.com/miekg/dns.readPrivateKeyED25519",
+    "callee": "crypto/ed25519.NewKeyFromSeed",
+    "algorithm": "Ed25519",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "dnssec_privkey.go",
+    "lines": [
+      69,
+      69
+    ],
+    "function": "(*github.com/miekg/dns.DNSKEY).PrivateKeyString",
+    "callee": "(crypto/ed25519.PrivateKey).Seed",
+    "algorithm": "Ed25519",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "nsecx.go",
+    "lines": [
+      29,
+      29
+    ],
+    "function": "github.com/miekg/dns.HashName",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/services/gitproxy.MaybeTunnel",
+      "fmt.Fprintln",
+      "(*github.com/klauspost/compress/gzhttp.GzipResponseWriter).Write",
+      "gitea.dev/routers/web/repo.createRequiredContextMatcher$1",
+      "(*github.com/miekg/dns.NSEC3).Match",
+      "github.com/miekg/dns.HashName"
+    ]
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "sig0.go",
+    "lines": [
+      171,
+      171
+    ],
+    "function": "(*github.com/miekg/dns.SIG).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "sig0.go",
+    "lines": [
+      178,
+      178
+    ],
+    "function": "(*github.com/miekg/dns.SIG).Verify",
+    "callee": "crypto/ecdsa.Verify",
+    "algorithm": "ECDSA",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/miekg/dns",
+    "version": "v1.1.73",
+    "file": "sig0.go",
+    "lines": [
+      186,
+      186
+    ],
+    "function": "(*github.com/miekg/dns.SIG).Verify",
+    "callee": "crypto/ed25519.Verify",
+    "algorithm": "Ed25519",
+    "label": "undetermined"
+  },
+  {
+    "module": "github.com/minio/md5-simd",
+    "version": "v1.1.2",
+    "file": "md5.go",
+    "lines": [
+      42,
+      42
+    ],
+    "function": "github.com/minio/md5-simd.init",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "checksum.go",
+    "lines": [
+      249,
+      249
+    ],
+    "function": "(github.com/minio/minio-go/v7.ChecksumType).Hasher",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minio-go/v7.Client).putObjectMultipartStreamParallel$2",
+      "(github.com/minio/minio-go/v7.ChecksumType).Hasher"
+    ]
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "checksum.go",
+    "lines": [
+      255,
+      255
+    ],
+    "function": "(github.com/minio/minio-go/v7.ChecksumType).Hasher",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minio-go/v7.Client).putObjectMultipartStreamParallel$2",
+      "(github.com/minio/minio-go/v7.ChecksumType).Hasher"
+    ]
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "pkg/credentials/file_aws_credentials.go",
+    "lines": [
+      279,
+      279
+    ],
+    "function": "(*github.com/minio/minio-go/v7/pkg/credentials.FileAWSCredentials).getSSOCredentials",
+    "callee": "crypto/sha1.Sum",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minio-go/v7/pkg/singleflight.Group[string, github.com/minio/minio-go/v7/pkg/credentials.Value]).doCall$2",
+      "(*github.com/minio/minio-go/v7.Client).newRequest$1",
+      "(*github.com/minio/minio-go/v7/pkg/credentials.Credentials).GetWithContext",
+      "(*github.com/minio/minio-go/v7/pkg/credentials.FileAWSCredentials).RetrieveWithCredContext",
+      "(*github.com/minio/minio-go/v7/pkg/credentials.FileAWSCredentials).retrieve",
+      "(*github.com/minio/minio-go/v7/pkg/credentials.FileAWSCredentials).getSSOCredentials"
+    ]
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "pkg/encrypt/server-side.go",
+    "lines": [
+      158,
+      158
+    ],
+    "function": "(github.com/minio/minio-go/v7/pkg/encrypt.ssec).Marshal",
+    "callee": "crypto/md5.Sum",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minio-go/v7.Client).putObjectMultipartStreamParallel$2",
+      "(*github.com/minio/minio-go/v7.Client).uploadPart",
+      "(github.com/minio/minio-go/v7/pkg/encrypt.ssec).Marshal"
+    ]
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "pkg/encrypt/server-side.go",
+    "lines": [
+      169,
+      169
+    ],
+    "function": "(github.com/minio/minio-go/v7/pkg/encrypt.ssecCopy).Marshal",
+    "callee": "crypto/md5.Sum",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minio-go/v7.Client).putObjectMultipartStreamParallel$2",
+      "(*github.com/minio/minio-go/v7.Client).uploadPart",
+      "(github.com/minio/minio-go/v7/pkg/encrypt.ssecCopy).Marshal"
+    ]
+  },
+  {
+    "module": "github.com/minio/minio-go/v7",
+    "version": "v7.4.1",
+    "file": "utils.go",
+    "lines": [
+      646,
+      646
+    ],
+    "function": "github.com/minio/minio-go/v7.init",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "reachable"
+  },
+  {
+    "module": "github.com/mrjones/oauth",
+    "version": "v0.0.0-20190623134757-126b35219450",
+    "file": "oauth.go",
+    "lines": [
+      1160,
+      1160
+    ],
+    "function": "(*github.com/mrjones/oauth.RSASigner).Sign",
+    "callee": "crypto/rsa.SignPKCS1v15",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/mrjones/oauth",
+    "version": "v0.0.0-20190623134757-126b35219450",
+    "file": "oauth.go",
+    "lines": [
+      1188,
+      1188
+    ],
+    "function": "(*github.com/mrjones/oauth.RSASigner).Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/nwaples/rardecode/v2",
+    "version": "v2.2.3",
+    "file": "archive15.go",
+    "lines": [
+      91,
+      91
+    ],
+    "function": "github.com/nwaples/rardecode/v2.calcAes30Params",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "(*github.com/minio/minlz.Reader).ReadSeeker$1",
+      "(*github.com/nwaples/rardecode/v2.packedFileReadSeeker).Seek",
+      "(*github.com/nwaples/rardecode/v2.packedFileReader).nextBlock",
+      "(*github.com/nwaples/rardecode/v2.readerVolume).nextBlock",
+      "(*github.com/nwaples/rardecode/v2.archive15).nextBlock",
+      "(*github.com/nwaples/rardecode/v2.archive15).readBlockHeader",
+      "(*github.com/nwaples/rardecode/v2.archive15).getKeys",
+      "github.com/nwaples/rardecode/v2.calcAes30Params"
+    ]
+  },
+  {
+    "module": "github.com/pquerna/otp",
+    "version": "v1.5.0",
+    "file": "otp.go",
+    "lines": [
+      230,
+      230
+    ],
+    "function": "(github.com/pquerna/otp.Algorithm).Hash",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/services/gitproxy.MaybeTunnel",
+      "fmt.Fprintln",
+      "(*github.com/ulikunitz/xz.Writer).Write",
+      "(*github.com/ulikunitz/xz.Writer).newBlockWriter",
+      "(github.com/pquerna/otp.Algorithm).Hash$bound"
+    ]
+  },
+  {
+    "module": "github.com/pquerna/otp",
+    "version": "v1.5.0",
+    "file": "otp.go",
+    "lines": [
+      236,
+      236
+    ],
+    "function": "(github.com/pquerna/otp.Algorithm).Hash",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/services/gitproxy.MaybeTunnel",
+      "fmt.Fprintln",
+      "(*github.com/ulikunitz/xz.Writer).Write",
+      "(*github.com/ulikunitz/xz.Writer).newBlockWriter",
+      "(github.com/pquerna/otp.Algorithm).Hash$bound"
+    ]
+  },
+  {
+    "module": "github.com/redis/go-redis/v9",
+    "version": "v9.24.1",
+    "file": "script.go",
+    "lines": [
+      47,
+      47
+    ],
+    "function": "github.com/redis/go-redis/v9.NewScript",
+    "callee": "crypto/sha1.New",
+    "algorithm": "SHA-1",
+    "label": "unreachable"
+  },
+  {
+    "module": "github.com/wneessen/go-mail",
+    "version": "v0.8.2",
+    "file": "internal/dkim/dkim.go",
+    "lines": [
+      383,
+      383
+    ],
+    "function": "(*github.com/wneessen/go-mail/internal/dkim.Signer).Sign",
+    "callee": "crypto/ed25519.Sign",
+    "algorithm": "Ed25519",
+    "label": "undetermined",
+    "path": [
+      "gitea.dev.main",
+      "gitea.dev/cmd.RunMainApp",
+      "gitea.dev/modules/log.eventWriterStartGo$1",
+      "(*gitea.dev/modules/log.EventWriterBaseImpl).Run",
+      "(*github.com/wneessen/go-mail.Msg).WriteTo",
+      "(*github.com/wneessen/go-mail/internal/dkim.Signer).Sign"
+    ]
+  },
+  {
+    "module": "golang.org/x/oauth2",
+    "version": "v0.38.0",
+    "file": "jws/jws.go",
+    "lines": [
+      160,
+      160
+    ],
+    "function": "golang.org/x/oauth2/jws.Encode",
+    "callee": "crypto/rsa.SignPKCS1v15",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "golang.org/x/oauth2",
+    "version": "v0.38.0",
+    "file": "jws/jws.go",
+    "lines": [
+      179,
+      179
+    ],
+    "function": "golang.org/x/oauth2/jws.Verify",
+    "callee": "crypto/rsa.VerifyPKCS1v15",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "xorm.io/xorm",
+    "version": "v1.4.3",
+    "file": "caches/encode.go",
+    "lines": [
+      18,
+      18
+    ],
+    "function": "xorm.io/xorm/caches.Md5",
+    "callee": "crypto/md5.New",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  }
+]

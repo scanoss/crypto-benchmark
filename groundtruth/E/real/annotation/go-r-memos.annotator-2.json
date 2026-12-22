@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2261,
+ "seconds": 71,
+ "labels": [
+  {
+   "site": "github.com/lithammer/shortuuid/v4@v4.3.0/shortuuid.go:72:crypto/sha1.New",
+   "label": "reachable",
+   "why": "ImportMemos (user_service_memo_transfer.go:129) calls PlanMemoImport, which calls findMemosByUID (user_service_memo_import.go:56), then importedUID (line 106) and shortuuid.NewWithNamespace, which reaches hashedUUID."
+  },
+  {
+   "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:210:(*crypto/rsa.PublicKey).Size",
+   "label": "unreachable",
+   "why": "The app builds genai only with BackendGeminiAPI (provider/ai/clients.go:185-190), so the Vertex-only DetectDefault at genai client.go:380 never runs and nothing reaches the cert provider."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "cannot tell",
+   "why": "S3 uses an admin-configured bucket, endpoint and static credentials (s3.go:59-84); SigV4a is selected only by certain bucket forms (endpoints.go:1057), and I did not settle whether a custom base endpoint rules those out."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+   "label": "unreachable",
+   "why": "The app signs only with jwt.SigningMethodHS256 (server/auth/token.go:120,152,186), so SigningMethodRSA.Sign is never called."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "The app signs only with HS256 (server/auth/token.go:186), so SigningMethodRSAPSS.Sign is never called."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go:83:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "The key function at server/auth/token.go:216 rejects any algorithm other than HS256 before signature verification, so ECDSA Verify is never reached."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "cannot tell",
+   "why": "Reachable only if the S3 endpoint rules select sigv4a for an admin-supplied bucket (endpoints.go:1057) despite the custom BaseEndpoint at s3.go:79; the code I read does not settle this."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+   "label": "cannot tell",
+   "why": "Same as the Params site: reachable only if S3 endpoint resolution picks sigv4a for the configured bucket and endpoint (s3.go:78-84, endpoints.go:1057), which I did not settle."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.10.2/auth.go:228:crypto/rsa.EncryptOAEP",
+   "label": "reachable",
+   "why": "app/store/db/db.go:21-22 selects the mysql driver by config. Connect then runs mysqlConn.auth, which calls encryptPassword when the server asks for caching_sha2/sha256 full auth over a non-TLS connection."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+   "label": "unreachable",
+   "why": "app/provider/storage/s3/s3.go:61 sets an explicit static credentials provider before LoadDefaultConfig (s3.go:73). The login-credentials provider is never built, so signDPOP never runs."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:103:crypto/rsa.VerifyPSS",
+   "label": "unreachable",
+   "why": "verifyJWTKeyFunc (app/server/auth/token.go:216) rejects any alg other than HS256. The keyfunc runs before Verify, so an RSA-PSS token errors out first."
+  },
+  {
+   "site": "github.com/lib/pq@v1.12.3/conn.go:1482:crypto/md5.New",
+   "label": "reachable",
+   "why": "app/store/db/db.go:23-24 selects the postgres driver by config. pq's conn.auth calls md5s when the server requests MD5 password authentication."
+  },
+  {
+   "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:211:(*crypto/rsa.PublicKey).Size",
+   "label": "unreachable",
+   "why": "app/provider/ai/clients.go:187 always uses the Gemini API backend with an API key. In genai client.go the httptransport/ADC path (lines 380-424) only runs for Vertex, so the cert provider is never created."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "unreachable",
+   "why": "The S3 config passes an explicit static credentials provider (s3.go:61), so the default chain, including the SSO provider, is never resolved. StandardCachedTokenFilepath is not called."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go:49:crypto/ed25519.Verify",
+   "label": "unreachable",
+   "why": "The keyfunc at app/server/auth/token.go:216 rejects every alg except HS256 before Verify is called, so an Ed25519 token never reaches this site."
+  }
+ ]
+}

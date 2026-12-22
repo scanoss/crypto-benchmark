@@ -13,12 +13,13 @@ import (
 )
 
 type rawProtocol struct {
-	SchemaVersion string        `yaml:"schema_version"`
-	Repetitions   int           `yaml:"repetitions"`
-	SystemPrompt  string        `yaml:"system_prompt"`
-	Questions     []rawQuestion `yaml:"questions"`
-	Arms          []rawArm      `yaml:"arms"`
-	Tracks        []rawTrack    `yaml:"tracks"`
+	SchemaVersion string             `yaml:"schema_version"`
+	Repetitions   int                `yaml:"repetitions"`
+	SystemPrompt  string             `yaml:"system_prompt"`
+	Questions     []rawQuestion      `yaml:"questions"`
+	Arms          []rawArm           `yaml:"arms"`
+	Tracks        []rawTrack         `yaml:"tracks"`
+	Programs      map[string]Program `yaml:"programs"`
 }
 
 type rawQuestion struct {
@@ -43,10 +44,15 @@ type rawTrack struct {
 
 func ProtocolPath(root string) string { return filepath.Join(root, "corpus", "suite-e.yaml") }
 
+func RealProtocolPath(root string) string { return filepath.Join(root, "corpus", "suite-e-real.yaml") }
+
 // Load parses root's suite E protocol. Entries are not checked against the
 // manifest here.
 func Load(root string, r *check.Report) Protocol {
-	file := ProtocolPath(root)
+	return LoadFile(ProtocolPath(root), r)
+}
+
+func LoadFile(file string, r *check.Report) Protocol {
 	data, err := os.ReadFile(file)
 	if err != nil {
 		r.Errorf(file, "", "%v", err)
@@ -72,7 +78,7 @@ func Parse(file string, data []byte, r *check.Report) Protocol {
 	} else if !strings.Contains(raw.SystemPrompt, "{{scope}}") {
 		r.Errorf(file, "system_prompt", "does not contain {{scope}}")
 	}
-	p := Protocol{Repetitions: raw.Repetitions, SystemPrompt: raw.SystemPrompt}
+	p := Protocol{Repetitions: raw.Repetitions, SystemPrompt: raw.SystemPrompt, Programs: raw.Programs}
 
 	questions := map[string]bool{}
 	for i, q := range raw.Questions {
@@ -114,6 +120,13 @@ func Parse(file string, data []byte, r *check.Report) Protocol {
 		for j, q := range t.Questions {
 			if !questions[q] {
 				r.Errorf(file, fmt.Sprintf("%s.questions[%d]", where, j), "unknown question %q", q)
+			}
+		}
+		if t.ID == TrackReal {
+			for _, e := range t.Entries {
+				if g := raw.Programs[e]; languageNames[g.Language] == "" || g.Repository == "" || len(g.Commit) != 40 || g.Main == "" {
+					r.Errorf(file, "programs."+e, "needs a language, a repository, a full commit and a main")
+				}
 			}
 		}
 		p.Tracks = append(p.Tracks, Track{ID: t.ID, Scope: t.Scope, Questions: t.Questions, Entries: t.Entries})
@@ -162,6 +175,11 @@ func (p Protocol) SystemPromptFor(t Track, lang corpus.Language) string {
 		"{{extensions}}", strings.Join(frame.Extensions[lang], ", "),
 	).Replace(t.Scope)
 	return strings.ReplaceAll(p.SystemPrompt, "{{scope}}", scope)
+}
+
+// PromptFor is the question as an agent gets it about an entry.
+func (p Protocol) PromptFor(q Question, entry string) string {
+	return strings.ReplaceAll(q.Prompt, "{{main}}", p.Programs[entry].Main)
 }
 
 func (k RunKey) Dir() string {

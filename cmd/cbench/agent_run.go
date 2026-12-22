@@ -34,12 +34,13 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("cbench agent-run", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	root := fs.String("root", ".", "benchmark repository root")
+	protocol := fs.String("protocol", "", "protocol file (default ROOT/corpus/suite-e.yaml)")
 	out := fs.String("out", "", "run set directory, e.g. results/agents/suite-e/RUN_ID")
 	model := fs.String("model", "", "model the agent runs")
 	agent := fs.String("agent", "claude-code", "agent driver")
 	effort := fs.String("effort", "", "reasoning effort the agent is asked for")
 	corpusDir := fs.String("corpus", "", "directory cbench fetch materialized repositories into (repo track)")
-	depsDir := fs.String("deps", "", "directory of built suite B entries, one per entry id (deps track)")
+	depsDir := fs.String("deps", "", "directory of built entries, one per entry id (deps and real tracks)")
 	invDir := fs.String("inventory", "", "directory of inventory files, <entry>.json")
 	tracks := fs.String("track", "", "comma-separated tracks")
 	entries := fs.String("entry", "", "comma-separated entry ids")
@@ -78,7 +79,10 @@ func runAgentRun(args []string, stdout, stderr io.Writer) int {
 	}
 
 	rep := &check.Report{}
-	proto := suitee.Load(*root, rep)
+	if *protocol == "" {
+		*protocol = suitee.ProtocolPath(*root)
+	}
+	proto := suitee.LoadFile(*protocol, rep)
 	pricing := suitee.LoadPricing(*root, rep)
 	manifest := corpus.Load(*root, "", rep)
 	if rep.HasErrors() {

@@ -5,7 +5,11 @@
 // share these types and nothing else.
 package suitee
 
-import "time"
+import (
+	"time"
+
+	"github.com/scanoss/crypto-benchmark/internal/corpus"
+)
 
 const SchemaVersion = "1"
 
@@ -20,6 +24,7 @@ const (
 const (
 	TrackRepo = "repo" // suite C repositories; key from groundtruth/C/<entry>-pool.yaml
 	TrackDeps = "deps" // suite B pairs; key from groundtruth/B/<entry>.yaml
+	TrackReal = "real" // public applications; key from groundtruth/E/real/<entry>.json, scored by internal/realscore
 )
 
 const (
@@ -52,13 +57,23 @@ type Track struct {
 	Entries   []string
 }
 
-// Protocol is corpus/suite-e.yaml.
+// Program is an entry that is not in the manifest: the public application of
+// an entry of the real track.
+type Program struct {
+	Language   corpus.Language `yaml:"language"`
+	Repository string          `yaml:"repository"`
+	Commit     string          `yaml:"commit"`
+	Main       string          `yaml:"main"` // replaces {{main}} in the question
+}
+
+// Protocol is corpus/suite-e.yaml or corpus/suite-e-real.yaml.
 type Protocol struct {
 	Repetitions  int
 	SystemPrompt string // template with {{scope}}
 	Questions    []Question
 	Arms         []Arm
 	Tracks       []Track
+	Programs     map[string]Program // by entry; empty in suite-e.yaml
 }
 
 // RunKey names one agent run. Its directory under a run set is

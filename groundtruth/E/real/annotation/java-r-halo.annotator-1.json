@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.1943,
+ "seconds": 49,
+ "labels": [
+  {
+   "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/gen/RSAKeyGenerator.java:91:java.security.KeyPairGenerator.getInstance",
+   "label": "reachable",
+   "why": "RsaKeyService.java:116 calls new RSAKeyGenerator(4096).generate(); RsaKeyService is the CryptoService bean created in WebServerSecurityConfig.java:137."
+  },
+  {
+   "site": "com.h2database:h2@2.5.252/org/h2/security/CipherFactory.java:158:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "The app uses H2 only through an R2DBC URL (application.yaml:14), and nothing starts an H2 TcpServer or TLS socket."
+  },
+  {
+   "site": "org.springframework.security:spring-security-crypto@7.2.0/org/springframework/security/crypto/password/LdapShaPasswordEncoder.java:113:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The PasswordEncoder is a DelegatingPasswordEncoder with only argon2 and bcrypt (WebServerSecurityConfig.java:129-133), so LdapShaPasswordEncoder is never built."
+  },
+  {
+   "site": "org.springframework.security:spring-security-web@7.2.0/org/springframework/security/web/authentication/www/DigestAuthUtils.java:183:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The app never configures DigestAuthenticationFilter or digest auth."
+  },
+  {
+   "site": "org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/message/client/NativePasswordPacket.java:35:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "application-mariadb.yaml:3 selects r2dbc:pool:mariadb; the driver handshake can use mysql_native_password, which calls NativePasswordPacket.encrypt."
+  },
+  {
+   "site": "org.mariadb:r2dbc-mariadb@1.4.2/org/mariadb/r2dbc/authentication/standard/ParsecPasswordPlugin.java:102:java.security.KeyFactory.getInstance",
+   "label": "reachable",
+   "why": "With the mariadb profile (application-mariadb.yaml:3), a MariaDB server that requests the parsec auth plugin makes the driver call ParsecPasswordPlugin.next."
+  },
+  {
+   "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java:1702:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "TokenSecurityConfigurer.java:36 builds a JWS-only decoder over one RSA key, and encrypted JWTs are rejected before ECDHDecrypter is created."
+  },
+  {
+   "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/crypto/impl/ECDH.java:169:javax.crypto.KeyAgreement.getInstance",
+   "label": "unreachable",
+   "why": "The decoder at TokenSecurityConfigurer.java:36 only handles signed JWTs, so the JWE ECDH decrypt path is never reached."
+  },
+  {
+   "site": "com.j256.two-factor-auth:two-factor-auth@1.3/com/j256/twofactorauth/TimeBasedOneTimePasswordUtil.java:559:javax.crypto.Mac.getInstance",
+   "label": "reachable",
+   "why": "DefaultTotpAuthService.java:82 calls validateCurrentNumber(rawSecret, code, ...) on TOTP verification, which leads to generateNumberFromKeyValue."
+  },
+  {
+   "site": "org.springframework.security:spring-security-core@7.2.0/org/springframework/security/converter/RsaKeyConverters.java:154:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "Only JwtProperties.java:111/124 calls RsaKeyConverters, and JwtProperties is never instantiated or registered as a bean anywhere in the app."
+  },
+  {
+   "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/ECKey.java:1767:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "The JWK served to the decoder is always an RSAKey (RsaKeyService.java:68), so ECKey.toKeyPair/toECPrivateKey are never reached."
+  },
+  {
+   "site": "com.nimbusds:nimbus-jose-jwt@10.9.1/com/nimbusds/jose/jwk/RSAKey.java:2811:java.security.KeyFactory.getInstance",
+   "label": "reachable",
+   "why": "RsaKeyService.java:116-117 generates an RSAKeyGenerator(4096) key and calls rsaKey.toRSAPublicKey() when no key pair exists yet."
+  },
+  {
+   "site": "io.asyncer:r2dbc-mysql@1.4.3/io/asyncer/r2dbc/mysql/authentication/MySqlAuthProvider.java:174:javax.crypto.Cipher.getInstance",
+   "label": "reachable",
+   "why": "application-mysql.yaml selects r2dbc:mysql, and DatabaseInfoContributor connects through that factory. The handshake can use RSA password encryption (caching_sha2/sha256 auth)."
+  },
+  {
+   "site": "org.eclipse.angus:angus-mail@2.0.5/org/eclipse/angus/mail/auth/Ntlm.java:224:javax.crypto.Mac.getInstance",
+   "label": "unreachable",
+   "why": "The app only sends mail over SMTP. I found no POP3 store or NTLM configuration in the app."
+  },
+  {
+   "site": "org.postgresql:postgresql@42.7.14/org/postgresql/util/MD5Digest.java:33:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The app uses R2DBC only (r2dbc-postgresql), and I found no JDBC use. The pgjdbc driver is never connected."
+  }
+ ]
+}

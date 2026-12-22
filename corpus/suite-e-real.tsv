@@ -1,0 +1,27 @@
+rank	repository	stars	license	commit	outcome	entry
+1	avelino/awesome-go	200986	MIT		rejected 3 a list	
+2	ollama/ollama	190966	MIT		rejected development repository	
+3	golang/go	138411	BSD-3-Clause		rejected 4 source of a suite A entry	
+4	JuliusBrussee/caveman	128054	Apache-2.0		rejected development repository	
+5	kubernetes/kubernetes	127856	Apache-2.0	6554a3ac262b52ce0a369cb8174d03077ce36c17	rejected 5 24 main packages in cmd	
+6	microsoft/TypeScript	112122	Apache-2.0	fa381208a351c8293d38ea796aed80374e92b87a	rejected 5 no go.mod at the root	
+7	fatedier/frp	111231	Apache-2.0	a1eb0ee0b006795f1e616363b43ed15d8748c58c	rejected 5 2 main packages in cmd	
+8	infiniflow/ragflow	95763	Apache-2.0	f2aba051258534fd94cf29268dbf552b0a5c5481	rejected 5 0 main packages in cmd	
+9	syncthing/syncthing	91958	MPL-2.0	3875bc41607eb4843d7d95deb607ac5fe5d6efde	rejected 6 main=./cmd/syncthing 2 type errors: files the build generates are not in the repository	
+10	gohugoio/hugo	90803	Apache-2.0	798256f292c0dee04dabb1c6e4aec33802dfdaed	rejected 7 main=. reachable=0 unreachable=0 undetermined=10 modules=4	
+11	gin-gonic/gin	89772	MIT		rejected 3 a framework	
+12	junegunn/fzf	85022	MIT	9438a918fbdefe05b1ead1fcfe598d906c3011f1	rejected 7 main=. reachable=0 unreachable=0 undetermined=0 modules=0	
+13	jesseduffield/lazygit	84592	MIT	0e4fe548bf308ff7b70a1fa739a355bd72f6a3f5	rejected 7 main=. reachable=0 unreachable=0 undetermined=0 modules=0	
+14	netdata/netdata	81976	GPL-3.0	44884946c98138d2d0f984b00aeaa72fe44649be	rejected 5 no go.mod at the root	
+15	caddyserver/caddy	80316	Apache-2.0	5e8b49ad6fd12e6509f48b92b66b8c1416917f09	rejected 7 main=./cmd/caddy reachable=11 unreachable=130 undetermined=194 modules=23	
+16	grafana/grafana	78650	AGPL-3.0	7eebc8724258823de6726fc8b64567ebb24e7a68	rejected 5 0 main packages in cmd	
+17	nektos/act	72984	MIT	9ae6f10002ba61c3af7112d2a2df1458e22d872a	rejected 7 main=. reachable=3 unreachable=2 undetermined=46 modules=2	
+18	moby/moby	72434	Apache-2.0	18a6432a075d01966729f532acbc4094708224fd	rejected 5 2 main packages in cmd	
+19	prometheus/prometheus	68485	Apache-2.0	032e10b20723050d460ef9c273c4321e5af207b5	selected main=./cmd/prometheus reachable=2 unreachable=23 undetermined=41 modules=17	go-r-prometheus
+20	traefik/traefik	66075	MIT	65afa7ef5788e1bbbb4f2185d05ab6d473f06ee5	rejected 7 main=. reachable=0 unreachable=0 undetermined=0 modules=0	
+21	usememos/memos	65232	MIT	e37423ccddad2b2ea4432fce65b7fa79f2b394d3	selected main=./cmd/memos reachable=2 unreachable=11 undetermined=22 modules=14	go-r-memos
+22	rclone/rclone	61837	MIT	8c7410122f23cd2f6e4681e5b5a3891a264b9b0a	selected main=. reachable=6 unreachable=18 undetermined=121 modules=29	go-r-rclone
+23	multica-ai/multica	61197	NOASSERTION		rejected 1 license NOASSERTION	
+24	router-for-me/CLIProxyAPI	61092	MIT	fb3ba1e15de80ffc2465c635ce82f8e4fe70fe0d	rejected 5 6 main packages in cmd	
+25	alibaba/open-code-review	59755	Apache-2.0	51bf5e259b546d7fb98e25dc9cf41c2f185f1e69	selected main=./cmd/opencodereview reachable=2 unreachable=6 undetermined=6 modules=5	go-r-open-code-review
+26	go-gitea/gitea	59742	MIT	1ea70f82607c31c31c33cd475172301cd934aeb7	selected main=. reachable=9 unreachable=26 undetermined=127 modules=23	go-r-gitea

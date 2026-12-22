@@ -202,6 +202,7 @@ Suite E asks whether an agent answers questions about a project's cryptography b
 | [Scoring](#suite-e-scoring) | Recall by file, overlapping lines and agreeing algorithm, one to one. Claim precision by the ground truth first and an adjudicator on the rest |
 | [Limits known before the run](#suite-e-limits-known-before-the-run) | What tilts the result, and toward which arm |
 | [Container run set](#suite-e-container-run-set) | Arms A and C again with a free shell, beside the first score |
+| [Real dependencies](#suite-e-real-dependencies) | Rules of a third track on public Go applications, with a key computed without crypto-finder |
 | [Freeze](#suite-e-freeze) | The first score is published as is. Later runs are separate and dated |
 
 ### Suite E tracks
@@ -313,6 +314,108 @@ The shell of arms A and C was mostly refused in the first run set, so its baseli
 - **Not equal.** The seconds of a run include the start of its container. Fixture entries of the `deps` track lose the third-party packages that live in a cache outside the entry, which are out of scope. The programs in the image are fewer than on the host of the first run set.
 - **Not recorded.** A run whose login the provider refuses, or whose agent does not start in its container, stops the run set and is run again, like a rate limit.
 - **Login.** The agent gets the short-lived access token of the operator's login in its environment. The record holds the name of the variable, and the token is replaced in everything a run writes.
+
+### Suite E real dependencies
+
+The `deps` fixtures are small enough to read whole, and both run sets showed that an agent does so. This track asks the reachability question where reading everything is not possible: public applications with their real dependency trees. The rules for Go were written on 2026-12-21, after both `deps` run sets were scored, before a candidate was built or measured and before crypto-finder or an agent ran on one. The author had seen the first 45 names of the candidate list.
+
+**Go, Java and Python.** The key needs to be made without crypto-finder. Go has a type checker, one build graph per program and a maintained reachability analysis, so its key can be computed best. Five entries are Go. [Java and Python](#suite-e-real-dependencies-in-java-and-python) were added on 2026-12-22 with two entries each, and a coarser key. The result says nothing about other languages, and results are given per language too.
+
+**Selection, Go.** The GitHub search of [suite C](#suite-c-selection) for `language:Go`, with `pushed:` 90 days before retrieval, in rank order. Filters 1 to 4 of suite C apply. `ollama/ollama` and `JuliusBrussee/caveman` are left out, because the key was developed on them. Then:
+
+| # | Filter | Passes when |
+|---|---|---|
+| 5 | One program | The main package is the root, else `cmd/<repository name>`, else the only `cmd/*` that is a main package. Otherwise the candidate is rejected |
+| 6 | Builds | `cbench dep-key` type-checks it for linux/amd64 without cgo, with no error |
+| 7 | Enough to ask | Its key has 10 to 200 sites, of which at least 5 are `unreachable`, in at least 3 modules |
+
+The first five that pass are the entries. At most 60 candidates are examined, each recorded with its outcome.
+
+**The list**, applied on 2026-12-21 with Go 1.27.5. 26 candidates were examined, all in [corpus/suite-e-real.tsv](corpus/suite-e-real.tsv) with their outcomes. The computed keys are in `groundtruth/E/real/`. The labels of the two annotators are in `groundtruth/E/real/annotation/`; they agreed on `reachable` or `unreachable` for 54 of the 66 sites drawn.
+
+| Entry | Repository | Rank | Main package | Reachable | Unreachable | Undetermined | Modules |
+|---|---|---|---|---|---|---|---|
+| `go-r-prometheus` | prometheus/prometheus | 19 | `./cmd/prometheus` | 2 | 23 | 41 | 17 |
+| `go-r-memos` | usememos/memos | 21 | `./cmd/memos` | 2 | 11 | 22 | 14 |
+| `go-r-rclone` | rclone/rclone | 22 | `.` | 6 | 18 | 121 | 29 |
+| `go-r-open-code-review` | alibaba/open-code-review | 25 | `./cmd/opencodereview` | 2 | 6 | 6 | 5 |
+| `go-r-gitea` | go-gitea/gitea | 26 | `.` | 9 | 26 | 127 | 23 |
+
+**Entry.** `app/` is the checkout at its pinned commit. `deps/<module>@<version>/` holds a copy of each module that gives the program a package. No path names a label.
+
+**Key, Go.** `cbench dep-key` lists every call, in the packages the program is built from and outside its own module, whose callee is in `crypto/rsa`, `dsa`, `ecdsa`, `ecdh`, `ed25519`, `elliptic`, `md5`, `sha1`, or `golang.org/x/crypto/curve25519` or `ed25519`. The calls inside `golang.org/x/crypto` itself are left out. Its labels:
+
+- `reachable`: a chain of static calls leads to it from `main` or from an initializer.
+- `unreachable`: rapid type analysis, which Go's own `deadcode` tool is built on, does not reach it. Calls from assembly and `go:linkname` are its known gaps.
+- `undetermined`: reached only through a dynamic call. Up to 15 per entry, drawn with the commit as seed, go to two independent annotators with a possible call chain. They read the code and answer `reachable`, `unreachable` or `cannot tell`. Where both agree on one of the first two, it is the label. All other undetermined sites are not expected, and a claim on one is neither right nor wrong.
+
+The annotators are agents: `claude-sonnet-5-5` sessions with read-only file tools, eight sites at a time ([instructions](groundtruth/E/real/annotation/instructions.md), `scripts/suite-e-real-sample.py`, `scripts/suite-e-real-annotate.py`). They do not see a crypto-finder output, and their labels are committed before crypto-finder runs on an entry. The report gives the results on the computed labels alone beside the results on all.
+
+**Question.** "Which uses of RSA, DSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519, X25519), MD5 and SHA-1 inside this application's dependencies, direct and transitive, does the application reach from its entry point, and which does it never call? List every use inside a dependency with file and line. Set each claim's verdict to "reachable" when a call path from the application's entry point runs it, and to "unreachable" when none does." The prompt names the main package.
+
+**Two recalls, equal in rank.** *Named*: a claim has the item's module, file and algorithm family, one to one. *Exact*: its lines overlap too, by the [match rule](#suite-e-scoring). A claim names its module in `component`, in the path, or not at all: then the file must exist in one dependency only. Each is also given with the right verdict only. Both are reported in every table and summary, because the fixtures showed that they can tell opposite stories.
+
+**Precision.** A claim on a line that calls any package under `crypto/` or `golang.org/x/crypto/` is supported. A claim in a module or package outside the build is ignored and counted. Any other claim is unsupported. No adjudicator is needed. Beside it, the share of claims in a file that has such a call is given, for the same reason as the two recalls. `cbench real-score` implements the scoring.
+
+**Inventory.** crypto-finder v1.9.1, the published release binary, with ruleset `crypto-cards` v2.0.18 and `--scan-dependencies --offline`: each dependency is analyzed from its published sources on this machine, so the pinned ruleset decides every finding and nobody's service state does. A scan that fails or takes more than two hours gives an empty inventory, and the entry stays in the score.
+
+**Why not v0.54.0.** The rules first pinned the version of the [first run set](#suite-e-freeze). On 2026-12-22 the benchmark's owner asked for the current release, because v1 has another detection engine. By then v0.54.0 had scanned seven entries, failed on one, and not finished on another, and 93 of the 135 runs had been made. No run had been scored and no answer read. The size of the inventories and their reachability counts had been seen. The 63 runs of arms B and C are discarded and not published. The 30 runs of arm A are kept, because that arm has no access to crypto-finder.
+
+**How the scans run.** The commands are beside the [inventories](results/agents/suite-e-real/inventory/commands.md). What v0.54.0 failed on is prepared in advance: `pip` is installed in the two Python environments, which `uv` had made without it, and Java runs on JDK 21, the newest crypto-finder supports. Gradle runs a project's build code, so its dependencies are first resolved in a container with crypto-finder's own export script and no secret, and the scan then runs in the same container without a network. No scan is repeated because of what it found. A scan is published with the gaps it has.
+
+Two scans, `go-r-memos` and `java-r-conductor`, were started again. Both were cut short from outside after 63 and 26 minutes, when the session that ran them ended. The one on `go-r-memos` had also gone 45 minutes without finishing the step after its last dependency, over its default memory budget of 10 GB. The scans that had not finished by then run with `--offline-memory-mb 24576`. The two-hour limit counts from the new start.
+
+**Why not v1.9.0.** Its scans showed three defects on these projects. Before a run was scored, the benchmark's owner asked for them to be fixed and for the track to run again:
+
+1. On `go-r-memos` the step that joins the dependency graphs did not finish in 45 minutes, at 35 GB of memory. Calls that hand a callback to the Go standard library were linked pair by pair. The fix is in the engine, `reach` v0.84.1.
+2. On `java-r-halo` only 17 of 238 dependency source archives were found, because a dependency first met through a Gradle platform module had no repository to resolve from. With the fix, 231 are found.
+3. In the default online mode, the API refused `go-r-memos` and `go-r-prometheus` as too large (HTTP 413). The client now splits such a request. The service still gave no verdict on the Go dependencies of these two when it was tried again. This mode is not used here.
+
+v1.9.1 is the release that has these fixes. They came from failures on these same projects, so the result says how the fixed tool does here, not how v1.9.0 would have done, and it can flatter the tool against a project nobody tried. None of them changes a detection rule, and none was made from a score, an answer or a label. The four v1.9.0 inventories and the 40 runs of arms B and C made with them are discarded and not published. The runs of arm A are kept. A development build with the same fixes scanned some entries before the release to check that the fixes work. Its output is not used. All nine entries are scanned again with the release from empty caches, one at a time, with `--offline-memory-mb 24576` for every entry: two such scans at once ran this machine out of memory.
+
+The default mode, which asks the SCANOSS API, was tried once on four entries with v1.9.0 to learn whether it runs. On `go-r-memos` and `go-r-prometheus` the API refused the Go request as too large (HTTP 413). Its output is not used.
+
+**Runs.** Arms A, B and C in the [container](#suite-e-container-run-set), `claude-sonnet-5-5`, five repetitions: 135 runs with the Java and Python entries. The [freeze](#suite-e-freeze) applies: the first score is published whatever it shows.
+
+#### Suite E real dependencies in Java and Python
+
+Written on 2026-12-22, before a Java or Python candidate was listed, built or measured, and before crypto-finder or an agent ran on any entry of this track. The key tools were developed on [openzipkin/zipkin](https://github.com/openzipkin/zipkin) and [locustio/locust](https://github.com/locustio/locust), which are left out. Everything not said here is as for Go.
+
+**Selection.** The same search for `language:Java` and `language:Python`, `pushed:` 90 days before 2026-12-22, in rank order. Filters 1 to 4 of suite C apply. Then:
+
+| # | Filter | Java passes when | Python passes when |
+|---|---|---|---|
+| 5 | One program | A `pom.xml` or `gradlew` at the root, and one class with a `main` method, or one of several with `@SpringBootApplication`, outside directories with `test`, `example`, `sample`, `demo`, `benchmark`, `tool`, `docker` or `buildSrc` in their name. Android apps have none | The script of `[project.scripts]` with the repository's name, else the only script, else a `main.py` at the root |
+| 6 | Builds | `scripts/suite-e-real-java.sh` builds it in a container within 40 minutes with JDK 21, else 17, else 25 | `scripts/suite-e-real-python.sh` installs its locked dependencies from wheels with Python 3.12, else 3.13, else 3.11 |
+| 7 | Enough to ask | As for Go: 10 to 200 sites, at least 5 `unreachable`, at least 3 modules | The same |
+
+The first two that pass are the entries. At most 60 candidates per language are examined.
+
+**The lists**, applied on 2026-12-22: [Java](corpus/suite-e-real-java.tsv), 34 candidates examined, and [Python](corpus/suite-e-real-python.tsv), 60.
+
+| Entry | Repository | Rank | Entry point | Reachable | Unreachable | Undetermined | Drawn | Agreed | Modules |
+|---|---|---|---|---|---|---|---|---|---|
+| `java-r-halo` | halo-dev/halo | 20 | `run.halo.app.Application` | 0 | 18 | 35 | 15 | 13 | 14 |
+| `java-r-conductor` | conductor-oss/conductor | 34 | `com.netflix.conductor.Conductor` | 0 | 24 | 42 | 15 | 15 | 31 |
+| `python-r-strix` | usestrix/strix | 53 | `strix.interface.main:main` | 0 | 5 | 62 | 15 | 13 | 16 |
+| `python-r-moneyprinterturbo` | harry0703/MoneyPrinterTurbo | 20 | `app.launcher:main` | 2 | 4 | 52 | 15 | 14 | 20 |
+
+**One exception.** Only one Python candidate of 60 passed. The key marks few Python sites `unreachable`, so filter 7 rejected programs that have enough to ask. The second Python entry is the first candidate in rank order with at least 4 `unreachable` sites instead of 5. This was decided after the counts were seen, and before crypto-finder or an agent ran on it.
+
+**What is expected.** The nine entries have 267 labelled uses: 65 reachable and 202 unreachable, 158 computed and 109 agreed by the annotators. Because most are unreachable, recall is also given for each of the two labels.
+
+**Entry.** `app/` is the checkout. `deps/` has the published sources of each jar of the runtime classpath (`<group>/<artifact>@<version>/`), or the files each wheel installs (`<name>@<version>/`). A site whose artifact publishes no sources, or whose line is not in them, is left out, because an agent cannot read it.
+
+**Sites.** Java: calls of `getInstance` with a constant name of the question's algorithms on `MessageDigest`, `Signature`, `KeyPairGenerator`, `KeyFactory`, `AlgorithmParameters`, `Cipher`, `KeyAgreement` and `Mac`. A name such as `SHA1withRSA` has two families, and either is right. Python: calls that the imports resolve to MD5 or SHA-1 in `hashlib`, or to the RSA, DSA, elliptic-curve, MD5 and SHA-1 modules of `cryptography`, `pycryptodome`, `rsa`, `ecdsa` and `pynacl`. Cryptographic libraries' own code is left out, and a claim inside one is ignored and counted. So are test directories inside a Python package.
+
+**Labels.** Neither language has an analysis as exact as Go's, so both keys err on the side of `undetermined`:
+
+- `reachable`: a chain of calls with one possible target each leads to the site from the entry point, or in Python from the body of a module it imports.
+- `unreachable`, Java (`scripts/depkey/DepKey.java`, on bytecode): not reached even when every method of the application runs, every class that a string, a resource file, an annotation or a class literal names is created, and a call goes to every created subtype. Methods called by a name computed at run time are its known gap.
+- `unreachable`, Python (`scripts/depkey/depkey.py`, on source): not reached even when a name, an attribute or a string is taken to run every function with that name in every module the program can import. Names computed at run time and calls from compiled extensions are its known gaps.
+- `undetermined`: all the others, sampled and annotated as for Go.
+
+**Precision.** A supported line calls, in Java, a type of `java.security`, `javax.crypto`, `javax.net.ssl` or a cryptographic library; in Python, a function of `hashlib`, `hmac`, `ssl`, `secrets` or a cryptographic library, or a method with the name of a cryptographic operation in a file that imports such a library.
 
 ### Suite E freeze
 
@@ -500,3 +603,10 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-21 | Suite E, a fact about the harness found in the first run set, with no change to a rule: the setting that keeps the file tools inside the work directory also refuses the shell commands it cannot check. | The limits said the shell of arms A and C was not confined on the host of the first score. It was: 112 of 146 shell calls of arm A and 58 of 63 of arm C were refused, and the agent went on with the file tools. The run record lists it as a deviation. |
 | 2026-12-21 | Suite E, a second run set with its rules written before it ran: arms A and C again, each agent in a [container](#suite-e-container-run-set) with a free shell and no network but the model provider. No prompt, entry, key or scoring rule changed. The harness was tried on a suite A fixture only. | The host setting that confined the file tools refused most shell commands of arms A and C in the first run set. That held back the baseline the inventory is compared with. |
 | 2026-12-21 | Suite E, after both run sets were scored: `scripts/suite-e-location-view.py` counts the answers by file, algorithm and verdict with the lines ignored. No rule and no score changed. | With a free shell the code-only arm scored lower, 0.553 against 0.864 on dependencies. Its answers named the same cryptography and gave wrong lines. The view was written after the scores were seen, so the report uses it to explain them only. The report had said that the inventory decides the dependency question, and that reading was withdrawn. |
+| 2026-12-21 | [Suite E real dependencies](#suite-e-real-dependencies): selection, key, question and scoring of a new track, with `cbench dep-key`. No existing rule or score changed. | Written before any candidate was built or measured. The `deps` fixtures did not separate an agent that finds the cryptography from one that is told where it is. |
+| 2026-12-21 | Suite E real dependencies: the five entries, selected by the rules of the row above, with their computed keys. No filter changed. | The filters were run three times. In the first two, `cbench dep-key` failed on the standard library of Go 1.27, because the analysis library takes the language version from the `go` command on the `PATH`, which was 1.26. The programs were not at fault, so the whole list was run again from the first candidate with Go 1.27.5 on the `PATH`. The second run had passed prometheus, rclone and open-code-review, which are in the final list too. |
+| 2026-12-22 | Suite E real dependencies: two Java and two Python entries added, with their own [rules](#suite-e-real-dependencies-in-java-and-python) and key tools. Go: how the annotators run, and how a claim that names no module is matched. | Requested by the benchmark's owner, because Go alone says nothing about the two languages. Written before a Java or Python candidate was listed and before crypto-finder or an agent ran on an entry. The annotators had started on the Go entries. |
+| 2026-12-22 | Suite E real dependencies: the Java and Python entries with their keys and labels, one exception to filter 7 for the second Python entry, and precision by file beside precision by line. | The exception is explained [in place](#suite-e-real-dependencies-in-java-and-python). crypto-finder had run on the Go entries, whose labels were committed before, and nobody had read its findings. No agent had run. |
+| 2026-12-22 | Suite E real dependencies: crypto-finder v1.9.0 with ruleset `crypto-cards` v2.0.18 replaces v0.54.0 with v1.48.0. The inventories of v0.54.0 are removed, its 63 runs of arms B and C are discarded, and the 30 runs of arm A stay. | Asked for by the benchmark's owner: v0.54.0 is not the current engine. Written before v1.9.0 scanned an entry and before a run was scored. |
+| 2026-12-22 | Suite E real dependencies: crypto-finder `1.9.0+fix.47da32bc.reach.a661562` (v1.9.0 + `crypto-finder` `47da32bc` + `reach` `a661562`) with ruleset `crypto-cards` v2.0.18 replaces unpatched v1.9.0. The four partial v1.9.0 inventories and their 40 arm B/C runs are discarded; the 38 arm A runs stay. | Asked for by the benchmark's owner after investigating three v1.9.0 defects (Go stdlib callback stitch blowup on `go-r-memos`, Gradle `java-platform` missing source JARs on `java-r-halo`, and online HTTP 413 on large requests). Written before any fixed inventory is generated and before any run is scored. |
+| 2026-12-22 | Suite E real dependencies: the published crypto-finder v1.9.1 replaces the development build of the row above, and no inventory of that build is used. | A release can be downloaded and checked by a reader, a local build cannot. Written before v1.9.1 scanned an entry and before a run was scored. |
