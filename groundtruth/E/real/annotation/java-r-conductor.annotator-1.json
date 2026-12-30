@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.3785,
+ "seconds": 133,
+ "labels": [
+  {
+   "site": "org.apache.httpcomponents:httpclient@4.5.14/org/apache/http/impl/auth/NTLMEngineImpl.java:1848:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "RestClientManager.prepareClient (RestClientManager.java:171) builds the client with no credentials provider. The Type3 message and HMACMD5 that call getMD5 are only built when NTLM credentials exist. I did not read httpclient's authenticator to confirm this, so it rests on that assumption."
+  },
+  {
+   "site": "org.apache.tomcat.embed:tomcat-embed-core@11.0.25/org/apache/tomcat/util/net/jsse/PEMFile.java:591:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "Nothing in app/ main code references PEMFile or SSLHostConfig, and no app code calls PBKDF1 key derivation. It only applies to legacy encrypted PEM keys passed straight to Tomcat. Spring Boot SSL (which I did not check) normally gives Tomcat already-loaded keystores."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:255:java.security.KeyFactory.getInstance",
+   "label": "reachable",
+   "why": "The app has mysql-persistence, which uses a MySQL JDBC connection. Sha256PasswordPlugin.java:179 calls decodeRSAPublicKey, using a key read from the server (line 149) or from a config file (line 70). That happens when the server uses sha256 or caching_sha2 auth without TLS."
+  },
+  {
+   "site": "io.nats:jnats@2.27.0/io/nats/client/support/WebSocket.java:133:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "JetStreamObservableQueue.java:246 passes the configured properties.getUrl() to the NATS options. SocketDataPort.java:198 builds a WebSocket, and so runs the handshake, when that URL uses ws:// or wss://. I did not read the code that chooses the WebSocket path."
+  },
+  {
+   "site": "software.amazon.awssdk:utils@2.51.2/software/amazon/awssdk/utils/Md5Utils.java:47:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "Line 47 is the InputStream overload of computeMD5Hash. It is only called for operations that require a Content-MD5 checksum (HttpChecksumStage.java:175, LegacyMd5ExecutionInterceptor.java:100). Bedrock invokeAgent does not require one, and the app has no S3 deleteObjects call. The SQS interceptor uses the byte[] overload."
+  },
+  {
+   "site": "org.redisson:redisson@3.22.0/org/redisson/RedissonSortedSet.java:138:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "No app code calls getSortedSet, trySetComparator or RedissonSortedSet. calcClassSign is only reached through trySetComparator."
+  },
+  {
+   "site": "org.xerial:sqlite-jdbc@3.53.2.1/org/sqlite/SQLiteJDBCLoader.java:139:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "md5sum (SQLiteJDBCLoader.java:135) has no live caller. The only references are commented out at SQLiteConnection.java:306-307. The loader checks the extracted library with contentsEquals instead."
+  },
+  {
+   "site": "org.mongodb:mongodb-driver-core@5.8.1/com/mongodb/internal/HexUtils.java:54:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "MongoVectorDB.getMongoClient calls MongoClients.create, and the cluster monitor then creates an authenticator for connections that carry credentials. SCRAM-SHA-1 or MONGODB-CR auth calls NativeAuthenticationHelper.createAuthenticationHash, which calls hexMD5. I did not read the app's Mongo config code."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:319:java.security.Signature.getInstance",
+   "label": "reachable",
+   "why": "ExportControlled.sign is called from AuthenticationOciClient.java:127; the MySQL persistence module is in the app, and the OCI auth plugin can be selected by JDBC config or server request."
+  },
+  {
+   "site": "org.springframework.boot:spring-boot@4.1.1/org/springframework/boot/system/ApplicationTemp.java:204:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "TomcatServletWebServerFactory.java:352 persistent sessions -> SessionStoreDirectory.java:48 new ApplicationTemp().getDir -> generateHash; needs server.servlet.session.persistent=true, which is default-off but configurable."
+  },
+  {
+   "site": "com.datastax.cassandra:cassandra-driver-core@3.10.2/com/datastax/driver/core/Token.java:566:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "The app's Cassandra module builds a Cluster; ControlConnection reads the partitioner from the server and Token.getFactory builds RPTokenFactory when the cluster uses RandomPartitioner."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/sasl/ScramSha1SaslClient.java:81:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "AuthenticationLdapSaslClientPlugin uses ScramShaSaslClientFactory; the MySQL server can request this plugin during login on the app's MySQL datasource, reaching evaluateChallenge -> h."
+  },
+  {
+   "site": "io.netty:netty-codec-http@4.2.17.Final/io/netty/handler/codec/http/websocketx/WebSocketUtil.java:37:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The app's main code has no WebSocket handshaker or client usage; HTTP serving is Tomcat, so WebSocketUtil is never invoked."
+  },
+  {
+   "site": "com.rabbitmq:amqp-client@5.38.0/com/rabbitmq/client/PemReader.java:219:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "AMQPObservableQueue.java:544 only does new ConnectionFactory() and useSslProtocol(); ConnectionFactoryConfigurator.load is reached only via public ConnectionFactory.load* methods (ConnectionFactory.java:1799+), which the app never calls."
+  },
+  {
+   "site": "com.azure:azure-storage-common@12.24.1/com/azure/storage/common/implementation/UploadUtils.java:165:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "computeMd5 is called only from BlobAsyncClient (lines 728, 782); the app uses only BlockBlobClient stage/commit/upload, getProperties, openInputStream and SAS generation, never BlobAsyncClient upload."
+  }
+ ]
+}

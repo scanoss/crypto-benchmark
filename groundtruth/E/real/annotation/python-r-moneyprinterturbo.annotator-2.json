@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.3994,
+ "seconds": 101,
+ "labels": [
+  {
+   "site": "requests@2.33.1/requests/auth.py:156:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Nothing in the app or its libraries I searched (streamlit, litellm, pandas, edge_tts, boto3, botocore, openai, httpx) constructs HTTPDigestAuth; the app uses no auth= with it, so build_digest_header never runs."
+  },
+  {
+   "site": "Jinja2@3.1.6/jinja2/loaders.py:661:hashlib.sha1",
+   "label": "unreachable",
+   "why": "ModuleLoader is never instantiated by the app or the libraries I searched; the import-time chain only loads the module."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/client_middleware_digest_auth.py:332:hashlib.sha1",
+   "label": "unreachable",
+   "why": "The app never builds DigestAuthMiddleware, and botocore's TokenEncoder.encode in the possible chain does not call it; edge_tts only uses aiohttp as a client."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:777:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+   "label": "unreachable",
+   "why": "The app's only JWT use, chatgpt_auth.py:291-304, accepts RS256 only and uses PyJWK.from_dict(..., algorithm=\"RS256\"); ECAlgorithm.verify is never selected, and litellm's proxy JWT handler is never run."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+   "label": "unreachable",
+   "why": "The app never runs an aiohttp web server or builds a WebSocketResponse; edge_tts only imports aiohttp as a client."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:874:cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+   "label": "unreachable",
+   "why": "ECAlgorithm.from_jwk is only reached for EC keys; chatgpt_auth.py:299 forces algorithm=\"RS256\", which uses RSAAlgorithm.from_jwk."
+  },
+  {
+   "site": "websockets@16.0/websockets/utils.py:34:hashlib.sha1",
+   "label": "reachable",
+   "why": "`streamlit run` (launcher.py:65) serves via uvicorn 0.32.1 with websockets (a Streamlit 1.66.1 requirement); uvicorn's websockets_impl handshake goes through websockets.legacy handshake.py:10, which calls accept_key when the browser opens /_stcore/stream."
+  },
+  {
+   "site": "redis@5.2.0/redis/ocsp.py:136:cryptography.hazmat.primitives.hashes.SHA1",
+   "label": "unreachable",
+   "why": "The queue URL is always redis://host:port/db (video.py:62) and state.py:215 passes only host, port, db and password, so SSL and ssl_validate_ocsp_stapled can't be set and ocsp_staple_verifier is never installed."
+  },
+  {
+   "site": "Jinja2@3.1.6/jinja2/bccache.py:156:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Nothing in app or deps sets an Environment bytecode_cache or subclasses BytecodeCache. The litellm Cache.get_cache_key in the chain is a different class (litellm/caching/caching.py:333)."
+  },
+  {
+   "site": "requests@2.33.1/requests/auth.py:148:hashlib.md5",
+   "label": "unreachable",
+   "why": "No code in app or deps passes HTTPDigestAuth to requests, and tuple auth uses HTTPBasicAuth, so build_digest_header is never called."
+  },
+  {
+   "site": "botocore@1.43.121/botocore/credentials.py:858:hashlib.sha1",
+   "label": "reachable",
+   "why": "The litellm adapter (app/providers/llm/adapters/litellm.py:16) runs a user-configured model such as bedrock/..., and litellm calls boto3.Session (base_aws_llm.py:1389/1446). A profile with role_arn makes AssumeRoleProvider build AssumeRoleCredentialFetcher (credentials.py:1670), which calls _create_cache_key."
+  },
+  {
+   "site": "google-auth@2.55.2/google/auth/crypt/_python_rsa.py:193:rsa.key.PrivateKey.load_pkcs1",
+   "label": "unreachable",
+   "why": "crypt/rsa.py:131 routes RSASigner.from_string to _cryptography_rsa. Nothing calls _python_rsa.RSASigner.from_string; the call in crypt/__init__.py:32 is a docstring example."
+  },
+  {
+   "site": "botocore@1.43.121/botocore/utils.py:3406:hashlib.sha1",
+   "label": "reachable",
+   "why": "A bedrock model in the litellm adapter makes boto3.Session resolve credentials. An SSO profile makes SSOProvider build SSOTokenLoader (credentials.py:2475), and its __call__ calls _generate_cache_key."
+  },
+  {
+   "site": "ImageIO@2.37.3/imageio/plugins/_bsdf.py:644:hashlib.md5",
+   "label": "unreachable",
+   "why": "The app only uses imageio_ffmpeg and moviepy, never imageio's BSDF writer. Blob._to_file only runs when a BSDF Blob is serialized."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:666:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+   "label": "reachable",
+   "why": "chatgpt_auth._verify_identity (app/services/chatgpt_auth.py:299) calls jwt.PyJWK.from_dict on a key from the remote JWKS, which reaches RSAAlgorithm.from_jwk. Line 666 needs a remote JWK with d but no CRT parameters, so it depends on an unusual remote answer."
+  }
+ ]
+}

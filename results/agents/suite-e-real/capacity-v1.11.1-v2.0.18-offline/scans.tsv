@@ -1,0 +1,5 @@
+entry	started_utc	gradle_seconds	seconds	findings	exit	peak_bytes	swap_peak_bytes	oom_kills
+go-r-open-code-review	2026-12-30T12:30:51Z	0	442	277	0	3044663296	0	0
+python-r-strix	2026-12-30T12:38:34Z	0	792	799	0	5531365376	0	0
+java-r-halo	2026-12-30T12:52:06Z	49	600	4404	0	9914687488	0	0
+python-r-moneyprinterturbo	2026-12-30T13:03:42Z	0	725	n/a	1	10620399616	0	0

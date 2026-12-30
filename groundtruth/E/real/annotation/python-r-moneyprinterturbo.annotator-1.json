@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.3395,
+ "seconds": 99,
+ "labels": [
+  {
+   "site": "requests@2.33.1/requests/auth.py:156:hashlib.sha1",
+   "label": "unreachable",
+   "why": "No HTTPDigestAuth or auth= use anywhere in app/; the import-time chain never calls build_digest_header."
+  },
+  {
+   "site": "Jinja2@3.1.6/jinja2/loaders.py:661:hashlib.sha1",
+   "label": "unreachable",
+   "why": "The application never constructs a jinja2 ModuleLoader; only the import of jinja2.loaders is reachable."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/client_middleware_digest_auth.py:332:hashlib.sha1",
+   "label": "unreachable",
+   "why": "No DigestAuthMiddleware is used in app/; the botocore TokenEncoder link in the chain is spurious."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:777:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+   "label": "unreachable",
+   "why": "The only jwt.decode (app/services/chatgpt_auth.py:297) restricts algorithms to RS256 and rejects other alg headers at line 292, so the EC verify path is never taken."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+   "label": "unreachable",
+   "why": "This is the aiohttp server-side websocket handshake; the application runs no aiohttp web server, and edge_tts uses aiohttp only as a client."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:874:cryptography.hazmat.primitives.asymmetric.ec.SECP521R1",
+   "label": "unreachable",
+   "why": "chatgpt_auth.py:299 calls PyJWK.from_dict with algorithm='RS256', so only RSAAlgorithm.from_jwk runs, never ECAlgorithm.from_jwk."
+  },
+  {
+   "site": "websockets@16.0/websockets/utils.py:34:hashlib.sha1",
+   "label": "unreachable",
+   "why": "No websockets handshake is performed by the application; streamlit uses the Tornado server because webui/Main.py contains no st.App instance (streamlit/web/cli.py:414), and desktop/backend.py is not reached from main."
+  },
+  {
+   "site": "redis@5.2.0/redis/ocsp.py:136:cryptography.hazmat.primitives.hashes.SHA1",
+   "label": "unreachable",
+   "why": "Redis connects via a redis:// URL (video.py:62) or StrictRedis(host, port) (state.py:215), with no SSL, so SSLConnection and OCSP verification never run."
+  },
+  {
+   "site": "Jinja2@3.1.6/jinja2/bccache.py:156:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Nothing outside jinja2 references bytecode_cache or BytecodeCache, so no Environment gets a bytecode cache and get_cache_key never runs."
+  },
+  {
+   "site": "requests@2.33.1/requests/auth.py:148:hashlib.md5",
+   "label": "unreachable",
+   "why": "The app never passes auth= to requests, and no dependency other than `six` mentions HTTPDigestAuth, so HTTPDigestAuth is never built."
+  },
+  {
+   "site": "botocore@1.43.121/botocore/credentials.py:858:hashlib.sha1",
+   "label": "reachable",
+   "why": "A user-set model_name like bedrock/... goes to litellm.completion (adapters/litellm.py:18) and botocore's credential chain; an assume-role profile builds the fetcher and calls _create_cache_key (credentials.py:743). I did not trace litellm's bedrock code, so this depends on that."
+  },
+  {
+   "site": "google-auth@2.55.2/google/auth/crypt/_python_rsa.py:193:rsa.key.PrivateKey.load_pkcs1",
+   "label": "unreachable",
+   "why": "crypt/rsa.py:131 RSASigner.from_string always uses _cryptography_rsa; _python_rsa is only used for an rsa.key.PrivateKey object, which nothing creates."
+  },
+  {
+   "site": "botocore@1.43.121/botocore/utils.py:3406:hashlib.sha1",
+   "label": "reachable",
+   "why": "A bedrock/... model_name in litellm.completion uses botocore's credential chain; an SSO profile builds SSOTokenLoader (credentials.py:2475) and calling it runs _generate_cache_key. I did not trace litellm's bedrock code, so this depends on that."
+  },
+  {
+   "site": "ImageIO@2.37.3/imageio/plugins/_bsdf.py:644:hashlib.md5",
+   "label": "unreachable",
+   "why": "Blob._to_file only runs when writing BSDF-format data; the app only uses moviepy/imageio for video and ffmpeg."
+  },
+  {
+   "site": "PyJWT@2.15.1/jwt/algorithms.py:666:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_dmp1",
+   "label": "reachable",
+   "why": "chatgpt_auth._verify_identity (chatgpt_auth.py:299) calls PyJWK.from_dict on keys from the auth.openai.com JWKS, reaching RSAAlgorithm.from_jwk; the line 666 branch needs a returned key with d, e and n but no p, q, dp, dq or qi."
+  }
+ ]
+}

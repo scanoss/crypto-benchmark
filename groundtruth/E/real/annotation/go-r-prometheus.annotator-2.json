@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2172,
+ "seconds": 77,
+ "labels": [
+  {
+   "site": "github.com/miekg/dns@v1.1.73/sig0.go:178:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "SIG.Verify is a plain method that Prometheus's dns service discovery client never calls; the dns library is used only for queries."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "reachable",
+   "why": "ssocreds.Provider.Retrieve calls StandardCachedTokenFilepath at sso_credentials_provider.go:102 when no token provider is set, and an AWS SD config using an SSO profile builds that provider."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec.go:441:crypto/rsa.VerifyPKCS1v15",
+   "label": "unreachable",
+   "why": "RRSIG.Verify is never called by Prometheus; it does no DNSSEC validation."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "unreachable",
+   "why": "The STS auth resolver offers only sigv4 by default, so the sigv4a scheme registered at api_client.go:439 is never chosen. This rests on my inference about the resolver; I did not read it."
+  },
+  {
+   "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/managedidentity/servicefabric.go:120:crypto/sha1.Sum",
+   "label": "reachable",
+   "why": "Azure SD with ManagedIdentity auth (azure.go:402-406) uses MSAL managedidentity. The ServiceFabric source is picked from environment variables, and it builds the pinned-certificate HTTP client at managedidentity.go:322, whose TLS callback computes the thumbprint."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+   "label": "reachable",
+   "why": "An oauth2 JWT assertion configured in HTTP client config calls jwtSource.Token (oauth_assertion.go:108-143), then SignedString, then SigningMethodRSA.Sign with RS256, RS384 or RS512."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "http_config.go:1027-1036 only selects RS256, RS384 and RS512 (SigningMethodRSA); SigningMethodRSAPSS is never used."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/sig0.go:186:crypto/ed25519.Verify",
+   "label": "unreachable",
+   "why": "SIG.Verify is never called by Prometheus; the dns library is used only for queries."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:59:crypto/elliptic.P384",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate has no callers in app/ or in the dns package; the only .Generate( calls are the TSIG ones in tsig.go."
+  },
+  {
+   "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/auth/federation_client.go:707:(*crypto/rsa.PrivateKey).Public",
+   "label": "reachable",
+   "why": "app/discovery/oci/oci.go:312 selects instance_principal auth and builds InstancePrincipalConfigurationProviderWithCustomClient, whose x509 federation client uses inMemorySessionKeySupplier.Refresh."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:57:crypto/elliptic.P256",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate has no callers in app/ or in the dns package."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:61:crypto/ecdsa.GenerateKey",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate has no callers in app/ or in the dns package."
+  },
+  {
+   "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/http_signer.go:301:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "The PSS branch needs SigningMethod.SignatureScheme==PSS, but all signers Prometheus gets use defaultSigningMethod (PKCS1v15, http_signer.go:74); PSS is only set by caller-supplied RequestSignerWithSigningMethod."
+  },
+  {
+   "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/internal/oauth/ops/accesstokens/accesstokens.go:161:crypto/sha1.Sum",
+   "label": "reachable",
+   "why": "azure.go:423 uses DefaultAzureCredential; its environment credential with a client certificate and AZURE_TENANT_ID=adfs gives an ADFS authority, so Credential.JWT uses RS256 and calls thumbprint with that alg (accesstokens.go:133-141)."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "unreachable",
+   "why": "deriveKeyFromAccessKeyPair is reached only via the sigv4a auth scheme (sts api_client.go:439), and STS endpoints resolve to plain SigV4, so Prometheus never selects it."
+  }
+ ]
+}

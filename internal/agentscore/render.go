@@ -85,8 +85,8 @@ func summarize(runs []RunResult, scans map[string]float64, withScan bool) summar
 		if scan, ok := scans[rec.Entry]; withScan && ok {
 			secsScan = append(secsScan, rec.Seconds+scan)
 		}
-		calls = append(calls, float64(toolCallsTotal(rec)))
-		tokens = append(tokens, float64(tokensTotal(rec)))
+		calls = append(calls, float64(ToolCallsTotal(rec)))
+		tokens = append(tokens, float64(TokensTotal(rec)))
 		claims = append(claims, float64(sc.Claims))
 		for _, c := range sc.Scored {
 			if c.Claim.Start > 0 {

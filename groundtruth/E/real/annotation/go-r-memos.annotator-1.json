@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2716,
+ "seconds": 74,
+ "labels": [
+  {
+   "site": "github.com/lithammer/shortuuid/v4@v4.3.0/shortuuid.go:72:crypto/sha1.New",
+   "label": "reachable",
+   "why": "user_service_memo_import.go:78 importedUID calls shortuuid.NewWithNamespace. It is called from findMemosByUID (line 106), which PlanMemoImport calls at line 56 on the memo-import path."
+  },
+  {
+   "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:210:(*crypto/rsa.PublicKey).Size",
+   "label": "unreachable",
+   "why": "The app does not import cloud.google.com/go/auth or google.golang.org/api, and I found no other route into the cert provider. The hinted chain goes through an unrelated fmt Write method."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "cannot tell",
+   "why": "SigV4a is only used if S3 endpoint resolution returns a sigv4a scheme (s3 endpoints.go:1057, ARN-style buckets). The bucket comes from admin config (s3.go:87), but I did not confirm an ARN bucket gets that far."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+   "label": "unreachable",
+   "why": "server/auth/token.go:120,152,186 sign only with jwt.SigningMethodHS256, so the RSA Sign method is never selected."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "Tokens are created only with HS256 (server/auth/token.go:186). The RSA-PSS Sign method is never selected."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go:83:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "verifyJWTKeyFunc (token.go:215-216) rejects any algorithm other than HS256. The parser calls it before Verify, so ECDSA Verify is never reached."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "cannot tell",
+   "why": "deriveKeyFromAccessKeyPair runs only when the S3 client signs with SigV4a. That needs an ARN or Outposts-type bucket from admin config (s3.go:59-84), which I did not confirm. The hinted chain is not real."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+   "label": "cannot tell",
+   "why": "Same as the Params site: this runs only if S3 endpoint resolution picks sigv4a for an admin-configured ARN bucket, which I did not confirm."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.10.2/auth.go:228:crypto/rsa.EncryptOAEP",
+   "label": "reachable",
+   "why": "Memos opens the MySQL driver with sql.Open (store/db/mysql/mysql.go:35) when the mysql driver is configured; the driver's auth runs on connect and uses the RSA path when the server asks for caching_sha2/sha256 auth over a non-TLS connection."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+   "label": "unreachable",
+   "why": "s3.go:61 passes a static credentials provider to LoadDefaultConfig, so the login-session provider is never constructed."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:103:crypto/rsa.VerifyPSS",
+   "label": "unreachable",
+   "why": "verifyJWTKeyFunc (server/auth/token.go:216) returns an error for any alg other than HS256 before Verify is called."
+  },
+  {
+   "site": "github.com/lib/pq@v1.12.3/conn.go:1482:crypto/md5.New",
+   "label": "reachable",
+   "why": "store/db/postgres/postgres.go:27 opens a lib/pq connection when the postgres driver is configured, and pq's startup/auth uses md5s when the server requests MD5 password auth."
+  },
+  {
+   "site": "github.com/googleapis/enterprise-certificate-proxy@v0.3.21/client/client.go:211:(*crypto/rsa.PublicKey).Size",
+   "label": "unreachable",
+   "why": "The Gemini client uses BackendGeminiAPI with an API key and HTTP client (ai/clients.go:185), so genai never runs default-credential detection (genai client.go:380 is Vertex-only), and the certificate provider is not reached."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "unreachable",
+   "why": "Static credentials are supplied to LoadDefaultConfig (s3.go:61), so the SSO provider is never built and its Retrieve never runs."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go:49:crypto/ed25519.Verify",
+   "label": "unreachable",
+   "why": "The keyfunc at server/auth/token.go:216 rejects non-HS256 algorithms before Verify, so Ed25519 Verify cannot run."
+  }
+ ]
+}

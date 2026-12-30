@@ -1,0 +1,1 @@
+That background job was my earlier jwt-importer scan, which I had already replaced with a plain grep. I haven't read its output. My answer above stands, and no new input from you arrived with this notification.

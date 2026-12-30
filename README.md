@@ -20,6 +20,8 @@ The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset 
 | [E · Repository recall in containers](results/agents/suite-e-v1.md) | 76.3% / 86.5% | Code / both, unrestricted shell inside the container |
 | [E · Dependency pairs on the host](results/agents/suite-e-v1.md#thirty-dependency-fixtures) | 37 / 27 / 40 of 45 | Code / inventory / both, 15 pairs repeated three times |
 | [E · Dependency pairs in containers](results/agents/suite-e-v1.md#thirty-dependency-fixtures) | 26 / 36 of 45 | Code / both, same pairs |
+| [E · Real dependencies, named recall](results/agents/suite-e-real.md) | 61.9% / 25.9% / 49.0% | Code / inventory / both, nine applications |
+| [E · Real dependencies, exact recall](results/agents/suite-e-real.md) | 60.5% / 25.3% / 47.9% | Same order, overlapping lines required |
 
 ### Frozen first results
 
@@ -49,7 +51,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 | Every suite A table: targets, per language, per asset type, known gaps, run history | [results/README.md](results/README.md) |
 | Suite B by language and scenario, and why the other tools score none | [results/suite-b.md](results/suite-b.md) |
 | Suite C, both scopes, every miss by cause, and the later run | [results/suite-c.md](results/suite-c.md) |
-| Suite E, the agent with and without the inventory, including misses, costs and claim checks | [v1 results](results/agents/suite-e-v1.md) · [Original experiment](results/agents/suite-e.md) |
+| Suite E, the agent with and without the inventory, including misses, costs and claim checks | [v1 results](results/agents/suite-e-v1.md) · [Real dependencies](results/agents/suite-e-real.md) · [Original experiment](results/agents/suite-e.md) |
 | How ground truth is made and how a finding is matched | [METHODOLOGY.md](METHODOLOGY.md) |
 | What counts as an asset | [docs/annotation-guide.md](docs/annotation-guide.md) |
 | Agreement counts and resolutions per annotation round | [docs/annotation-log.md](docs/annotation-log.md) |
@@ -147,6 +149,10 @@ Details: [results/suite-c.md](results/suite-c.md), with every miss grouped by ca
 The [v1.11.1 replication](results/agents/suite-e-v1.md) covers 900 sessions on ten public repositories and 30 dependency fixtures. On the host, adding the inventory to code raised pooled repository recall from 74.1% to 86.3%. The largest gain was on the public-key audit. On the narrower question about quantum-vulnerable public-key uses, the code-only arm found 125/141 and the combined arm found 121/141.
 
 Median host time per repository question fell from 16.7 to 13.2 seconds with the inventory already available. The ten scans took 458 seconds in total. The [separate container results](results/agents/suite-e-v1.md#ten-public-repositories) give the agent more shell access. The pool favours the inventory, and model agreement limits what can be inferred about claim precision.
+
+#### Cryptography in real dependencies
+
+The [real dependency experiment](results/agents/suite-e-real.md) uses nine applications, a question about reachability and 267 labelled dependency sites. Five repetitions per application and arm give 135 sessions. With code, inventory and both, respectively, recall requiring an **exact location and correct verdict** was 49.3% / 20.9% / 36.3%. The [scan log](results/agents/suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md) lists two missing target ecosystems and one memory kill. These cases stay in the results.
 
 #### First run sets, 2026-12-21
 
@@ -289,6 +295,8 @@ scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
 | `cbench agent-inventory --entry ID --input INTERIM [--callgraph FILE] --out FILE` | Suite E: turns one crypto-finder scan into the inventory file an agent arm reads, without rule ids. |
 | `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
 | `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
+| `cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]` | Suite E: lists the crypto calls in a Go program's dependencies and whether the program reaches them, with the Go type checker and no tool under test. |
+| `cbench real-score --require-complete --run DIR --deps DIR --inventory DIR` | Suite E: scores a run set of the real-dependencies track against its key and writes `runs.jsonl` and `score.md`. |
 | `cbench agent-proxy --allow HOST:PORT` | Suite E: the one way out of the network that `agent-run --container IMAGE` puts its agents in. |
 | `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
 | `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |
@@ -300,6 +308,7 @@ corpus/manifest.yaml              every corpus entry: id, language, suite, split
 corpus/libraries.yaml             the frozen suite A library list
 corpus/suite-c.yaml               every suite C candidate examined and its outcome
 corpus/suite-e.yaml               the frozen suite E protocol: system prompt, questions, arms, entries
+corpus/suite-e-real.yaml          the protocol for nine applications and their dependencies
 corpus/suite-e-pricing.yaml       the model price table suite E costs are computed from
 groundtruth/<suite>/<entry>.yaml  annotated crypto assets for one entry
 groundtruth/E/<entry>.yaml        suite E labels on suite C assets (safe or unsafe hash use, flagged or allowed key)
@@ -307,9 +316,11 @@ fixtures/<language>/...           in-repo programs for suites A and B
 cmd/cbench                        the CLI
 internal/score                    the matching rules and metrics
 internal/adapter/<tool>           converters from each tool's output to predictions
+internal/realscore                real dependency keys, source checks, matching and reporting
 internal/inventory                suite E: the normalized inventory and its read-only tool
 internal/agentrun, agentscore     suite E: the agent runner, the answer key, scoring and adjudication
 results/<tool>/<run>/             published predictions, score reports and run records
+results/agents/suite-e-real/      the real dependency scans, sessions and scores
 results/agents/suite-e/           suite E: the inventories and, per run set, every transcript, answer and score
 docs/                             annotation guide, annotation log, strict-matching record
 METHODOLOGY.md                    how ground truth is made and how tools are scored

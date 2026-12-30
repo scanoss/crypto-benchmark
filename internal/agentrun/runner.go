@@ -110,7 +110,7 @@ func (c Config) workdirOf(k suitee.RunKey, arm suitee.Arm) string {
 	if !arm.Code {
 		return ""
 	}
-	if k.Track == suitee.TrackDeps {
+	if k.Track != suitee.TrackRepo {
 		return filepath.Join(c.DepsDir, k.Entry)
 	}
 	return filepath.Join(c.CorpusDir, k.Entry)
@@ -129,13 +129,19 @@ func (c Config) Resolve(k suitee.RunKey) (Spec, error) {
 	arm, ok := c.Protocol.Arm(k.Arm)
 	track, tok := c.Protocol.Track(k.Track)
 	q, qok := c.Protocol.Question(k.Question)
-	entry, eok := c.Manifest.Lookup(k.Entry)
+	lang := c.Protocol.Programs[k.Entry].Language
+	eok := lang != ""
+	if !eok {
+		var entry corpus.Entry
+		entry, eok = c.Manifest.Lookup(k.Entry)
+		lang = entry.Language
+	}
 	if !ok || !tok || !qok || !eok {
 		return Spec{}, fmt.Errorf("%s: unknown arm, track, question or manifest entry", k.Dir())
 	}
 	return Spec{
 		Model: c.Model, Effort: c.Effort,
-		SystemPrompt: c.Protocol.SystemPromptFor(track, entry.Language), UserPrompt: q.Prompt,
+		SystemPrompt: c.Protocol.SystemPromptFor(track, lang), UserPrompt: c.Protocol.PromptFor(q, k.Entry),
 		Workdir: c.workdirOf(k, arm), Code: arm.Code,
 		InventoryFile: c.inventoryOf(k, arm), CbenchBin: c.CbenchBin, MaxBudgetUSD: c.MaxBudgetUSD,
 		PathDirs: c.PathDirs, ShellSandbox: c.ShellSandbox,
@@ -217,8 +223,8 @@ func (c Config) Preflight(plan Plan) error {
 		}
 		if arm.Code {
 			dir := c.workdirOf(k, arm)
-			if (k.Track == suitee.TrackDeps && c.DepsDir == "") || (k.Track == suitee.TrackRepo && c.CorpusDir == "") {
-				problems = append(problems, "no --"+map[string]string{suitee.TrackDeps: "deps", suitee.TrackRepo: "corpus"}[k.Track]+" directory for "+k.Track+" runs")
+			if (k.Track != suitee.TrackRepo && c.DepsDir == "") || (k.Track == suitee.TrackRepo && c.CorpusDir == "") {
+				problems = append(problems, "no --"+map[string]string{suitee.TrackDeps: "deps", suitee.TrackReal: "deps", suitee.TrackRepo: "corpus"}[k.Track]+" directory for "+k.Track+" runs")
 			} else if fi, err := os.Stat(dir); err != nil || !fi.IsDir() {
 				need[dir] = true
 			}

@@ -1,0 +1,61 @@
+rank	repository	stars	license	commit	outcome	entry
+1	public-apis/public-apis	505870	MIT		rejected 3 material to read	
+2	EbookFoundation/free-programming-books	404142	CC-BY-4.0		rejected 1 license CC-BY-4.0	
+3	vinta/awesome-python	341668	NOASSERTION		rejected 1 license NOASSERTION	
+4	practical-tutorials/project-based-learning	292004	MIT		rejected 3 material to read	
+5	NousResearch/hermes-agent	275327	NOASSERTION		rejected 1 license NOASSERTION	
+6	TheAlgorithms/Python	226924	MIT		rejected 3 material to read	
+7	yt-dlp/yt-dlp	217424	Unlicense	eee74f0b0f7db58d5c22860ace9a4bce8435f1c2	rejected 7 v=3.12 main=yt_dlp:main reachable=0 unreachable=0 undetermined=0 modules=0	
+8	anthropics/skills	210697	None		rejected 1 license None	
+9	microsoft/markitdown	203501	MIT	3ad018d01cdd2227f8e0942c18b199df547503b5	rejected 5 0 scripts, none named markitdown, and no main.py at the root	
+10	521xueweihan/HelloGitHub	197044	None		rejected 1 license None	
+11	Significant-Gravitas/AutoGPT	188672	NOASSERTION		rejected 1 license NOASSERTION	
+12	huggingface/transformers	170129	Apache-2.0		rejected 3 a library	
+13	nextlevelbuilder/ui-ux-pro-max-skill	166618	MIT		rejected 3 an agent skill, not a program	
+14	Graphify-Labs/graphify	163733	Apache-2.0	2229fd5871a460d383406b889fe3ba1f7108a418	rejected 7 v=3.12 main=graphify.__main__:main reachable=0 unreachable=0 undetermined=0 modules=0	
+15	langgenius/dify	163513	NOASSERTION		rejected 1 license NOASSERTION	
+16	langflow-ai/langflow	157423	MIT	28adacade959d86f06041b86154a5cdefc86b3f1	rejected 5 0 scripts, none named langflow, and no main.py at the root	
+17	github/spec-kit	156522	MIT		rejected 3 a toolkit or SDK	
+18	Comfy-Org/ComfyUI	152444	GPL-3.0	ea055412d7c3bc86773d5a12e877d39ea66ac3cb	rejected 7 v=3.12 main=main reachable=0 unreachable=1 undetermined=23 modules=9	
+19	langchain-ai/langchain	151074	MIT		rejected 3 a framework	
+20	harry0703/MoneyPrinterTurbo	150241	MIT	f9262ee76670aa503b73369f83b4def8d9a8688c	selected as the second entry (4 unreachable) v=3.12 main=app.launcher:main reachable=2 unreachable=4 undetermined=52 modules=20	python-r-moneyprinterturbo
+21	Shubhamsaboo/awesome-llm-apps	148849	Apache-2.0		rejected 3 material to read	
+22	ytdl-org/youtube-dl	141838	Unlicense	41b8560994f9c9a6d1591cd48e0b5d768634b100	rejected 5 0 scripts, none named youtube-dl, and no main.py at the root	
+23	debpalash/VoiceStudio	133734	AGPL-3.0	e9651fe5a2d7b365053260e8fe0fb8d7bd10d175	rejected 5 4 scripts, none named VoiceStudio, and no main.py at the root	
+24	krahets/hello-algo	133487	NOASSERTION		rejected 1 license NOASSERTION	
+25	browser-use/browser-use	124084	MIT		rejected 3 a library	
+26	sherlock-project/sherlock	123861	MIT	e11fd4e2196f46c30ef7e66edd7329b380850b2b	rejected 6 main=sherlock_project.sherlock:main error: Building source distributions is disabled	
+27	Panniantong/Agent-Reach	122843	MIT	aa2aaa64a20200087d14527c0c9c08c230847227	rejected 7 v=3.12 main=agent_reach.cli:main reachable=0 unreachable=0 undetermined=31 modules=3	
+28	D4Vinci/Scrapling	110220	BSD-3-Clause		rejected 3 a framework	
+29	pytorch/pytorch	106238	NOASSERTION		rejected 1 license NOASSERTION	
+30	fastapi/fastapi	105629	MIT		rejected 3 a framework	
+31	hacksider/Deep-Live-Cam	100246	AGPL-3.0	b8ecb07079e4659ba186cd1a1b47b483b2081b94	rejected 5 0 scripts, none named Deep-Live-Cam, and no main.py at the root	
+32	vllm-project/vllm	99322	Apache-2.0		rejected 3 an engine	
+33	odysseus-dev/odysseus	96518	AGPL-3.0	49d9072ede19d179e26df57f2d9ecdf6a15fc854	rejected 5 0 scripts, none named odysseus, and no main.py at the root	
+34	PaddlePaddle/PaddleOCR	94820	Apache-2.0		rejected 3 a toolkit or SDK	
+35	home-assistant/core	93095	Apache-2.0	bc6323121a351e3b9f292c540cb55ee59011f161	rejected 6 main=homeassistant.__main__:main hint: The `--python-version` value (>=3.11) includes Python versions that are not supported by your dependencies (e.g., aiogithubapi==26.0.0 only supports >=3.1	
+36	datawhalechina/hello-agents	90602	NOASSERTION		rejected 1 license NOASSERTION	
+37	OpenMontageInc/OpenMontage	90322	AGPL-3.0	4daa0566053be270ee6109dee0b0c940bcce7301	rejected 5 0 scripts, none named OpenMontage, and no main.py at the root	
+38	django/django	90294	BSD-3-Clause		rejected 3 a framework	
+39	unclecode/crawl4ai	89280	Apache-2.0		rejected 3 a library	
+40	666ghj/MiroFish	88607	AGPL-3.0	7657031ac01184afe2cb220f5ee3545573b5e843	rejected 5 0 scripts, none named MiroFish, and no main.py at the root	
+41	bytedance/deer-flow	86694	MIT	f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f	rejected 5 0 scripts, none named deer-flow, and no main.py at the root	
+42	mvanhorn/last30days-skill	86608	MIT		rejected 3 an agent skill, not a program	
+43	hugohe3/ppt-master	86160	MIT		rejected 3 an agent skill, not a program	
+44	opendatalab/MinerU	85539	NOASSERTION		rejected 1 license NOASSERTION	
+45	unslothai/unsloth	84918	Apache-2.0		rejected 3 a library	
+46	rohitg00/ai-engineering-from-scratch	83863	MIT		rejected 3 material to read	
+47	swisskyrepo/PayloadsAllTheThings	83758	MIT		rejected 3 material to read	
+48	blader/humanizer	83383	MIT		rejected 3 an agent skill, not a program	
+49	Z4nzu/hackingtool	82871	MIT	0bd4a71553e6c8db5a33fe3dc52f30b2b732a4ce	rejected 7 v=3.12 main=hackingtool.cli:main reachable=0 unreachable=1 undetermined=0 modules=1	
+50	headroomlabs-ai/headroom	82443	Apache-2.0	3a9f05c40b597b9e1769a499b3edd3f863aa6041	rejected 7 v=3.12 main=headroom.cli.main:main reachable=0 unreachable=4 undetermined=19 modules=9	
+51	shareAI-lab/learn-claude-code	81910	MIT		rejected 3 material to read	
+52	abi/screenshot-to-code	81889	MIT	f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30	rejected 5 0 scripts, none named screenshot-to-code, and no main.py at the root	
+53	usestrix/strix	81610	Apache-2.0	40703ea6764a21757b37d1083561e8ac45367553	selected v=3.12 main=strix.interface.main:main reachable=0 unreachable=5 undetermined=62 modules=16	python-r-strix
+54	Alishahryar1/free-claude-code	81507	NOASSERTION		rejected 1 license NOASSERTION	
+55	Asabeneh/30-Days-Of-Python	81122	None		rejected 1 license None	
+56	ZhuLinsen/daily_stock_analysis	78435	MIT	374cca796740bf75b098c72f5caf2db373a041c6	rejected 6 main=main hint: Wheels are required for `futu-api` because building from source is disabled for all packages (i.e., with `--no-build`)	
+57	jingyaogong/minimind	77687	Apache-2.0		rejected 3 material to read	
+58	tensorflow/models	77617	NOASSERTION		rejected 1 license NOASSERTION	
+59	python/cpython	76918	NOASSERTION		rejected 1 license NOASSERTION	
+60	ai-job-search-dev/ai-job-search	76793	MIT	345600c408f22496b67f4f771fdddd55264fa800	rejected 5 0 scripts, none named ai-job-search, and no main.py at the root	

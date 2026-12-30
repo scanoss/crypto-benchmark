@@ -277,8 +277,8 @@ func (e *Env) ScoreAll(rs RunSet) ([]RunResult, error) {
 	return out, nil
 }
 
-// tokensTotal sums every token kind over the models of a record.
-func tokensTotal(rec suitee.Record) int {
+// TokensTotal sums every token kind over the models of a record.
+func TokensTotal(rec suitee.Record) int {
 	n := 0
 	for _, t := range rec.Tokens {
 		n += t.Input + t.Output + t.CacheWrite5m + t.CacheWrite1h + t.CacheRead
@@ -286,7 +286,8 @@ func tokensTotal(rec suitee.Record) int {
 	return n
 }
 
-func toolCallsTotal(rec suitee.Record) int {
+// ToolCallsTotal sums all tool calls in a record.
+func ToolCallsTotal(rec suitee.Record) int {
 	n := 0
 	for _, c := range rec.ToolCalls {
 		n += c
@@ -320,7 +321,7 @@ func WriteRunsJSONL(path string, results []RunResult) error {
 			Recall: s.Recall(), RecallNear: s.RecallNear(), FilesRecallR: s.FilesRecall(),
 			ClaimPrecision: s.ClaimPrecision(), StrictClaimPrec: s.StrictPrecision(),
 			VerdictAccuracyR: s.VerdictAccuracy(), VerdictAccuracyAll: s.VerdictAccuracyAll(),
-			TokensTotal: tokensTotal(res.Run.Record), ToolCallsTotal: toolCallsTotal(res.Run.Record),
+			TokensTotal: TokensTotal(res.Run.Record), ToolCallsTotal: ToolCallsTotal(res.Run.Record),
 		}
 		if err := enc.Encode(line); err != nil {
 			return err

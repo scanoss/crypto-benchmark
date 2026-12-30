@@ -1,0 +1,333 @@
+[
+ {
+  "site": "websockets@15.0.1/websockets/utils.py:32:hashlib.sha1",
+  "path": "deps/websockets@15.0.1/websockets/utils.py",
+  "lines": [
+   32,
+   32
+  ],
+  "function": "websockets.utils.accept_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.interface.cli_args:load_resume_state",
+   "agents:<module>",
+   "agents.models.openai_responses:<module>",
+   "agents.models.openai_responses:OpenAIResponsesWSModel._should_wrap_pre_event_websocket_disconnect",
+   "websockets:<module>",
+   "websockets.server:<module>",
+   "websockets.utils:accept_key"
+  ]
+ },
+ {
+  "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:118:rsa.pem.load_pem",
+  "path": "deps/google-auth@2.55.1/google/auth/crypt/_python_rsa.py",
+  "lines": [
+   118,
+   118
+  ],
+  "function": "google.auth.crypt._python_rsa.RSAVerifier.from_string",
+  "callee": "rsa.pem.load_pem",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.main:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+   "google.auth.credentials:<module>",
+   "google.auth.credentials:Signing.signer",
+   "google.auth.crypt:<module>",
+   "google.auth.crypt.rsa:<module>",
+   "google.auth.crypt.rsa:RSAVerifier.__init__",
+   "google.auth.crypt._python_rsa:<module>",
+   "google.auth.crypt._python_rsa:RSAVerifier.from_string"
+  ]
+ },
+ {
+  "site": "reportlab@5.0.0/reportlab/lib/pdfencrypt.py:379:hashlib.md5",
+  "path": "deps/reportlab@5.0.0/reportlab/lib/pdfencrypt.py",
+  "lines": [
+   379,
+   379
+  ],
+  "function": "reportlab.lib.pdfencrypt.computeO",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "strix.interface.main:main",
+   "strix.interface.viewer:<module>",
+   "strix.interface.viewer.server:serve",
+   "strix.interface.viewer.server:_make_handler",
+   "strix.interface.viewer.report_pdf:<module>",
+   "reportlab.pdfgen.canvas:<module>",
+   "reportlab.pdfgen.canvas:Canvas.__init__",
+   "reportlab.pdfgen.canvas:Canvas.setEncrypt",
+   "reportlab.lib.pdfencrypt:<module>",
+   "reportlab.lib.pdfencrypt:StandardEncryption.prepare",
+   "reportlab.lib.pdfencrypt:computeO"
+  ]
+ },
+ {
+  "site": "pypdf@6.14.2/pypdf/_writer.py:144:hashlib.md5",
+  "path": "deps/pypdf@6.14.2/pypdf/_writer.py",
+  "lines": [
+   144,
+   144
+  ],
+  "function": "pypdf._writer._rolling_checksum",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "strix.interface.main:main",
+   "strix.interface.viewer:<module>",
+   "strix.interface.viewer.server:serve",
+   "strix.interface.viewer.server:_make_handler",
+   "strix.interface.viewer.report_pdf:<module>",
+   "pypdf:<module>",
+   "pypdf._writer:<module>",
+   "pypdf._writer:PdfWriter._compute_document_identifier",
+   "pypdf._writer:_rolling_checksum"
+  ]
+ },
+ {
+  "site": "google-auth@2.55.1/google/auth/crypt/es.py:170:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+  "path": "deps/google-auth@2.55.1/google/auth/crypt/es.py",
+  "lines": [
+   170,
+   170
+  ],
+  "function": "google.auth.crypt.es.EsSigner.sign",
+  "callee": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.main:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+   "google.auth.credentials:<module>",
+   "google.auth.credentials:Signing.signer",
+   "google.auth.crypt:<module>",
+   "google.auth.crypt.es:<module>",
+   "google.auth.crypt.es:EsSigner.sign"
+  ]
+ },
+ {
+  "site": "botocore@1.44.19/botocore/utils.py:3420:hashlib.sha1",
+  "path": "deps/botocore@1.44.19/botocore/utils.py",
+  "lines": [
+   3420,
+   3420
+  ],
+  "function": "botocore.utils.SSOTokenLoader._generate_cache_key",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.llms.anthropic.common_utils:<module>",
+   "litellm.llms.anthropic.common_utils:AnthropicModelInfo._model_map_lookup_candidates",
+   "litellm.llms.bedrock.common_utils:<module>",
+   "litellm.llms.bedrock.common_utils:BedrockEventStreamDecoderBase.__init__",
+   "botocore.parsers:<module>",
+   "botocore.utils:<module>",
+   "botocore.utils:SSOTokenLoader.__call__",
+   "botocore.utils:SSOTokenLoader._generate_cache_key"
+  ]
+ },
+ {
+  "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:186:rsa.key.PrivateKey.load_pkcs1",
+  "path": "deps/google-auth@2.55.1/google/auth/crypt/_python_rsa.py",
+  "lines": [
+   186,
+   186
+  ],
+  "function": "google.auth.crypt._python_rsa.RSASigner.from_string",
+  "callee": "rsa.key.PrivateKey.load_pkcs1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.main:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:<module>",
+   "litellm.llms.vertex_ai.vertex_ai_non_gemini:completion",
+   "google.auth.credentials:<module>",
+   "google.auth.credentials:Signing.signer",
+   "google.auth.crypt:<module>",
+   "google.auth.crypt.rsa:<module>",
+   "google.auth.crypt.rsa:RSAVerifier.__init__",
+   "google.auth.crypt._python_rsa:<module>",
+   "google.auth.crypt._python_rsa:RSASigner.from_string"
+  ]
+ },
+ {
+  "site": "openai-agents@0.19.0/agents/mcp/util.py:427:hashlib.sha1",
+  "path": "deps/openai-agents@0.19.0/agents/mcp/util.py",
+  "lines": [
+   427,
+   427
+  ],
+  "function": "agents.mcp.util.MCPUtil._shorten_tool_name",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.interface.cli_args:load_resume_state",
+   "agents:<module>",
+   "agents.agent:<module>",
+   "agents.mcp:<module>",
+   "agents.mcp.util:<module>",
+   "agents.mcp.util:MCPUtil.get_all_function_tools",
+   "agents.mcp.util:MCPUtil._build_prefixed_tool_name_overrides",
+   "agents.mcp.util:MCPUtil._shorten_tool_name"
+  ]
+ },
+ {
+  "site": "botocore@1.44.19/botocore/httpchecksum.py:169:hashlib.sha1",
+  "path": "deps/botocore@1.44.19/botocore/httpchecksum.py",
+  "lines": [
+   169,
+   169
+  ],
+  "function": "botocore.httpchecksum.Sha1Checksum.__init__",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.llms:<module>",
+   "litellm.llms:discover_guardrail_translation_mappings",
+   "litellm._redis_credential_provider:<module>",
+   "litellm._redis_credential_provider:ElastiCacheIAMCredentialProvider._resolve_credentials",
+   "botocore.session:<module>",
+   "botocore.client:<module>",
+   "botocore.httpchecksum:<module>",
+   "botocore.httpchecksum:Sha1Checksum.__init__"
+  ]
+ },
+ {
+  "site": "fsspec@2026.6.0/fsspec/utils.py:316:hashlib.md5",
+  "path": "deps/fsspec@2026.6.0/fsspec/utils.py",
+  "lines": [
+   316,
+   316
+  ],
+  "function": "fsspec.utils.tokenize",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "rich.console:<module>",
+   "rich._emoji_replace:<module>",
+   "rich._emoji_codes:<module>",
+   "six:<module>",
+   "six:_LazyDescr.__get__",
+   "six:MovedModule._resolve",
+   "six:_import_module",
+   "fsspec:<module>",
+   "fsspec.compression:<module>",
+   "fsspec.utils:<module>",
+   "fsspec.utils:tokenize"
+  ]
+ },
+ {
+  "site": "requests@2.34.2/requests/auth.py:237:hashlib.sha1",
+  "path": "deps/requests@2.34.2/requests/auth.py",
+  "lines": [
+   237,
+   237
+  ],
+  "function": "requests.auth.HTTPDigestAuth.build_digest_header",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.config.codex:<module>",
+   "requests:<module>",
+   "requests.packages:<module>",
+   "requests.auth:<module>",
+   "requests.auth:HTTPDigestAuth.__call__",
+   "requests.auth:HTTPDigestAuth.build_digest_header"
+  ]
+ },
+ {
+  "site": "botocore@1.44.19/botocore/compat.py:146:hashlib.md5",
+  "path": "deps/botocore@1.44.19/botocore/compat.py",
+  "lines": [
+   146,
+   146
+  ],
+  "function": "botocore.compat.<module>",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "litellm:<module>",
+   "litellm.llms.anthropic.common_utils:<module>",
+   "litellm.llms.anthropic.common_utils:AnthropicModelInfo._model_map_lookup_candidates",
+   "litellm.llms.bedrock.common_utils:<module>",
+   "litellm.llms.bedrock.common_utils:BedrockEventStreamDecoderBase.__init__",
+   "botocore.parsers:<module>",
+   "botocore.compat:<module>"
+  ]
+ },
+ {
+  "site": "pypdf@6.14.2/pypdf/_encryption.py:349:hashlib.md5",
+  "path": "deps/pypdf@6.14.2/pypdf/_encryption.py",
+  "lines": [
+   349,
+   349
+  ],
+  "function": "pypdf._encryption.AlgV4.compute_U_value",
+  "callee": "hashlib.md5",
+  "possible_chain": [
+   "strix.interface.main:main",
+   "strix.interface.viewer:<module>",
+   "strix.interface.viewer.server:serve",
+   "strix.interface.viewer.server:_make_handler",
+   "strix.interface.viewer.report_pdf:<module>",
+   "pypdf:<module>",
+   "pypdf._encryption:<module>",
+   "pypdf._encryption:Encryption.write_entry",
+   "pypdf._encryption:AlgV5.generate_values",
+   "pypdf._encryption:AlgV4.compute_U_value"
+  ]
+ },
+ {
+  "site": "PyJWT@2.13.0/jwt/algorithms.py:582:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+  "path": "deps/PyJWT@2.13.0/jwt/algorithms.py",
+  "lines": [
+   582,
+   582
+  ],
+  "function": "jwt.algorithms.RSAAlgorithm.from_jwk",
+  "callee": "cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+  "possible_chain": [
+   "strix.interface.main:main",
+   "strix.report:<module>",
+   "strix.report.coverage:<module>",
+   "jwt:<module>",
+   "jwt.api_jwk:<module>",
+   "jwt.algorithms:<module>",
+   "jwt.algorithms:RSAAlgorithm.from_jwk"
+  ]
+ },
+ {
+  "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+  "path": "deps/aiohttp@3.14.5/aiohttp/web_ws.py",
+  "lines": [
+   338,
+   338
+  ],
+  "function": "aiohttp.web_ws.WebSocketResponse._handshake",
+  "callee": "hashlib.sha1",
+  "possible_chain": [
+   "strix.interface.main:<module>",
+   "strix.llm.warmup:<module>",
+   "caido_sdk_client:<module>",
+   "caido_sdk_client.client:<module>",
+   "aiohttp:<module>",
+   "aiohttp:__getattr__",
+   "aiohttp.worker:<module>",
+   "aiohttp.web:<module>",
+   "aiohttp.web_ws:<module>",
+   "aiohttp.web_ws:WebSocketResponse._handshake"
+  ]
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "site": "github.com/miekg/dns@v1.1.73/sig0.go:178:crypto/ecdsa.Verify",
+  "path": "deps/github.com/miekg/dns@v1.1.73/sig0.go",
+  "lines": [
+   178,
+   178
+  ],
+  "function": "(*github.com/miekg/dns.SIG).Verify",
+  "callee": "crypto/ecdsa.Verify",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go",
+  "lines": [
+   32,
+   32
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath",
+  "callee": "crypto/sha1.New",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "(*github.com/aws/aws-sdk-go-v2/internal/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).Retrieve$1",
+   "(*github.com/aws/aws-sdk-go-v2/aws.CredentialsCache).singleRetrieve",
+   "(*github.com/aws/aws-sdk-go-v2/credentials/ssocreds.Provider).Retrieve",
+   "github.com/aws/aws-sdk-go-v2/credentials/ssocreds.StandardCachedTokenFilepath"
+  ]
+ },
+ {
+  "site": "github.com/miekg/dns@v1.1.73/dnssec.go:441:crypto/rsa.VerifyPKCS1v15",
+  "path": "deps/github.com/miekg/dns@v1.1.73/dnssec.go",
+  "lines": [
+   441,
+   441
+  ],
+  "function": "(*github.com/miekg/dns.RRSIG).Verify",
+  "callee": "crypto/rsa.VerifyPKCS1v15",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go",
+  "lines": [
+   480,
+   480
+  ],
+  "function": "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature",
+  "callee": "(*crypto/ecdsa.PrivateKey).Sign",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "(*github.com/aws/aws-sdk-go-v2/internal/sync/singleflight.Group).doCall$2",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.signRequestMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SignerAdapter).SignRequest",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.Signer).SignHTTP",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).Build",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.httpSigner).buildSignature"
+  ]
+ },
+ {
+  "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/managedidentity/servicefabric.go:120:crypto/sha1.Sum",
+  "path": "deps/github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/managedidentity/servicefabric.go",
+  "lines": [
+   120,
+   120
+  ],
+  "function": "github.com/AzureAD/microsoft-authentication-library-for-go/apps/managedidentity.serviceFabricCertificateThumbprint",
+  "callee": "crypto/sha1.Sum",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "(*github.com/hashicorp/nomad/api.LockLeaser).start$1",
+   "(*crypto/tls.Conn).clientHandshake$bound",
+   "(*crypto/tls.Conn).clientHandshake",
+   "(*crypto/tls.clientHandshakeState).handshake",
+   "github.com/AzureAD/microsoft-authentication-library-for-go/apps/managedidentity.serviceFabricCertificateVerifiedHTTPClient$1",
+   "github.com/AzureAD/microsoft-authentication-library-for-go/apps/managedidentity.serviceFabricCertificateThumbprint"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go",
+  "lines": [
+   88,
+   88
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign",
+  "callee": "crypto/rsa.SignPKCS1v15",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "(*cloud.google.com/go/auth.cachedTokenProvider).tokenAsync$1",
+   "(*cloud.google.com/go/auth/oauth2adapt.tokenProviderAdapter).Token",
+   "(github.com/prometheus/common/config.jwtSource).Token",
+   "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Sign"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go",
+  "lines": [
+   127,
+   127
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign",
+  "callee": "crypto/rsa.SignPSS",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "(*cloud.google.com/go/auth.cachedTokenProvider).tokenAsync$1",
+   "(*cloud.google.com/go/auth/oauth2adapt.tokenProviderAdapter).Token",
+   "(github.com/prometheus/common/config.jwtSource).Token",
+   "(*github.com/golang-jwt/jwt/v5.Token).SignedString",
+   "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Sign"
+  ]
+ },
+ {
+  "site": "github.com/miekg/dns@v1.1.73/sig0.go:186:crypto/ed25519.Verify",
+  "path": "deps/github.com/miekg/dns@v1.1.73/sig0.go",
+  "lines": [
+   186,
+   186
+  ],
+  "function": "(*github.com/miekg/dns.SIG).Verify",
+  "callee": "crypto/ed25519.Verify",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:59:crypto/elliptic.P384",
+  "path": "deps/github.com/miekg/dns@v1.1.73/dnssec_keygen.go",
+  "lines": [
+   59,
+   59
+  ],
+  "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+  "callee": "crypto/elliptic.P384",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/auth/federation_client.go:707:(*crypto/rsa.PrivateKey).Public",
+  "path": "deps/github.com/oracle/oci-go-sdk/v65@v65.132.0/common/auth/federation_client.go",
+  "lines": [
+   707,
+   707
+  ],
+  "function": "(*github.com/oracle/oci-go-sdk/v65/common/auth.inMemorySessionKeySupplier).Refresh",
+  "callee": "(*crypto/rsa.PrivateKey).Public",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "github.com/prometheus/prometheus/web.New",
+   "os.Getwd",
+   "os.ignoringEINTR2[string]",
+   "(github.com/oracle/oci-go-sdk/v65/common.KeyProvider).KeyID$bound",
+   "(*github.com/oracle/oci-go-sdk/v65/common/auth.instancePrincipalKeyProvider).KeyID",
+   "(*github.com/oracle/oci-go-sdk/v65/common/auth.x509FederationClient).SecurityToken",
+   "(*github.com/oracle/oci-go-sdk/v65/common/auth.x509FederationClient).renewSecurityTokenIfNotValid",
+   "(*github.com/oracle/oci-go-sdk/v65/common/auth.x509FederationClient).renewSecurityToken",
+   "(*github.com/oracle/oci-go-sdk/v65/common/auth.inMemorySessionKeySupplier).Refresh"
+  ]
+ },
+ {
+  "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:57:crypto/elliptic.P256",
+  "path": "deps/github.com/miekg/dns@v1.1.73/dnssec_keygen.go",
+  "lines": [
+   57,
+   57
+  ],
+  "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+  "callee": "crypto/elliptic.P256",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:61:crypto/ecdsa.GenerateKey",
+  "path": "deps/github.com/miekg/dns@v1.1.73/dnssec_keygen.go",
+  "lines": [
+   61,
+   61
+  ],
+  "function": "(*github.com/miekg/dns.DNSKEY).Generate",
+  "callee": "crypto/ecdsa.GenerateKey",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/http_signer.go:301:crypto/rsa.SignPSS",
+  "path": "deps/github.com/oracle/oci-go-sdk/v65@v65.132.0/common/http_signer.go",
+  "lines": [
+   301,
+   301
+  ],
+  "function": "(github.com/oracle/oci-go-sdk/v65/common.ociRequestSigner).computeSignature",
+  "callee": "crypto/rsa.SignPSS",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "os.Getenv",
+   "syscall.Getenv",
+   "github.com/oracle/oci-go-sdk/v65/common.Retry$1",
+   "(github.com/oracle/oci-go-sdk/v65/identity.IdentityClient).listCompartments$bound",
+   "(github.com/oracle/oci-go-sdk/v65/identity.IdentityClient).listCompartments",
+   "(github.com/oracle/oci-go-sdk/v65/common.BaseClient).CallWithServiceAndOperationName",
+   "(github.com/oracle/oci-go-sdk/v65/common.BaseClient).CallWithDetails",
+   "(github.com/oracle/oci-go-sdk/v65/common.ociRequestSigner).Sign",
+   "(github.com/oracle/oci-go-sdk/v65/common.ociRequestSigner).computeSignature"
+  ]
+ },
+ {
+  "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/internal/oauth/ops/accesstokens/accesstokens.go:161:crypto/sha1.Sum",
+  "path": "deps/github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/internal/oauth/ops/accesstokens/accesstokens.go",
+  "lines": [
+   161,
+   161
+  ],
+  "function": "github.com/AzureAD/microsoft-authentication-library-for-go/apps/internal/oauth/ops/accesstokens.thumbprint",
+  "callee": "crypto/sha1.Sum",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "github.com/prometheus/common/version.Print",
+   "(*text/template.Template).ExecuteTemplate",
+   "(*text/template.Template).Execute",
+   "(*text/template.Template).execute",
+   "(*text/template.state).walk",
+   "(*text/template.state).walkRange",
+   "(reflect.Value).Seq$1",
+   "(reflect.Value).Call",
+   "github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/runtime.acquireAuxToken",
+   "(*github.com/Azure/azure-sdk-for-go/sdk/azidentity.confidentialClient).GetToken",
+   "(github.com/AzureAD/microsoft-authentication-library-for-go/apps/confidential.Client).AcquireTokenByCredential",
+   "(*github.com/AzureAD/microsoft-authentication-library-for-go/apps/internal/oauth.Client).Credential",
+   "(*github.com/AzureAD/microsoft-authentication-library-for-go/apps/internal/oauth/ops/accesstokens.Credential).JWT",
+   "github.com/AzureAD/microsoft-authentication-library-for-go/apps/internal/oauth/ops/accesstokens.thumbprint"
+  ]
+ },
+ {
+  "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+  "path": "deps/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go",
+  "lines": [
+   108,
+   108
+  ],
+  "function": "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair",
+  "callee": "(crypto/elliptic.Curve).Params",
+  "possible_chain": [
+   "github.com/prometheus/prometheus/cmd/prometheus.main",
+   "github.com/prometheus/common/version.Print",
+   "(*text/template.Template).ExecuteTemplate",
+   "(*text/template.Template).Execute",
+   "(*text/template.Template).execute",
+   "(*text/template.state).walk",
+   "(*text/template.state).walkRange",
+   "(reflect.Value).Seq$1",
+   "(reflect.Value).Call",
+   "(*github.com/aws/aws-sdk-go-v2/service/sts.getIdentityMiddleware).HandleFinalize$1",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.CredentialsProviderAdapter).GetIdentity",
+   "(*github.com/aws/aws-sdk-go-v2/internal/v4a.SymmetricCredentialAdaptor).RetrievePrivateKey",
+   "github.com/aws/aws-sdk-go-v2/internal/v4a.deriveKeyFromAccessKeyPair"
+  ]
+ }
+]

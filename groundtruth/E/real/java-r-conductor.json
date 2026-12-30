@@ -1,0 +1,1290 @@
+[
+  {
+    "module": "com.azure:azure-storage-common",
+    "version": "12.24.1",
+    "file": "com/azure/storage/common/implementation/UploadUtils.java",
+    "lines": [
+      165,
+      165
+    ],
+    "function": "com.azure.storage.common.implementation.UploadUtils.computeMd5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.azure.storage.blob.BlobAsyncClient.uploadWithResponse",
+      "com.azure.storage.blob.BlobAsyncClient.lambda$uploadWithResponse$3",
+      "com.azure.storage.blob.BlobAsyncClient.uploadFullBlob",
+      "com.azure.storage.common.implementation.UploadUtils.computeMd5"
+    ]
+  },
+  {
+    "module": "com.datastax.cassandra:cassandra-driver-core",
+    "version": "3.10.2",
+    "file": "com/datastax/driver/core/PagingState.java",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "com.datastax.driver.core.PagingState.hash",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.datastax.cassandra:cassandra-driver-core",
+    "version": "3.10.2",
+    "file": "com/datastax/driver/core/Token.java",
+    "lines": [
+      566,
+      566
+    ],
+    "function": "com.datastax.driver.core.Token$RPToken$RPTokenFactory.createMessageDigest",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.cassandra.config.CassandraConfiguration",
+      "com.netflix.conductor.cassandra.config.CassandraConfiguration.cluster",
+      "com.datastax.driver.core.Cluster.getMetadata",
+      "com.datastax.driver.core.Cluster$Manager.init",
+      "com.datastax.driver.core.ControlConnection.<clinit>",
+      "com.datastax.driver.core.ControlConnection.refreshNodeListAndTokenMap",
+      "com.datastax.driver.core.ControlConnection.refreshNodeListAndTokenMap",
+      "com.datastax.driver.core.Token.getFactory",
+      "com.datastax.driver.core.Token$RPToken.<clinit>",
+      "com.datastax.driver.core.Token$RPToken$RPTokenFactory.<init>",
+      "com.datastax.driver.core.Token$RPToken$RPTokenFactory.<init>",
+      "com.datastax.driver.core.Token$RPToken$RPTokenFactory.createMessageDigest"
+    ]
+  },
+  {
+    "module": "com.datastax.cassandra:cassandra-driver-core",
+    "version": "3.10.2",
+    "file": "com/datastax/driver/core/utils/UUIDs.java",
+    "lines": [
+      124,
+      124
+    ],
+    "function": "com.datastax.driver.core.utils.UUIDs.makeNode",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.cassandra.dao.CassandraRateLimitingDAO",
+      "com.netflix.conductor.cassandra.dao.CassandraRateLimitingDAO.exceedsRateLimitPerFrequency",
+      "com.datastax.driver.core.utils.UUIDs.<clinit>",
+      "com.datastax.driver.core.utils.UUIDs.makeClockSeqAndNode",
+      "com.datastax.driver.core.utils.UUIDs.makeNode"
+    ]
+  },
+  {
+    "module": "com.google.auth:google-auth-library-oauth2-http",
+    "version": "1.42.1",
+    "file": "com/google/auth/oauth2/ServiceAccountCredentials.java",
+    "lines": [
+      844,
+      844
+    ],
+    "function": "com.google.auth.oauth2.ServiceAccountCredentials.sign",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withRSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.google.auth.oauth2.ServiceAccountCredentials.sign"
+    ]
+  },
+  {
+    "module": "com.google.auth:google-auth-library-oauth2-http",
+    "version": "1.42.1",
+    "file": "com/google/auth/oauth2/ServiceAccountJwtAccessCredentials.java",
+    "lines": [
+      453,
+      453
+    ],
+    "function": "com.google.auth.oauth2.ServiceAccountJwtAccessCredentials.sign",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withRSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.google.api.gax.grpc.nativeimage.GrpcNettyFeature.beforeAnalysis",
+      "com.google.api.gax.grpc.nativeimage.GrpcNettyFeature.loadGoogleAuthClasses",
+      "com.google.auth.oauth2.ServiceAccountJwtAccessCredentials.sign"
+    ]
+  },
+  {
+    "module": "com.google.auth:google-auth-library-oauth2-http",
+    "version": "1.42.1",
+    "file": "com/google/auth/oauth2/TokenVerifier.java",
+    "lines": [
+      399,
+      399
+    ],
+    "function": "com.google.auth.oauth2.TokenVerifier$PublicKeyLoader.buildRs256PublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.auth:google-auth-library-oauth2-http",
+    "version": "1.42.1",
+    "file": "com/google/auth/oauth2/TokenVerifier.java",
+    "lines": [
+      411,
+      411
+    ],
+    "function": "com.google.auth.oauth2.TokenVerifier$PublicKeyLoader.buildEs256PublicKey",
+    "callee": "java.security.AlgorithmParameters.getInstance",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.auth:google-auth-library-oauth2-http",
+    "version": "1.42.1",
+    "file": "com/google/auth/oauth2/TokenVerifier.java",
+    "lines": [
+      415,
+      415
+    ],
+    "function": "com.google.auth.oauth2.TokenVerifier$PublicKeyLoader.buildEs256PublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.cloud:google-cloud-core",
+    "version": "2.36.1",
+    "file": "com/google/cloud/testing/BaseEmulatorHelper.java",
+    "lines": [
+      459,
+      459
+    ],
+    "function": "com.google.cloud.testing.BaseEmulatorHelper$DownloadableEmulatorRunner.md5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.http-client:google-http-client",
+    "version": "2.1.0",
+    "file": "com/google/api/client/util/SecurityUtils.java",
+    "lines": [
+      119,
+      119
+    ],
+    "function": "com.google.api.client.util.SecurityUtils.getRsaKeyFactory",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.google.auth.oauth2.ServiceAccountCredentials.fromPkcs8",
+      "com.google.auth.oauth2.OAuth2Utils.privateKeyFromPkcs8",
+      "com.google.api.client.util.SecurityUtils.getRsaKeyFactory"
+    ]
+  },
+  {
+    "module": "com.google.http-client:google-http-client",
+    "version": "2.1.0",
+    "file": "com/google/api/client/util/SecurityUtils.java",
+    "lines": [
+      124,
+      124
+    ],
+    "function": "com.google.api.client.util.SecurityUtils.getSha1WithRsaSignatureAlgorithm",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA1withRSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.http-client:google-http-client",
+    "version": "2.1.0",
+    "file": "com/google/api/client/util/SecurityUtils.java",
+    "lines": [
+      129,
+      129
+    ],
+    "function": "com.google.api.client.util.SecurityUtils.getSha256WithRsaSignatureAlgorithm",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withRSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.google.auth.oauth2.ServiceAccountCredentials.createAssertion",
+      "com.google.api.client.json.webtoken.JsonWebSignature.signUsingRsaSha256",
+      "com.google.api.client.util.SecurityUtils.getSha256WithRsaSignatureAlgorithm"
+    ]
+  },
+  {
+    "module": "com.google.http-client:google-http-client",
+    "version": "2.1.0",
+    "file": "com/google/api/client/util/SecurityUtils.java",
+    "lines": [
+      134,
+      134
+    ],
+    "function": "com.google.api.client.util.SecurityUtils.getEs256SignatureAlgorithm",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withECDSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.google.api.gax.nativeimage.GoogleJsonClientFeature.beforeAnalysis",
+      "com.google.api.gax.nativeimage.GoogleJsonClientFeature.loadHttpClient",
+      "com.google.api.client.json.webtoken.JsonWebSignature.verifySignature",
+      "com.google.api.client.util.SecurityUtils.getEs256SignatureAlgorithm"
+    ]
+  },
+  {
+    "module": "com.google.oauth-client:google-oauth-client",
+    "version": "1.35.0",
+    "file": "com/google/api/client/auth/oauth/OAuthHmacSigner.java",
+    "lines": [
+      60,
+      60
+    ],
+    "function": "com.google.api.client.auth.oauth.OAuthHmacSigner.computeSignature",
+    "callee": "javax.crypto.Mac.getInstance",
+    "algorithm": "HmacSHA1",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.oauth-client:google-oauth-client",
+    "version": "1.35.0",
+    "file": "com/google/api/client/auth/openidconnect/IdTokenVerifier.java",
+    "lines": [
+      675,
+      675
+    ],
+    "function": "com.google.api.client.auth.openidconnect.IdTokenVerifier$PublicKeyLoader.buildRs256PublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.oauth-client:google-oauth-client",
+    "version": "1.35.0",
+    "file": "com/google/api/client/auth/openidconnect/IdTokenVerifier.java",
+    "lines": [
+      687,
+      687
+    ],
+    "function": "com.google.api.client.auth.openidconnect.IdTokenVerifier$PublicKeyLoader.buildEs256PublicKey",
+    "callee": "java.security.AlgorithmParameters.getInstance",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.google.oauth-client:google-oauth-client",
+    "version": "1.35.0",
+    "file": "com/google/api/client/auth/openidconnect/IdTokenVerifier.java",
+    "lines": [
+      691,
+      691
+    ],
+    "function": "com.google.api.client.auth.openidconnect.IdTokenVerifier$PublicKeyLoader.buildEs256PublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "EC",
+    "label": "unreachable"
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/protocol/ExportControlled.java",
+    "lines": [
+      255,
+      255
+    ],
+    "function": "com.mysql.cj.protocol.ExportControlled.decodeRSAPublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.jdbc.NonRegisteringDriver.getPropertyInfo",
+      "com.mysql.cj.conf.DefaultPropertySet.initializeProperties",
+      "com.mysql.cj.conf.PropertyDefinitions.<clinit>",
+      "com.mysql.cj.protocol.StandardSocketFactory.performTlsHandshake",
+      "com.mysql.cj.protocol.ExportControlled.<clinit>",
+      "com.mysql.cj.protocol.ExportControlled.decodeRSAPublicKey"
+    ]
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/protocol/ExportControlled.java",
+    "lines": [
+      310,
+      310
+    ],
+    "function": "com.mysql.cj.protocol.ExportControlled.decodeRSAPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.jdbc.NonRegisteringDriver.getPropertyInfo",
+      "com.mysql.cj.conf.DefaultPropertySet.initializeProperties",
+      "com.mysql.cj.conf.PropertyDefinitions.<clinit>",
+      "com.mysql.cj.protocol.StandardSocketFactory.performTlsHandshake",
+      "com.mysql.cj.protocol.ExportControlled.<clinit>",
+      "com.mysql.cj.protocol.ExportControlled.decodeRSAPrivateKey"
+    ]
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/protocol/ExportControlled.java",
+    "lines": [
+      319,
+      319
+    ],
+    "function": "com.mysql.cj.protocol.ExportControlled.sign",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withRSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.jdbc.NonRegisteringDriver.getPropertyInfo",
+      "com.mysql.cj.conf.DefaultPropertySet.initializeProperties",
+      "com.mysql.cj.conf.PropertyDefinitions.<clinit>",
+      "com.mysql.cj.protocol.StandardSocketFactory.performTlsHandshake",
+      "com.mysql.cj.protocol.ExportControlled.<clinit>",
+      "com.mysql.cj.protocol.ExportControlled.sign"
+    ]
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/protocol/Security.java",
+    "lines": [
+      90,
+      90
+    ],
+    "function": "com.mysql.cj.protocol.Security.scramble411",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.jdbc.NonRegisteringDriver.connect",
+      "com.mysql.cj.jdbc.ConnectionImpl.getInstance",
+      "com.mysql.cj.jdbc.ConnectionImpl.createStatement",
+      "com.mysql.cj.jdbc.StatementImpl.cancel",
+      "com.mysql.cj.NativeSession.connect",
+      "com.mysql.cj.protocol.a.NativeProtocol.connect",
+      "com.mysql.cj.protocol.a.NativeAuthenticationProvider.connect",
+      "com.mysql.cj.protocol.a.NativeAuthenticationProvider.proceedHandshakeWithPluggableAuthentication",
+      "com.mysql.cj.protocol.a.authentication.MysqlNativePasswordPlugin.nextAuthenticationStep",
+      "com.mysql.cj.protocol.a.authentication.MysqlNativePasswordPlugin.nextAuthenticationStep",
+      "com.mysql.cj.protocol.Security.scramble411",
+      "com.mysql.cj.protocol.Security.scramble411"
+    ]
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/sasl/ScramSha1SaslClient.java",
+    "lines": [
+      81,
+      81
+    ],
+    "function": "com.mysql.cj.sasl.ScramSha1SaslClient.h",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.protocol.AuthenticationPlugin.init",
+      "com.mysql.cj.protocol.a.authentication.AuthenticationLdapSaslClientPlugin.init",
+      "com.mysql.cj.sasl.ScramShaSaslProvider.<init>",
+      "com.mysql.cj.sasl.ScramShaSaslProvider.lambda$new$0",
+      "com.mysql.cj.sasl.ScramShaSaslClientFactory.createSaslClient",
+      "com.mysql.cj.sasl.ScramShaSaslClient.evaluateChallenge",
+      "com.mysql.cj.sasl.ScramSha1SaslClient.h"
+    ]
+  },
+  {
+    "module": "com.mysql:mysql-connector-j",
+    "version": "9.7.0",
+    "file": "com/mysql/cj/sasl/ScramSha1SaslClient.java",
+    "lines": [
+      103,
+      103
+    ],
+    "function": "com.mysql.cj.sasl.ScramSha1SaslClient.hmac",
+    "callee": "javax.crypto.Mac.getInstance",
+    "algorithm": "HmacSHA1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.mysql.cj.protocol.AuthenticationPlugin.init",
+      "com.mysql.cj.protocol.a.authentication.AuthenticationLdapSaslClientPlugin.init",
+      "com.mysql.cj.sasl.ScramShaSaslProvider.<init>",
+      "com.mysql.cj.sasl.ScramShaSaslProvider.lambda$new$0",
+      "com.mysql.cj.sasl.ScramShaSaslClientFactory.createSaslClient",
+      "com.mysql.cj.sasl.ScramShaSaslClient.evaluateChallenge",
+      "com.mysql.cj.sasl.ScramSha1SaslClient.hmac"
+    ]
+  },
+  {
+    "module": "com.rabbitmq:amqp-client",
+    "version": "5.38.0",
+    "file": "com/rabbitmq/client/PemReader.java",
+    "lines": [
+      205,
+      205
+    ],
+    "function": "com.rabbitmq.client.PemReader.loadPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder",
+      "com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder.buildConnectionFactory",
+      "com.rabbitmq.client.ConnectionFactory.<clinit>",
+      "com.rabbitmq.client.ConnectionFactory.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.setUpSsl",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyManagers",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyStore",
+      "com.rabbitmq.client.PemReader.loadKeyStore",
+      "com.rabbitmq.client.PemReader.loadPrivateKey"
+    ]
+  },
+  {
+    "module": "com.rabbitmq:amqp-client",
+    "version": "5.38.0",
+    "file": "com/rabbitmq/client/PemReader.java",
+    "lines": [
+      212,
+      212
+    ],
+    "function": "com.rabbitmq.client.PemReader.loadPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder",
+      "com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder.buildConnectionFactory",
+      "com.rabbitmq.client.ConnectionFactory.<clinit>",
+      "com.rabbitmq.client.ConnectionFactory.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.setUpSsl",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyManagers",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyStore",
+      "com.rabbitmq.client.PemReader.loadKeyStore",
+      "com.rabbitmq.client.PemReader.loadPrivateKey"
+    ]
+  },
+  {
+    "module": "com.rabbitmq:amqp-client",
+    "version": "5.38.0",
+    "file": "com/rabbitmq/client/PemReader.java",
+    "lines": [
+      219,
+      219
+    ],
+    "function": "com.rabbitmq.client.PemReader.loadPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "DSA",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder",
+      "com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder.buildConnectionFactory",
+      "com.rabbitmq.client.ConnectionFactory.<clinit>",
+      "com.rabbitmq.client.ConnectionFactory.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.load",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.setUpSsl",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyManagers",
+      "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyStore",
+      "com.rabbitmq.client.PemReader.loadKeyStore",
+      "com.rabbitmq.client.PemReader.loadPrivateKey"
+    ]
+  },
+  {
+    "module": "commons-io:commons-io",
+    "version": "2.18.0",
+    "file": "org/apache/commons/io/input/MessageDigestCalculatingInputStream.java",
+    "lines": [
+      197,
+      197
+    ],
+    "function": "org.apache.commons.io.input.MessageDigestCalculatingInputStream.getDefaultMessageDigest",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "io.grpc:grpc-util",
+    "version": "1.83.1",
+    "file": "io/grpc/util/CertificateUtils.java",
+    "lines": [
+      85,
+      85
+    ],
+    "function": "io.grpc.util.CertificateUtils.getPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.grpc.internal.PickFirstLoadBalancerProvider.newLoadBalancer",
+      "io.grpc.LoadBalancer.handleResolvedAddresses",
+      "io.grpc.internal.PickFirstLoadBalancer.acceptResolvedAddresses",
+      "io.grpc.xds.ClusterImplLoadBalancer$ClusterImplLbHelper.createSubchannel",
+      "io.grpc.xds.ClusterImplLoadBalancer$ClusterImplLbHelper.withAdditionalAttributes",
+      "io.grpc.xds.internal.security.SecurityProtocolNegotiators.<clinit>",
+      "io.grpc.xds.internal.security.SslContextProviderSupplier.updateSslContext",
+      "io.grpc.xds.internal.security.SslContextProviderSupplier.getSslContextProvider",
+      "io.grpc.xds.internal.security.TlsContextManagerImpl.findOrCreateClientSslContextProvider",
+      "io.grpc.xds.internal.security.ReferenceCountingMap.get",
+      "io.grpc.xds.internal.security.ReferenceCountingMap.getInternal",
+      "io.grpc.xds.internal.security.certprovider.CertificateProviderStore$CertProviderFactory.create",
+      "io.grpc.xds.internal.security.certprovider.CertificateProviderStore$CertProviderFactory.create",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProviderProvider.createCertificateProvider",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider$Factory$1.create",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider.<clinit>",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider.checkAndReloadCertificates",
+      "io.grpc.xds.internal.security.trust.CertificateUtils.getPrivateKey",
+      "io.grpc.util.CertificateUtils.getPrivateKey"
+    ]
+  },
+  {
+    "module": "io.grpc:grpc-util",
+    "version": "1.83.1",
+    "file": "io/grpc/util/CertificateUtils.java",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "io.grpc.util.CertificateUtils.getPrivateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.grpc.internal.PickFirstLoadBalancerProvider.newLoadBalancer",
+      "io.grpc.LoadBalancer.handleResolvedAddresses",
+      "io.grpc.internal.PickFirstLoadBalancer.acceptResolvedAddresses",
+      "io.grpc.xds.ClusterImplLoadBalancer$ClusterImplLbHelper.createSubchannel",
+      "io.grpc.xds.ClusterImplLoadBalancer$ClusterImplLbHelper.withAdditionalAttributes",
+      "io.grpc.xds.internal.security.SecurityProtocolNegotiators.<clinit>",
+      "io.grpc.xds.internal.security.SslContextProviderSupplier.updateSslContext",
+      "io.grpc.xds.internal.security.SslContextProviderSupplier.getSslContextProvider",
+      "io.grpc.xds.internal.security.TlsContextManagerImpl.findOrCreateClientSslContextProvider",
+      "io.grpc.xds.internal.security.ReferenceCountingMap.get",
+      "io.grpc.xds.internal.security.ReferenceCountingMap.getInternal",
+      "io.grpc.xds.internal.security.certprovider.CertificateProviderStore$CertProviderFactory.create",
+      "io.grpc.xds.internal.security.certprovider.CertificateProviderStore$CertProviderFactory.create",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProviderProvider.createCertificateProvider",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider$Factory$1.create",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider.<clinit>",
+      "io.grpc.xds.internal.security.certprovider.FileWatcherCertificateProvider.checkAndReloadCertificates",
+      "io.grpc.xds.internal.security.trust.CertificateUtils.getPrivateKey",
+      "io.grpc.util.CertificateUtils.getPrivateKey"
+    ]
+  },
+  {
+    "module": "io.nats:jnats",
+    "version": "2.27.0",
+    "file": "io/nats/client/support/WebSocket.java",
+    "lines": [
+      133,
+      133
+    ],
+    "function": "io.nats.client.support.WebSocket.handshake",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.contribs.queue.nats.JetStreamObservableQueue",
+      "com.netflix.conductor.contribs.queue.nats.JetStreamObservableQueue.natsConnect",
+      "io.nats.client.Options$Builder.<init>",
+      "io.nats.client.Options.<clinit>",
+      "io.nats.client.impl.SocketDataPort.connect",
+      "io.nats.client.support.WebSocket.<init>",
+      "io.nats.client.support.WebSocket.handshake"
+    ]
+  },
+  {
+    "module": "io.netty:netty-codec-http",
+    "version": "4.2.17.Final",
+    "file": "io/netty/handler/codec/http/websocketx/WebSocketUtil.java",
+    "lines": [
+      37,
+      37
+    ],
+    "function": "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.netty.util.concurrent.ImmediateEventExecutor.execute",
+      "io.netty.util.concurrent.FastThreadLocal.get",
+      "io.netty.util.concurrent.FastThreadLocal.initialize",
+      "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue",
+      "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue"
+    ]
+  },
+  {
+    "module": "io.netty:netty-codec-http",
+    "version": "4.2.17.Final",
+    "file": "io/netty/handler/codec/http/websocketx/WebSocketUtil.java",
+    "lines": [
+      52,
+      52
+    ],
+    "function": "io.netty.handler.codec.http.websocketx.WebSocketUtil$2.initialValue",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.netty.util.concurrent.ImmediateEventExecutor.execute",
+      "io.netty.util.concurrent.FastThreadLocal.get",
+      "io.netty.util.concurrent.FastThreadLocal.initialize",
+      "io.netty.handler.codec.http.websocketx.WebSocketUtil$2.initialValue",
+      "io.netty.handler.codec.http.websocketx.WebSocketUtil$2.initialValue"
+    ]
+  },
+  {
+    "module": "io.netty:netty-handler",
+    "version": "4.2.17.Final",
+    "file": "io/netty/handler/ssl/SslContext.java",
+    "lines": [
+      1296,
+      1296
+    ],
+    "function": "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.netty.handler.codec.quic.QuicheQuicSslContext.toPrivateKey0",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer"
+    ]
+  },
+  {
+    "module": "io.netty:netty-handler",
+    "version": "4.2.17.Final",
+    "file": "io/netty/handler/ssl/SslContext.java",
+    "lines": [
+      1299,
+      1299
+    ],
+    "function": "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "DSA",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.netty.handler.codec.quic.QuicheQuicSslContext.toPrivateKey0",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer"
+    ]
+  },
+  {
+    "module": "io.netty:netty-handler",
+    "version": "4.2.17.Final",
+    "file": "io/netty/handler/ssl/SslContext.java",
+    "lines": [
+      1302,
+      1302
+    ],
+    "function": "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "EC",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "io.netty.handler.codec.quic.QuicheQuicSslContext.toPrivateKey0",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.toPrivateKey",
+      "io.netty.handler.ssl.SslContext.getPrivateKeyFromByteBuffer"
+    ]
+  },
+  {
+    "module": "org.apache.httpcomponents.client5:httpclient5",
+    "version": "5.6.4",
+    "file": "org/apache/hc/client5/http/impl/auth/NTLMEngineImpl.java",
+    "lines": [
+      1828,
+      1828
+    ],
+    "function": "org.apache.hc.client5.http.impl.auth.NTLMEngineImpl.getMD5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.apache.httpcomponents:httpclient",
+    "version": "4.5.14",
+    "file": "org/apache/http/impl/auth/NTLMEngineImpl.java",
+    "lines": [
+      1848,
+      1848
+    ],
+    "function": "org.apache.http.impl.auth.NTLMEngineImpl.getMD5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.contribs.listener.RestClientManager",
+      "com.netflix.conductor.contribs.listener.RestClientManager.executePost",
+      "org.apache.http.impl.client.CloseableHttpClient.execute",
+      "org.apache.http.impl.client.CloseableHttpClient.execute",
+      "org.apache.http.impl.client.InternalHttpClient.doExecute",
+      "org.apache.http.impl.execchain.MainClientExec.execute",
+      "org.apache.http.impl.execchain.MainClientExec.needAuthentication",
+      "org.apache.http.impl.auth.HttpAuthenticator.handleAuthChallenge",
+      "org.apache.http.impl.client.TargetAuthenticationStrategy.select",
+      "org.apache.http.impl.client.AuthenticationStrategyImpl.select",
+      "org.apache.http.impl.auth.NTLMSchemeFactory.create",
+      "org.apache.http.impl.auth.NTLMScheme.<init>",
+      "org.apache.http.impl.auth.NTLMEngineImpl.<clinit>",
+      "org.apache.http.impl.auth.NTLMEngineImpl$NTLMMessage.getResponse",
+      "org.apache.http.impl.auth.NTLMEngineImpl$NTLMMessage.getBytes",
+      "org.apache.http.impl.auth.NTLMEngineImpl$Type3Message.buildMessage",
+      "org.apache.http.impl.auth.NTLMEngineImpl$HMACMD5.<init>",
+      "org.apache.http.impl.auth.NTLMEngineImpl.getMD5"
+    ]
+  },
+  {
+    "module": "org.apache.kafka:kafka-clients",
+    "version": "4.2.1",
+    "file": "org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+    "lines": [
+      82,
+      82
+    ],
+    "function": "org.apache.kafka.common.security.oauthbearer.internals.secured.assertion.AssertionUtils.privateKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.apache.kafka:kafka-clients",
+    "version": "4.2.1",
+    "file": "org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+    "lines": [
+      88,
+      88
+    ],
+    "function": "org.apache.kafka.common.security.oauthbearer.internals.secured.assertion.AssertionUtils.getSignature",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withRSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.apache.kafka:kafka-clients",
+    "version": "4.2.1",
+    "file": "org/apache/kafka/common/security/oauthbearer/internals/secured/assertion/AssertionUtils.java",
+    "lines": [
+      90,
+      90
+    ],
+    "function": "org.apache.kafka.common.security.oauthbearer.internals.secured.assertion.AssertionUtils.getSignature",
+    "callee": "java.security.Signature.getInstance",
+    "algorithm": "SHA256withECDSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.apache.logging.log4j:log4j-core",
+    "version": "2.25.5",
+    "file": "org/apache/logging/log4j/core/util/NameUtil.java",
+    "lines": [
+      59,
+      59
+    ],
+    "function": "org.apache.logging.log4j.core.util.NameUtil.md5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.apache.pdfbox:pdfbox",
+    "version": "3.0.5",
+    "file": "org/apache/pdfbox/pdmodel/encryption/MessageDigests.java",
+    "lines": [
+      39,
+      39
+    ],
+    "function": "org.apache.pdfbox.pdmodel.encryption.MessageDigests.getMD5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.pdf.MarkdownToPdfConverter",
+      "org.conductoross.conductor.ai.pdf.MarkdownToPdfConverter.convert",
+      "org.apache.pdfbox.pdmodel.PDDocument.<clinit>",
+      "org.apache.pdfbox.pdmodel.PDDocument.protect",
+      "org.apache.pdfbox.pdmodel.encryption.SecurityHandlerFactory.<clinit>",
+      "org.apache.pdfbox.pdmodel.encryption.SecurityHandlerFactory.<init>",
+      "org.apache.pdfbox.pdmodel.encryption.StandardSecurityHandler.computeUserPassword",
+      "org.apache.pdfbox.pdmodel.encryption.MessageDigests.getMD5"
+    ]
+  },
+  {
+    "module": "org.apache.pdfbox:pdfbox",
+    "version": "3.0.5",
+    "file": "org/apache/pdfbox/pdmodel/encryption/MessageDigests.java",
+    "lines": [
+      55,
+      55
+    ],
+    "function": "org.apache.pdfbox.pdmodel.encryption.MessageDigests.getSHA1",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.pdf.MarkdownToPdfConverter",
+      "org.conductoross.conductor.ai.pdf.MarkdownToPdfConverter.convert",
+      "org.apache.pdfbox.pdmodel.PDDocument.<clinit>",
+      "org.apache.pdfbox.pdmodel.PDDocument.protect",
+      "org.apache.pdfbox.pdmodel.encryption.SecurityHandlerFactory.<clinit>",
+      "org.apache.pdfbox.pdmodel.encryption.SecurityHandlerFactory.<init>",
+      "org.apache.pdfbox.pdmodel.encryption.PublicKeySecurityHandler.prepareForDecryption",
+      "org.apache.pdfbox.pdmodel.encryption.MessageDigests.getSHA1"
+    ]
+  },
+  {
+    "module": "org.apache.tomcat.embed:tomcat-embed-core",
+    "version": "11.0.25",
+    "file": "org/apache/tomcat/util/net/AbstractEndpoint.java",
+    "lines": [
+      677,
+      677
+    ],
+    "function": "org.apache.tomcat.util.net.AbstractEndpoint.generateCertificateDebug",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.apache.tomcat.util.net.AbstractEndpoint.generateCertificateDebug"
+    ]
+  },
+  {
+    "module": "org.apache.tomcat.embed:tomcat-embed-core",
+    "version": "11.0.25",
+    "file": "org/apache/tomcat/util/net/jsse/PEMFile.java",
+    "lines": [
+      591,
+      591
+    ],
+    "function": "org.apache.tomcat.util.net.jsse.PEMFile$Part.deriveKeyPBKDF1",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.apache.tomcat.util.net.SSLHostConfigCertificate.getCertificateKeystore",
+      "org.apache.tomcat.util.net.SSLUtilBase.<clinit>",
+      "org.apache.tomcat.util.net.SSLUtilBase.getKeyManagers",
+      "org.apache.tomcat.util.net.jsse.PEMFile.<clinit>",
+      "org.apache.tomcat.util.net.jsse.PEMFile.<init>",
+      "org.apache.tomcat.util.net.jsse.PEMFile$Part.toPrivateKey",
+      "org.apache.tomcat.util.net.jsse.PEMFile$Part.deriveKeyPBKDF1"
+    ]
+  },
+  {
+    "module": "org.graalvm.python:python-language",
+    "version": "25.0.5",
+    "file": "com/oracle/graal/python/builtins/objects/ssl/CertUtils.java",
+    "lines": [
+      1011,
+      1011
+    ],
+    "function": "com.oracle.graal.python.builtins.objects.ssl.CertUtils.md5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "md5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "com.oracle.graal.python.PythonLanguageProvider.<init>",
+      "com.oracle.graal.python.PythonLanguage.getLanguageView",
+      "com.oracle.graal.python.runtime.object.PFactory.<clinit>",
+      "com.oracle.graal.python.runtime.object.PFactory.createSSLContext",
+      "com.oracle.graal.python.builtins.objects.ssl.PSSLContext.setCAEntries",
+      "com.oracle.graal.python.builtins.objects.ssl.CertUtils.getAlias",
+      "com.oracle.graal.python.builtins.objects.ssl.CertUtils.md5"
+    ]
+  },
+  {
+    "module": "org.graalvm.truffle:truffle-api",
+    "version": "25.0.5",
+    "file": "com/oracle/truffle/api/impl/asm/commons/SerialVersionUIDAdder.java",
+    "lines": [
+      427,
+      427
+    ],
+    "function": "com.oracle.truffle.api.impl.asm.commons.SerialVersionUIDAdder.computeSHAdigest",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.mongodb:mongodb-driver-core",
+    "version": "5.8.1",
+    "file": "com/mongodb/internal/HexUtils.java",
+    "lines": [
+      54,
+      54
+    ],
+    "function": "com.mongodb.internal.HexUtils.hexMD5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.vectordb.mongodb.MongoVectorDB",
+      "org.conductoross.conductor.ai.vectordb.mongodb.MongoVectorDB.getMongoClient",
+      "com.mongodb.client.MongoClients.create",
+      "com.mongodb.client.MongoClients.create",
+      "com.mongodb.client.internal.Clusters.createCluster",
+      "com.mongodb.internal.connection.DefaultClusterFactory.createCluster",
+      "com.mongodb.internal.connection.LoadBalancedCluster.<init>",
+      "com.mongodb.internal.connection.LoadBalancedCluster.init",
+      "com.mongodb.internal.connection.DefaultClusterableServerFactory.create",
+      "com.mongodb.internal.connection.DefaultServerMonitor.<init>",
+      "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.run",
+      "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.lookupServerDescription",
+      "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.setupNewConnectionAndGetInitialDescription",
+      "com.mongodb.internal.connection.InternalConnectionFactory.create",
+      "com.mongodb.internal.connection.InternalStreamConnectionFactory.create",
+      "com.mongodb.internal.connection.InternalStreamConnectionFactory.createAuthenticator",
+      "com.mongodb.internal.connection.ScramShaAuthenticator.<clinit>",
+      "com.mongodb.internal.connection.ScramShaAuthenticator.lambda$static$1",
+      "com.mongodb.internal.authentication.NativeAuthenticationHelper.createAuthenticationHash",
+      "com.mongodb.internal.HexUtils.hexMD5"
+    ]
+  },
+  {
+    "module": "org.postgresql:postgresql",
+    "version": "42.7.13",
+    "file": "org/postgresql/util/MD5Digest.java",
+    "lines": [
+      33,
+      33
+    ],
+    "function": "org.postgresql.util.MD5Digest.encode",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.postgresql.Driver.connect",
+      "org.postgresql.Driver.makeConnection",
+      "org.postgresql.jdbc.PgConnection.<init>",
+      "org.postgresql.core.ConnectionFactory.openConnection",
+      "org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl",
+      "org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect",
+      "org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication",
+      "org.postgresql.core.v3.ConnectionFactoryImpl.lambda$doAuthentication$2",
+      "org.postgresql.util.MD5Digest.encode"
+    ]
+  },
+  {
+    "module": "org.postgresql:postgresql",
+    "version": "42.7.13",
+    "file": "org/postgresql/util/PasswordUtil.java",
+    "lines": [
+      121,
+      121
+    ],
+    "function": "org.postgresql.util.PasswordUtil.encodeMd5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) com.netflix.conductor.postgres.util.PostgresQueueListener",
+      "com.netflix.conductor.postgres.util.PostgresQueueListener.connect",
+      "org.postgresql.PGConnection.alterUserPassword",
+      "org.postgresql.util.PasswordUtil.genAlterUserPasswordSQL",
+      "org.postgresql.util.PasswordUtil.encodePassword",
+      "org.postgresql.util.PasswordUtil.encodeMd5"
+    ]
+  },
+  {
+    "module": "org.redisson:redisson",
+    "version": "3.22.0",
+    "file": "org/redisson/RedissonPriorityQueue.java",
+    "lines": [
+      128,
+      128
+    ],
+    "function": "org.redisson.RedissonPriorityQueue.calcClassSign",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.redisson.RedissonPriorityQueue.trySetComparator",
+      "org.redisson.RedissonPriorityQueue.calcClassSign"
+    ]
+  },
+  {
+    "module": "org.redisson:redisson",
+    "version": "3.22.0",
+    "file": "org/redisson/RedissonSortedSet.java",
+    "lines": [
+      138,
+      138
+    ],
+    "function": "org.redisson.RedissonSortedSet.calcClassSign",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.redisson.RedissonSortedSet.trySetComparator",
+      "org.redisson.RedissonSortedSet.calcClassSign"
+    ]
+  },
+  {
+    "module": "org.redisson:redisson",
+    "version": "3.22.0",
+    "file": "org/redisson/connection/ServiceManager.java",
+    "lines": [
+      371,
+      371
+    ],
+    "function": "org.redisson.connection.ServiceManager.lambda$calcSHA$3",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.redisson.RedissonSetMultimapValues.sizeAsync",
+      "org.redisson.command.CommandAsyncService.evalReadAsync",
+      "org.redisson.command.CommandAsyncService.evalAsync",
+      "org.redisson.connection.ServiceManager.calcSHA",
+      "org.redisson.connection.ServiceManager.lambda$calcSHA$3"
+    ]
+  },
+  {
+    "module": "org.springframework.boot:spring-boot",
+    "version": "4.1.1",
+    "file": "org/springframework/boot/system/ApplicationTemp.java",
+    "lines": [
+      204,
+      204
+    ],
+    "function": "org.springframework.boot.system.ApplicationTemp.generateHash",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA-1",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configureContext",
+      "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configureSession",
+      "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configurePersistSession",
+      "org.springframework.boot.web.server.servlet.SessionStoreDirectory.getValidDirectory",
+      "org.springframework.boot.system.ApplicationTemp.getDir",
+      "org.springframework.boot.system.ApplicationTemp.getPath",
+      "org.springframework.boot.system.ApplicationTemp.generateHash"
+    ]
+  },
+  {
+    "module": "org.springframework.security:spring-security-core",
+    "version": "7.1.1",
+    "file": "org/springframework/security/converter/RsaKeyConverters.java",
+    "lines": [
+      154,
+      154
+    ],
+    "function": "org.springframework.security.converter.RsaKeyConverters.rsaFactory",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.springframework.security:spring-security-crypto",
+    "version": "7.1.1",
+    "file": "org/springframework/security/crypto/encrypt/KeyStoreKeyFactory.java",
+    "lines": [
+      89,
+      89
+    ],
+    "function": "org.springframework.security.crypto.encrypt.KeyStoreKeyFactory.getKeyPair",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.springframework.security:spring-security-crypto",
+    "version": "7.1.1",
+    "file": "org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+    "lines": [
+      93,
+      93
+    ],
+    "function": "org.springframework.security.crypto.encrypt.RsaKeyHelper.parseKeyPair",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.springframework.security:spring-security-crypto",
+    "version": "7.1.1",
+    "file": "org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+    "lines": [
+      156,
+      156
+    ],
+    "function": "org.springframework.security.crypto.encrypt.RsaKeyHelper.generateKeyPair",
+    "callee": "java.security.KeyPairGenerator.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.springframework.security:spring-security-crypto",
+    "version": "7.1.1",
+    "file": "org/springframework/security/crypto/encrypt/RsaKeyHelper.java",
+    "lines": [
+      249,
+      249
+    ],
+    "function": "org.springframework.security.crypto.encrypt.RsaKeyHelper.createPublicKey",
+    "callee": "java.security.KeyFactory.getInstance",
+    "algorithm": "RSA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.springframework.security:spring-security-crypto",
+    "version": "7.1.1",
+    "file": "org/springframework/security/crypto/password/LdapShaPasswordEncoder.java",
+    "lines": [
+      113,
+      113
+    ],
+    "function": "org.springframework.security.crypto.password.LdapShaPasswordEncoder.getSha",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "SHA",
+    "label": "unreachable"
+  },
+  {
+    "module": "org.xerial:sqlite-jdbc",
+    "version": "3.53.2.1",
+    "file": "org/sqlite/SQLiteJDBCLoader.java",
+    "lines": [
+      139,
+      139
+    ],
+    "function": "org.sqlite.SQLiteJDBCLoader.md5sum",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(named in a resource file)",
+      "org.sqlite.JDBC.getMajorVersion",
+      "org.sqlite.SQLiteJDBCLoader.<clinit>",
+      "org.sqlite.SQLiteJDBCLoader.md5sum"
+    ]
+  },
+  {
+    "module": "redis.clients:jedis",
+    "version": "7.4.1",
+    "file": "redis/clients/jedis/util/Hashing.java",
+    "lines": [
+      24,
+      24
+    ],
+    "function": "redis.clients.jedis.util.Hashing$1.hash",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "unreachable"
+  },
+  {
+    "module": "software.amazon.awssdk:sqs",
+    "version": "2.31.68",
+    "file": "software/amazon/awssdk/services/sqs/internal/MessageMD5ChecksumInterceptor.java",
+    "lines": [
+      243,
+      243
+    ],
+    "function": "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.calculateMessageAttributesMd5",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient",
+      "org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient.buildRuntimeClient",
+      "software.amazon.awssdk.core.client.builder.SdkDefaultClientBuilder.build",
+      "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClientBuilder.buildClient",
+      "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClientBuilder.buildClient",
+      "software.amazon.awssdk.core.client.builder.SdkDefaultClientBuilder.asyncClientConfiguration",
+      "software.amazon.awssdk.awscore.client.builder.AwsDefaultClientBuilder.finalizeChildConfiguration",
+      "software.amazon.awssdk.services.sqs.DefaultSqsBaseClientBuilder.finalizeServiceConfiguration",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.<clinit>",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.afterExecution",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.sendMessageOperationMd5Check",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.calculateMessageAttributesMd5"
+    ]
+  },
+  {
+    "module": "software.amazon.awssdk:utils",
+    "version": "2.51.2",
+    "file": "software/amazon/awssdk/utils/Md5Utils.java",
+    "lines": [
+      47,
+      47
+    ],
+    "function": "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient",
+      "org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient.invokeAndUpdateState",
+      "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClient.invokeAgent",
+      "software.amazon.awssdk.awscore.client.handler.AwsAsyncClientHandler.execute",
+      "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.execute",
+      "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.lambda$execute$3",
+      "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.doExecute",
+      "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.invoke",
+      "software.amazon.awssdk.core.internal.http.AmazonAsyncHttpClient$RequestExecutionBuilderImpl.execute",
+      "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.execute",
+      "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.execute",
+      "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.legacyChecksum",
+      "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.addMd5ChecksumInHeader",
+      "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash"
+    ]
+  },
+  {
+    "module": "software.amazon.awssdk:utils",
+    "version": "2.51.2",
+    "file": "software/amazon/awssdk/utils/Md5Utils.java",
+    "lines": [
+      80,
+      80
+    ],
+    "function": "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash",
+    "callee": "java.security.MessageDigest.getInstance",
+    "algorithm": "MD5",
+    "label": "undetermined",
+    "path": [
+      "(application) org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient",
+      "org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient.buildRuntimeClient",
+      "software.amazon.awssdk.core.client.builder.SdkDefaultClientBuilder.build",
+      "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClientBuilder.buildClient",
+      "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClientBuilder.buildClient",
+      "software.amazon.awssdk.core.client.builder.SdkDefaultClientBuilder.asyncClientConfiguration",
+      "software.amazon.awssdk.awscore.client.builder.AwsDefaultClientBuilder.finalizeChildConfiguration",
+      "software.amazon.awssdk.services.sqs.DefaultSqsBaseClientBuilder.finalizeServiceConfiguration",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.<clinit>",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.afterExecution",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.sendMessageOperationMd5Check",
+      "software.amazon.awssdk.services.sqs.internal.MessageMD5ChecksumInterceptor.calculateMessageBodyMd5",
+      "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash"
+    ]
+  }
+]

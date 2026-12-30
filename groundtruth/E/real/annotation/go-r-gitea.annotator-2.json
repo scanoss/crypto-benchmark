@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2801,
+ "seconds": 97,
+ "labels": [
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:378:crypto/elliptic.P521",
+   "label": "reachable",
+   "why": "Web login ValidateLogin \u2192 ParsedCredentialAssertionData.Verify \u2192 assertion.go:212 ParsePublicKey \u2192 validateEC2PublicKey (webauthncose.go:490) \u2192 ec2AlgCurve; a registered ES512 credential takes the P521 case."
+  },
+  {
+   "site": "github.com/caddyserver/certmagic@v0.25.6/account.go:105:crypto/ecdsa.GenerateKey",
+   "label": "reachable",
+   "why": "app/cmd/web_acme.go:115 ManageSync with ACME enabled leads to certmagic account loading, and loadOrCreateAccount calls newAccount (account.go:66) when no account exists."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/packet/public_key.go:1050:crypto/dsa.Verify",
+   "label": "reachable",
+   "why": "app/models/asymkey/gpg_key_common.go:39 ReadArmoredKeyRing on user-supplied GPG keys verifies self-signatures via VerifySignature; a DSA key hits line 1050."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:130:crypto/ecdsa.Verify",
+   "label": "reachable",
+   "why": "Same user-supplied GPG key import path (gpg_key_common.go:39) verifies signatures on ECDSA keys, which go through ecdsa.Verify and genericCurve.Verify."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec.go:455:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "RRSIG.Verify has no non-test caller in miekg/dns, and certmagic and the app never call it. certmagic only uses dns client queries."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/brainpool/rcurve.go:73:(crypto/elliptic.Curve).Double",
+   "label": "unreachable",
+   "why": "Nothing in go-crypto calls .Double( (only the definition at rcurve.go:73 matches). Stdlib ecdsa legacy paths use Add, ScalarMult and ScalarBaseMult, so I found no caller."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/packet/private_key.go:981:(*crypto/rsa.PrivateKey).Validate",
+   "label": "reachable",
+   "why": "ReadArmoredKeyRing (gpg_key_common.go:39) accepts private-key armor blocks, whose packets go through PrivateKey.parse \u2192 parsePrivateKey (private_key.go:904) \u2192 parseRSAPrivateKey \u2192 Validate. Other callers are the rpm/arch signing-key reads."
+  },
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:256:(*crypto/ecdh.PublicKey).Bytes",
+   "label": "unreachable",
+   "why": "ParseFIDOPublicKey runs only when appID != \"\" (assertion.go:214). GetAppID (credential.go:275) needs session.AppID, and Gitea's BeginLogin (web/auth/webauthn.go:189) never sets the AppID extension."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.4.0/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "App only signs with HS256 (services/lfs/server.go:76) and the OAuth2 key selection has no PS method (jwtsigningkey.go:244-264), so RSAPSS.Sign is never reached."
+  },
+  {
+   "site": "github.com/go-webauthn/webauthn@v0.18.2/protocol/webauthncose/webauthncose.go:250:(crypto/ecdh.Curve).NewPublicKey",
+   "label": "unreachable",
+   "why": "ParseFIDOPublicKey needs a non-empty appID (assertion.go:211-215), which needs a session AppID (credential.go:275); the app never sets the AppID extension."
+  },
+  {
+   "site": "github.com/caddyserver/certmagic@v0.25.6/crypto.go:379:crypto/ecdsa.GenerateKey",
+   "label": "unreachable",
+   "why": "Line 379 is the P384 branch; certmagic's default key type is P256 (crypto.go:391) and the app never sets KeySource or KeyType."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:68:crypto/ed25519.GenerateKey",
+   "label": "unreachable",
+   "why": "miekg/dns is only an indirect dependency and nothing in the app calls DNSKEY.Generate."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.11.0/auth_parsec.go:74:crypto/ed25519.Sign",
+   "label": "reachable",
+   "why": "Gitea supports MySQL/MariaDB via database/sql; a MariaDB server requesting the parsec auth plugin during connect leads to ContinuationAuth."
+  },
+  {
+   "site": "github.com/go-sql-driver/mysql@v1.11.0/auth_sha256.go:144:crypto/rsa.EncryptOAEP",
+   "label": "reachable",
+   "why": "A MySQL server answering with the sha256_password plugin during connect leads to encryptPassword; I did not read the driver path."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:93:crypto/elliptic.GenerateKey",
+   "label": "unreachable",
+   "why": "Encaps is only used when encrypting to ECDH-KEM keys; I found no such encryption in the app, which only verifies and signs with GPG. I did not read the go-crypto code."
+  }
+ ]
+}

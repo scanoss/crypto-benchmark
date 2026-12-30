@@ -1,0 +1,35 @@
+rank	repository	stars	license	commit	outcome	entry
+1	NationalSecurityAgency/ghidra	103690	Apache-2.0	d5f0e68a7a38f6f969edbc6ed18218255dfd021c	rejected 5 60 main classes, 0 with @SpringBootApplication	
+2	iluwatar/java-design-patterns	94996	NOASSERTION		rejected 1 license NOASSERTION	
+3	spring-projects/spring-boot	82040	Apache-2.0		rejected 3 a framework	
+4	elastic/elasticsearch	79641	NOASSERTION		rejected 1 license NOASSERTION	
+5	doocs/advanced-java	79192	CC-BY-SA-4.0		rejected 1 license CC-BY-SA-4.0	
+6	MisterBooo/LeetCodeAnimation	76713	None		rejected 1 license None	
+7	TheAlgorithms/Java	67629	MIT		rejected 3 material to read	
+8	termux/termux-app	67620	NOASSERTION		rejected 1 license NOASSERTION	
+9	spring-projects/spring-framework	60380	Apache-2.0		rejected 3 a framework	
+10	dbeaver/dbeaver	52779	Apache-2.0	274ad0b81b22e9ad40d227280f3dfd6e6c24ca30	rejected 5 9 main classes, 0 with @SpringBootApplication	
+11	skylot/jadx	52423	Apache-2.0	63356dd4742b4703e991d12e261ce2eb35bd5a77	rejected 5 4 main classes, 0 with @SpringBootApplication	
+12	google/guava	51933	Apache-2.0		rejected 3 a library	
+13	jeecgboot/JeecgBoot	48856	Apache-2.0	909c80430912d03b9ebd090b64919a3e187cf183	rejected 5 no pom.xml or gradlew at the root	
+14	ReactiveX/RxJava	48128	Apache-2.0		rejected 3 a library	
+15	ashishps1/awesome-system-design-resources	44035	GPL-3.0		rejected 3 material to read	
+16	lysine-dev/retrofit	43937	Apache-2.0		rejected 3 a library	
+17	apache/dubbo	41571	Apache-2.0		rejected 3 a framework	
+18	TeamNewPipe/NewPipe	41550	GPL-3.0	da0f329abcd316aa57122bc96034376ab0a8926f	rejected 5 0 main classes, 0 with @SpringBootApplication	
+19	YunaiV/ruoyi-vue-pro	41106	MIT	7fce9b493990478e9cca9a628ae2c53b3d75b35d	rejected 5 2 main classes, 2 with @SpringBootApplication	
+20	halo-dev/halo	40811	GPL-3.0	800cb339e1eb33e954b2a083003460c35db25cc1	selected v=21 main=application run.halo.app.Application reachable=0 unreachable=18 undetermined=35 modules=14	java-r-halo
+21	keycloak/keycloak	38513	Apache-2.0	f88f0ab26a87db708cde54db7ebe341672fbec37	rejected 5 10 main classes, 0 with @SpringBootApplication	
+22	alibaba/arthas	37653	Apache-2.0	6534e4c99598520fa94ecfbce375450e4724374f	rejected 6 main=tunnel-server com.alibaba.arthas.tunnel.server.app.ArthasTunnelApplication the build of its web console is not part of the Maven build	
+23	yuliskov/SmartTube	37448	MIT	004262a120d95d906e7746d002360b1096e67dea	rejected 5 0 main classes, 0 with @SpringBootApplication	
+24	eugenp/tutorials	37295	MIT		rejected 3 material to read	
+25	doocs/leetcode	36827	CC-BY-SA-4.0		rejected 1 license CC-BY-SA-4.0	
+26	netty/netty	35080	Apache-2.0		rejected 3 a framework	
+27	bumptech/glide	34991	NOASSERTION		rejected 1 license NOASSERTION	
+28	SeleniumHQ/selenium	34676	Apache-2.0		rejected 3 a framework	
+29	apache/kafka	34542	Apache-2.0	4f214d37168af99f388158734defa98d9c686982	rejected 5 36 main classes, 0 with @SpringBootApplication	
+30	zxing/zxing	34412	Apache-2.0		rejected 3 a library	
+31	alibaba/nacos	33592	Apache-2.0	9fb3efed048736641add1bc2532266de60044d2e	rejected 5 11 main classes, 11 with @SpringBootApplication	
+32	binarywang/WxJava	33244	Apache-2.0		rejected 3 a toolkit or SDK	
+33	floci-io/floci	32657	MIT	16f0b69a72ac1a0a1bfa9eb45efc87f2286d4364	rejected 5 0 main classes, 0 with @SpringBootApplication	
+34	conductor-oss/conductor	32605	Apache-2.0	2c1efd15087552403bc8081e5fe59b24e9cb5c87	selected v=25 main=server com.netflix.conductor.Conductor reachable=0 unreachable=24 undetermined=42 modules=31	java-r-conductor

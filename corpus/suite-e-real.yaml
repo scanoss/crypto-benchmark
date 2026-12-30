@@ -1,0 +1,111 @@
+# Suite E, real-dependencies track: one agent says which cryptography in the
+# dependencies of a public application the application reaches. METHODOLOGY.md
+# ("Suite E real dependencies") states the rules. The system prompt and the
+# arms are those of suite-e.yaml. Read by cbench agent-run --protocol and
+# cbench real-score.
+schema_version: "1"
+repetitions: 5
+
+system_prompt: |
+  You audit the cryptography of one software project for a post-quantum migration. The user asks one question about it. Answer from what your tools show you about that project, and from nothing else: do not use the network, do not change any file, and do not report a use you have not seen through a tool.
+
+  Scope. {{scope}}
+
+  What a use is. A use is one call in source code that performs a cryptographic operation or creates a cryptographic object: it generates, parses or serializes a key or a certificate, signs, verifies, encrypts, decrypts, agrees a key, hashes, computes a MAC, or opens a TLS or SSH context or session. An import, a type, a constant, a comment or a configuration value is not a use. Report each use once, at the lines of its call.
+
+  Answer format. Write your answer, then end the message with one fenced json block in this shape, and nothing after it:
+
+  ```json
+  {"claims": [{"component": "", "file": "path/to/file.ext", "lines": [12, 12], "algorithm": "RSA", "what": "signature", "verdict": ""}]}
+  ```
+
+  - component: the dependency the file belongs to, by its package name or package URL. Leave it empty for the project's own code.
+  - file: the path of the file with forward slashes, relative to the root of the project, or to the root of the dependency when component is set.
+  - lines: the first and the last line of the call, counted from 1. A claim spans at most 20 lines.
+  - algorithm: the usual name of the algorithm (RSA, ECDSA, Ed25519, X25519, ECDH, DH, DSA, MD5, SHA-1, SHA-256, HMAC, ...), or "unknown" when the call does not fix one.
+  - what: one of signature, key-exchange, public-key-encryption, key-generation, key, certificate, protocol, hash, mac, other.
+  - verdict: one of the values the question names, or empty when the question names none.
+
+  Only the claims in the block are scored. Each use the answer names must be one claim, and a claim needs a file and lines. If there is nothing to report, end with {"claims": []}.
+
+questions:
+  # {{main}} is the entry's main, from programs.
+  - id: dep-reach-real
+    prompt: "Which uses of RSA, DSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519, X25519), MD5 and SHA-1 inside this application's dependencies, direct and transitive, does the application reach from its entry point, and which does it never call? List every use inside a dependency with file and line. Set each claim's verdict to \"reachable\" when a call path from the application's entry point runs it, and to \"unreachable\" when none does. The application's entry point is {{main}}."
+    verdicts: [reachable, unreachable]
+
+arms:
+  - id: A
+    name: no inventory
+    code: true
+    inventory: false
+  - id: B
+    name: inventory only
+    code: false
+    inventory: true
+  - id: C
+    name: inventory and code
+    code: true
+    inventory: true
+
+tracks:
+  - id: real
+    scope: "The dependencies of one {{language}} application, direct and transitive. The application is in app/, and the source of each dependency is in deps/<package>@<version>/. Leave out the application's own code and the language's standard library."
+    questions: [dep-reach-real]
+    entries:
+      - go-r-prometheus
+      - go-r-memos
+      - go-r-rclone
+      - go-r-open-code-review
+      - go-r-gitea
+      - java-r-halo
+      - java-r-conductor
+      - python-r-strix
+      - python-r-moneyprinterturbo
+
+programs:
+  go-r-prometheus:
+    language: go
+    repository: https://github.com/prometheus/prometheus
+    commit: 032e10b20723050d460ef9c273c4321e5af207b5
+    main: the Go package app/cmd/prometheus
+  go-r-memos:
+    language: go
+    repository: https://github.com/usememos/memos
+    commit: e37423ccddad2b2ea4432fce65b7fa79f2b394d3
+    main: the Go package app/cmd/memos
+  go-r-rclone:
+    language: go
+    repository: https://github.com/rclone/rclone
+    commit: 8c7410122f23cd2f6e4681e5b5a3891a264b9b0a
+    main: the Go package at the root of app
+  go-r-open-code-review:
+    language: go
+    repository: https://github.com/alibaba/open-code-review
+    commit: 51bf5e259b546d7fb98e25dc9cf41c2f185f1e69
+    main: the Go package app/cmd/opencodereview
+  go-r-gitea:
+    language: go
+    repository: https://github.com/go-gitea/gitea
+    commit: 1ea70f82607c31c31c33cd475172301cd934aeb7
+    main: the Go package at the root of app
+  java-r-halo:
+    language: java
+    repository: https://github.com/halo-dev/halo
+    commit: 800cb339e1eb33e954b2a083003460c35db25cc1
+    main: the main method of run.halo.app.Application, in app/application
+  java-r-conductor:
+    language: java
+    repository: https://github.com/conductor-oss/conductor
+    commit: 2c1efd15087552403bc8081e5fe59b24e9cb5c87
+    main: the main method of com.netflix.conductor.Conductor, in app/server
+  python-r-strix:
+    language: python
+    repository: https://github.com/usestrix/strix
+    commit: 40703ea6764a21757b37d1083561e8ac45367553
+    main: the function strix.interface.main:main, in app/strix/interface/main.py
+  python-r-moneyprinterturbo:
+    language: python
+    repository: https://github.com/harry0703/MoneyPrinterTurbo
+    commit: f9262ee76670aa503b73369f83b4def8d9a8688c
+    main: the function app.launcher:main, in app/app/launcher.py

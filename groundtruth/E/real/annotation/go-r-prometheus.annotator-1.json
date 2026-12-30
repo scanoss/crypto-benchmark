@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2888,
+ "seconds": 100,
+ "labels": [
+  {
+   "site": "github.com/miekg/dns@v1.1.73/sig0.go:178:crypto/ecdsa.Verify",
+   "label": "unreachable",
+   "why": "Prometheus uses miekg/dns only as a client for SD lookups. I found no caller of SIG.Verify (sig0.go) in the application path."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.21.4/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "reachable",
+   "why": "AWS service discovery loads the default AWS config. A profile with SSO settings makes it use ssocreds.Provider.Retrieve, which calls StandardCachedTokenFilepath. I assumed this from how the SDK works and did not read the ssocreds code."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec.go:441:crypto/rsa.VerifyPKCS1v15",
+   "label": "unreachable",
+   "why": "I found no call to RRSIG.Verify in the application. Prometheus only does DNS lookups and does no DNSSEC validation."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:480:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "reachable",
+   "why": "The STS default auth resolver includes sigv4a (sts auth.go:154) and the SDK registers the v4a signer (api_client.go:439). An auth-scheme preference of sigv4a, set through AWS config or env, would select it. The default order picks sigv4 first, so this is a low-confidence reachable."
+  },
+  {
+   "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/managedidentity/servicefabric.go:120:crypto/sha1.Sum",
+   "label": "reachable",
+   "why": "The Azure SD managed-identity path reaches the MSAL managed-identity client. With the Service Fabric environment variables set, it builds a verified client whose TLS callback (servicefabric.go:75) calls the thumbprint function. I assumed the source selection and did not read it."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:88:crypto/rsa.SignPKCS1v15",
+   "label": "reachable",
+   "why": "An oauth2 config with the jwt-bearer grant (http_config.go:442) builds jwtSource, whose Token() calls Token.SignedString and then SigningMethodRSA.Sign. I assumed an RS algorithm can be chosen in config."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:127:crypto/rsa.SignPSS",
+   "label": "reachable",
+   "why": "Same jwt-bearer oauth2 path (oauth_assertion.go:89), with a PS algorithm chosen in config. I assumed the algorithm is configurable."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/sig0.go:186:crypto/ed25519.Verify",
+   "label": "unreachable",
+   "why": "I found no caller of SIG.Verify in the application. SIG(0) verification is not used by Prometheus."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:59:crypto/elliptic.P384",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate is never called by the app or by dns itself; the only Generate calls are TSIG provider methods (tsig.go:63,84,197)."
+  },
+  {
+   "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/auth/federation_client.go:707:(*crypto/rsa.PrivateKey).Public",
+   "label": "reachable",
+   "why": "oci.go:312 with auth=instance_principal builds the federation client, which calls sessionKeySupplier.Refresh() (federation_client.go:220/449)."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:57:crypto/elliptic.P256",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate is never called by the app or by dns itself."
+  },
+  {
+   "site": "github.com/miekg/dns@v1.1.73/dnssec_keygen.go:61:crypto/ecdsa.GenerateKey",
+   "label": "unreachable",
+   "why": "DNSKEY.Generate is never called by the app or by dns itself."
+  },
+  {
+   "site": "github.com/oracle/oci-go-sdk/v65@v65.132.0/common/http_signer.go:301:crypto/rsa.SignPSS",
+   "label": "unreachable",
+   "why": "The PSS case needs SignatureScheme==PSS, but the default is PKCS1v15 (http_signer.go:74) and nothing in the SDK or app calls RequestSignerWithSigningMethod* to set PSS."
+  },
+  {
+   "site": "github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1/apps/internal/oauth/ops/accesstokens/accesstokens.go:161:crypto/sha1.Sum",
+   "label": "reachable",
+   "why": "DefaultAzureCredential's EnvironmentCredential builds a certificate credential (environment_credential.go:129), and with tenant 'adfs' MSAL uses RS256, so thumbprint hits sha1 (accesstokens.go:129-133,160). It depends on env vars, and I did not confirm the ADFS authority type is set in that case."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.13/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "reachable",
+   "why": "AWS SD builds sts.NewFromConfig(cfg) for AssumeRole (ec2.go:270). STS offers SigV4A (sts auth.go:153), selectable via the AWS auth scheme preference, which reaches SymmetricCredentialAdaptor.RetrievePrivateKey (credentials.go:95) and deriveKeyFromAccessKeyPair."
+  }
+ ]
+}

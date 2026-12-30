@@ -1,0 +1,38 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.1683,
+ "seconds": 43,
+ "labels": [
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+   "label": "reachable",
+   "why": "Bedrock path calls LoadDefaultConfig (client.go:1300). AWS_AUTH_SCHEME_PREFERENCE=sigv4a (env_config.go) makes the STS client pick sigv4a (sts/auth.go:153), which goes through v4a credentials.go:95 to deriveKeyFromAccessKeyPair. Needs an STS call such as an assume-role profile."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "reachable",
+   "why": "LoadDefaultConfig, called from client.go:1300, calls ssocreds.StandardCachedTokenFilepath at resolve_credentials.go:239 and resolve_bearer_token.go:81 for an SSO-session profile."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "reachable",
+   "why": "Same function as the :149 site; reached when sigv4a is preferred via AWS_AUTH_SCHEME_PREFERENCE and an STS call is made after Bedrock's LoadDefaultConfig (client.go:1300)."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+   "label": "reachable",
+   "why": "A login-session profile makes config/resolve_credentials.go:635-641 build logincreds.New. addSignDPOP (dpop.go:124) puts signDPOP on the signin client, and its HandleFinalize calls mkdpop at dpop.go:143. This does not go through STS, unlike the possible chain."
+  },
+  {
+   "site": "github.com/pkoukk/tiktoken-go@v0.1.8/load.go:53:crypto/sha1.Sum",
+   "label": "unreachable",
+   "why": "embedded_loader.go:27-37 installs a custom loader via SetBpeLoader in init(). All LoadTiktokenBpe calls (encoding.go) therefore use the embedded loader, so the default loader's readFileCached (load.go:39) is never called."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:485:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "reachable",
+   "why": "Once sigv4a is selected for an STS request (AWS_AUTH_SCHEME_PREFERENCE), v4a.SignerAdapter.SignRequest goes to Signer.SignHTTP, httpSigner.Build and buildSignature."
+  }
+ ]
+}

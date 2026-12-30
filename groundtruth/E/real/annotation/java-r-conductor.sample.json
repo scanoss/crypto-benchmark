@@ -1,0 +1,319 @@
+[
+ {
+  "site": "org.apache.httpcomponents:httpclient@4.5.14/org/apache/http/impl/auth/NTLMEngineImpl.java:1848:java.security.MessageDigest.getInstance",
+  "path": "deps/org.apache.httpcomponents:httpclient@4.5.14/org/apache/http/impl/auth/NTLMEngineImpl.java",
+  "lines": [
+   1848,
+   1848
+  ],
+  "function": "org.apache.http.impl.auth.NTLMEngineImpl.getMD5",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) com.netflix.conductor.contribs.listener.RestClientManager",
+   "com.netflix.conductor.contribs.listener.RestClientManager.executePost",
+   "org.apache.http.impl.client.CloseableHttpClient.execute",
+   "org.apache.http.impl.client.CloseableHttpClient.execute",
+   "org.apache.http.impl.client.InternalHttpClient.doExecute",
+   "org.apache.http.impl.execchain.MainClientExec.execute",
+   "org.apache.http.impl.execchain.MainClientExec.needAuthentication",
+   "org.apache.http.impl.auth.HttpAuthenticator.handleAuthChallenge",
+   "org.apache.http.impl.client.TargetAuthenticationStrategy.select",
+   "org.apache.http.impl.client.AuthenticationStrategyImpl.select",
+   "org.apache.http.impl.auth.NTLMSchemeFactory.create",
+   "org.apache.http.impl.auth.NTLMScheme.<init>",
+   "org.apache.http.impl.auth.NTLMEngineImpl.<clinit>",
+   "org.apache.http.impl.auth.NTLMEngineImpl$NTLMMessage.getResponse",
+   "org.apache.http.impl.auth.NTLMEngineImpl$NTLMMessage.getBytes",
+   "org.apache.http.impl.auth.NTLMEngineImpl$Type3Message.buildMessage",
+   "org.apache.http.impl.auth.NTLMEngineImpl$HMACMD5.<init>",
+   "org.apache.http.impl.auth.NTLMEngineImpl.getMD5"
+  ]
+ },
+ {
+  "site": "org.apache.tomcat.embed:tomcat-embed-core@11.0.25/org/apache/tomcat/util/net/jsse/PEMFile.java:591:java.security.MessageDigest.getInstance",
+  "path": "deps/org.apache.tomcat.embed:tomcat-embed-core@11.0.25/org/apache/tomcat/util/net/jsse/PEMFile.java",
+  "lines": [
+   591,
+   591
+  ],
+  "function": "org.apache.tomcat.util.net.jsse.PEMFile$Part.deriveKeyPBKDF1",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.apache.tomcat.util.net.SSLHostConfigCertificate.getCertificateKeystore",
+   "org.apache.tomcat.util.net.SSLUtilBase.<clinit>",
+   "org.apache.tomcat.util.net.SSLUtilBase.getKeyManagers",
+   "org.apache.tomcat.util.net.jsse.PEMFile.<clinit>",
+   "org.apache.tomcat.util.net.jsse.PEMFile.<init>",
+   "org.apache.tomcat.util.net.jsse.PEMFile$Part.toPrivateKey",
+   "org.apache.tomcat.util.net.jsse.PEMFile$Part.deriveKeyPBKDF1"
+  ]
+ },
+ {
+  "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:255:java.security.KeyFactory.getInstance",
+  "path": "deps/com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java",
+  "lines": [
+   255,
+   255
+  ],
+  "function": "com.mysql.cj.protocol.ExportControlled.decodeRSAPublicKey",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "com.mysql.cj.jdbc.NonRegisteringDriver.getPropertyInfo",
+   "com.mysql.cj.conf.DefaultPropertySet.initializeProperties",
+   "com.mysql.cj.conf.PropertyDefinitions.<clinit>",
+   "com.mysql.cj.protocol.StandardSocketFactory.performTlsHandshake",
+   "com.mysql.cj.protocol.ExportControlled.<clinit>",
+   "com.mysql.cj.protocol.ExportControlled.decodeRSAPublicKey"
+  ]
+ },
+ {
+  "site": "io.nats:jnats@2.27.0/io/nats/client/support/WebSocket.java:133:java.security.MessageDigest.getInstance",
+  "path": "deps/io.nats:jnats@2.27.0/io/nats/client/support/WebSocket.java",
+  "lines": [
+   133,
+   133
+  ],
+  "function": "io.nats.client.support.WebSocket.handshake",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) com.netflix.conductor.contribs.queue.nats.JetStreamObservableQueue",
+   "com.netflix.conductor.contribs.queue.nats.JetStreamObservableQueue.natsConnect",
+   "io.nats.client.Options$Builder.<init>",
+   "io.nats.client.Options.<clinit>",
+   "io.nats.client.impl.SocketDataPort.connect",
+   "io.nats.client.support.WebSocket.<init>",
+   "io.nats.client.support.WebSocket.handshake"
+  ]
+ },
+ {
+  "site": "software.amazon.awssdk:utils@2.51.2/software/amazon/awssdk/utils/Md5Utils.java:47:java.security.MessageDigest.getInstance",
+  "path": "deps/software.amazon.awssdk:utils@2.51.2/software/amazon/awssdk/utils/Md5Utils.java",
+  "lines": [
+   47,
+   47
+  ],
+  "function": "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient",
+   "org.conductoross.conductor.ai.agentspan.runtime.service.BedrockAgentClient.invokeAndUpdateState",
+   "software.amazon.awssdk.services.bedrockagentruntime.DefaultBedrockAgentRuntimeAsyncClient.invokeAgent",
+   "software.amazon.awssdk.awscore.client.handler.AwsAsyncClientHandler.execute",
+   "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.execute",
+   "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.lambda$execute$3",
+   "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.doExecute",
+   "software.amazon.awssdk.core.internal.handler.BaseAsyncClientHandler.invoke",
+   "software.amazon.awssdk.core.internal.http.AmazonAsyncHttpClient$RequestExecutionBuilderImpl.execute",
+   "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.execute",
+   "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.execute",
+   "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.legacyChecksum",
+   "software.amazon.awssdk.core.internal.http.pipeline.stages.HttpChecksumStage.addMd5ChecksumInHeader",
+   "software.amazon.awssdk.utils.Md5Utils.computeMD5Hash"
+  ]
+ },
+ {
+  "site": "org.redisson:redisson@3.22.0/org/redisson/RedissonSortedSet.java:138:java.security.MessageDigest.getInstance",
+  "path": "deps/org.redisson:redisson@3.22.0/org/redisson/RedissonSortedSet.java",
+  "lines": [
+   138,
+   138
+  ],
+  "function": "org.redisson.RedissonSortedSet.calcClassSign",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.redisson.RedissonSortedSet.trySetComparator",
+   "org.redisson.RedissonSortedSet.calcClassSign"
+  ]
+ },
+ {
+  "site": "org.xerial:sqlite-jdbc@3.53.2.1/org/sqlite/SQLiteJDBCLoader.java:139:java.security.MessageDigest.getInstance",
+  "path": "deps/org.xerial:sqlite-jdbc@3.53.2.1/org/sqlite/SQLiteJDBCLoader.java",
+  "lines": [
+   139,
+   139
+  ],
+  "function": "org.sqlite.SQLiteJDBCLoader.md5sum",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.sqlite.JDBC.getMajorVersion",
+   "org.sqlite.SQLiteJDBCLoader.<clinit>",
+   "org.sqlite.SQLiteJDBCLoader.md5sum"
+  ]
+ },
+ {
+  "site": "org.mongodb:mongodb-driver-core@5.8.1/com/mongodb/internal/HexUtils.java:54:java.security.MessageDigest.getInstance",
+  "path": "deps/org.mongodb:mongodb-driver-core@5.8.1/com/mongodb/internal/HexUtils.java",
+  "lines": [
+   54,
+   54
+  ],
+  "function": "com.mongodb.internal.HexUtils.hexMD5",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) org.conductoross.conductor.ai.vectordb.mongodb.MongoVectorDB",
+   "org.conductoross.conductor.ai.vectordb.mongodb.MongoVectorDB.getMongoClient",
+   "com.mongodb.client.MongoClients.create",
+   "com.mongodb.client.MongoClients.create",
+   "com.mongodb.client.internal.Clusters.createCluster",
+   "com.mongodb.internal.connection.DefaultClusterFactory.createCluster",
+   "com.mongodb.internal.connection.LoadBalancedCluster.<init>",
+   "com.mongodb.internal.connection.LoadBalancedCluster.init",
+   "com.mongodb.internal.connection.DefaultClusterableServerFactory.create",
+   "com.mongodb.internal.connection.DefaultServerMonitor.<init>",
+   "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.run",
+   "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.lookupServerDescription",
+   "com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitor.setupNewConnectionAndGetInitialDescription",
+   "com.mongodb.internal.connection.InternalConnectionFactory.create",
+   "com.mongodb.internal.connection.InternalStreamConnectionFactory.create",
+   "com.mongodb.internal.connection.InternalStreamConnectionFactory.createAuthenticator",
+   "com.mongodb.internal.connection.ScramShaAuthenticator.<clinit>",
+   "com.mongodb.internal.connection.ScramShaAuthenticator.lambda$static$1",
+   "com.mongodb.internal.authentication.NativeAuthenticationHelper.createAuthenticationHash",
+   "com.mongodb.internal.HexUtils.hexMD5"
+  ]
+ },
+ {
+  "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:319:java.security.Signature.getInstance",
+  "path": "deps/com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java",
+  "lines": [
+   319,
+   319
+  ],
+  "function": "com.mysql.cj.protocol.ExportControlled.sign",
+  "callee": "java.security.Signature.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "com.mysql.cj.jdbc.NonRegisteringDriver.getPropertyInfo",
+   "com.mysql.cj.conf.DefaultPropertySet.initializeProperties",
+   "com.mysql.cj.conf.PropertyDefinitions.<clinit>",
+   "com.mysql.cj.protocol.StandardSocketFactory.performTlsHandshake",
+   "com.mysql.cj.protocol.ExportControlled.<clinit>",
+   "com.mysql.cj.protocol.ExportControlled.sign"
+  ]
+ },
+ {
+  "site": "org.springframework.boot:spring-boot@4.1.1/org/springframework/boot/system/ApplicationTemp.java:204:java.security.MessageDigest.getInstance",
+  "path": "deps/org.springframework.boot:spring-boot@4.1.1/org/springframework/boot/system/ApplicationTemp.java",
+  "lines": [
+   204,
+   204
+  ],
+  "function": "org.springframework.boot.system.ApplicationTemp.generateHash",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configureContext",
+   "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configureSession",
+   "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.configurePersistSession",
+   "org.springframework.boot.web.server.servlet.SessionStoreDirectory.getValidDirectory",
+   "org.springframework.boot.system.ApplicationTemp.getDir",
+   "org.springframework.boot.system.ApplicationTemp.getPath",
+   "org.springframework.boot.system.ApplicationTemp.generateHash"
+  ]
+ },
+ {
+  "site": "com.datastax.cassandra:cassandra-driver-core@3.10.2/com/datastax/driver/core/Token.java:566:java.security.MessageDigest.getInstance",
+  "path": "deps/com.datastax.cassandra:cassandra-driver-core@3.10.2/com/datastax/driver/core/Token.java",
+  "lines": [
+   566,
+   566
+  ],
+  "function": "com.datastax.driver.core.Token$RPToken$RPTokenFactory.createMessageDigest",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(application) com.netflix.conductor.cassandra.config.CassandraConfiguration",
+   "com.netflix.conductor.cassandra.config.CassandraConfiguration.cluster",
+   "com.datastax.driver.core.Cluster.getMetadata",
+   "com.datastax.driver.core.Cluster$Manager.init",
+   "com.datastax.driver.core.ControlConnection.<clinit>",
+   "com.datastax.driver.core.ControlConnection.refreshNodeListAndTokenMap",
+   "com.datastax.driver.core.ControlConnection.refreshNodeListAndTokenMap",
+   "com.datastax.driver.core.Token.getFactory",
+   "com.datastax.driver.core.Token$RPToken.<clinit>",
+   "com.datastax.driver.core.Token$RPToken$RPTokenFactory.<init>",
+   "com.datastax.driver.core.Token$RPToken$RPTokenFactory.<init>",
+   "com.datastax.driver.core.Token$RPToken$RPTokenFactory.createMessageDigest"
+  ]
+ },
+ {
+  "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/sasl/ScramSha1SaslClient.java:81:java.security.MessageDigest.getInstance",
+  "path": "deps/com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/sasl/ScramSha1SaslClient.java",
+  "lines": [
+   81,
+   81
+  ],
+  "function": "com.mysql.cj.sasl.ScramSha1SaslClient.h",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "com.mysql.cj.protocol.AuthenticationPlugin.init",
+   "com.mysql.cj.protocol.a.authentication.AuthenticationLdapSaslClientPlugin.init",
+   "com.mysql.cj.sasl.ScramShaSaslProvider.<init>",
+   "com.mysql.cj.sasl.ScramShaSaslProvider.lambda$new$0",
+   "com.mysql.cj.sasl.ScramShaSaslClientFactory.createSaslClient",
+   "com.mysql.cj.sasl.ScramShaSaslClient.evaluateChallenge",
+   "com.mysql.cj.sasl.ScramSha1SaslClient.h"
+  ]
+ },
+ {
+  "site": "io.netty:netty-codec-http@4.2.17.Final/io/netty/handler/codec/http/websocketx/WebSocketUtil.java:37:java.security.MessageDigest.getInstance",
+  "path": "deps/io.netty:netty-codec-http@4.2.17.Final/io/netty/handler/codec/http/websocketx/WebSocketUtil.java",
+  "lines": [
+   37,
+   37
+  ],
+  "function": "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "io.netty.util.concurrent.ImmediateEventExecutor.execute",
+   "io.netty.util.concurrent.FastThreadLocal.get",
+   "io.netty.util.concurrent.FastThreadLocal.initialize",
+   "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue",
+   "io.netty.handler.codec.http.websocketx.WebSocketUtil$1.initialValue"
+  ]
+ },
+ {
+  "site": "com.rabbitmq:amqp-client@5.38.0/com/rabbitmq/client/PemReader.java:219:java.security.KeyFactory.getInstance",
+  "path": "deps/com.rabbitmq:amqp-client@5.38.0/com/rabbitmq/client/PemReader.java",
+  "lines": [
+   219,
+   219
+  ],
+  "function": "com.rabbitmq.client.PemReader.loadPrivateKey",
+  "callee": "java.security.KeyFactory.getInstance",
+  "possible_chain": [
+   "(application) com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder",
+   "com.netflix.conductor.contribs.queue.amqp.AMQPObservableQueue$Builder.buildConnectionFactory",
+   "com.rabbitmq.client.ConnectionFactory.<clinit>",
+   "com.rabbitmq.client.ConnectionFactory.load",
+   "com.rabbitmq.client.ConnectionFactoryConfigurator.load",
+   "com.rabbitmq.client.ConnectionFactoryConfigurator.setUpSsl",
+   "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyManagers",
+   "com.rabbitmq.client.ConnectionFactoryConfigurator.configureKeyStore",
+   "com.rabbitmq.client.PemReader.loadKeyStore",
+   "com.rabbitmq.client.PemReader.loadPrivateKey"
+  ]
+ },
+ {
+  "site": "com.azure:azure-storage-common@12.24.1/com/azure/storage/common/implementation/UploadUtils.java:165:java.security.MessageDigest.getInstance",
+  "path": "deps/com.azure:azure-storage-common@12.24.1/com/azure/storage/common/implementation/UploadUtils.java",
+  "lines": [
+   165,
+   165
+  ],
+  "function": "com.azure.storage.common.implementation.UploadUtils.computeMd5",
+  "callee": "java.security.MessageDigest.getInstance",
+  "possible_chain": [
+   "(named in a resource file)",
+   "com.azure.storage.blob.BlobAsyncClient.uploadWithResponse",
+   "com.azure.storage.blob.BlobAsyncClient.lambda$uploadWithResponse$3",
+   "com.azure.storage.blob.BlobAsyncClient.uploadFullBlob",
+   "com.azure.storage.common.implementation.UploadUtils.computeMd5"
+  ]
+ }
+]

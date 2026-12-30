@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.406,
+ "seconds": 125,
+ "labels": [
+  {
+   "site": "websockets@15.0.1/websockets/utils.py:32:hashlib.sha1",
+   "label": "unreachable",
+   "why": "accept_key is only called from the websockets client/server handshake; the app never selects the OpenAI websocket transport (default 'http', never set in app/strix/config/models.py)."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:118:rsa.pem.load_pem",
+   "label": "unreachable",
+   "why": "crypt/rsa.py:75 uses _cryptography_rsa.from_string; _python_rsa needs the 'rsa' package, which is not in uv.lock."
+  },
+  {
+   "site": "reportlab@5.0.0/reportlab/lib/pdfencrypt.py:379:hashlib.md5",
+   "label": "unreachable",
+   "why": "report_pdf.py builds SimpleDocTemplate/_NumberedCanvas with no encrypt argument, so canvas.setEncrypt never imports pdfencrypt (canvas.py:381); encryption is done by pypdf instead."
+  },
+  {
+   "site": "pypdf@6.14.2/pypdf/_writer.py:144:hashlib.md5",
+   "label": "reachable",
+   "why": "viewer/server.py:403 _handle_report_send -> build_encrypted_report -> encrypt_pdf -> writer.encrypt (report_pdf.py:683) -> _compute_document_identifier -> _rolling_checksum."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/es.py:170:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+   "label": "unreachable",
+   "why": "EsSigner is only built when use_rsa_signer=False (_service_account_info.py:59), which is not the default Vertex service-account path; I did not read litellm's own code."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/utils.py:3420:hashlib.sha1",
+   "label": "reachable",
+   "why": "Bedrock routes are supported (config/models.py:1166), and litellm resolves AWS credentials via botocore. An SSO profile reaches SSOTokenLoader (credentials.py:2475, tokens.py:269). I did not trace litellm's credential code."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:186:rsa.key.PrivateKey.load_pkcs1",
+   "label": "unreachable",
+   "why": "crypt/rsa.py:131 uses _cryptography_rsa.RSASigner.from_string; _python_rsa needs the 'rsa' package, which is not in uv.lock."
+  },
+  {
+   "site": "openai-agents@0.19.0/agents/mcp/util.py:427:hashlib.sha1",
+   "label": "unreachable",
+   "why": "_shorten_tool_name is only reached via MCPUtil.get_all_function_tools/get_function_tools (util.py:283,395); strix never sets Agent mcp_servers and wraps MCP tools in tools/mcp/client.py."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/httpchecksum.py:169:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Sha1Checksum is only built if a request selects the SHA1 checksum algorithm. I found nothing in the app that does this, and litellm imports botocore lazily (bedrock/common_utils.py:2427-2471), not through the possible_chain."
+  },
+  {
+   "site": "fsspec@2026.6.0/fsspec/utils.py:316:hashlib.md5",
+   "label": "unreachable",
+   "why": "tokenize is only called from fsspec filesystem and caching code. The app has no fsspec use, and the six-to-fsspec import link in the possible_chain is not credible."
+  },
+  {
+   "site": "requests@2.34.2/requests/auth.py:237:hashlib.sha1",
+   "label": "unreachable",
+   "why": "HTTPDigestAuth is only used if a caller passes it as auth. A search of app/ found no HTTPDigestAuth use."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/compat.py:146:hashlib.md5",
+   "label": "cannot tell",
+   "why": "This runs at import of botocore.compat. litellm imports botocore.parsers only on the Bedrock event-stream path (bedrock/common_utils.py:2471, 2568-2569), so it depends on whether a Bedrock model is configured. I didn't confirm that the app can select one."
+  },
+  {
+   "site": "pypdf@6.14.2/pypdf/_encryption.py:349:hashlib.md5",
+   "label": "unreachable",
+   "why": "The app only encrypts, with AES-256 (report_pdf.py:683). That goes through AlgV5, which doesn't call AlgV4.compute_U_value. The other callers (_encryption.py:408 and 1205) are on the decrypt/verify path, and the app has no code that decrypts a PDF."
+  },
+  {
+   "site": "PyJWT@2.13.0/jwt/algorithms.py:582:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+   "label": "unreachable",
+   "why": "from_jwk is only called when a JWK is parsed. The app doesn't import jwt directly, and I found no JWK parsing in app/."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+   "label": "unreachable",
+   "why": "This is the server-side websocket handshake. I found no use of aiohttp.web or WebSocketResponse in app/, and the caido client only imports aiohttp as a client."
+  }
+ ]
+}

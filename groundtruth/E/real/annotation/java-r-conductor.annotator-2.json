@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.3216,
+ "seconds": 103,
+ "labels": [
+  {
+   "site": "org.apache.httpcomponents:httpclient@4.5.14/org/apache/http/impl/auth/NTLMEngineImpl.java:1848:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "RestClientManager.prepareClient (RestClientManager.java:171) builds a default HttpClients client with no credentials, and the app configures no NTLM or credentials provider, so Type3/HMACMD5 message building never runs."
+  },
+  {
+   "site": "org.apache.tomcat.embed:tomcat-embed-core@11.0.25/org/apache/tomcat/util/net/jsse/PEMFile.java:591:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The app has no SSL or PEM key configuration in application.properties, and Spring Boot passes keystore objects to Tomcat rather than PEM files, so PEMFile PBKDF1 key derivation is not reached."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:255:java.security.KeyFactory.getInstance",
+   "label": "reachable",
+   "why": "conductor-mysql-persistence is in server/build.gradle:47; with MySQL configured, Sha256PasswordPlugin.java:179 calls ExportControlled.decodeRSAPublicKey when the server requests sha256/caching_sha2 auth over a non-TLS connection."
+  },
+  {
+   "site": "io.nats:jnats@2.27.0/io/nats/client/support/WebSocket.java:133:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "JetStreamObservableQueue.natsConnect connects to configured NATS URLs, and SocketDataPort.java:198 creates a WebSocket when the URI is ws:// or wss://, which runs handshake()."
+  },
+  {
+   "site": "software.amazon.awssdk:utils@2.51.2/software/amazon/awssdk/utils/Md5Utils.java:47:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The Bedrock agent client is async, so HttpChecksumStage throws for non-blocking content before computing MD5. The other caller, S3 LegacyMd5ExecutionInterceptor, is added only by the opt-in LegacyMd5Plugin, which the app doesn't use."
+  },
+  {
+   "site": "org.redisson:redisson@3.22.0/org/redisson/RedissonSortedSet.java:138:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "The app never obtains or uses a Redisson sorted set (no getSortedSet or trySetComparator in app/), so calcClassSign is never invoked."
+  },
+  {
+   "site": "org.xerial:sqlite-jdbc@3.53.2.1/org/sqlite/SQLiteJDBCLoader.java:139:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "SQLiteJDBCLoader.md5sum has no live callers; the only references are commented-out lines in SQLiteConnection.java:306-307."
+  },
+  {
+   "site": "org.mongodb:mongodb-driver-core@5.8.1/com/mongodb/internal/HexUtils.java:54:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "MongoVectorDB.getMongoClient creates a MongoClient. With user credentials, SCRAM-SHA-1 authentication goes through ScramShaAuthenticator to NativeAuthenticationHelper.createAuthenticationHash, which calls HexUtils.hexMD5."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/protocol/ExportControlled.java:319:java.security.Signature.getInstance",
+   "label": "reachable",
+   "why": "AuthenticationOciClient.java:127 calls ExportControlled.sign. The MySQL persistence module is in the server build, and the OCI auth plugin can be chosen through connection properties."
+  },
+  {
+   "site": "org.springframework.boot:spring-boot@4.1.1/org/springframework/boot/system/ApplicationTemp.java:204:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "TomcatServletWebServerFactory.java:352-394 reaches SessionStoreDirectory.java:48, which creates ApplicationTemp, when server.servlet.session.persistent is true. That is a configuration the application can meet."
+  },
+  {
+   "site": "com.datastax.cassandra:cassandra-driver-core@3.10.2/com/datastax/driver/core/Token.java:566:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "CassandraConfiguration builds the Cluster and the control connection reads the partitioner. If the server reports RandomPartitioner, Token$RPToken's factory is created."
+  },
+  {
+   "site": "com.mysql:mysql-connector-j@9.7.0/com/mysql/cj/sasl/ScramSha1SaslClient.java:81:java.security.MessageDigest.getInstance",
+   "label": "reachable",
+   "why": "The LDAP SASL client plugin is among the driver's standard auth plugins and the MySQL server can request it during authentication. The SCRAM-SHA-1 client then runs h()."
+  },
+  {
+   "site": "io.netty:netty-codec-http@4.2.17.Final/io/netty/handler/codec/http/websocketx/WebSocketUtil.java:37:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "I found no WebSocket client or server handshake in the application code. The HTTP server is Tomcat and the Azure client does not use WebSocket."
+  },
+  {
+   "site": "com.rabbitmq:amqp-client@5.38.0/com/rabbitmq/client/PemReader.java:219:java.security.KeyFactory.getInstance",
+   "label": "unreachable",
+   "why": "The application's AMQP module never calls ConnectionFactory.load or ConnectionFactoryConfigurator, which is the only route to PemReader. I did not check that ConnectionFactory.<clinit> avoids it."
+  },
+  {
+   "site": "com.azure:azure-storage-common@12.24.1/com/azure/storage/common/implementation/UploadUtils.java:165:java.security.MessageDigest.getInstance",
+   "label": "unreachable",
+   "why": "computeMd5 is only called from BlobAsyncClient (lines 728 and 782). The application uses the synchronous BlockBlobClient.uploadWithResponse at AzureBlobPayloadStorage.java:163. I did not verify that this sync path doesn't delegate to BlobAsyncClient."
+  }
+ ]
+}

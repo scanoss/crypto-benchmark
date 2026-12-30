@@ -2,7 +2,9 @@ package scripts
 
 import (
 	"encoding/json"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -43,5 +45,34 @@ func TestHybridProgress(t *testing.T) {
 				t.Fatal("unobserved answers counted")
 			}
 		})
+	}
+}
+
+func TestRealScansRejectExistingOfflineDirectory(t *testing.T) {
+	if _, err := exec.LookPath("bash"); err != nil {
+		t.Skip("bash unavailable")
+	}
+	dir := t.TempDir()
+	cf := filepath.Join(dir, "crypto-finder")
+	if err := os.WriteFile(cf, []byte(fakeCF), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "inventory")
+	if err := os.Mkdir(out, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	f := filepath.Join(out, "old.json")
+	if err := os.WriteFile(f, []byte("existing"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("bash", "scan-suite-e-real.sh", cf, dir, dir, out)
+	cmd.Env = append(os.Environ(), "FAKE_VERSION=1.11.1", "CBENCH_MIN_AVAILABLE_MIB=0", "FAKE_MARKER="+filepath.Join(dir, "unexpected"))
+	log, err := cmd.CombinedOutput()
+	if err == nil || !strings.Contains(string(log), "fresh directory for hybrid") {
+		t.Fatalf("expected rejection before preparing or scanning: %s", log)
+	}
+	files, err := os.ReadDir(out)
+	if err != nil || len(files) != 1 || files[0].Name() != "old.json" {
+		t.Fatalf("old inventory changed: %v %v", files, err)
 	}
 }

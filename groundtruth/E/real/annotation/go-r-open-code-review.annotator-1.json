@@ -1,0 +1,38 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.1969,
+ "seconds": 37,
+ "labels": [
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:149:(crypto/elliptic.Curve).ScalarBaseMult",
+   "label": "unreachable",
+   "why": "Only the SigV4a signing path derives keys; STS endpoint rules (sts/endpoints.go:402-448) only offer sigv4 and Bedrock signs with SigV4, so v4a is never selected."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/ssocreds/sso_cached_token.go:32:crypto/sha1.New",
+   "label": "reachable",
+   "why": "Bedrock client calls awsconfig.LoadDefaultConfig (client.go:1300); an SSO-session profile makes resolveSSOCredentials call ssocreds.StandardCachedTokenFilepath (resolve_credentials.go:239)."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:108:(crypto/elliptic.Curve).Params",
+   "label": "unreachable",
+   "why": "deriveKeyFromAccessKeyPair is only used for SigV4a signing, which STS endpoint resolution (sigv4 only) and Bedrock never select."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/credentials@v1.19.34/logincreds/dpop.go:65:crypto/ecdsa.Sign",
+   "label": "reachable",
+   "why": "LoadDefaultConfig on a profile with a login session builds logincreds provider (resolve_credentials.go:633); its signin calls use the signDPOP middleware (dpop.go:126,143), which calls mkdpop."
+  },
+  {
+   "site": "github.com/pkoukk/tiktoken-go@v0.1.8/load.go:53:crypto/sha1.Sum",
+   "label": "unreachable",
+   "why": "app/internal/llm/embedded_loader.go:27-36 replaces the default BPE loader at package init, so the default loader's readFileCached is never called."
+  },
+  {
+   "site": "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.36/v4a.go:485:(*crypto/ecdsa.PrivateKey).Sign",
+   "label": "unreachable",
+   "why": "httpSigner.buildSignature runs only for SigV4a-signed requests; STS endpoint rules return only sigv4 and Bedrock uses SigV4, so no request is v4a-signed."
+  }
+ ]
+}

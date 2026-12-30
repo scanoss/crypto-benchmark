@@ -1,0 +1,83 @@
+{
+ "annotator": "2",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.4231,
+ "seconds": 129,
+ "labels": [
+  {
+   "site": "websockets@15.0.1/websockets/utils.py:32:hashlib.sha1",
+   "label": "unreachable",
+   "why": "accept_key is only called from websockets client/server handshake (client.py:168, server.py:258); strix has no websocket code and never selects the OpenAI Responses websocket transport."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:118:rsa.pem.load_pem",
+   "label": "unreachable",
+   "why": "rsa.py:75 wrapper uses _cryptography_rsa.RSAVerifier.from_string; _python_rsa is used only for rsa.key.* objects, and nothing calls its from_string."
+  },
+  {
+   "site": "reportlab@5.0.0/reportlab/lib/pdfencrypt.py:379:hashlib.md5",
+   "label": "unreachable",
+   "why": "report_pdf.py builds the PDF with SimpleDocTemplate and no encryption; encryption is done by pypdf, so reportlab's computeO (pdfencrypt.py:223) never runs."
+  },
+  {
+   "site": "pypdf@6.14.2/pypdf/_writer.py:144:hashlib.md5",
+   "label": "reachable",
+   "why": "server.py:405 build_encrypted_report -> report_pdf.py:683 writer.encrypt -> generate_file_identifiers (_writer.py:1335) -> _compute_document_identifier -> _rolling_checksum."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/es.py:170:cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+   "label": "cannot tell",
+   "why": "EsSigner is only built via GDCH credentials (gdch_credentials.py:223), which depend on a user-supplied GDCH credential and litellm's gdc provider; I couldn't confirm the app selects it."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/utils.py:3420:hashlib.sha1",
+   "label": "reachable",
+   "why": "A Bedrock STRIX_LLM goes through litellm base_aws_llm session.get_credentials(), and an AWS profile with SSO config makes botocore build SSOTokenLoader (credentials.py:2475) and load the token."
+  },
+  {
+   "site": "google-auth@2.55.1/google/auth/crypt/_python_rsa.py:186:rsa.key.PrivateKey.load_pkcs1",
+   "label": "unreachable",
+   "why": "rsa.py:131 RSASigner.from_string delegates to _cryptography_rsa; _python_rsa.RSASigner.from_string has no caller."
+  },
+  {
+   "site": "openai-agents@0.19.0/agents/mcp/util.py:427:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Strix uses its own MCP registry (tools/mcp/client.py) and never passes mcp_servers to an Agent or calls MCPUtil.get_all_function_tools, the only path to _shorten_tool_name."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/httpchecksum.py:169:hashlib.sha1",
+   "label": "unreachable",
+   "why": "Sha1Checksum is only built when a botocore client request selects the sha1 checksum algorithm; strix and litellm only use botocore for SigV4 signing and event-stream parsing, and the chain's _resolve_credentials import is lazy (_redis_credential_provider.py:156)."
+  },
+  {
+   "site": "fsspec@2026.6.0/fsspec/utils.py:316:hashlib.md5",
+   "label": "unreachable",
+   "why": "tokenize only runs when an fsspec filesystem is instantiated (spec.py:74), and neither strix nor litellm does that; the chain through six's lazy import is spurious."
+  },
+  {
+   "site": "requests@2.34.2/requests/auth.py:237:hashlib.sha1",
+   "label": "unreachable",
+   "why": "The app uses requests but never passes HTTPDigestAuth, so build_digest_header is never called."
+  },
+  {
+   "site": "botocore@1.44.19/botocore/compat.py:146:hashlib.md5",
+   "label": "reachable",
+   "why": "The call runs at import of botocore.compat, which BedrockEventStreamDecoderBase.__init__ imports via botocore.parsers (litellm/llms/bedrock/common_utils.py:2569) when the user configures a Bedrock model."
+  },
+  {
+   "site": "pypdf@6.14.2/pypdf/_encryption.py:349:hashlib.md5",
+   "label": "unreachable",
+   "why": "The app only encrypts with AES-256 (report_pdf.py:683), which uses the AlgV5 path; AlgV4.compute_U_value is only called from the V4 paths (_encryption.py:408, 1205), and the app reads back only its own unencrypted PDF."
+  },
+  {
+   "site": "PyJWT@2.13.0/jwt/algorithms.py:582:cryptography.hazmat.primitives.asymmetric.rsa.rsa_crt_iqmp",
+   "label": "unreachable",
+   "why": "Strix only decodes JWT claims without verifying (codex.py:292) and never calls from_jwk; the other from_jwk callers are in litellm's proxy and auth modules, which the app doesn't run."
+  },
+  {
+   "site": "aiohttp@3.14.5/aiohttp/web_ws.py:338:hashlib.sha1",
+   "label": "unreachable",
+   "why": "This is aiohttp's server-side websocket handshake; the app runs no aiohttp server and caido_sdk_client only uses aiohttp as a client."
+  }
+ ]
+}

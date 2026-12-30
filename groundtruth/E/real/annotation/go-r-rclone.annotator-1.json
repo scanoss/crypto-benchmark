@@ -1,0 +1,83 @@
+{
+ "annotator": "1",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.2827,
+ "seconds": 99,
+ "labels": [
+  {
+   "site": "github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go:158:crypto/md5.Sum",
+   "label": "reachable",
+   "why": "hdfs backend with service_principal_name and data_transfer_protection set (backend/hdfs/fs.go:99-107) makes the client use SaslDialer; wrapDatanodeConn runs digestMD5Handshake (sasl_dialer.go:93), which calls h()."
+  },
+  {
+   "site": "github.com/ncw/swift/v2@v2.0.5/swift.go:1566:crypto/md5.New",
+   "label": "unreachable",
+   "why": "The only non-test caller of ObjectCreate is createDLOManifest (dlo.go:81), part of DynamicLargeObjectCreate, which rclone's swift backend never calls; it uses ObjectPut."
+  },
+  {
+   "site": "github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go:525:crypto/rsa.EncryptOAEP",
+   "label": "unreachable",
+   "why": "rclone's filen backend never calls any Share function, so shareDirToUser and PublicEncrypt are not reached."
+  },
+  {
+   "site": "github.com/rclone/gofakes3@v0.0.12/sse.go:49:crypto/md5.Sum",
+   "label": "reachable",
+   "why": "rclone serve s3 uses gofakes3; a multipart part upload request reaches putMultipartUploadPart, then checkWriteEncryption (gofakes3.go:1241), then checkSSEC, when SSE-C headers are present."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:90:(crypto/elliptic.Curve).Params",
+   "label": "reachable",
+   "why": "protondrive Move leads to reencryptKeyPacket, then ecdh.Encrypt, then genericCurve.Encaps. This runs only if the remote key uses a non-X25519 ECDH curve, so confidence is moderate."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:98:crypto/elliptic.Marshal",
+   "label": "reachable",
+   "why": "Same path as the Params call at line 90: protondrive Move, then reencryptKeyPacket, then ecdh.Encrypt, then Encaps, for a non-X25519 ECDH key."
+  },
+  {
+   "site": "github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go:171:crypto/md5.Sum",
+   "label": "reachable",
+   "why": "sasl_dialer.go:184 calls generateIntegrityKeys during the SASL datanode handshake, enabled by the hdfs data_transfer_protection option."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:65:crypto/rsa.VerifyPKCS1v15",
+   "label": "unreachable",
+   "why": "rclone only signs with RS256 (lib/jwtutil/jwtutil.go:38); its only parser use is ParseUnverified (backend/internxt/auth.go:77), so SigningMethodRSA.Verify never runs."
+  },
+  {
+   "site": "storj.io/common@v0.0.0-20260818140313-d38275a3768b/pkcrypto/signing.go:93:crypto/rsa.VerifyPSS",
+   "label": "reachable",
+   "why": "Storj TLS peer cert verification calls pkcrypto.HashAndVerifySignature with the remote peer's public key (peertls/utils.go:85), which can be RSA."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/key_generation.go:441:(*crypto/rsa.PrivateKey).Precompute",
+   "label": "unreachable",
+   "why": "The v1 openpgp key generation is never called; selfupdate only reads and verifies keys, go-srp doesn't generate, and Proton uses openpgp/v2."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:99:(crypto/elliptic.Curve).ScalarMult",
+   "label": "cannot tell",
+   "why": "Reached only if a server-supplied Proton recipient key uses a generic NIST or brainpool ECDH curve; the Proton bridge source is not in deps, so I couldn't confirm."
+  },
+  {
+   "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:103:crypto/rsa.VerifyPSS",
+   "label": "unreachable",
+   "why": "The application only signs with RS256 (jwtutil.go:38) and uses ParseUnverified (internxt/auth.go:77); no verifying Parse call exists."
+  },
+  {
+   "site": "github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go:551:crypto/sha1.New",
+   "label": "reachable",
+   "why": "The Filen backend's NewFs calls NewWithAPIKey, which switches on the server-supplied AuthVersion; version 1 leads to newV1WithAPIKey, V1DeriveMasterKeyAndDerivedPass and V1HashPassword (filen.go:97, filen.go:336, crypto.go:578)."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:36:crypto/elliptic.Marshal",
+   "label": "cannot tell",
+   "why": "gopenpgp presets generate only Curve25519, Ed25519, Ed448 or RSA keys, so generation doesn't reach it; only a server-provided generic-curve ECDSA key could."
+  },
+  {
+   "site": "github.com/ProtonMail/go-crypto@v1.5.2/brainpool/rcurve.go:82:(crypto/elliptic.Curve).ScalarBaseMult",
+   "label": "unreachable",
+   "why": "Only brainpool signing or key generation reaches it; the app only verifies with the selfupdate key (selfupdate/verify.go:84), and the possible chain is bogus."
+  }
+ ]
+}

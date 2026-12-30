@@ -1,0 +1,342 @@
+[
+ {
+  "site": "github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go:158:crypto/md5.Sum",
+  "path": "deps/github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go",
+  "lines": [
+   158,
+   158
+  ],
+  "function": "github.com/colinmarc/hdfs/v2/internal/transfer.h",
+  "callee": "crypto/md5.Sum",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/lib/plugin.init",
+   "github.com/rclone/rclone/lib/plugin.init#1",
+   "fmt.Fprintln",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.BlockWriter).Write",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.BlockWriter).connectNext",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).DialContext$bound",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).DialContext",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).wrapDatanodeConn",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.digestMD5Handshake).a1",
+   "github.com/colinmarc/hdfs/v2/internal/transfer.h"
+  ]
+ },
+ {
+  "site": "github.com/ncw/swift/v2@v2.0.5/swift.go:1566:crypto/md5.New",
+  "path": "deps/github.com/ncw/swift/v2@v2.0.5/swift.go",
+  "lines": [
+   1566,
+   1566
+  ],
+  "function": "(*github.com/ncw/swift/v2.Connection).ObjectCreate",
+  "callee": "crypto/md5.New",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/lib/plugin.init",
+   "github.com/rclone/rclone/lib/plugin.init#1",
+   "fmt.Fprintln",
+   "(*golang.org/x/net/websocket.Conn).Write",
+   "(*github.com/ncw/swift/v2.DynamicLargeObjectCreateFile).Close",
+   "(*github.com/ncw/swift/v2.DynamicLargeObjectCreateFile).CloseWithContext",
+   "(*github.com/ncw/swift/v2.DynamicLargeObjectCreateFile).Flush",
+   "(*github.com/ncw/swift/v2.Connection).createDLOManifest",
+   "(*github.com/ncw/swift/v2.Connection).ObjectCreate"
+  ]
+ },
+ {
+  "site": "github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go:525:crypto/rsa.EncryptOAEP",
+  "path": "deps/github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go",
+  "lines": [
+   525,
+   525
+  ],
+  "function": "github.com/FilenCloudDienste/filen-sdk-go/filen/crypto.PublicEncrypt",
+  "callee": "crypto/rsa.EncryptOAEP",
+  "possible_chain": [
+   "github.com/rclone/rclone.main",
+   "github.com/rclone/rclone/cmd.Main",
+   "(*github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported.ResponseError).Error",
+   "github.com/Azure/azure-sdk-for-go/sdk/internal/exported.Payload",
+   "(*github.com/rclone/rclone/backend/smb.boundReadCloser).Close",
+   "(*github.com/FilenCloudDienste/filen-sdk-go/filen.Filen).shareDirToUser$1",
+   "(*github.com/FilenCloudDienste/filen-sdk-go/filen.Filen).shareItemToUserNonRecursiveWithParent",
+   "github.com/FilenCloudDienste/filen-sdk-go/filen/crypto.PublicEncrypt"
+  ]
+ },
+ {
+  "site": "github.com/rclone/gofakes3@v0.0.12/sse.go:49:crypto/md5.Sum",
+  "path": "deps/github.com/rclone/gofakes3@v0.0.12/sse.go",
+  "lines": [
+   49,
+   49
+  ],
+  "function": "github.com/rclone/gofakes3.checkSSEC",
+  "callee": "crypto/md5.Sum",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/backend/all.init",
+   "github.com/rclone/rclone/backend/archive.init",
+   "github.com/rclone/rclone/fs/hash.init",
+   "hash/crc32.MakeTable",
+   "(*net/http.timeoutHandler).ServeHTTP$1",
+   "(net/http.HandlerFunc).ServeHTTP",
+   "(*github.com/rclone/gofakes3.GoFakeS3).routeBase$bound",
+   "(*github.com/rclone/gofakes3.GoFakeS3).routeBase",
+   "(*github.com/rclone/gofakes3.GoFakeS3).routeMultipartUpload",
+   "(*github.com/rclone/gofakes3.GoFakeS3).putMultipartUploadPart",
+   "github.com/rclone/gofakes3.checkWriteEncryption",
+   "github.com/rclone/gofakes3.checkSSEC"
+  ]
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:90:(crypto/elliptic.Curve).Params",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go",
+  "lines": [
+   90,
+   90
+  ],
+  "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+  "callee": "(crypto/elliptic.Curve).Params",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/backend/all.init",
+   "github.com/rclone/rclone/backend/archive.init",
+   "github.com/rclone/rclone/fs/hash.init",
+   "hash/crc32.MakeTable",
+   "sync.OnceValues[bool, error]$1$1",
+   "(*github.com/rclone/rclone/backend/protondrive.Fs).Move$1",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFileByID",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFile",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).moveLink",
+   "github.com/rclone/Proton-API-Bridge.reencryptKeyPacket",
+   "(*github.com/ProtonMail/gopenpgp/v3/crypto.encryptionHandle).EncryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKeyToWriter",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.SerializeEncryptedKeyAEADwithHiddenOption",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.serializeEncryptedKeyECDH",
+   "github.com/ProtonMail/go-crypto/openpgp/ecdh.Encrypt",
+   "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps"
+  ]
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:98:crypto/elliptic.Marshal",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go",
+  "lines": [
+   98,
+   98
+  ],
+  "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+  "callee": "crypto/elliptic.Marshal",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/backend/all.init",
+   "github.com/rclone/rclone/backend/archive.init",
+   "github.com/rclone/rclone/fs/hash.init",
+   "hash/crc32.MakeTable",
+   "sync.OnceValues[bool, error]$1$1",
+   "(*github.com/rclone/rclone/backend/protondrive.Fs).Move$1",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFileByID",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFile",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).moveLink",
+   "github.com/rclone/Proton-API-Bridge.reencryptKeyPacket",
+   "(*github.com/ProtonMail/gopenpgp/v3/crypto.encryptionHandle).EncryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKeyToWriter",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.SerializeEncryptedKeyAEADwithHiddenOption",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.serializeEncryptedKeyECDH",
+   "github.com/ProtonMail/go-crypto/openpgp/ecdh.Encrypt",
+   "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps"
+  ]
+ },
+ {
+  "site": "github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go:171:crypto/md5.Sum",
+  "path": "deps/github.com/colinmarc/hdfs/v2@v2.4.0/internal/transfer/digest_md5.go",
+  "lines": [
+   171,
+   171
+  ],
+  "function": "github.com/colinmarc/hdfs/v2/internal/transfer.generateIntegrityKeys",
+  "callee": "crypto/md5.Sum",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/lib/plugin.init",
+   "github.com/rclone/rclone/lib/plugin.init#1",
+   "fmt.Fprintln",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.BlockWriter).Write",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.BlockWriter).connectNext",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).DialContext$bound",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).DialContext",
+   "(*github.com/colinmarc/hdfs/v2/internal/transfer.SaslDialer).wrapDatanodeConn",
+   "github.com/colinmarc/hdfs/v2/internal/transfer.generateIntegrityKeys"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go:65:crypto/rsa.VerifyPKCS1v15",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go",
+  "lines": [
+   65,
+   65
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSA).Verify",
+  "callee": "crypto/rsa.VerifyPKCS1v15",
+  "possible_chain": []
+ },
+ {
+  "site": "storj.io/common@v0.0.0-20260818140313-d38275a3768b/pkcrypto/signing.go:93:crypto/rsa.VerifyPSS",
+  "path": "deps/storj.io/common@v0.0.0-20260818140313-d38275a3768b/pkcrypto/signing.go",
+  "lines": [
+   93,
+   93
+  ],
+  "function": "storj.io/common/pkcrypto.verifyRSASignatureWithoutHashing",
+  "callee": "crypto/rsa.VerifyPSS",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/cmd/all.init",
+   "github.com/rclone/rclone/cmd/gitannex.init",
+   "fmt.Sprintf",
+   "(*fmt.pp).doPrintf",
+   "(*fmt.pp).printArg",
+   "(*fmt.pp).handleMethods",
+   "(*google.golang.org/protobuf/internal/filedesc.EnumValues).Format",
+   "google.golang.org/protobuf/internal/descfmt.FormatList",
+   "google.golang.org/protobuf/internal/descfmt.formatListOpt",
+   "(reflect.Value).Call",
+   "storj.io/common/peertls/extensions.caWhitelistSignedLeafHandler$1",
+   "storj.io/common/pkcrypto.HashAndVerifySignature",
+   "storj.io/common/pkcrypto.VerifySignatureWithoutHashing",
+   "storj.io/common/pkcrypto.verifyRSASignatureWithoutHashing"
+  ]
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/key_generation.go:441:(*crypto/rsa.PrivateKey).Precompute",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/openpgp/key_generation.go",
+  "lines": [
+   441,
+   441
+  ],
+  "function": "github.com/ProtonMail/go-crypto/openpgp.enforceRSAPrimeOrder",
+  "callee": "(*crypto/rsa.PrivateKey).Precompute",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:99:(crypto/elliptic.Curve).ScalarMult",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go",
+  "lines": [
+   99,
+   99
+  ],
+  "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps",
+  "callee": "(crypto/elliptic.Curve).ScalarMult",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/backend/all.init",
+   "github.com/rclone/rclone/backend/archive.init",
+   "github.com/rclone/rclone/fs/hash.init",
+   "hash/crc32.MakeTable",
+   "sync.OnceValues[bool, error]$1$1",
+   "(*github.com/rclone/rclone/backend/protondrive.Fs).Move$1",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFileByID",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).MoveFile",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).moveLink",
+   "github.com/rclone/Proton-API-Bridge.reencryptKeyPacket",
+   "(*github.com/ProtonMail/gopenpgp/v3/crypto.encryptionHandle).EncryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKey",
+   "github.com/ProtonMail/gopenpgp/v3/crypto.encryptSessionKeyToWriter",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.SerializeEncryptedKeyAEADwithHiddenOption",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.serializeEncryptedKeyECDH",
+   "github.com/ProtonMail/go-crypto/openpgp/ecdh.Encrypt",
+   "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).Encaps"
+  ]
+ },
+ {
+  "site": "github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go:103:crypto/rsa.VerifyPSS",
+  "path": "deps/github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go",
+  "lines": [
+   103,
+   103
+  ],
+  "function": "(*github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS).Verify",
+  "callee": "crypto/rsa.VerifyPSS",
+  "possible_chain": []
+ },
+ {
+  "site": "github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go:551:crypto/sha1.New",
+  "path": "deps/github.com/FilenCloudDienste/filen-sdk-go@v0.0.42/filen/crypto/crypto.go",
+  "lines": [
+   551,
+   551
+  ],
+  "function": "github.com/FilenCloudDienste/filen-sdk-go/filen/crypto.V1HashPassword",
+  "callee": "crypto/sha1.New",
+  "possible_chain": [
+   "github.com/rclone/rclone.main",
+   "github.com/rclone/rclone/cmd.Main",
+   "(*github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported.ResponseError).Error",
+   "github.com/Azure/azure-sdk-for-go/sdk/internal/exported.Payload",
+   "(*github.com/rclone/rclone/backend/smb.boundReadCloser).Close",
+   "github.com/rclone/rclone/cmd/backend.init$1$1",
+   "github.com/rclone/rclone/backend/filen.NewFs",
+   "github.com/FilenCloudDienste/filen-sdk-go/filen.NewWithAPIKey",
+   "github.com/FilenCloudDienste/filen-sdk-go/filen.newV1WithAPIKey",
+   "github.com/FilenCloudDienste/filen-sdk-go/filen/crypto.V1DeriveMasterKeyAndDerivedPass",
+   "github.com/FilenCloudDienste/filen-sdk-go/filen/crypto.V1HashPassword"
+  ]
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go:36:crypto/elliptic.Marshal",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/openpgp/internal/ecc/generic.go",
+  "lines": [
+   36,
+   36
+  ],
+  "function": "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).MarshalIntegerPoint",
+  "callee": "crypto/elliptic.Marshal",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/backend/all.init",
+   "github.com/rclone/rclone/backend/archive.init",
+   "github.com/rclone/rclone/fs/hash.init",
+   "hash/crc32.MakeTable",
+   "sync.OnceValues[bool, error]$1$1",
+   "(*github.com/rclone/rclone/backend/protondrive.Fs).CreateDir$1",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).CreateNewFolderByID",
+   "(*github.com/rclone/Proton-API-Bridge.ProtonDrive).CreateNewFolder",
+   "github.com/rclone/Proton-API-Bridge.generateNodeKeys",
+   "github.com/rclone/Proton-API-Bridge.generateCryptoKey",
+   "github.com/rclone/Proton-API-Bridge.generateLockedKey",
+   "(*github.com/ProtonMail/gopenpgp/v3/crypto.keyGenerationHandle).GenerateKey",
+   "(*github.com/ProtonMail/gopenpgp/v3/crypto.keyGenerationHandle).GenerateKeyWithSecurity",
+   "github.com/ProtonMail/go-crypto/openpgp/v2.NewEntityWithoutId",
+   "github.com/ProtonMail/go-crypto/openpgp/v2.newEntity",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.NewSignerPrivateKey",
+   "github.com/ProtonMail/go-crypto/openpgp/packet.NewECDSAPublicKey",
+   "(*github.com/ProtonMail/go-crypto/openpgp/ecdsa.PublicKey).MarshalPoint",
+   "(*github.com/ProtonMail/go-crypto/openpgp/internal/ecc.genericCurve).MarshalIntegerPoint"
+  ]
+ },
+ {
+  "site": "github.com/ProtonMail/go-crypto@v1.5.2/brainpool/rcurve.go:82:(crypto/elliptic.Curve).ScalarBaseMult",
+  "path": "deps/github.com/ProtonMail/go-crypto@v1.5.2/brainpool/rcurve.go",
+  "lines": [
+   82,
+   82
+  ],
+  "function": "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarBaseMult",
+  "callee": "(crypto/elliptic.Curve).ScalarBaseMult",
+  "possible_chain": [
+   "github.com/rclone/rclone.init",
+   "github.com/rclone/rclone/lib/plugin.init",
+   "github.com/rclone/rclone/lib/plugin.init#1",
+   "fmt.Fprintln",
+   "(*golang.org/x/net/websocket.Conn).Write",
+   "(*github.com/ProtonMail/go-crypto/openpgp/clearsign.dashEscaper).Close",
+   "(*github.com/ProtonMail/go-crypto/openpgp/packet.Signature).Sign",
+   "(*crypto/ecdsa.PrivateKey).Sign",
+   "crypto/ecdsa.SignASN1",
+   "crypto/ecdsa.signLegacy",
+   "(*github.com/ProtonMail/go-crypto/brainpool.rcurve).ScalarBaseMult"
+  ]
+ }
+]
