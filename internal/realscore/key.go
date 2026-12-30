@@ -170,10 +170,11 @@ func (e *Entry) indexFiles(deps string) error {
 			module = name[:i] + ":" + name[i+1:]
 		}
 		if e.Language == corpus.Go {
-			if _, found := e.goArchives[module]; found {
-				e.goArchives[module] = ""
+			key := e.normal(module)
+			if _, found := e.goArchives[key]; found {
+				e.goArchives[key] = ""
 			} else {
-				e.goArchives[module] = dir
+				e.goArchives[key] = dir
 			}
 		}
 		e.modules[e.normal(name)] = module

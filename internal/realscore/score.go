@@ -57,18 +57,25 @@ func (e *Entry) holds(module, file string) bool { return slices.Contains(e.files
 // a/sub@v2/c.go inside x.org/a/sub@v2. Check the full prefix against
 // the indexed source directory. Never match an arbitrary suffix or basename.
 func (e *Entry) goArchiveFile(module, component, file string) (string, bool) {
-	archive := e.goArchives[module]
-	_, prefix, ok := strings.Cut(archive, "/")
+	archive := e.goArchives[e.normal(module)]
+	_, version, ok := strings.Cut(archive, "@")
 	if !ok {
 		return "", false
 	}
 	name := strings.TrimPrefix(strings.TrimPrefix(strings.TrimSpace(component), "pkg:golang/"), "deps/")
 	name, _, _ = strings.Cut(name, "?")
 	name = strings.ReplaceAll(name, "%2F", "/")
-	if name != module && name != archive {
+	name, supplied, pinned := strings.Cut(name, "@")
+	if !strings.EqualFold(name, module) || (pinned && supplied != version) {
 		return "", false
 	}
-	rel, ok := strings.CutPrefix(file, prefix+"/")
+	// The API can lowercase the module. Versions and file names retain case.
+	_, prefix, ok := strings.Cut(module, "/")
+	dir, tail, hasVersion := strings.Cut(file, "@")
+	if !ok || !hasVersion || !strings.EqualFold(dir, prefix) {
+		return "", false
+	}
+	rel, ok := strings.CutPrefix(tail, version+"/")
 	return rel, ok && e.holds(module, rel)
 }
 

@@ -166,6 +166,9 @@ func TestGoModuleArchiveRelativePath(t *testing.T) {
 		want            bool
 	}{
 		{"pkg:golang/x.org/a/sub@v2", "a/sub@v2/c.go", true},
+		{"pkg:golang/x.org/A/sub@v2", "A/sub@v2/c.go", true},
+		{"pkg:golang/x.org/A/sub@v2", "A/sub@V2/c.go", false},
+		{"pkg:golang/x.org/A/sub@v2", "A/sub@v2/C.go", false},
 		{"x.org/a/sub", "deps/a/sub@v2/c.go", true},
 		{"x.org/a/sub", "sub@v2/c.go", false},
 		{"x.org/a/sub", "a/sub@v3/c.go", false},
@@ -193,5 +196,26 @@ func TestGoModuleArchiveRejectsAmbiguousVersion(t *testing.T) {
 	}
 	if got, ok := e.locate(claim("x.org/a", "a@v1/b.go", 10, "SHA-1", reachable)); ok {
 		t.Errorf("ambiguous archive matched %+v", got)
+	}
+}
+
+func TestGoModuleArchiveIgnoresCaseOnlyInUniqueModuleName(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "x.org/Team/Example@v1/b.go"), "")
+	e := &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	if err := e.indexFiles(dir); err != nil {
+		t.Fatal(err)
+	}
+	c := claim("pkg:golang/x.org/team/example@v1", "team/example@v1/b.go", 10, "SHA-1", reachable)
+	if got, ok := e.locate(c); !ok || got != (place{"x.org/Team/Example", "b.go"}) {
+		t.Fatalf("unique normalized module lost: %+v", got)
+	}
+	write(t, filepath.Join(dir, "x.org/team/example@v1/b.go"), "")
+	e = &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	if err := e.indexFiles(dir); err != nil {
+		t.Fatal(err)
+	}
+	if got, ok := e.locate(c); ok {
+		t.Fatalf("case collision matched %+v", got)
 	}
 }
