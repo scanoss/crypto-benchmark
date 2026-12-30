@@ -37,14 +37,15 @@ type span struct{ from, to int }
 
 // Entry is the key of one application.
 type Entry struct {
-	ID       string
-	Language corpus.Language
-	Items    []Item // labelled sites only
-	open     []Item // undetermined sites: a claim on one is neither right nor wrong
-	calls    map[string][]span
-	packages map[string]bool // Go: the package directories of the build, by module/directory
-	modules  map[string]string
-	files    map[string][]string // file to the modules that hold it
+	ID         string
+	Language   corpus.Language
+	Items      []Item // labelled sites only
+	open       []Item // undetermined sites: a claim on one is neither right nor wrong
+	calls      map[string][]span
+	packages   map[string]bool // Go: the package directories of the build, by module/directory
+	modules    map[string]string
+	goArchives map[string]string   // unique Go module@version directory, empty if ambiguous
+	files      map[string][]string // file to the modules that hold it
 }
 
 type site struct {
@@ -155,6 +156,7 @@ func (e *Entry) loadCalls(path string) error {
 
 // indexFiles walks deps/<module>@<version>/.
 func (e *Entry) indexFiles(deps string) error {
+	e.goArchives = make(map[string]string)
 	return filepath.WalkDir(deps, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || !d.IsDir() || !strings.Contains(d.Name(), "@") {
 			return err
@@ -166,6 +168,13 @@ func (e *Entry) indexFiles(deps string) error {
 		if e.Language == corpus.Java {
 			i := strings.LastIndex(name, "/")
 			module = name[:i] + ":" + name[i+1:]
+		}
+		if e.Language == corpus.Go {
+			if _, found := e.goArchives[module]; found {
+				e.goArchives[module] = ""
+			} else {
+				e.goArchives[module] = dir
+			}
 		}
 		e.modules[e.normal(name)] = module
 		err = filepath.WalkDir(path, func(p string, f fs.DirEntry, err error) error {

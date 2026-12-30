@@ -158,3 +158,40 @@ func TestRenderKeepsBothRecalls(t *testing.T) {
 		t.Errorf("computed alone: %+v", c)
 	}
 }
+
+func TestGoModuleArchiveRelativePath(t *testing.T) {
+	e := goEntry(t)
+	for _, tc := range []struct {
+		component, file string
+		want            bool
+	}{
+		{"pkg:golang/x.org/a/sub@v2", "a/sub@v2/c.go", true},
+		{"x.org/a/sub", "deps/a/sub@v2/c.go", true},
+		{"x.org/a/sub", "sub@v2/c.go", false},
+		{"x.org/a/sub", "a/sub@v3/c.go", false},
+		{"x.org/a/sub@v3", "a/sub@v2/c.go", false},
+		{"pkg:cargo/x.org/a/sub@v2", "a/sub@v2/c.go", false},
+		{"x.org/a", "a/sub@v2/c.go", false},
+		{"", "a/sub@v2/c.go", false},
+		{"x.org/a/sub", "a/sub@v2/elsewhere/c.go", false},
+		{"x.org/a/sub", "a/sub@v2/x/../c.go", false},
+	} {
+		got, ok := e.locate(claim(tc.component, tc.file, 5, "RSA", reachable))
+		if ok != tc.want || (ok && got != (place{"x.org/a/sub", "c.go"})) {
+			t.Errorf("%q %q: %+v %t", tc.component, tc.file, got, ok)
+		}
+	}
+}
+
+func TestGoModuleArchiveRejectsAmbiguousVersion(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "x.org/a@v1/b.go"), "")
+	write(t, filepath.Join(dir, "x.org/a@v2/b.go"), "")
+	e := &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	if err := e.indexFiles(dir); err != nil {
+		t.Fatal(err)
+	}
+	if got, ok := e.locate(claim("x.org/a", "a@v1/b.go", 10, "SHA-1", reachable)); ok {
+		t.Errorf("ambiguous archive matched %+v", got)
+	}
+}

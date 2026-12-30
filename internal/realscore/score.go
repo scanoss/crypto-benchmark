@@ -53,6 +53,25 @@ func (e *Entry) component(c string) (module, rest string, ok bool) {
 
 func (e *Entry) holds(module, file string) bool { return slices.Contains(e.files[file], module) }
 
+// Go archives can report the path below the module host, for example
+// a/sub@v2/c.go inside x.org/a/sub@v2. Check the full prefix against
+// the indexed source directory. Never match an arbitrary suffix or basename.
+func (e *Entry) goArchiveFile(module, component, file string) (string, bool) {
+	archive := e.goArchives[module]
+	_, prefix, ok := strings.Cut(archive, "/")
+	if !ok {
+		return "", false
+	}
+	name := strings.TrimPrefix(strings.TrimPrefix(strings.TrimSpace(component), "pkg:golang/"), "deps/")
+	name, _, _ = strings.Cut(name, "?")
+	name = strings.ReplaceAll(name, "%2F", "/")
+	if name != module && name != archive {
+		return "", false
+	}
+	rel, ok := strings.CutPrefix(file, prefix+"/")
+	return rel, ok && e.holds(module, rel)
+}
+
 // locate finds the dependency file a claim names.
 func (e *Entry) locate(c suitee.Claim) (place, bool) {
 	file := strings.TrimPrefix(c.File, "deps/")
@@ -73,6 +92,9 @@ func (e *Entry) locate(c suitee.Claim) (place, bool) {
 				if e.holds(m, f) {
 					return place{m, f}, true
 				}
+			}
+			if source, ok := e.goArchiveFile(m, c.Component, file); ok {
+				return place{m, source}, true
 			}
 			// The path repeats the module's name.
 			if m2, rest, ok := e.component(file); ok && m2 == m && e.holds(m, rest) {
