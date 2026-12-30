@@ -35,6 +35,16 @@ type Row struct {
 	InCryptoFile int  `json:"claims_in_crypto_file"`
 	Unlocated    int  `json:"claims_unlocated"`
 	Ignored      int  `json:"claims_ignored"`
+	// These two aliases match the original Suite E exact-location fields.
+	Found            int              `json:"items_found"`
+	Recall           agentscore.Ratio `json:"recall"`
+	RecallNamed      agentscore.Ratio `json:"recall_named"`
+	RecallNamedRight agentscore.Ratio `json:"recall_named_right_verdict"`
+	RecallExact      agentscore.Ratio `json:"recall_exact"`
+	RecallExactRight agentscore.Ratio `json:"recall_exact_right_verdict"`
+	Precision        agentscore.Ratio `json:"claim_precision"`
+	TokensTotal      int              `json:"tokens_total"`
+	ToolCallsTotal   int              `json:"tool_calls_total"`
 }
 
 // ScoreRuns scores every run of a set.
@@ -85,8 +95,18 @@ func WriteRows(path string, results []Result) error {
 	enc := json.NewEncoder(w)
 	for _, r := range results {
 		c, s := r.counts(all), r.Score
-		if err := enc.Encode(Row{r.Record, r.Answer, c.expected, c.named, c.namedRight, c.exact, c.exactRight,
-			s.Claims, s.Supported, s.Unsupported, s.InCryptoFile, s.Unlocated, s.Ignored}); err != nil {
+		recall := func(n int) agentscore.Ratio { return agentscore.Ratio{Num: n, Den: c.expected} }
+		row := Row{
+			Record: r.Record, HasClaims: r.Answer, Expected: c.expected,
+			Named: c.named, NamedRight: c.namedRight, Exact: c.exact, ExactRight: c.exactRight,
+			Claims: s.Claims, Supported: s.Supported, Unsupported: s.Unsupported, InCryptoFile: s.InCryptoFile,
+			Unlocated: s.Unlocated, Ignored: s.Ignored, Found: c.exact, Recall: recall(c.exact),
+			RecallNamed: recall(c.named), RecallNamedRight: recall(c.namedRight),
+			RecallExact: recall(c.exact), RecallExactRight: recall(c.exactRight),
+			Precision:   agentscore.Ratio{Num: s.Supported, Den: s.Claims},
+			TokensTotal: agentscore.TokensTotal(r.Record), ToolCallsTotal: agentscore.ToolCallsTotal(r.Record),
+		}
+		if err := enc.Encode(row); err != nil {
 			f.Close()
 			return err
 		}
