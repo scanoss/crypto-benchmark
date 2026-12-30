@@ -4,7 +4,17 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 
 ## Results at a glance
 
-The original scores below retain the scanner versions used on their measurement dates. The [v1 replication](METHODOLOGY.md#crypto-finder-v1-replication) uses separate result directories.
+### Crypto Finder v1.11.1
+
+The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). Recall comes first, then precision. Rates are pooled over operations.
+
+| Measurement | Result | Scope |
+|---|---:|---|
+| [A · Library coverage](results/crypto-finder/v1.11.1-v2.0.18/suite-a/score.md) | 99.7% / 99.0% | 1,412 of 1,416 labelled uses in 79 entries |
+
+### Frozen first results
+
+These scores retain the scanner versions and conditions used on their measurement dates.
 
 **Found** is the share of the crypto in the code that a tool reported (recall). **Right** is the share of a tool's findings that are real crypto (precision).
 
@@ -61,13 +71,15 @@ Suite C repositories: Go caveman and ollama, Java jadx and mall, JavaScript fire
 
 | Tool | Version and configuration | Languages run |
 |---|---|---|
-| crypto-finder | v0.54.0 released binary (v0.53.1 for the frozen suite C first score), remote ruleset v1.48.0 pinned with `--ruleset-version` (checksum recorded in every `score.md`) | all five |
+| crypto-finder | v1.11.1 with ruleset v2.0.18 for the current replication. Historical runs used the v0.54.0 released binary (v0.53.1 for the frozen suite C first score), remote ruleset v1.48.0 pinned with `--ruleset-version` (checksum recorded in every `score.md`) | all five |
 | sonar-cryptography | 1.7.0, headless in the pinned CBOMkit-action v2.3.0 container, no SonarQube server | Go, Java, Python. It has no JavaScript or Rust support |
 | cdxgen | 13.6.0: `evinse` (golem) for Go, `evinse` (rusi) for Rust, `cbom` for the rest | all five. For Python and Java it inventories libraries, not algorithm use in source, so it scores 0 there |
 
 Each tool is configured for its best fair run. [METHODOLOGY.md](METHODOLOGY.md#competitor-configuration) gives every command line and why it was chosen.
 
 ## Results
+
+See [the v1 result tables](results/crypto-finder/v1.11.1-v2.0.18/README.md) for the replication. The breakdowns below describe the frozen measurements.
 
 All counts are TP / FP / FN at operation level unless a row says otherwise. Each number comes from a committed `score.md`.
 
@@ -173,8 +185,9 @@ No tool or key is needed to check a published score.
 ```sh
 go run ./cmd/cbench validate          # check the manifest and every ground-truth file
 go run ./cmd/cbench score --tool crypto-finder \
-  --predictions results/crypto-finder/go-pilot/predictions    # markdown report on stdout
-go run ./scripts/scoreboard           # every suite A table of results/README.md
+  --predictions results/crypto-finder/v1.11.1-v2.0.18/suite-a/predictions
+go run ./scripts/scoreboard               # v1 library tables
+go run ./scripts/scoreboard -historical   # original language pilots
 ```
 
 Every `results/<tool>/<run>/score.md` is the output of `cbench score` on the predictions committed next to it.
