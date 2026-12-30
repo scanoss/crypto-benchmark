@@ -1,0 +1,89 @@
+package realscore
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/scanoss/crypto-benchmark/internal/inventory"
+	"github.com/scanoss/crypto-benchmark/internal/suitee"
+)
+
+// InventoryBreakdown groups the same labelled sites by what an inventory
+// query could return. Only the diagnostic sees these projected claims.
+func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result) (string, error) {
+	type tally struct{ right, total int }
+	type group struct {
+		name  string
+		sites int
+		arm   map[string]*tally
+	}
+	groups := []group{{name: "No exact match"}, {name: "Exact, wrong or unknown verdict"}, {name: "Exact, correct verdict"}}
+	arms := []string{"A", "B", "C"}
+	for i := range groups {
+		groups[i].arm = map[string]*tally{}
+		for _, arm := range arms {
+			groups[i].arm[arm] = &tally{}
+		}
+	}
+	for id, entry := range entries {
+		data, err := os.ReadFile(filepath.Join(dir, id+".json"))
+		if err != nil {
+			return "", err
+		}
+		inv, err := inventory.Parse(data)
+		if err != nil {
+			return "", fmt.Errorf("inventory for %s: %w", id, err)
+		}
+		if inv.Entry != id {
+			return "", fmt.Errorf("inventory for %s belongs to %s", id, inv.Entry)
+		}
+		var claims []suitee.Claim
+		for _, f := range inv.Findings {
+			if f.Origin != inventory.OriginDependency {
+				continue
+			}
+			algorithm := f.Algorithm
+			if algorithm == "" {
+				algorithm = f.Family
+			}
+			claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
+		}
+		for i, hit := range entry.Score(claims).Hits {
+			g := &groups[0]
+			if hit.ExactRight {
+				g = &groups[2]
+			} else if hit.Exact {
+				g = &groups[1]
+			}
+			g.sites++
+			for _, r := range results {
+				if r.Record.Entry != id {
+					continue
+				}
+				t := g.arm[r.Record.Arm]
+				if t == nil || i >= len(r.Score.Hits) {
+					return "", fmt.Errorf("unexpected arm or incomplete hits for %s", id)
+				}
+				t.total++
+				if r.Score.Hits[i].ExactRight {
+					t.right++
+				}
+			}
+		}
+	}
+	var b strings.Builder
+	b.WriteString("\n## Exact answers by inventory coverage\n\n" +
+		"Each cell counts answers with the exact site and correct verdict over all opportunities in that group. Sites are counted once, opportunities once per repetition. Arm A never saw the inventory. This breakdown does not tell us which findings an agent read.\n\n" +
+		"| Inventory evidence | Sites | A | B | C |\n|---|---:|---:|---:|---:|\n")
+	for _, g := range groups {
+		fmt.Fprintf(&b, "| %s | %d |", g.name, g.sites)
+		for _, arm := range arms {
+			t := g.arm[arm]
+			fmt.Fprintf(&b, " %s |", ratio(t.right, t.total))
+		}
+		b.WriteByte('\n')
+	}
+	return b.String(), nil
+}

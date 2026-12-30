@@ -66,10 +66,17 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return exitOn(err, stderr)
 	}
+	md := realscore.Render(rs.ID, results, entries, proto.Arms)
+	if *complete {
+		breakdown, err := realscore.InventoryBreakdown(*inv, entries, results)
+		if err != nil {
+			return exitOn(err, stderr)
+		}
+		md += breakdown
+	}
 	if err := realscore.WriteRows(filepath.Join(*run, "runs.jsonl"), results); err != nil {
 		return exitOn(err, stderr)
 	}
-	md := realscore.Render(rs.ID, results, entries, proto.Arms)
 	if err := os.WriteFile(filepath.Join(*run, "score.md"), []byte(md), 0o644); err != nil {
 		return exitOn(err, stderr)
 	}

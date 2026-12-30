@@ -423,6 +423,12 @@ The first two that pass are the entries. At most 60 candidates per language are 
 
 **Precision.** A supported line calls, in Java, a type of `java.security`, `javax.crypto`, `javax.net.ssl` or a cryptographic library; in Python, a function of `hashlib`, `hmac`, `ssl`, `secrets` or a cryptographic library, or a method with the name of a cryptographic operation in a file that imports such a library.
 
+#### Inventory coverage diagnostic
+
+For the real dependency track, the complete report also groups the key by the information available to the agent. This breakdown is exploratory. It was added after examining the first scan's record counts and before the inventory arms or any score. It does not change the key, agent input, claim precision or recall.
+
+Treat each dependency finding as one candidate with its component, path, exact line span, algorithm (family if the name is empty) and reachability. Reuse the same one-to-one matcher and verdict preference. Partition the labelled sites into those with no exact inventory match, an exact match without the correct verdict (including unknown), and an exact match with the correct verdict. Empty inventories contribute to the first group. For each group report how often each arm supplied the exact site and correct verdict across repetitions. A is grouped after the fact. These counts describe the available evidence. They cannot establish why an agent missed a site or whether it read a particular record.
+
 ### Suite E freeze
 
 - **Frozen on 2026-12-21:** the system prompt, the questions, the arms, the entries, the answer-key rule, the scoring rules above, the adjudicator and its prompt, the price table, crypto-finder v0.54.0 with ruleset v1.48.0, Claude Code 2.1.352, and `claude-sonnet-5-5` as the model of the first score. The commit that holds these rules, the harness and the inventories is named in the run record of the first score. The harness was tried on a suite A fixture only.
@@ -638,3 +644,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-30 | Real dependencies, before the first score. Replace v1.9.1 with the v1.11.1 release on all nine applications. Limit each scanner process tree to 12 GiB and two CPUs and keep failed entries. Freeze the 45 code-only runs. | Previous trial scans put too much pressure on the host. Keep a reproducible ceiling and disclose the change in conditions. |
 | 2026-12-30 | Real dependencies, before collection. Add optional `CBENCH_MIN_AVAILABLE_MIB` admission control outside the timed scan. | A cgroup ceiling limits the scanner alone. Other work can leave less free memory than that ceiling. |
 | 2026-12-30 | Confirmed the published [v1.11.1](https://github.com/scanoss/crypto-finder/releases/tag/v1.11.1) Linux amd64 archive SHA-256 `1d52a05635a1377e9fc6d4c168d7a05d825611633e9f6eb67933dacfe01b0752` and commit `b786fcbb7b93a1b0bb7ec007da93e2874c9542d9`. The shared-host guard now checks memory pressure too. | The host killed an idle admission probe before the first scanner started. No observation was discarded. |
+| 2026-12-30 | Register an exploratory cross-tabulation of exact answers by inventory coverage for the real dependency track. | The first scan produced 277 records, 251 in dependencies. Separate gaps in available evidence from missing answers before collecting B or C and before scoring. The primary metrics are unchanged. |
