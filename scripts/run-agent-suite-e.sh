@@ -6,7 +6,9 @@
 #   scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
 #
 # CF_BIN must match scripts/crypto-finder-v1.sh; its scans need a SCANOSS API key
-# (SCANOSS_API_KEY or crypto-finder's config). WORK must be outside the
+# (SCANOSS_API_KEY or crypto-finder's config). The public dependency
+# fixtures use hybrid scans and send pinned dependencies and call sites to
+# the service. WORK must be outside the
 # repository: the agents work there, and the ground truth must not be
 # reachable from it. Steps:
 #
@@ -119,8 +121,12 @@ for id in $repo_ids $deps_ids; do
 	else
 		scan_entry "$cf" "$base" "$work/corpus/$id" tests
 	fi
-	"$cbench" agent-inventory --entry "$id" --input "$base.interim.json" \
-		--callgraph "$base.callgraph.json" --out "$inv/$id.tmp"
+	if [[ $id == *-b-* ]] && failed_dependency_scan "$base"; then
+		scripts/empty-dependency-result.sh inventory "$id" "$base" "$inv/$id.tmp"
+	else
+		"$cbench" agent-inventory --entry "$id" --input "$base.interim.json" \
+			--callgraph "$base.callgraph.json" --out "$inv/$id.tmp"
+	fi
 	check_inventory "$id" "$inv/$id.tmp"
 	mv "$inv/$id.tmp" "$inv/$id.json"
 done

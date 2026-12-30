@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce A, B and both configurations of C. Never write into a previous
-# published result. The scan directory is shared with run-agent-suite-e.sh.
+# published result. Suite B sends public dependency and call site data to
+# the production API and uses the CLI’s local fallback. The scan directory is shared with run-agent-suite-e.sh.
 set -euo pipefail
 
 if [[ $# -lt 2 || $# -gt 3 || ! ${3:-all} =~ ^(A|B|C|all)$ ]]; then
@@ -31,6 +32,9 @@ adapt_entry() {
 	mkdir -p "$dir/predictions/crypto-finder" "$dir/commands"
 	local -a adapt=("$cbench" adapt crypto-finder --entry "$entry" --input "$base.interim.json"
 		--callgraph "$base.callgraph.json" --out "$dir/predictions/crypto-finder/$entry.json")
+	if [[ $series == suite-b ]] && failed_dependency_scan "$base"; then
+		adapt=(scripts/empty-dependency-result.sh prediction "$entry" "$base" "$dir/predictions/crypto-finder/$entry.json")
+	fi
 	"${adapt[@]}"
 	{
 		cat "$base.command"
@@ -62,6 +66,8 @@ run_entry() {
 		fi
 		scan_entry "$cf" "$base" "$dest/app" deps
 		adapt_entry suite-b "$id" "$base"
+		mkdir -p "$out/suite-b/dependencies"
+		jq -Rn -f scripts/hybrid-stats.jq <"$base.log" >"$out/suite-b/dependencies/$id.json"
 		;;
 	C)
 		local checkout=$work/corpus/$id

@@ -137,3 +137,125 @@ func TestResumeRejectsUnpinnedReports(t *testing.T) {
 		})
 	}
 }
+
+func TestSharedHostAdmission(t *testing.T) {
+	if _, err := exec.LookPath("bash"); err != nil {
+		t.Skip("bash not available")
+	}
+	for _, tc := range []struct {
+		floor    string
+		want     string
+		rejected bool
+	}{
+		{"0", "0", false},
+		{"bad", "", true},
+		{"-1", "", true},
+		{"20", "4", false},
+	} {
+		t.Run(tc.floor, func(t *testing.T) {
+			cmd := exec.Command("bash", "-eu", "-c", `
+			source ./crypto-finder-v1.sh
+			ticks=0
+			sleep() { ticks=$((ticks+1)); if (( ticks > 4 )); then exit 90; fi; }
+			# One stall after a healthy reading resets the consecutive count.
+			memory_pressure_low() { (( ticks != 1 )); }
+			awk() { echo 200; }
+			CBENCH_MIN_AVAILABLE_MIB=$1 wait_for_memory
+			echo "$ticks"
+			`, "test", tc.floor)
+			out, err := cmd.CombinedOutput()
+			if tc.rejected {
+				if err == nil || !strings.Contains(string(out), "non-negative integer") {
+					t.Fatalf("expected invalid floor: %v %s", err, out)
+				}
+			} else if err != nil || strings.TrimSpace(string(out)) != tc.want {
+				t.Fatalf("want %s ticks: %v %s", tc.want, err, out)
+			}
+		})
+	}
+}
+
+func TestDependencyRunnerUsesHybridAndKeepsLocalFallbackCache(t *testing.T) {
+	for _, name := range []string{"bash", "jq"} {
+		if _, err := exec.LookPath(name); err != nil {
+			t.Skip(name + " unavailable")
+		}
+	}
+	work := t.TempDir()
+	cf := filepath.Join(work, "cf")
+	if err := os.WriteFile(cf, []byte(`#!/bin/bash
+set -eu
+printf '%s\n' "$@" >>"$ARGS"
+while (( $# )); do
+  case $1 in
+    --export-callgraph) echo '{}' >"$2"; shift ;;
+    --output) jq -n --arg rs "$RULES" --arg digest "$DIGEST" --arg v "$SCANNER" '{tool:{name:"crypto-finder",version:$v},rules:{version:$rs,checksum_sha256:$digest}}' >"$2"; shift ;;
+  esac
+  shift
+done
+`), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("bash", "-eu", "-c", `
+		source ./crypto-finder-v1.sh
+		export CBENCH_MIN_AVAILABLE_MIB=0 SCANNER=$CF_VERSION DIGEST=$RS_SHA256 RULES=$RS_VERSION ARGS="$1/args"
+		touch "$1/scan.env"
+		scan_entry "$1/cf" "$1/first" "$1/app" deps
+		scan_entry "$1/cf" "$1/second" "$1/app" deps
+	`, "test", work)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+	b, err := os.ReadFile(filepath.Join(work, "args"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := strings.Split(strings.TrimSpace(string(b)), "\n")
+	var caches []string
+	for i, arg := range args {
+		if arg == "--offline" || arg == "--no-offline-fallback" {
+			t.Fatalf("forced non-hybrid mode %s", arg)
+		}
+		if arg == "--offline-cache-dir" {
+			caches = append(caches, args[i+1])
+		}
+	}
+	if len(caches) != 2 || caches[0] != caches[1] || strings.Count(string(b), "--progress\n") != 2 || strings.Count(string(b), "--scan-dependencies\n") != 2 {
+		t.Fatalf("unexpected hybrid arguments %s", b)
+	}
+}
+
+func TestHybridFailureIsRecordedWithoutRetryOrInventedReport(t *testing.T) {
+	for _, name := range []string{"bash", "jq"} {
+		if _, err := exec.LookPath(name); err != nil {
+			t.Skip(name + " unavailable")
+		}
+	}
+	work := t.TempDir()
+	cf := filepath.Join(work, "cf")
+	if err := os.WriteFile(cf, []byte(`#!/bin/bash
+echo invocation >> "$MARKER"
+echo '{"event":"scan_progress","schema_version":"1","phase":"dependencies","status":"failed"}' >&2
+exit 1
+`), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("bash", "-eu", "-c", `
+		source ./crypto-finder-v1.sh
+		export CBENCH_MIN_AVAILABLE_MIB=0 MARKER=$1/count
+		touch "$1/scan.env"
+		scan_entry "$1/cf" "$1/entry" "$1/app" deps
+		scan_entry "$1/cf" "$1/entry" "$1/app" deps
+		[[ $(wc -l < "$1/count") == 1 && ! -f $1/entry.interim.json && ! -f $1/entry.callgraph.json ]]
+		./empty-dependency-result.sh prediction go-b-example "$1/entry" "$1/pred.json"
+		./empty-dependency-result.sh inventory go-b-example "$1/entry" "$1/inv.json"
+		check_inventory go-b-example "$1/inv.json"
+		jq -e '(.assets | length)==0 and .metadata.scan_exit=="1" and .reachability_reported' "$1/pred.json"
+		jq -e '(.findings|length)==0' "$1/inv.json"
+		if scan_entry /bin/false "$1/unstarted" "$1/app" deps; then exit 31; fi
+		if ./empty-dependency-result.sh prediction go-b-other "$1/unstarted" "$1/other.json"; then exit 32; fi
+	`, "test", work)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
