@@ -1,0 +1,109 @@
+{
+  "schema_version": "1",
+  "entry": "rust-b-handler-actix-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "examples/tls_rustls.rs",
+      "start_line": 46,
+      "end_line": 46,
+      "asset_type": "certificate",
+      "primitive": "signature",
+      "operation": "generate",
+      "library": "rcgen",
+      "api": "rcgen.generate_simple_self_signed",
+      "match": "rcgen::generate_simple_self_signed([\"localhost\".to_owned()]).unwrap();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "examples/tls_rustls.rs",
+      "start_line": 52,
+      "end_line": 52,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "rustls",
+      "api": "rustls.ServerConfig.builder",
+      "match": "let mut config = rustls::ServerConfig::builder()",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "examples/ws.rs",
+      "start_line": 86,
+      "end_line": 86,
+      "asset_type": "certificate",
+      "primitive": "signature",
+      "operation": "generate",
+      "library": "rcgen",
+      "api": "rcgen.generate_simple_self_signed",
+      "match": "rcgen::generate_simple_self_signed([\"localhost\".to_owned()]).unwrap();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "examples/ws.rs",
+      "start_line": 92,
+      "end_line": 92,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "rustls",
+      "api": "rustls.ServerConfig.builder",
+      "match": "let mut config = rustls::ServerConfig::builder()",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "src/ws/proto.rs",
+      "start_line": 238,
+      "end_line": 238,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "sha1",
+      "api": "sha1.Sha1",
+      "match": "let mut hasher = sha1::Sha1::new();",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/actix-web@4.18.1",
+        "pkg:cargo/actix-http@3.20.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1",
+  "entry": "python-b-deadfn-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "libb/codec.py",
+      "start_line": 8,
+      "end_line": 8,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.new",
+      "match": "return hmac.new(KEY, data, hashlib.sha256).digest()",
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-deadfn-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/cbench-deadfn-liba@1.0.0",
+        "pkg:pypi/cbench-deadfn-libb@1.0.0"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "libb/codec.py",
+      "start_line": 19,
+      "end_line": 19,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "return hashlib.sha1(data).digest()",
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-deadfn-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/cbench-deadfn-liba@1.0.0",
+        "pkg:pypi/cbench-deadfn-libb@1.0.0"
+      ]
+    }
+  ]
+}

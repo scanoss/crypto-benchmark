@@ -20,36 +20,8 @@ cd "$root"
 source scripts/crypto-finder-v1.sh
 require_release "$cf"
 case "$work/" in "$root"/*) echo 'use a WORK directory outside the repository' >&2; exit 2 ;; esac
-# On a shared Linux host the hard cap alone cannot protect workloads
-# already using most of RAM. This optional admission check runs before
-# preparation and before the timer, so waiting never consumes scan time.
-memory_pressure_low() {
-	[[ ! -r /proc/pressure/memory ]] ||
-		awk '$1 == "some" {split($3, pair, "="); exit !(pair[2] + 0 < 1)}' /proc/pressure/memory
-}
-wait_for_memory() {
-	local floor=${CBENCH_MIN_AVAILABLE_MIB:-0} available good=0
-	if [[ ! $floor =~ ^(0|[1-9][0-9]*)$ ]]; then
-		echo "CBENCH_MIN_AVAILABLE_MIB must be a non-negative integer" >&2
-		exit 2
-	fi
-	(( floor > 0 )) || return 0
-	if (( floor > $(awk '/^MemTotal:/ {print int($2/1024)}' /proc/meminfo) )); then
-		echo "requested headroom exceeds host memory" >&2
-		exit 2
-	fi
-	while (( good < 3 )); do
-		available=$(awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)
-		# Available memory can rebound for a few seconds after an OOM kill.
-		# Wait until stalls also subside over the one-minute PSI window.
-		if (( available >= floor )) && memory_pressure_low; then
-			good=$((good+1))
-		else
-			good=0
-		fi
-		if (( good < 3 )); then sleep 10; fi
-	done
-}
+# shellcheck source=hybrid-evidence.sh
+source scripts/hybrid-evidence.sh
 
 wait_for_memory
 raw=$work/scan-real/$SCAN_SET-hybrid
@@ -193,6 +165,7 @@ scan() {
 		fi
 		wait_for_memory
 		mkdir -p "$dir"/{tmp,out}
+		hybrid_cache_start "$raw" "$id"
 		date -u +%FT%TZ >"$dir/start"
 		echo 0 >"$dir/prepare-seconds"
 		echo "$(cat "$dir/start") scanning $id"
@@ -200,6 +173,7 @@ scan() {
 		java-*) java_scan "$id" "$dir" ;;
 		*) host_scan "$id" "$dir" ;;
 		esac
+		hybrid_cache_end "$raw" "$id"
 		test -e "$dir/out/started" || { echo "$id failed before the timed scan" >&2; exit 1; }
 		if [[ ! -f $dir/out/exit ]]; then
 			# The kernel can also terminate the wrapper on a memory kill.
@@ -248,4 +222,5 @@ PY
 printf 'entry\tstarted_utc\tgradle_seconds\tseconds\tfindings\texit\tpeak_bytes\tswap_peak_bytes\toom_kills\n' >"$raw/scans.tsv"
 for id in "${ids[@]}"; do scan "$id"; done
 cp "$raw"/{scans.tsv,version,binary.sha256,image} "$out/"
+hybrid_evidence "$raw" "$out" "${ids[@]}"
 echo "All nine scan outcomes recorded"

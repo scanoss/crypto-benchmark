@@ -4,7 +4,22 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 
 ## Results at a glance
 
-The original scores below retain the scanner versions used on their measurement dates. The [v1 replication](METHODOLOGY.md#crypto-finder-v1-replication) uses separate result directories.
+### Crypto Finder v1.11.1
+
+The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). Recall comes first, then precision. Rates are pooled over operations.
+
+| Measurement | Result | Scope |
+|---|---:|---|
+| [A · Library coverage](results/crypto-finder/v1.11.1-v2.0.18/suite-a/score.md) | 99.7% / 99.0% | 1,412 of 1,416 labelled uses in 79 entries |
+| [B · Reachability](results/crypto-finder/v1.11.1-v2.0.18/suite-b/score.md) | 26 of 45 pairs | Production API with local fallback, 90 applications |
+| [C · Sampled files](results/crypto-finder/v1.11.1-v2.0.18/suite-c/score.md) | 53.7% / 95.0% | Default scan, ten repositories |
+| [C · Sampled files with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-include-tests/score.md) | 98.1% / 95.5% | Same commits and key |
+| [C · Pooled sites](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool/score.md) | 44.1% / 96.3% | Recall relative to known sites |
+| [C · Pooled sites with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool-include-tests/score.md) | 96.2% / 95.3% | Same commits and pool |
+
+### Frozen first results
+
+These scores retain the scanner versions and conditions used on their measurement dates.
 
 **Found** is the share of the crypto in the code that a tool reported (recall). **Right** is the share of a tool's findings that are real crypto (precision).
 
@@ -61,13 +76,15 @@ Suite C repositories: Go caveman and ollama, Java jadx and mall, JavaScript fire
 
 | Tool | Version and configuration | Languages run |
 |---|---|---|
-| crypto-finder | v0.54.0 released binary (v0.53.1 for the frozen suite C first score), remote ruleset v1.48.0 pinned with `--ruleset-version` (checksum recorded in every `score.md`) | all five |
+| crypto-finder | v1.11.1 with ruleset v2.0.18 for the current replication. Historical runs used the v0.54.0 released binary (v0.53.1 for the frozen suite C first score), remote ruleset v1.48.0 pinned with `--ruleset-version` (checksum recorded in every `score.md`) | all five |
 | sonar-cryptography | 1.7.0, headless in the pinned CBOMkit-action v2.3.0 container, no SonarQube server | Go, Java, Python. It has no JavaScript or Rust support |
 | cdxgen | 13.6.0: `evinse` (golem) for Go, `evinse` (rusi) for Rust, `cbom` for the rest | all five. For Python and Java it inventories libraries, not algorithm use in source, so it scores 0 there |
 
 Each tool is configured for its best fair run. [METHODOLOGY.md](METHODOLOGY.md#competitor-configuration) gives every command line and why it was chosen.
 
 ## Results
+
+See [the v1 result tables](results/crypto-finder/v1.11.1-v2.0.18/README.md) for the replication. The breakdowns below describe the frozen measurements.
 
 All counts are TP / FP / FN at operation level unless a row says otherwise. Each number comes from a committed `score.md`.
 
@@ -173,8 +190,9 @@ No tool or key is needed to check a published score.
 ```sh
 go run ./cmd/cbench validate          # check the manifest and every ground-truth file
 go run ./cmd/cbench score --tool crypto-finder \
-  --predictions results/crypto-finder/go-pilot/predictions    # markdown report on stdout
-go run ./scripts/scoreboard           # every suite A table of results/README.md
+  --predictions results/crypto-finder/v1.11.1-v2.0.18/suite-a/predictions
+go run ./scripts/scoreboard               # v1 library tables
+go run ./scripts/scoreboard -historical   # original language pilots
 ```
 
 Every `results/<tool>/<run>/score.md` is the output of `cbench score` on the predictions committed next to it.
@@ -186,7 +204,7 @@ Every `results/<tool>/<run>/score.md` is the output of `cbench score` on the pre
 3. **Adapt** its output into a prediction file with `cbench adapt`.
 4. **Score** the predictions with `cbench score`.
 
-**crypto-finder.** New runs use the released v1.11.1 binary and ruleset v2.0.18. The runners check the version, ruleset and checksum. Use `scripts/run-crypto-finder-v1.sh CF_BIN WORK [A|B|C|all]` with an external work directory to reproduce the scanner measurements. It needs Bash, jq, Python 3 and the language toolchains. The raw scans go to `WORK/scan/` and the normalized results to `WORK/publish/`. The [resource limits](METHODOLOGY.md#scanner-runs) for the published runs apply to the scanner process tree. On Linux with a user systemd instance, run the script like this.
+**crypto-finder.** New runs use the released v1.11.1 binary and ruleset v2.0.18. The runners check the version, ruleset and checksum. Use `scripts/run-crypto-finder-v1.sh CF_BIN WORK [A|B|C|all]` with an external work directory to reproduce the scanner measurements. It needs Bash, jq, Python 3 and the language toolchains. The raw scans go to `WORK/scan/` and the normalized results to `WORK/publish/`. The B fixtures use the production hybrid mode. The service receives pinned dependencies and application call sites, and the CLI uses an initially empty shared cache for local fallback. Only use this mode with inputs you may submit to the service. On shared Linux hosts, `CBENCH_MIN_AVAILABLE_MIB=20480` enables the optional admission check before each scan. The [resource limits](METHODOLOGY.md#scanner-runs) for the published runs apply to the scanner process tree. On Linux with a user systemd instance, run the script like this.
 
 ```sh
 GOMAXPROCS=2 systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=0 -p CPUQuota=200% \
@@ -226,18 +244,24 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 
 ### Run the agent suite
 
-Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). New inventories go to `results/agents/suite-e/inventory-v1.11.1-v2.0.18/`. The unversioned `inventory/` directory belongs to the first score. Only scanning needs a SCANOSS key.
+Suite E compares the same agent with and without an inventory. The [replication protocol](METHODOLOGY.md#agent-replication) fixes the questions, the two run sets and how to review the claims. Use a new run ID and a work directory outside this repository so agents cannot read the answer key.
+
+The script uses the published `results/agents/suite-e/inventory-v1.11.1-v2.0.18/` by default. To measure a fresh service response, pass `--inventory "$WORK/fresh"` to both the runner and the scorer with a fresh work directory. Only scanning needs a SCANOSS key. To reproduce the shared cache order, run the scanner suites first in the same `WORK`. See the [limits and toolchains](#run-a-tool-yourself) above. Keep the unversioned `inventory/` with the original measurements.
 
 ```sh
-scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
-WORK/bin/cbench agent-judge --run results/agents/suite-e/RUN_ID --corpus WORK/corpus --model MODEL
-WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/corpus
+MODEL=claude-sonnet-5-5
+RUN="results/agents/suite-e/$RUN_ID"
+scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
+  --parallel 2 --stop-at-usage five_hour=0.80,seven_day=0.92
+"$WORK/bin/cbench" agent-judge --run "$RUN" --corpus "$WORK/corpus" --model "$MODEL" --parallel 2
+# Record the blind agreement sample before scoring.
+"$WORK/bin/cbench" agent-score --require-complete --run "$RUN" --corpus "$WORK/corpus"
 ```
 
-- `WORK` must be outside this repository: the agents work there, and the ground truth must not be reachable from it.
-- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). It can resume an unfinished run set with the same inventory. Choose a new run ID for a replication.
-- Each run directory holds the exact command, the full transcript, the answer and a record with time, tokens, cost and tool calls.
-- `--stop-at-usage five_hour=0.85` ends the run set before a subscription window fills. Run the script again to continue.
+- Run again with the same arguments to finish an interrupted collection. The runner verifies the inventory and timing digests before resuming. Each run stores its command, answer, transcript, usage and tool counts. Inspect the transcripts for paths and credentials before publication. `scripts/redact-agent-transcripts.py RUN` checks the public copies. Use `--write` on new copies only.
+- The host set has 540 runs. For the 360 free-shell runs, build the image from `docker/suite-e-agent` and add `--container cbench-suite-e-agent:2.1.352 --arm A,C` to the runner with a second run ID. Judge and score that directory separately.
+- For a [blind review](scripts/suite-e-review/README.md), export the balanced sample with `go run ./scripts/suite-e-review -run "$RUN"`. A separate copy can be reviewed and compared without changing the published scores.
+- `--require-complete` checks that every planned session is present once with consistent versions, permissions and pricing. A timed-out answer still counts. Omit this option for a partial diagnostic.
 
 ### cbench commands
 

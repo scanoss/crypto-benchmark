@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "rust-siphasher",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "src/bin/siphash128.rs",
+      "lines": [
+        5,
+        5
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "SipHash-2-4",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "src/bin/siphash13.rs",
+      "lines": [
+        4,
+        4
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "SipHash-1-3",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "src/bin/siphash24.rs",
+      "lines": [
+        6,
+        6
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "SipHash-2-4",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "src/bin/siphash24.rs",
+      "lines": [
+        9,
+        9
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "SipHash-2-4",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-// Command scoreboard scores every published pilot under results/ and prints
-// the consolidated tables of results/README.md.
+// Command scoreboard scores the v1 series and the other tools’ published pilots for
+// Suite A. Use -historical to reproduce the original pilot tables.
 //
 //	go run ./scripts/scoreboard > tables.md
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -12,7 +13,9 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/scanoss/crypto-benchmark/internal/corpus"
 	"github.com/scanoss/crypto-benchmark/internal/groundtruth"
+	"github.com/scanoss/crypto-benchmark/internal/prediction"
 	"github.com/scanoss/crypto-benchmark/internal/score"
 )
 
@@ -30,8 +33,17 @@ type run struct {
 // pair holds the operation-level and object-level counts of one slice.
 type pair struct{ op, obj score.Counts }
 
+const (
+	currentVersion  = "1.11.1"
+	currentRules    = "v2.0.18"
+	currentChecksum = "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+	currentSeries   = "v" + currentVersion + "-" + currentRules
+)
+
 func main() {
-	runs, err := load(".")
+	historical := flag.Bool("historical", false, "use the frozen crypto-finder language pilots")
+	flag.Parse()
+	runs, err := load(".", *historical)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "scoreboard:", err)
 		os.Exit(1)
@@ -39,10 +51,62 @@ func main() {
 	write(os.Stdout, runs)
 }
 
-func load(root string) ([]run, error) {
+// splitCurrent refuses partial replications and mixed tools or rulesets. A
+// missing row must never silently select an old pilot for just one language.
+func splitCurrent(in score.Inputs) (map[string]map[string]prediction.File, error) {
+	groups := make(map[string]map[string]prediction.File)
+	count := 0
+	for _, entry := range in.Manifest.Entries {
+		if entry.Suite != corpus.SuiteA {
+			continue
+		}
+		file, ok := in.Preds[entry.ID]
+		if !ok {
+			return nil, fmt.Errorf("%s: missing prediction for %s", currentSeries, entry.ID)
+		}
+		cfg := file.Tool.Config
+		if file.Tool.Name != "crypto-finder" || file.Tool.Version != currentVersion || cfg["ruleset_version"] != currentRules || cfg["ruleset_checksum"] != currentChecksum {
+			return nil, fmt.Errorf("%s: wrong scanner or ruleset for %s", currentSeries, entry.ID)
+		}
+		lang := string(entry.Language)
+		if !slices.Contains(languages, lang) {
+			return nil, fmt.Errorf("%s: unknown language %s", entry.ID, lang)
+		}
+		if groups[lang] == nil {
+			groups[lang] = make(map[string]prediction.File)
+		}
+		groups[lang][entry.ID] = file
+		count++
+	}
+	if count == 0 || count != len(in.Preds) {
+		return nil, fmt.Errorf("%s: predictions do not match suite A", currentSeries)
+	}
+	return groups, nil
+}
+
+func load(root string, historical bool) ([]run, error) {
+	var current score.Inputs
+	var groups map[string]map[string]prediction.File
+	if !historical {
+		dir := filepath.Join(root, "results", "crypto-finder", currentSeries, "suite-a", "predictions")
+		in, r := score.Load(root, "", dir, "crypto-finder")
+		if r.HasErrors() {
+			return nil, fmt.Errorf("could not load %s", dir)
+		}
+		var err error
+		groups, err = splitCurrent(in)
+		if err != nil {
+			return nil, err
+		}
+		current = in
+	}
 	var runs []run
 	for _, lang := range languages {
 		for _, tool := range tools {
+			if tool == "crypto-finder" && !historical {
+				runs = append(runs, run{tool, lang, score.Score(tool, current.Manifest, current.Truth, groups[lang])})
+				continue
+			}
 			dir := filepath.Join(root, "results", tool, lang+"-pilot", "predictions")
 			if _, err := os.Stat(filepath.Join(dir, tool)); err != nil {
 				continue

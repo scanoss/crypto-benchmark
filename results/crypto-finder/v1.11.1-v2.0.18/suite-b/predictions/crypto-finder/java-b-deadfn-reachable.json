@@ -1,0 +1,67 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "java-b-deadfn-reachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "org/cbench/deadfn/libb/Codec.java",
+      "lines": [
+        15,
+        15
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA256",
+      "parameters": {
+        "key_size": 256,
+        "hash": "SHA256"
+      },
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.deadfn/libb@1.0.0",
+      "reachable": "true",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "org/cbench/deadfn/libb/Codec.java",
+      "lines": [
+        16,
+        16
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "secret-key",
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.deadfn/libb@1.0.0",
+      "reachable": "true",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "org/cbench/deadfn/libb/Codec.java",
+      "lines": [
+        29,
+        29
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:maven/org.cbench.deadfn/libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    }
+  ]
+}

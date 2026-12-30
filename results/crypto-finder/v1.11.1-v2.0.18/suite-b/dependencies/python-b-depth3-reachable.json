@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "phase_ms": 1042,
+  "ecosystems": [
+    "python"
+  ],
+  "skipped_ecosystems": [],
+  "skip_details": [],
+  "api": 0,
+  "local": 3,
+  "unanswered": 0,
+  "total": 3
+}

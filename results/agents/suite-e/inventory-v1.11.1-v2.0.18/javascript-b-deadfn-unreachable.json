@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "entry": "javascript-b-deadfn-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "codec.js",
+      "start_line": 6,
+      "end_line": 6,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "hash": "SHA-256",
+      "operation": "tag",
+      "library": "node:crypto",
+      "api": "crypto.createHmac",
+      "match": "return crypto.createHmac('sha256', KEY).update(data).digest();",
+      "origin": "dependency",
+      "component": "pkg:npm/cbench-deadfn-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/cbench-deadfn-liba@1.0.0",
+        "pkg:npm/cbench-deadfn-libb@1.0.0"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "codec.js",
+      "start_line": 18,
+      "end_line": 18,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "operation": "digest",
+      "library": "node:crypto",
+      "api": "crypto.createHash",
+      "match": "return crypto.createHash('sha1').update(data).digest();",
+      "origin": "dependency",
+      "component": "pkg:npm/cbench-deadfn-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/cbench-deadfn-liba@1.0.0",
+        "pkg:npm/cbench-deadfn-libb@1.0.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "entry": "javascript-b-depth3-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "index.js",
+      "start_line": 6,
+      "end_line": 6,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "family": "HMAC",
+      "hash": "SHA-256",
+      "operation": "tag",
+      "library": "node:crypto",
+      "api": "crypto.createHmac",
+      "match": "return crypto.createHmac('sha256', KEY).update(data).digest();",
+      "origin": "dependency",
+      "component": "pkg:npm/cbench-depth3-libc@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:npm/cbench-depth3-liba@1.0.0",
+        "pkg:npm/cbench-depth3-libb@1.0.0",
+        "pkg:npm/cbench-depth3-libc@1.0.0"
+      ]
+    }
+  ]
+}

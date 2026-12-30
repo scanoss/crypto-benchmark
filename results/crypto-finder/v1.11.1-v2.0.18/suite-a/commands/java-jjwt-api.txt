@@ -1,0 +1,2 @@
+env ${CF} scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability --timeout 2h --export-callgraph ${WORK}/scan/v1.11.1-v2.0.18/java-jjwt-api.callgraph.json --output ${WORK}/scan/v1.11.1-v2.0.18/java-jjwt-api.interim.json ${ROOT}/fixtures/java/jjwt-api
+${WORK}/bin/cbench adapt crypto-finder --entry java-jjwt-api --input ${WORK}/scan/v1.11.1-v2.0.18/java-jjwt-api.interim.json --callgraph ${WORK}/scan/v1.11.1-v2.0.18/java-jjwt-api.callgraph.json --out ${WORK}/publish/v1.11.1-v2.0.18/suite-a/predictions/crypto-finder/java-jjwt-api.json

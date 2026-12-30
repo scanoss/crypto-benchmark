@@ -1,0 +1,2 @@
+env ${CF} scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability --timeout 2h --export-callgraph ${WORK}/scan/v1.11.1-v2.0.18/javascript-jwa.callgraph.json --output ${WORK}/scan/v1.11.1-v2.0.18/javascript-jwa.interim.json ${ROOT}/fixtures/javascript/jwa
+${WORK}/bin/cbench adapt crypto-finder --entry javascript-jwa --input ${WORK}/scan/v1.11.1-v2.0.18/javascript-jwa.interim.json --callgraph ${WORK}/scan/v1.11.1-v2.0.18/javascript-jwa.callgraph.json --out ${WORK}/publish/v1.11.1-v2.0.18/suite-a/predictions/crypto-finder/javascript-jwa.json

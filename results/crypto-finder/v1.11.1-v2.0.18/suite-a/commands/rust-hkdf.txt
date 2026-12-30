@@ -1,0 +1,2 @@
+env ${CF} scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability --timeout 2h --export-callgraph ${WORK}/scan/v1.11.1-v2.0.18/rust-hkdf.callgraph.json --output ${WORK}/scan/v1.11.1-v2.0.18/rust-hkdf.interim.json ${ROOT}/fixtures/rust/hkdf
+${WORK}/bin/cbench adapt crypto-finder --entry rust-hkdf --input ${WORK}/scan/v1.11.1-v2.0.18/rust-hkdf.interim.json --callgraph ${WORK}/scan/v1.11.1-v2.0.18/rust-hkdf.callgraph.json --out ${WORK}/publish/v1.11.1-v2.0.18/suite-a/predictions/crypto-finder/rust-hkdf.json

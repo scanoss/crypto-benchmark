@@ -1,0 +1,2 @@
+env ${CF} scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability --timeout 2h --export-callgraph ${WORK}/scan/v1.11.1-v2.0.18/rust-sha1.callgraph.json --output ${WORK}/scan/v1.11.1-v2.0.18/rust-sha1.interim.json ${ROOT}/fixtures/rust/sha1
+${WORK}/bin/cbench adapt crypto-finder --entry rust-sha1 --input ${WORK}/scan/v1.11.1-v2.0.18/rust-sha1.interim.json --callgraph ${WORK}/scan/v1.11.1-v2.0.18/rust-sha1.callgraph.json --out ${WORK}/publish/v1.11.1-v2.0.18/suite-a/predictions/crypto-finder/rust-sha1.json

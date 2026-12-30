@@ -1,0 +1,487 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "python-b-handler-fastapi-unreachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "anyio/streams/tls.py",
+      "lines": [
+        136,
+        136
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "anyio/streams/tls.py",
+      "lines": [
+        157,
+        162
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "anyio/streams/tls.py",
+      "lines": [
+        427,
+        429
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "libb/__init__.py",
+      "lines": [
+        5,
+        5
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-handler-fastapi-libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "httpcore2/_backends/sync.py",
+      "lines": [
+        45,
+        49
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpcore2/_ssl.py",
+      "lines": [
+        22,
+        22
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpcore2/_ssl.py",
+      "lines": [
+        24,
+        24
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpcore2/_ssl.py",
+      "lines": [
+        26,
+        26
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpcore2/_ssl.py",
+      "lines": [
+        28,
+        28
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpcore2/_ssl.py",
+      "lines": [
+        39,
+        39
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_auth.py",
+      "lines": [
+        298,
+        298
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_auth.py",
+      "lines": [
+        300,
+        300
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        37,
+        37
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        38,
+        38
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        39,
+        39
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        54,
+        54
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        55,
+        55
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        66,
+        66
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        66,
+        66
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        68,
+        68
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_config.py",
+      "lines": [
+        68,
+        68
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/_multipart.py",
+      "lines": [
+        225,
+        225
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "httpx2/websockets/_api.py",
+      "lines": [
+        1173,
+        1173
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "httpx2/websockets/_ping.py",
+      "lines": [
+        11,
+        11
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "starlette/responses.py",
+      "lines": [
+        340,
+        340
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "parameters": {
+        "key_size": 128
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/starlette@1.10.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "starlette/responses.py",
+      "lines": [
+        467,
+        467
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/starlette@1.10.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "truststore/__init__.py",
+      "lines": [
+        17,
+        17
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "truststore/__init__.py",
+      "lines": [
+        17,
+        20
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "truststore/_api.py",
+      "lines": [
+        85,
+        85
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "truststore/_api.py",
+      "lines": [
+        85,
+        85
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "truststore/_api.py",
+      "lines": [
+        85,
+        85
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "truststore/_api.py",
+      "lines": [
+        85,
+        85
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        79,
+        79
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "true",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        129,
+        129
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        131,
+        131
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        131,
+        131
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        134,
+        134
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        136,
+        136
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "uvicorn/config.py",
+      "lines": [
+        138,
+        138
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachable": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,1310 @@
+{
+  "tool": "crypto-finder",
+  "configs": [
+    {
+      "name": "crypto-finder",
+      "version": "1.11.1",
+      "config": {
+        "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+        "ruleset_source": "remote",
+        "ruleset_version": "v2.0.18"
+      }
+    }
+  ],
+  "scored": [
+    "java-c-mall",
+    "java-c-jadx",
+    "python-c-yt-dlp",
+    "python-c-graphify",
+    "go-c-ollama",
+    "go-c-caveman",
+    "rust-c-clash-verge-rev",
+    "rust-c-cc-switch",
+    "javascript-c-freecodecamp",
+    "javascript-c-firecrawl"
+  ],
+  "not_run": [
+    "python-stdlib",
+    "python-cryptography",
+    "python-pyjwt",
+    "python-truststore",
+    "python-rsa",
+    "python-pyopenssl",
+    "python-pynacl",
+    "python-bcrypt",
+    "python-paramiko",
+    "python-joserfc",
+    "python-pycryptodome",
+    "python-argon2-cffi",
+    "python-ecdsa",
+    "python-python-jose",
+    "python-passlib",
+    "python-pyotp",
+    "javascript-stdlib",
+    "javascript-jose",
+    "javascript-noble-hashes",
+    "javascript-jwa",
+    "javascript-jsonwebtoken",
+    "javascript-noble-ciphers",
+    "javascript-node-forge",
+    "javascript-fast-sha256",
+    "javascript-tweetnacl",
+    "javascript-noble-curves",
+    "javascript-crypto-random-string",
+    "javascript-blake3-wasm",
+    "javascript-hash-js",
+    "javascript-selfsigned",
+    "javascript-peculiar-x509",
+    "javascript-iron-webcrypto",
+    "go-stdlib",
+    "go-x-crypto-bcrypt",
+    "go-dgrijalva-jwt-go",
+    "go-go-ethereum-crypto",
+    "go-x-crypto-ssh",
+    "go-x-crypto-sha3",
+    "go-golang-jwt-v5",
+    "go-x-crypto-pbkdf2",
+    "go-x-crypto-ripemd160",
+    "go-x-crypto-chacha20poly1305",
+    "go-x-crypto-hkdf",
+    "go-x-crypto-blake2b",
+    "go-x-crypto-scrypt",
+    "go-x-crypto-ssh-agent",
+    "go-x-crypto-acme-autocert",
+    "go-x-crypto-curve25519",
+    "rust-aes",
+    "rust-chacha20",
+    "rust-curve25519-dalek",
+    "rust-ecdsa",
+    "rust-hkdf",
+    "rust-hmac",
+    "rust-md-5",
+    "rust-openssl",
+    "rust-ring",
+    "rust-rustls-webpki",
+    "rust-rustls",
+    "rust-sha1",
+    "rust-sha2",
+    "rust-siphasher",
+    "rust-tokio-rustls",
+    "java-stdlib",
+    "java-bcprov-jdk15on",
+    "java-bcpkix-jdk15on",
+    "java-bcpg-jdk15on",
+    "java-jsch",
+    "java-spring-security-crypto",
+    "java-eddsa",
+    "java-jasypt",
+    "java-jjwt-api",
+    "java-jbcrypt",
+    "java-nimbus-jose-jwt",
+    "java-jose4j",
+    "java-scrypt",
+    "java-bcrypt",
+    "java-cryptography-core-jvm",
+    "java-xmlsec",
+    "go-b-direct-reachable",
+    "go-b-direct-unreachable",
+    "go-b-transitive-reachable",
+    "go-b-transitive-unreachable",
+    "go-b-depth3-reachable",
+    "go-b-depth3-unreachable",
+    "go-b-wrapper-reachable",
+    "go-b-wrapper-unreachable",
+    "go-b-dispatch-reachable",
+    "go-b-dispatch-unreachable",
+    "go-b-deadfn-reachable",
+    "go-b-deadfn-unreachable",
+    "go-b-unused-import-reachable",
+    "go-b-unused-import-unreachable",
+    "python-b-direct-reachable",
+    "python-b-direct-unreachable",
+    "python-b-transitive-reachable",
+    "python-b-transitive-unreachable",
+    "python-b-depth3-reachable",
+    "python-b-depth3-unreachable",
+    "python-b-wrapper-reachable",
+    "python-b-wrapper-unreachable",
+    "python-b-dispatch-reachable",
+    "python-b-dispatch-unreachable",
+    "python-b-deadfn-reachable",
+    "python-b-deadfn-unreachable",
+    "python-b-unused-import-reachable",
+    "python-b-unused-import-unreachable",
+    "java-b-direct-reachable",
+    "java-b-direct-unreachable",
+    "java-b-transitive-reachable",
+    "java-b-transitive-unreachable",
+    "java-b-depth3-reachable",
+    "java-b-depth3-unreachable",
+    "java-b-wrapper-reachable",
+    "java-b-wrapper-unreachable",
+    "java-b-dispatch-reachable",
+    "java-b-dispatch-unreachable",
+    "java-b-deadfn-reachable",
+    "java-b-deadfn-unreachable",
+    "java-b-unused-import-reachable",
+    "java-b-unused-import-unreachable",
+    "javascript-b-direct-reachable",
+    "javascript-b-direct-unreachable",
+    "javascript-b-transitive-reachable",
+    "javascript-b-transitive-unreachable",
+    "javascript-b-depth3-reachable",
+    "javascript-b-depth3-unreachable",
+    "javascript-b-wrapper-reachable",
+    "javascript-b-wrapper-unreachable",
+    "javascript-b-dispatch-reachable",
+    "javascript-b-dispatch-unreachable",
+    "javascript-b-deadfn-reachable",
+    "javascript-b-deadfn-unreachable",
+    "javascript-b-unused-import-reachable",
+    "javascript-b-unused-import-unreachable",
+    "rust-b-direct-reachable",
+    "rust-b-direct-unreachable",
+    "rust-b-transitive-reachable",
+    "rust-b-transitive-unreachable",
+    "rust-b-depth3-reachable",
+    "rust-b-depth3-unreachable",
+    "rust-b-wrapper-reachable",
+    "rust-b-wrapper-unreachable",
+    "rust-b-dispatch-reachable",
+    "rust-b-dispatch-unreachable",
+    "rust-b-deadfn-reachable",
+    "rust-b-deadfn-unreachable",
+    "rust-b-unused-import-reachable",
+    "rust-b-unused-import-unreachable",
+    "go-b-handler-nethttp-reachable",
+    "go-b-handler-nethttp-unreachable",
+    "go-b-handler-gin-reachable",
+    "go-b-handler-gin-unreachable",
+    "go-b-callback-reachable",
+    "go-b-callback-unreachable",
+    "python-b-handler-flask-reachable",
+    "python-b-handler-flask-unreachable",
+    "python-b-handler-fastapi-reachable",
+    "python-b-handler-fastapi-unreachable",
+    "python-b-callback-reachable",
+    "python-b-callback-unreachable",
+    "java-b-handler-spring-reachable",
+    "java-b-handler-spring-unreachable",
+    "javascript-b-handler-express-reachable",
+    "javascript-b-handler-express-unreachable",
+    "rust-b-handler-axum-reachable",
+    "rust-b-handler-axum-unreachable",
+    "rust-b-handler-actix-reachable",
+    "rust-b-handler-actix-unreachable",
+    "java-c-mall-pool",
+    "java-c-jadx-pool",
+    "python-c-yt-dlp-pool",
+    "python-c-graphify-pool",
+    "go-c-ollama-pool",
+    "go-c-caveman-pool",
+    "rust-c-clash-verge-rev-pool",
+    "rust-c-cc-switch-pool",
+    "javascript-c-freecodecamp-pool",
+    "javascript-c-firecrawl-pool"
+  ],
+  "skipped": [],
+  "ignored_out_of_scope": 493,
+  "ignored_outside_pool_frame": 0,
+  "name_conflicts": [],
+  "line_tolerance": 0,
+  "overall": {
+    "tp": 115,
+    "fp": 6,
+    "fn": 99,
+    "duplicates": 1,
+    "precision": 0.9504132231404959,
+    "recall": 0.5373831775700935,
+    "recall_relative_to_pool": false,
+    "f1": 0.6865671641791045,
+    "attributed_tp": 111,
+    "attributed_share": 0.9652173913043478,
+    "attributed_precision": 0.9173553719008265,
+    "attributed_recall": 0.5186915887850467
+  },
+  "by_suite": [
+    {
+      "group": "C",
+      "tp": 115,
+      "fp": 6,
+      "fn": 99,
+      "duplicates": 1,
+      "precision": 0.9504132231404959,
+      "recall": 0.5373831775700935,
+      "recall_relative_to_pool": false,
+      "f1": 0.6865671641791045,
+      "attributed_tp": 111,
+      "attributed_share": 0.9652173913043478,
+      "attributed_precision": 0.9173553719008265,
+      "attributed_recall": 0.5186915887850467
+    }
+  ],
+  "by_language": [
+    {
+      "group": "go",
+      "tp": 26,
+      "fp": 0,
+      "fn": 35,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.4262295081967213,
+      "recall_relative_to_pool": false,
+      "f1": 0.5977011494252874,
+      "attributed_tp": 26,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.4262295081967213
+    },
+    {
+      "group": "java",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 3,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "javascript",
+      "tp": 23,
+      "fp": 0,
+      "fn": 34,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.40350877192982454,
+      "recall_relative_to_pool": false,
+      "f1": 0.575,
+      "attributed_tp": 19,
+      "attributed_share": 0.8260869565217391,
+      "attributed_precision": 0.8260869565217391,
+      "attributed_recall": 0.3333333333333333
+    },
+    {
+      "group": "python",
+      "tp": 33,
+      "fp": 5,
+      "fn": 28,
+      "duplicates": 0,
+      "precision": 0.868421052631579,
+      "recall": 0.5409836065573771,
+      "recall_relative_to_pool": false,
+      "f1": 0.6666666666666666,
+      "attributed_tp": 33,
+      "attributed_share": 1,
+      "attributed_precision": 0.868421052631579,
+      "attributed_recall": 0.5409836065573771
+    },
+    {
+      "group": "rust",
+      "tp": 30,
+      "fp": 1,
+      "fn": 2,
+      "duplicates": 1,
+      "precision": 0.967741935483871,
+      "recall": 0.9375,
+      "recall_relative_to_pool": false,
+      "f1": 0.9523809523809523,
+      "attributed_tp": 30,
+      "attributed_share": 1,
+      "attributed_precision": 0.967741935483871,
+      "attributed_recall": 0.9375
+    }
+  ],
+  "by_asset_type": [
+    {
+      "group": "algorithm",
+      "tp": 97,
+      "fp": 0,
+      "fn": 71,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.5773809523809523,
+      "recall_relative_to_pool": false,
+      "f1": 0.7320754716981132,
+      "attributed_tp": 93,
+      "attributed_share": 0.9587628865979382,
+      "attributed_precision": 0.9587628865979382,
+      "attributed_recall": 0.5535714285714286
+    },
+    {
+      "group": "certificate",
+      "tp": 5,
+      "fp": 2,
+      "fn": 6,
+      "duplicates": 0,
+      "precision": 0.7142857142857143,
+      "recall": 0.45454545454545453,
+      "recall_relative_to_pool": false,
+      "f1": 0.5555555555555556,
+      "attributed_tp": 5,
+      "attributed_share": 1,
+      "attributed_precision": 0.7142857142857143,
+      "attributed_recall": 0.45454545454545453
+    },
+    {
+      "group": "protocol",
+      "tp": 8,
+      "fp": 4,
+      "fn": 10,
+      "duplicates": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.4444444444444444,
+      "recall_relative_to_pool": false,
+      "f1": 0.5333333333333333,
+      "attributed_tp": 8,
+      "attributed_share": 1,
+      "attributed_precision": 0.6666666666666666,
+      "attributed_recall": 0.4444444444444444
+    },
+    {
+      "group": "related-crypto-material",
+      "tp": 5,
+      "fp": 0,
+      "fn": 12,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.29411764705882354,
+      "recall_relative_to_pool": false,
+      "f1": 0.45454545454545453,
+      "attributed_tp": 5,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.29411764705882354
+    }
+  ],
+  "by_language_asset_type": [
+    {
+      "group": "go / algorithm",
+      "tp": 22,
+      "fp": 0,
+      "fn": 34,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.39285714285714285,
+      "recall_relative_to_pool": false,
+      "f1": 0.5641025641025641,
+      "attributed_tp": 22,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.39285714285714285
+    },
+    {
+      "group": "go / protocol",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.5,
+      "recall_relative_to_pool": false,
+      "f1": 0.6666666666666666,
+      "attributed_tp": 1,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.5
+    },
+    {
+      "group": "go / related-crypto-material",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 3,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "java / algorithm",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 3,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "javascript / algorithm",
+      "tp": 23,
+      "fp": 0,
+      "fn": 28,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.45098039215686275,
+      "recall_relative_to_pool": false,
+      "f1": 0.6216216216216216,
+      "attributed_tp": 19,
+      "attributed_share": 0.8260869565217391,
+      "attributed_precision": 0.8260869565217391,
+      "attributed_recall": 0.37254901960784315
+    },
+    {
+      "group": "javascript / related-crypto-material",
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "duplicates": 0,
+      "precision": null,
+      "recall": 0,
+      "recall_relative_to_pool": false,
+      "f1": 0,
+      "attributed_tp": 0,
+      "attributed_share": null,
+      "attributed_precision": null,
+      "attributed_recall": 0
+    },
+    {
+      "group": "python / algorithm",
+      "tp": 28,
+      "fp": 0,
+      "fn": 7,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.8,
+      "recall_relative_to_pool": false,
+      "f1": 0.8888888888888888,
+      "attributed_tp": 28,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.8
+    },
+    {
+      "group": "python / certificate",
+      "tp": 3,
+      "fp": 1,
+      "fn": 6,
+      "duplicates": 0,
+      "precision": 0.75,
+      "recall": 0.3333333333333333,
+      "recall_relative_to_pool": false,
+      "f1": 0.46153846153846156,
+      "attributed_tp": 3,
+      "attributed_share": 1,
+      "attributed_precision": 0.75,
+      "attributed_recall": 0.3333333333333333
+    },
+    {
+      "group": "python / protocol",
+      "tp": 1,
+      "fp": 4,
+      "fn": 9,
+      "duplicates": 0,
+      "precision": 0.2,
+      "recall": 0.1,
+      "recall_relative_to_pool": false,
+      "f1": 0.13333333333333333,
+      "attributed_tp": 1,
+      "attributed_share": 1,
+      "attributed_precision": 0.2,
+      "attributed_recall": 0.1
+    },
+    {
+      "group": "python / related-crypto-material",
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.14285714285714285,
+      "recall_relative_to_pool": false,
+      "f1": 0.25,
+      "attributed_tp": 1,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.14285714285714285
+    },
+    {
+      "group": "rust / algorithm",
+      "tp": 21,
+      "fp": 0,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.9130434782608695,
+      "recall_relative_to_pool": false,
+      "f1": 0.9545454545454546,
+      "attributed_tp": 21,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.9130434782608695
+    },
+    {
+      "group": "rust / certificate",
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 0.8,
+      "attributed_tp": 2,
+      "attributed_share": 1,
+      "attributed_precision": 0.6666666666666666,
+      "attributed_recall": 1
+    },
+    {
+      "group": "rust / protocol",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 1,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 6,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "rust / related-crypto-material",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 1,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    }
+  ],
+  "by_entry": [
+    {
+      "group": "go-c-caveman",
+      "tp": 12,
+      "fp": 0,
+      "fn": 18,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.4,
+      "recall_relative_to_pool": false,
+      "f1": 0.5714285714285714,
+      "attributed_tp": 12,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.4
+    },
+    {
+      "group": "go-c-ollama",
+      "tp": 14,
+      "fp": 0,
+      "fn": 17,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.45161290322580644,
+      "recall_relative_to_pool": false,
+      "f1": 0.6222222222222222,
+      "attributed_tp": 14,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.45161290322580644
+    },
+    {
+      "group": "java-c-jadx",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 2,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "java-c-mall",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 1,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    },
+    {
+      "group": "javascript-c-firecrawl",
+      "tp": 6,
+      "fp": 0,
+      "fn": 30,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.16666666666666666,
+      "recall_relative_to_pool": false,
+      "f1": 0.2857142857142857,
+      "attributed_tp": 6,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.16666666666666666
+    },
+    {
+      "group": "javascript-c-freecodecamp",
+      "tp": 17,
+      "fp": 0,
+      "fn": 4,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.8095238095238095,
+      "recall_relative_to_pool": false,
+      "f1": 0.8947368421052632,
+      "attributed_tp": 13,
+      "attributed_share": 0.7647058823529411,
+      "attributed_precision": 0.7647058823529411,
+      "attributed_recall": 0.6190476190476191
+    },
+    {
+      "group": "python-c-graphify",
+      "tp": 12,
+      "fp": 0,
+      "fn": 4,
+      "duplicates": 0,
+      "precision": 1,
+      "recall": 0.75,
+      "recall_relative_to_pool": false,
+      "f1": 0.8571428571428571,
+      "attributed_tp": 12,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 0.75
+    },
+    {
+      "group": "python-c-yt-dlp",
+      "tp": 21,
+      "fp": 5,
+      "fn": 24,
+      "duplicates": 0,
+      "precision": 0.8076923076923077,
+      "recall": 0.4666666666666667,
+      "recall_relative_to_pool": false,
+      "f1": 0.5915492957746479,
+      "attributed_tp": 21,
+      "attributed_share": 1,
+      "attributed_precision": 0.8076923076923077,
+      "attributed_recall": 0.4666666666666667
+    },
+    {
+      "group": "rust-c-cc-switch",
+      "tp": 21,
+      "fp": 1,
+      "fn": 2,
+      "duplicates": 0,
+      "precision": 0.9545454545454546,
+      "recall": 0.9130434782608695,
+      "recall_relative_to_pool": false,
+      "f1": 0.9333333333333333,
+      "attributed_tp": 21,
+      "attributed_share": 1,
+      "attributed_precision": 0.9545454545454546,
+      "attributed_recall": 0.9130434782608695
+    },
+    {
+      "group": "rust-c-clash-verge-rev",
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "duplicates": 1,
+      "precision": 1,
+      "recall": 1,
+      "recall_relative_to_pool": false,
+      "f1": 1,
+      "attributed_tp": 9,
+      "attributed_share": 1,
+      "attributed_precision": 1,
+      "attributed_recall": 1
+    }
+  ],
+  "reachability": {
+    "entries": 10,
+    "overall": {
+      "matrix": {
+        "reachable": {
+          "no answer": 0,
+          "reachable": 0,
+          "unreachable": 0
+        },
+        "unreachable": {
+          "no answer": 0,
+          "reachable": 0,
+          "unreachable": 0
+        }
+      },
+      "reachable_precision": null,
+      "reachable_recall": null
+    },
+    "by_depth": {
+      "0": {
+        "matrix": {
+          "reachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          },
+          "unreachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          }
+        },
+        "reachable_precision": null,
+        "reachable_recall": null
+      },
+      "1": {
+        "matrix": {
+          "reachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          },
+          "unreachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          }
+        },
+        "reachable_precision": null,
+        "reachable_recall": null
+      },
+      "2+": {
+        "matrix": {
+          "reachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          },
+          "unreachable": {
+            "no answer": 0,
+            "reachable": 0,
+            "unreachable": 0
+          }
+        },
+        "reachable_precision": null,
+        "reachable_recall": null
+      }
+    }
+  },
+  "pair_discrimination": {
+    "correct": 0,
+    "total": 0,
+    "results": [],
+    "skipped": [
+      {
+        "entry": "go-b-direct-reachable / go-b-direct-unreachable",
+        "reason": "go-b-direct-reachable was not run"
+      },
+      {
+        "entry": "go-b-transitive-reachable / go-b-transitive-unreachable",
+        "reason": "go-b-transitive-reachable was not run"
+      },
+      {
+        "entry": "go-b-depth3-reachable / go-b-depth3-unreachable",
+        "reason": "go-b-depth3-reachable was not run"
+      },
+      {
+        "entry": "go-b-wrapper-reachable / go-b-wrapper-unreachable",
+        "reason": "go-b-wrapper-reachable was not run"
+      },
+      {
+        "entry": "go-b-dispatch-reachable / go-b-dispatch-unreachable",
+        "reason": "go-b-dispatch-reachable was not run"
+      },
+      {
+        "entry": "go-b-deadfn-reachable / go-b-deadfn-unreachable",
+        "reason": "go-b-deadfn-reachable was not run"
+      },
+      {
+        "entry": "go-b-unused-import-reachable / go-b-unused-import-unreachable",
+        "reason": "go-b-unused-import-reachable was not run"
+      },
+      {
+        "entry": "python-b-direct-reachable / python-b-direct-unreachable",
+        "reason": "python-b-direct-reachable was not run"
+      },
+      {
+        "entry": "python-b-transitive-reachable / python-b-transitive-unreachable",
+        "reason": "python-b-transitive-reachable was not run"
+      },
+      {
+        "entry": "python-b-depth3-reachable / python-b-depth3-unreachable",
+        "reason": "python-b-depth3-reachable was not run"
+      },
+      {
+        "entry": "python-b-wrapper-reachable / python-b-wrapper-unreachable",
+        "reason": "python-b-wrapper-reachable was not run"
+      },
+      {
+        "entry": "python-b-dispatch-reachable / python-b-dispatch-unreachable",
+        "reason": "python-b-dispatch-reachable was not run"
+      },
+      {
+        "entry": "python-b-deadfn-reachable / python-b-deadfn-unreachable",
+        "reason": "python-b-deadfn-reachable was not run"
+      },
+      {
+        "entry": "python-b-unused-import-reachable / python-b-unused-import-unreachable",
+        "reason": "python-b-unused-import-reachable was not run"
+      },
+      {
+        "entry": "java-b-direct-reachable / java-b-direct-unreachable",
+        "reason": "java-b-direct-reachable was not run"
+      },
+      {
+        "entry": "java-b-transitive-reachable / java-b-transitive-unreachable",
+        "reason": "java-b-transitive-reachable was not run"
+      },
+      {
+        "entry": "java-b-depth3-reachable / java-b-depth3-unreachable",
+        "reason": "java-b-depth3-reachable was not run"
+      },
+      {
+        "entry": "java-b-wrapper-reachable / java-b-wrapper-unreachable",
+        "reason": "java-b-wrapper-reachable was not run"
+      },
+      {
+        "entry": "java-b-dispatch-reachable / java-b-dispatch-unreachable",
+        "reason": "java-b-dispatch-reachable was not run"
+      },
+      {
+        "entry": "java-b-deadfn-reachable / java-b-deadfn-unreachable",
+        "reason": "java-b-deadfn-reachable was not run"
+      },
+      {
+        "entry": "java-b-unused-import-reachable / java-b-unused-import-unreachable",
+        "reason": "java-b-unused-import-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-direct-reachable / javascript-b-direct-unreachable",
+        "reason": "javascript-b-direct-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-transitive-reachable / javascript-b-transitive-unreachable",
+        "reason": "javascript-b-transitive-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-depth3-reachable / javascript-b-depth3-unreachable",
+        "reason": "javascript-b-depth3-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-wrapper-reachable / javascript-b-wrapper-unreachable",
+        "reason": "javascript-b-wrapper-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-dispatch-reachable / javascript-b-dispatch-unreachable",
+        "reason": "javascript-b-dispatch-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-deadfn-reachable / javascript-b-deadfn-unreachable",
+        "reason": "javascript-b-deadfn-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-unused-import-reachable / javascript-b-unused-import-unreachable",
+        "reason": "javascript-b-unused-import-reachable was not run"
+      },
+      {
+        "entry": "rust-b-direct-reachable / rust-b-direct-unreachable",
+        "reason": "rust-b-direct-reachable was not run"
+      },
+      {
+        "entry": "rust-b-transitive-reachable / rust-b-transitive-unreachable",
+        "reason": "rust-b-transitive-reachable was not run"
+      },
+      {
+        "entry": "rust-b-depth3-reachable / rust-b-depth3-unreachable",
+        "reason": "rust-b-depth3-reachable was not run"
+      },
+      {
+        "entry": "rust-b-wrapper-reachable / rust-b-wrapper-unreachable",
+        "reason": "rust-b-wrapper-reachable was not run"
+      },
+      {
+        "entry": "rust-b-dispatch-reachable / rust-b-dispatch-unreachable",
+        "reason": "rust-b-dispatch-reachable was not run"
+      },
+      {
+        "entry": "rust-b-deadfn-reachable / rust-b-deadfn-unreachable",
+        "reason": "rust-b-deadfn-reachable was not run"
+      },
+      {
+        "entry": "rust-b-unused-import-reachable / rust-b-unused-import-unreachable",
+        "reason": "rust-b-unused-import-reachable was not run"
+      },
+      {
+        "entry": "go-b-handler-nethttp-reachable / go-b-handler-nethttp-unreachable",
+        "reason": "go-b-handler-nethttp-reachable was not run"
+      },
+      {
+        "entry": "go-b-handler-gin-reachable / go-b-handler-gin-unreachable",
+        "reason": "go-b-handler-gin-reachable was not run"
+      },
+      {
+        "entry": "go-b-callback-reachable / go-b-callback-unreachable",
+        "reason": "go-b-callback-reachable was not run"
+      },
+      {
+        "entry": "python-b-handler-flask-reachable / python-b-handler-flask-unreachable",
+        "reason": "python-b-handler-flask-reachable was not run"
+      },
+      {
+        "entry": "python-b-handler-fastapi-reachable / python-b-handler-fastapi-unreachable",
+        "reason": "python-b-handler-fastapi-reachable was not run"
+      },
+      {
+        "entry": "python-b-callback-reachable / python-b-callback-unreachable",
+        "reason": "python-b-callback-reachable was not run"
+      },
+      {
+        "entry": "java-b-handler-spring-reachable / java-b-handler-spring-unreachable",
+        "reason": "java-b-handler-spring-reachable was not run"
+      },
+      {
+        "entry": "javascript-b-handler-express-reachable / javascript-b-handler-express-unreachable",
+        "reason": "javascript-b-handler-express-reachable was not run"
+      },
+      {
+        "entry": "rust-b-handler-axum-reachable / rust-b-handler-axum-unreachable",
+        "reason": "rust-b-handler-axum-reachable was not run"
+      },
+      {
+        "entry": "rust-b-handler-actix-reachable / rust-b-handler-actix-unreachable",
+        "reason": "rust-b-handler-actix-reachable was not run"
+      }
+    ]
+  },
+  "suite_b": null,
+  "object_level": {
+    "overall": {
+      "tp": 105,
+      "fp": 6,
+      "fn": 95,
+      "duplicates": 11,
+      "precision": 0.9459459459459459,
+      "recall": 0.525,
+      "recall_relative_to_pool": false,
+      "f1": 0.6752411575562701,
+      "attributed_tp": 105,
+      "attributed_share": 1,
+      "attributed_precision": 0.9459459459459459,
+      "attributed_recall": 0.525
+    },
+    "by_language": [
+      {
+        "group": "go",
+        "tp": 25,
+        "fp": 0,
+        "fn": 35,
+        "duplicates": 1,
+        "precision": 1,
+        "recall": 0.4166666666666667,
+        "recall_relative_to_pool": false,
+        "f1": 0.5882352941176471,
+        "attributed_tp": 25,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.4166666666666667
+      },
+      {
+        "group": "java",
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 1,
+        "recall_relative_to_pool": false,
+        "f1": 1,
+        "attributed_tp": 3,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 1
+      },
+      {
+        "group": "javascript",
+        "tp": 16,
+        "fp": 0,
+        "fn": 31,
+        "duplicates": 7,
+        "precision": 1,
+        "recall": 0.3404255319148936,
+        "recall_relative_to_pool": false,
+        "f1": 0.5079365079365079,
+        "attributed_tp": 16,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.3404255319148936
+      },
+      {
+        "group": "python",
+        "tp": 33,
+        "fp": 5,
+        "fn": 27,
+        "duplicates": 0,
+        "precision": 0.868421052631579,
+        "recall": 0.55,
+        "recall_relative_to_pool": false,
+        "f1": 0.673469387755102,
+        "attributed_tp": 33,
+        "attributed_share": 1,
+        "attributed_precision": 0.868421052631579,
+        "attributed_recall": 0.55
+      },
+      {
+        "group": "rust",
+        "tp": 28,
+        "fp": 1,
+        "fn": 2,
+        "duplicates": 3,
+        "precision": 0.9655172413793104,
+        "recall": 0.9333333333333333,
+        "recall_relative_to_pool": false,
+        "f1": 0.9491525423728814,
+        "attributed_tp": 28,
+        "attributed_share": 1,
+        "attributed_precision": 0.9655172413793104,
+        "attributed_recall": 0.9333333333333333
+      }
+    ],
+    "by_asset_type": [
+      {
+        "group": "algorithm",
+        "tp": 89,
+        "fp": 0,
+        "fn": 67,
+        "duplicates": 8,
+        "precision": 1,
+        "recall": 0.5705128205128205,
+        "recall_relative_to_pool": false,
+        "f1": 0.726530612244898,
+        "attributed_tp": 89,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.5705128205128205
+      },
+      {
+        "group": "certificate",
+        "tp": 4,
+        "fp": 2,
+        "fn": 6,
+        "duplicates": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "recall_relative_to_pool": false,
+        "f1": 0.5,
+        "attributed_tp": 4,
+        "attributed_share": 1,
+        "attributed_precision": 0.6666666666666666,
+        "attributed_recall": 0.4
+      },
+      {
+        "group": "protocol",
+        "tp": 8,
+        "fp": 4,
+        "fn": 10,
+        "duplicates": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.4444444444444444,
+        "recall_relative_to_pool": false,
+        "f1": 0.5333333333333333,
+        "attributed_tp": 8,
+        "attributed_share": 1,
+        "attributed_precision": 0.6666666666666666,
+        "attributed_recall": 0.4444444444444444
+      },
+      {
+        "group": "related-crypto-material",
+        "tp": 4,
+        "fp": 0,
+        "fn": 12,
+        "duplicates": 1,
+        "precision": 1,
+        "recall": 0.25,
+        "recall_relative_to_pool": false,
+        "f1": 0.4,
+        "attributed_tp": 4,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.25
+      }
+    ],
+    "by_entry": [
+      {
+        "group": "go-c-caveman",
+        "tp": 12,
+        "fp": 0,
+        "fn": 18,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 0.4,
+        "recall_relative_to_pool": false,
+        "f1": 0.5714285714285714,
+        "attributed_tp": 12,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.4
+      },
+      {
+        "group": "go-c-ollama",
+        "tp": 13,
+        "fp": 0,
+        "fn": 17,
+        "duplicates": 1,
+        "precision": 1,
+        "recall": 0.43333333333333335,
+        "recall_relative_to_pool": false,
+        "f1": 0.6046511627906976,
+        "attributed_tp": 13,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.43333333333333335
+      },
+      {
+        "group": "java-c-jadx",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 1,
+        "recall_relative_to_pool": false,
+        "f1": 1,
+        "attributed_tp": 2,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 1
+      },
+      {
+        "group": "java-c-mall",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 1,
+        "recall_relative_to_pool": false,
+        "f1": 1,
+        "attributed_tp": 1,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 1
+      },
+      {
+        "group": "javascript-c-firecrawl",
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 0.17142857142857143,
+        "recall_relative_to_pool": false,
+        "f1": 0.2926829268292683,
+        "attributed_tp": 6,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.17142857142857143
+      },
+      {
+        "group": "javascript-c-freecodecamp",
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "duplicates": 7,
+        "precision": 1,
+        "recall": 0.8333333333333334,
+        "recall_relative_to_pool": false,
+        "f1": 0.9090909090909091,
+        "attributed_tp": 10,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.8333333333333334
+      },
+      {
+        "group": "python-c-graphify",
+        "tp": 12,
+        "fp": 0,
+        "fn": 4,
+        "duplicates": 0,
+        "precision": 1,
+        "recall": 0.75,
+        "recall_relative_to_pool": false,
+        "f1": 0.8571428571428571,
+        "attributed_tp": 12,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 0.75
+      },
+      {
+        "group": "python-c-yt-dlp",
+        "tp": 21,
+        "fp": 5,
+        "fn": 23,
+        "duplicates": 0,
+        "precision": 0.8076923076923077,
+        "recall": 0.4772727272727273,
+        "recall_relative_to_pool": false,
+        "f1": 0.6,
+        "attributed_tp": 21,
+        "attributed_share": 1,
+        "attributed_precision": 0.8076923076923077,
+        "attributed_recall": 0.4772727272727273
+      },
+      {
+        "group": "rust-c-cc-switch",
+        "tp": 20,
+        "fp": 1,
+        "fn": 2,
+        "duplicates": 1,
+        "precision": 0.9523809523809523,
+        "recall": 0.9090909090909091,
+        "recall_relative_to_pool": false,
+        "f1": 0.9302325581395349,
+        "attributed_tp": 20,
+        "attributed_share": 1,
+        "attributed_precision": 0.9523809523809523,
+        "attributed_recall": 0.9090909090909091
+      },
+      {
+        "group": "rust-c-clash-verge-rev",
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 2,
+        "precision": 1,
+        "recall": 1,
+        "recall_relative_to_pool": false,
+        "f1": 1,
+        "attributed_tp": 8,
+        "attributed_share": 1,
+        "attributed_precision": 1,
+        "attributed_recall": 1
+      }
+    ]
+  }
+}
