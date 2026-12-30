@@ -10,6 +10,7 @@
 # pinned to the release and ruleset in crypto-finder-v1.sh, and
 # needs a SCANOSS API key (SCANOSS_API_KEY or crypto-finder's config).
 # The exact command of every scan goes to work/suite-b/SET/<entry>/scan.command.
+# Reuse prepared entries. Preparing again would erase that evidence.
 set -euo pipefail
 
 if [ $# -lt 3 ]; then
@@ -32,7 +33,14 @@ for lang in "$@"; do
 		variant=${dir##*app-}
 		id="$lang-b-$scenario-$variant"
 		work="$root/work/suite-b/$SCAN_SET/$id"
-		scripts/prepare-suite-b.sh "$dir" "$work"
+		if [[ ! -f $work/.prepared ]]; then
+			if [[ -e $work ]]; then
+				echo "unfinished preparation at $work" >&2
+				exit 1
+			fi
+			scripts/prepare-suite-b.sh "$dir" "$work"
+			touch "$work/.prepared"
+		fi
 		scan_entry "$cf" "$work/scan" "$work/app" deps "$root/work/suite-b/$SCAN_SET/mined"
 		if failed_dependency_scan "$work/scan"; then
 			scripts/empty-dependency-result.sh prediction "$id" "$work/scan" "$preds/crypto-finder/$id.json"

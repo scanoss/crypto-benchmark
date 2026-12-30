@@ -348,3 +348,32 @@ RUN
 		t.Fatalf("%v: %s", err, out)
 	}
 }
+
+// The preparation script replaces its output directory. In the language
+// runner that directory also holds the command and raw scanner reports.
+func TestSuiteBPreservesExistingScanDirectory(t *testing.T) {
+	if _, err := exec.LookPath("bash"); err != nil {
+		t.Skip("bash unavailable")
+	}
+	cmd := exec.Command("bash", "-eu", "-c", `
+  source ./crypto-finder-v1.sh
+  mkdir -p "$1/scripts" "$1/fixtures/go/suite-b/direct/app-reachable"
+  cp crypto-finder-v1.sh run-crypto-finder-suite-b.sh "$1/scripts/"
+  cd "$1"
+  printf '#!/bin/bash\nif [[ $1 == version ]]; then echo "crypto-finder version %s"; else exit 42; fi\n' "$CF_VERSION" >cf
+  printf '#!/bin/bash\ntouch prepared-again\nexit 41\n' >scripts/prepare-suite-b.sh
+  chmod +x cf scripts/prepare-suite-b.sh
+  raw="work/suite-b/$SCAN_SET/go-b-direct-reachable"
+  mkdir -p "$raw"
+  echo existing >"$raw/scan.command"
+  for state in partial ready; do
+    if [[ $state == ready ]]; then touch "$raw/.prepared" "$raw/scan.seconds"; fi
+    if bash scripts/run-crypto-finder-suite-b.sh ./cf predictions go; then exit 10; fi
+    test ! -f prepared-again
+    test "$(cat "$raw/scan.command")" = existing
+  done
+ `, "test", t.TempDir())
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
