@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "real",
+  "entry": "go-r-gitea",
+  "question": "dep-reach-real",
+  "arm": "A",
+  "repetition": 5,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-22T14:12:30.646663902Z",
+  "seconds": 305.883426574,
+  "api_seconds": 288.725,
+  "turns": 27,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 54,
+      "output": 40430,
+      "cache_write_5m": 0,
+      "cache_write_1h": 105203,
+      "cache_read": 1847675
+    }
+  },
+  "cost_usd": 1.0099875,
+  "cost_usd_reported": 1.0099874999999998,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 26
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}
