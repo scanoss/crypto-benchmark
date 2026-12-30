@@ -12,11 +12,15 @@ Only public copies of the transcripts are checked in. The runner masks machine p
 
 ## Reproduction
 
-Use an external `WORK`. Place the nine checkouts in `WORK/real/ID/app` at the commits in the protocol, their dependencies in `WORK/real/ID/deps` as laid out for the answer key, the Gradle caches in `WORK/cand-java/OWNER__REPO.21/home/.gradle` and the installed Python environments in `WORK/cand-python/OWNER__REPO.3.12/venv`. Use the case in the repository URLs. The Java and Python preparation scripts are in [scripts](../../../../scripts/). The scanner needs a ruleset lease, and the Gradle preparation uses the export script at the same tag in `CF_SOURCE`. The timed Java container has no network access. The scan script checks commits and verifies the cgroup limits before starting each timer.
+For a clean replication, start with an empty external `WORK`. The [preparation script](../../../../scripts/prepare-suite-e-real.sh) checks out the pinned commits and lays out the source trees beside each application. It needs Git, Go 1.27.5, Python 3.12 and uv, Docker, curl and unzip. It uses the published answer key as-is. Dependency registries and build plugins can change or cease to serve an artifact. Do not mix a partial preparation with a completed one.
+
+The [scan script](../../../../scripts/scan-suite-e-real.sh) needs Bash, jq, a Linux user systemd instance with cgroups v2, the released binary, an active ruleset lease, and a crypto-finder checkout at `CF_SOURCE` containing the release tag. The Gradle preparation resolves dependencies with no scanner credential in a resource-limited container. The timed Java container has no network access. The script checks the commits and verifies the resource limits before starting each timer. For the recorded scans the Go toolchain is pinned to 1.27.5.
 
 To repeat the experiment, set `RUN` and `INV` to new paths. To inspect the recorded runs use the committed data and the exact per-entry commands. Never mix inventories across runs.
 
 ```sh
+export GOTOOLCHAIN=go1.27.5 GOMAXPROCS=2
+scripts/prepare-suite-e-real.sh "$WORK"
 scripts/scan-suite-e-real.sh "$CF_BIN" "$WORK" "$CF_SOURCE" "$INV"
 CGO_ENABLED=0 go build -o "$WORK/cbench" ./cmd/cbench
 docker build -t cbench-suite-e-agent:2.1.352 docker/suite-e-agent

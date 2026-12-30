@@ -125,6 +125,9 @@ func ratio(n, d int) string {
 }
 
 func dist(vs []float64, dec int) string {
+	if len(vs) == 0 {
+		return "n/a"
+	}
 	d := agentscore.NewDist(vs)
 	return fmt.Sprintf("%.*f [%.*f, %.*f]", dec, d.Median, dec, d.Min, dec, d.Max)
 }
@@ -200,6 +203,7 @@ func Render(id string, results []Result, entries map[string]*Entry, arms []suite
 		fmt.Fprintf(&b, "| %s | %d | %s | %s | %d | %d | %d |\n", a.ID, s.Claims, ratio(s.Supported, s.Claims), ratio(s.InCryptoFile, s.Claims), s.Unlocated, s.Ignored, none)
 	}
 
+	writeComparison(&b, results, arms)
 	b.WriteString("\n## Cost, time and tool calls\n\nMedian and range per run. The scan is not included.\n\n| Arm | USD | Seconds | Tool calls | Not ok |\n|---|---|---|---|---|\n")
 	for _, a := range arms {
 		var usd, sec, calls []float64

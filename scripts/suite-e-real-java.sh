@@ -4,6 +4,8 @@
 #
 #   scripts/suite-e-real-java.sh APP_DIR MODULE_DIR MAIN_CLASS OUT ASM_DIR
 #
+# ASM_DIR is only needed to recompute the key. Set CBENCH_SOURCES_ONLY=1
+# to prepare the published programs without regenerating the frozen labels.
 # MODULE_DIR, relative to APP_DIR, holds the class with the main method. The
 # build runs in the JDK_IMAGE container (default maven:3.9-eclipse-temurin-21),
 # which sees a copy of the checkout and OUT only. OUT gets:
@@ -21,7 +23,7 @@ image=${JDK_IMAGE:-maven:3.9-eclipse-temurin-21}
 mkdir -p "$out/home" "$out/deps"
 cp -r "$app" "$out/build"
 box() {
-	timeout "${BUILD_TIMEOUT:-2400}" docker run --rm --init --user "$(id -u):$(id -g)" -e HOME=/out/home -e MAVEN_CONFIG=/out/home/.m2 -e GRADLE_USER_HOME=/out/home/.gradle \
+	timeout "${BUILD_TIMEOUT:-2400}" docker run --rm --init --memory 12g --memory-swap 12g --cpus 2 --cpu-shares 128 --user "$(id -u):$(id -g)" -e HOME=/out/home -e MAVEN_CONFIG=/out/home/.m2 -e GRADLE_USER_HOME=/out/home/.gradle \
 		-e MAVEN_OPTS="-Duser.home=/out/home" -e CI=true -v "$out:/out" -w /out/build "$image" "$@"
 }
 if [ -f "$app/pom.xml" ]; then
@@ -81,4 +83,5 @@ while IFS=$'\t' read -r -u 3 id version jar; do
 	printf '%s\t%s\t%s\t%s\n' "$id" "$version" "$jar" "$dir" >>"$out/deps.tsv"
 done 3< <(sed 's/^\t\t/-\t-\t/' "$out/classpath.tsv")
 echo "$appcp" >"$out/app.txt"
+if [[ ${CBENCH_SOURCES_ONLY:-0} == 1 ]]; then exit 0; fi
 java -Xmx12g -cp "$asm/*" "$root/scripts/depkey/DepKey.java" "$main" "${appcp#:}" "$out/deps.tsv" "$out/key.json"
