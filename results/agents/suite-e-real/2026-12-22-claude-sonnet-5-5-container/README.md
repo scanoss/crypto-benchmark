@@ -10,6 +10,8 @@ The later inventory arms use this same image and protocol. A ran before the new 
 
 Only public copies of the transcripts are checked in. The runner masks machine paths and the login. `scripts/redact-agent-transcripts.py` also replaces home paths and private-key examples in tool output. For A, this affected 17 transcripts. All commands, answers and run records are unchanged by this pass and the number of events in each transcript is unchanged.
 
+The published [v1.11.1 release](https://github.com/scanoss/crypto-finder/releases/tag/v1.11.1) reports commit `b786fcbb7b93a1b0bb7ec007da93e2874c9542d9`. The SHA-256 of `crypto-finder_1.11.1_linux_amd64.tar.gz` is `1d52a05635a1377e9fc6d4c168d7a05d825611633e9f6eb67933dacfe01b0752`, checked against the release checksums before collection.
+
 ## Reproduction
 
 For a clean replication, start with an empty external `WORK`. The [preparation script](../../../../scripts/prepare-suite-e-real.sh) checks out the pinned commits and lays out the source trees beside each application. It needs Git, Go 1.27.5, Python 3.12 and uv, Docker, curl and unzip. It uses the published answer key as-is. Dependency registries and build plugins can change or cease to serve an artifact. Do not mix a partial preparation with a completed one.

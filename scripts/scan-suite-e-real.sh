@@ -22,6 +22,10 @@ case "$work/" in "$root"/*) echo 'use a WORK directory outside the repository' >
 # On a shared Linux host the hard cap alone cannot protect workloads
 # already using most of RAM. This optional admission check runs before
 # preparation and before the timer, so waiting never consumes scan time.
+memory_pressure_low() {
+	[[ ! -r /proc/pressure/memory ]] ||
+		awk '$1 == "some" {split($3, pair, "="); exit !(pair[2] + 0 < 1)}' /proc/pressure/memory
+}
 wait_for_memory() {
 	local floor=${CBENCH_MIN_AVAILABLE_MIB:-0} available good=0
 	if [[ ! $floor =~ ^(0|[1-9][0-9]*)$ ]]; then
@@ -35,7 +39,13 @@ wait_for_memory() {
 	fi
 	while (( good < 3 )); do
 		available=$(awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)
-		if (( available >= floor )); then good=$((good+1)); else good=0; fi
+		# Available memory can rebound for a few seconds after an OOM kill.
+		# Wait until stalls also subside over the one-minute PSI window.
+		if (( available >= floor )) && memory_pressure_low; then
+			good=$((good+1))
+		else
+			good=0
+		fi
 		if (( good < 3 )); then sleep 10; fi
 	done
 }
