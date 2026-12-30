@@ -1,0 +1,429 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "python-b-handler-flask-unreachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "libb/__init__.py",
+      "lines": [
+        5,
+        5
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-handler-flask-libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "flask/sessions.py",
+      "lines": [
+        281,
+        281
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/flask@3.1.3",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "itsdangerous/signer.py",
+      "lines": [
+        45,
+        45
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/itsdangerous@2.2.0",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "itsdangerous/signer.py",
+      "lines": [
+        63,
+        63
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC",
+      "origin": "dependency",
+      "component": "pkg:pypi/itsdangerous@2.2.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "itsdangerous/signer.py",
+      "lines": [
+        207,
+        207
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC",
+      "origin": "dependency",
+      "component": "pkg:pypi/itsdangerous@2.2.0",
+      "reachable": "unknown"
+    },
+    {
+      "file": "jinja2/bccache.py",
+      "lines": [
+        156,
+        156
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/jinja2@3.1.6",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "jinja2/bccache.py",
+      "lines": [
+        165,
+        165
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/jinja2@3.1.6",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "jinja2/loaders.py",
+      "lines": [
+        661,
+        661
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/jinja2@3.1.6",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/debug/__init__.py",
+      "lines": [
+        45,
+        45
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/debug/__init__.py",
+      "lines": [
+        196,
+        196
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/http.py",
+      "lines": [
+        1077,
+        1077
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        33,
+        33
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        58,
+        60
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "scrypt",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        79,
+        81
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2-HMAC",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        127,
+        127
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        88,
+        88
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/security.py",
+      "lines": [
+        88,
+        88
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "PBKDF2",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        523,
+        525
+      ],
+      "asset_type": "algorithm",
+      "primitive": "pke",
+      "algorithm": "RSA",
+      "parameters": {
+        "key_size": 2048
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        523,
+        525
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        540,
+        540
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        544,
+        544
+      ],
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        552,
+        552
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        591,
+        595
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "false",
+      "depth": 1,
+      "distance": 1
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        618,
+        622
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        645,
+        645
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        647,
+        647
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        648,
+        648
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    },
+    {
+      "file": "werkzeug/serving.py",
+      "lines": [
+        648,
+        648
+      ],
+      "asset_type": "related-crypto-material",
+      "material_type": "private-key",
+      "origin": "dependency",
+      "component": "pkg:pypi/werkzeug@3.1.9",
+      "reachable": "unknown"
+    }
+  ]
+}

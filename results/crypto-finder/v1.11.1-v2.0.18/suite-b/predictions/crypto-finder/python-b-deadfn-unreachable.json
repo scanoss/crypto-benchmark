@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "python-b-deadfn-unreachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "libb/codec.py",
+      "lines": [
+        8,
+        8
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-deadfn-libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "libb/codec.py",
+      "lines": [
+        19,
+        19
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-deadfn-libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    }
+  ]
+}

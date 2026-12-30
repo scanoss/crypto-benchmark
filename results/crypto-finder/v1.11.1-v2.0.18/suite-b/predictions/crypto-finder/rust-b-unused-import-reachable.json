@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "entry": "rust-b-unused-import-reachable",
+  "reachability_reported": true,
+  "assets": [],
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_version": "v2.0.18",
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+    }
+  },
+  "metadata": {
+    "scan_exit": "1",
+    "scan_status": "dependency phase failed"
+  }
+}

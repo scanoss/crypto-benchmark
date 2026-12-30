@@ -1,0 +1,9 @@
+{
+  "status": "unavailable",
+  "phase_ms": 0,
+  "ecosystems": [
+    "go"
+  ],
+  "skipped_ecosystems": [],
+  "skip_details": []
+}

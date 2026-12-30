@@ -1,0 +1,67 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "javascript-b-handler-express-unreachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "index.js",
+      "lines": [
+        4,
+        4
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "dependency",
+      "component": "pkg:npm/cbench-handler-express-libb@1.0.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "index.js",
+      "lines": [
+        19,
+        20
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA-256",
+      "parameters": {
+        "hash": "SHA-256"
+      },
+      "origin": "dependency",
+      "component": "pkg:npm/cookie-signature@1.2.2",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "index.js",
+      "lines": [
+        46,
+        47
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "origin": "dependency",
+      "component": "pkg:npm/etag@1.8.1",
+      "reachable": "true",
+      "depth": 2,
+      "distance": 2
+    }
+  ]
+}

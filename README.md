@@ -11,6 +11,7 @@ The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset 
 | Measurement | Result | Scope |
 |---|---:|---|
 | [A · Library coverage](results/crypto-finder/v1.11.1-v2.0.18/suite-a/score.md) | 99.7% / 99.0% | 1,412 of 1,416 labelled uses in 79 entries |
+| [B · Reachability](results/crypto-finder/v1.11.1-v2.0.18/suite-b/score.md) | 26 of 45 pairs | Production API with local fallback, 90 applications |
 
 ### Frozen first results
 

@@ -9,6 +9,7 @@ Recall counts the share of the key matched by a prediction. Precision counts the
 | Measurement | Entries | TP / FP / FN | Recall | Precision | Δ recall | Δ precision |
 |---|---:|---:|---:|---:|---:|---:|
 | [A · library uses](suite-a/score.md) | 79 | 1,412 / 14 / 4 | 99.7% | 99.0% | -0.07 | -0.35 |
+| [B · installed dependencies](suite-b/score.md) | 90 | 62 / 0 / 42 | 59.6% | 100.0% | -40.38 | +0.00 |
 
 ## A · Library coverage
 
@@ -28,6 +29,56 @@ The object-level targets pass in 26 of 30 cells, down from 28. All four failed c
 - **Missing uses and material.** The [Paramiko fingerprint](../../../fixtures/python/paramiko/keygen/main.py#L8) misses its SHA-256 label. Two private-key labels in ring, [Ed25519](../../../fixtures/rust/ring/src/bin/ed25519.rs#L6) and [ECDSA](../../../fixtures/rust/ring/src/bin/ecdsa_p256.rs#L6), were also missed in the original pilot.
 - **Additional predictions.** The [Rust OpenSSL signature](../../../fixtures/rust/openssl/src/bin/ecdsa_p256.rs#L12-L13) now matches, and its serialization contributes a separate unmatched prediction. The remaining new false positives occur at [secret generation](../../../fixtures/javascript/jose/jwe-dir/main.js#L4), [a TLS configuration call](../../../fixtures/java/stdlib/src/main/java/bench/TlsContext.java#L14) and [a curve lookup](../../../fixtures/java/bcprov-jdk15on/src/main/java/bench/EcdsaP256.java#L19). An unmatched prediction can describe real cryptographic context outside the key's definition of a use.
 
+## B · Reachability in dependency pairs
+
+The same library operation appears in two applications. A correct pair needs both the positive and negative verdict. The scanner distinguished **26 of 45 pairs**. All 62 detected sites had the correct verdict, including 28 reachable and 34 unreachable sites. The other 42 sites were missing from the predictions. Of these, 19 were reachable and 23 were unreachable.
+
+The [earlier run](../suite-b/README.md) distinguished 45 of 45. It used v0.54.0 with `--no-dependency-findings-api` to scan the unpublished libraries locally. This replication changes the dependency mode, scanner and ruleset together. The 19-pair difference cannot be attributed to the new engine alone.
+
+| Language | Correct pairs | Missed sites | No verdict | Wrong verdict | Correct verdict | Reachable recall | Reachable precision |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Go | 0 / 10 | 22 | 0 | 0 | 0 | 0.0% | n/a |
+| Java | 8 / 8 | 0 | 0 | 0 | 22 | 100.0% | 100.0% |
+| JavaScript | 8 / 8 | 0 | 0 | 0 | 18 | 100.0% | 100.0% |
+| Python | 10 / 10 | 0 | 0 | 0 | 22 | 100.0% | 100.0% |
+| Rust | 0 / 9 | 20 | 0 | 0 | 0 | 0.0% | n/a |
+
+The four site counts partition the reachability key. A missed site has no matching prediction. A matched site can lack a verdict or have either a wrong or correct verdict. Reachable recall includes every labelled reachable site in its denominator.
+
+[Terminal dependency events](suite-b/dependencies/) for the 90 applications include 58 `completed`, 14 `failed`, 18 `unavailable`.
+
+The counters cover 788 dependency instances in completed phases. The API supplied 634 answers, local analysis supplied 140, and 14 instances went unanswered. Counts include non-target libraries. A response can contain no finding or an unknown verdict. The API share is not a measure of reachability accuracy.
+
+### Which fixtures were local paths?
+
+The [resolution rows](suite-b/resolution.tsv) count skipped dependencies independently of the answer-source counters. A completed phase can scan zero dependencies when all of them are local paths. For such a phase, the source counters can be absent, giving `unavailable` in the hybrid summary. Missing counters do not imply an API miss. Local paths are a subset of unpinned dependencies. The counts below are exploratory and do not change any score.
+
+| Language | Completed phases | Zero dependencies scanned | Entries with skipped local paths | Local path instances |
+|---|---:|---:|---:|---:|
+| Go | 20/20 | 18 | 20/20 | 40 |
+| Java | 16/16 | 0 | 0/16 | 0 |
+| JavaScript | 16/16 | 0 | 0/16 | 0 |
+| Python | 20/20 | 0 | 0/20 | 0 |
+| Rust | 4/18 | 0 | 4/4 | 8 |
+
+In **14 Rust applications**, the API returned `INVALID_REQUEST` because the request contained no direct dependency. The `no_direct_dependency` diagnostic selects that specific response in the log. It was added after the first Rust failures. For example, the [direct fixture](../../../fixtures/rust/suite-b/direct/app-reachable/Cargo.toml) reaches a registry crate through a [local path crate](../../../fixtures/rust/suite-b/direct/liba/Cargo.toml). The [client](https://github.com/scanoss/crypto-finder/blob/b786fcbb7b93a1b0bb7ec007da93e2874c9542d9/internal/cli/scan_application_reach.go#L507-L515) removes the local crate before sending the request. The remaining packages are still [transitive](https://github.com/scanoss/crypto-finder/blob/b786fcbb7b93a1b0bb7ec007da93e2874c9542d9/internal/engine/application_reachability.go#L132-L159). This is a rejected request, so the number of packages the API could answer is unknown. These applications retain their full expected asset counts and contribute no predictions. In the [score](suite-b/score.md), the second configuration is the same release and ruleset on those failures. It lacks `ruleset_source` because no successful report supplied that field.
+
+In the other four Rust applications, [Axum](../../../fixtures/rust/suite-b/handler-axum/app-reachable/Cargo.toml) and [Actix](../../../fixtures/rust/suite-b/handler-actix/app-reachable/Cargo.toml) add direct packages from the registry. The API answered requests for those applications. In all four, the two local libraries were still skipped. The [Go projects](../../../fixtures/go/suite-b/direct/app-reachable/go.mod) also use local replacements. All 20 completed, but skipped the local target libraries. This explains why a successful scan still missed the target sites.
+
+To reproduce these rows from the original progress logs after a fresh run, use this command at the repository root. Only the phase, counts and a fixed diagnostic label leave the raw logs.
+
+```sh
+series=v1.11.1-v2.0.18
+printf 'entry\tphase\tscanned\tskipped\tunpinned\tlocal_paths\tdiagnostic\n'
+while IFS=$'\t' read -r suite id seconds; do
+  [[ $suite == suite-b ]] || continue
+  printf '%s\t' "$id"
+  jq -Rnr -f scripts/suite-b-progress.jq <"$WORK/scan/$series/$id.log"
+done <"$WORK/publish/$series/B.tsv"
+```
+
+These fixtures deliberately include unpublished libraries. The result measures both whether a dependency entered the inventory and whether a detected use got the right verdict. It cannot estimate coverage for applications that use only published packages.
+
 ## Time and resource limits
 
 The runner uses one scanner at a time with a two-hour timeout, 12 GiB of cgroup memory, no swap and up to two CPU cores. The shared-host guard waited for three readings ten seconds apart before launching each scan. That wait, checkout and package preparation are outside the scanner timer. Times are elapsed whole seconds. A shared production service, local cache order and host load can change them.
@@ -35,6 +86,7 @@ The runner uses one scanner at a time with a two-hour timeout, 12 GiB of cgroup 
 | Scan | Attempts | Median [min, max], seconds | Sum, seconds |
 |---|---:|---:|---:|
 | [A · library uses](A.tsv) | 79 | 2 [1, 5] | 188 |
+| [B · installed dependencies](B.tsv) | 90 | 3 [1, 24] | 425 |
 
 ## Reproduce the scores
 

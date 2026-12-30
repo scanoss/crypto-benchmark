@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "phase_ms": 712,
+  "ecosystems": [
+    "rust"
+  ],
+  "skipped_ecosystems": [],
+  "skip_details": [],
+  "api": 54,
+  "local": 5,
+  "unanswered": 2,
+  "total": 61
+}

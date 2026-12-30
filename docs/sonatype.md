@@ -35,13 +35,13 @@ new dated run before comparing whole repositories.
 
 ## Check transitive reachability
 
-Reproduce the published Crypto Finder 0.54.0 score from saved predictions.
+Reproduce the [v1.11.1 hybrid measurement](../results/crypto-finder/v1.11.1-v2.0.18/README.md) from saved predictions. The [original score](../results/crypto-finder/suite-b/score.md) and the separate December comparison retain their recorded versions.
 
 ```sh
 go run ./cmd/cbench validate
 go run ./cmd/cbench score --tool crypto-finder \
-  --predictions results/crypto-finder/suite-b/predictions |
-  diff -u results/crypto-finder/suite-b/score.md -
+  --predictions results/crypto-finder/v1.11.1-v2.0.18/suite-b/predictions |
+  diff -u results/crypto-finder/v1.11.1-v2.0.18/suite-b/score.md -
 ```
 
 Start with [the Python pair](../fixtures/python/suite-b/transitive).
@@ -52,8 +52,10 @@ like application code. Record which dependencies the scanner actually read.
 
 In the reachable variant, main calls run, which calls library A, which calls
 library B. The other app leaves the operation in place without calling it.
-These are the SHA-512 sites in the [saved predictions](../results/crypto-finder/suite-b/predictions/crypto-finder)
-for the five transitive pairs. Both variants must identify the same site.
+The [hybrid replication](../results/crypto-finder/v1.11.1-v2.0.18/suite-b/resolution.tsv)
+skipped local Go libraries and the API rejected the Rust transitive requests.
+Use the following SHA-512 sites from the [original local predictions](../results/crypto-finder/suite-b/predictions/crypto-finder)
+as references for the five pairs. Both variants must identify the same site.
 
 | Language | Library B site | Reachable app | Unreachable app |
 |---|---|---|---|

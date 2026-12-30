@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "python-b-transitive-reachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "libb/__init__.py",
+      "lines": [
+        5,
+        5
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-512",
+      "parameters": {
+        "key_size": 512
+      },
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-transitive-libb@1.0.0",
+      "reachable": "true",
+      "depth": 2,
+      "distance": 2
+    }
+  ]
+}
