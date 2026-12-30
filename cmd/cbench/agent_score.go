@@ -165,7 +165,7 @@ func runAgentScore(args []string, stdout, stderr io.Writer) int {
 	fs.SetOutput(stderr)
 	runDir := fs.String("run", "", "run set directory (holds runs/)")
 	corpusDir := fs.String("corpus", "", "directory of the repo track's checkouts, DIR/<entry>")
-	inventory := fs.String("inventory", defaultInventoryDir, "inventory directory, holding <entry>.json and scans.tsv (relative paths are under --root)")
+	inventory := fs.String("inventory", "", "inventory directory, holding <entry>.json and scans.tsv (relative paths are under --root)")
 	root := fs.String("root", ".", "benchmark repository root")
 	if fs.Parse(args) != nil {
 		return 2
@@ -175,11 +175,27 @@ func runAgentScore(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	invDir := *inventory
+	if invDir == "" {
+		invDir = defaultInventoryDir // the frozen run sets predate scan-set.txt
+		marker, err := os.ReadFile(filepath.Join(*runDir, "scan-set.txt"))
+		if err == nil {
+			set := strings.TrimSpace(string(marker))
+			if set == "" || filepath.Base(set) != set {
+				return exitOn(errors.New("invalid scan-set.txt"), stderr)
+			}
+			invDir += "-" + set
+		} else if !os.IsNotExist(err) {
+			return exitOn(err, stderr)
+		}
+	}
 	if !filepath.IsAbs(invDir) {
 		invDir = filepath.Join(*root, invDir)
 	}
 	env, rs, err := loadScoreEnv(*root, *runDir, *corpusDir, stderr)
 	if err != nil {
+		return exitOn(err, stderr)
+	}
+	if err := agentscore.VerifyInventories(rs.Runs, invDir); err != nil {
 		return exitOn(err, stderr)
 	}
 	results, err := env.ScoreAll(rs)

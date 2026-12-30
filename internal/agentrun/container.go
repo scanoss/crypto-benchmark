@@ -61,6 +61,7 @@ func (c *Container) Start(ctx context.Context) error {
 	}
 	proxy := c.name + "-proxy"
 	if _, err = docker(ctx, "run", "-d", "--rm", "--name", proxy, "--read-only", "--cap-drop", "ALL",
+		"--memory", "256m", "--memory-swap", "256m", "--cpus", "0.5",
 		"--user", hostUser(), "-v", c.Cbench+":"+boxCbench+":ro", c.Image,
 		boxCbench, "agent-proxy", "--listen", ":"+proxyPort, "--allow", AgentAPI); err == nil {
 		_, err = docker(ctx, "network", "connect", "--alias", "proxy", c.name, proxy)
@@ -112,6 +113,7 @@ func inside(s Spec) Spec {
 func (c *Container) Command(d Driver, s Spec, name, token string) (argv, env []string) {
 	agent, _ := d.Command(inside(s))
 	argv = []string{"docker", "run", "--rm", "--init", "--name", name,
+		"--memory", "3g", "--memory-swap", "3g", "--cpus", "1",
 		"--network", c.name, "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
 		"--user", hostUser(), "--tmpfs", "/tmp:mode=1777", "--tmpfs", boxHome + ":mode=1777"}
 	if s.Code {

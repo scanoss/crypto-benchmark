@@ -14,6 +14,9 @@ func TestContainerCommand(t *testing.T) {
 	code := Spec{Model: "m", Workdir: "/host/corpus/x", Code: true, CbenchBin: "/host/cbench"}
 	argv, env := c.Command(ClaudeCode{}, code, "box", "s3cret-token")
 	line := strings.Join(argv, " ")
+	if !strings.Contains(line, "--memory 3g --memory-swap 3g --cpus 1") {
+		t.Errorf("missing container resource limits: %s", line)
+	}
 	if strings.Contains(line, "s3cret-token") {
 		t.Error("the token is in argv, which is published")
 	}
