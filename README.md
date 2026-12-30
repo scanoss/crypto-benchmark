@@ -242,6 +242,7 @@ scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
 
 - Run again with the same arguments to finish an interrupted collection. The runner verifies the inventory and timing digests before resuming. Each run stores its command, answer, transcript, usage and tool counts. Inspect the transcripts for paths and credentials before publication. `scripts/redact-agent-transcripts.py RUN` checks the public copies. Use `--write` on new copies only.
 - The host set has 540 runs. For the 360 free-shell runs, build the image from `docker/suite-e-agent` and add `--container cbench-suite-e-agent:2.1.352 --arm A,C` to the runner with a second run ID. Judge and score that directory separately.
+- For a [blind review](scripts/suite-e-review/README.md), export the balanced sample with `go run ./scripts/suite-e-review -run "$RUN"`. A separate copy can be reviewed and compared without changing the published scores.
 - `--require-complete` checks that every planned session is present once with consistent versions, permissions and pricing. A timed-out answer still counts. Omit this option for a partial diagnostic.
 
 ### cbench commands
