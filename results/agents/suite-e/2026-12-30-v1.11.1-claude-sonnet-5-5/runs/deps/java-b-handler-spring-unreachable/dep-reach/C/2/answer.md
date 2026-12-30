@@ -1,0 +1,63 @@
+Only one dependency use is reachable on the evidence I have: Tomcat's session-ID `SecureRandom` setup. I judged the scanner's `unknown` cases by reading the app code and reasoning about Tomcat's behavior. I did not trace those call paths with a tool.
+
+- **Entry point:** `Main` starts Spring Boot with embedded Tomcat over plain HTTP on 127.0.0.1. No TLS is configured.
+- **Routes:** The only registered route is `HealthController` `/health`, which returns "ok" and does no cryptography.
+- **Fingerprint code:** `FingerprintController` has no `@RestController` or mapping annotation, and `Main` doesn't reference it. So `FingerprintController`, `Fingerprint.of`, `Digests.digest` and its SHA-256 `MessageDigest` are never called. The scanner agrees that this use is unreachable.
+- **Tomcat session IDs:** `SessionIdGeneratorBase` creates its `SecureRandom` when Tomcat starts its session manager. I mark the three `SecureRandom.getInstance` calls (lines 261, 263, 279) reachable. This is the one verdict I didn't confirm with a tool. The `nextBytes` call at line 233 only runs when a session is created, and `/health` creates none, so I mark it unreachable.
+- **Everything else:** The TLS, certificate, PEM, OpenSSL, JNDI realm, AJP, digest-authentication, WebSocket client, logback socket/SSL, and Spring Boot SSL-bundle code is all unreachable. None of it is reachable from plain HTTP serving. The ordinary Spring Boot startup checks I read were also unreachable: the `ApplicationTemp` MD5, the `DigestUtils` digest and the `AlternativeJdkIdGenerator` random.
+- **Not listed:** Findings with no cryptographic algorithm are left out of the claims. These are the bare `X509Certificate` type references and the `SSLParameters.setCipherSuites`, `getEncoded` and `SecretKeySpec`/`IvParameterSpec` constructor entries. They are all unreachable anyway.
+
+```json
+{"claims": [
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/util/SessionIdGeneratorBase.java","lines":[261,261],"algorithm":"SHA1PRNG","what":"other","verdict":"reachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/util/SessionIdGeneratorBase.java","lines":[263,263],"algorithm":"unknown","what":"other","verdict":"reachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/util/SessionIdGeneratorBase.java","lines":[279,279],"algorithm":"unknown","what":"other","verdict":"reachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/util/SessionIdGeneratorBase.java","lines":[233,233],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.cbench.handlerspring/libb@1.0.0","file":"org/cbench/handlerspring/libb/Digests.java","lines":[11,11],"algorithm":"SHA-256","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-classic@1.5.38","file":"ch/qos/logback/classic/net/SimpleSSLSocketServer.java","lines":[91,91],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-classic@1.5.38","file":"ch/qos/logback/classic/net/SimpleSocketServer.java","lines":[100,100],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-core@1.5.38","file":"ch/qos/logback/core/net/AbstractSSLSocketAppender.java","lines":[61,61],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-core@1.5.38","file":"ch/qos/logback/core/net/AbstractSocketAppender.java","lines":[235,235],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-core@1.5.38","file":"ch/qos/logback/core/net/ssl/SSLContextFactoryBean.java","lines":[80,81],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-core@1.5.38","file":"ch/qos/logback/core/net/ssl/SecureRandomFactoryBean.java","lines":[49,50],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/ch.qos.logback/logback-core@1.5.38","file":"ch/qos/logback/core/util/MD5Util.java","lines":[29,29],"algorithm":"MD5","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/realm/JNDIRealm.java","lines":[2764,2764],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/realm/JNDIRealm.java","lines":[2769,2769],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/realm/SecretKeyCredentialHandler.java","lines":[73,73],"algorithm":"PBKDF2","what":"key-generation","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/valves/SSLValve.java","lines":[251,251],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/catalina/webresources/AbstractResource.java","lines":[148,148],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/coyote/ajp/AjpProcessor.java","lines":[1184,1184],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/AbstractEndpoint.java","lines":[671,679],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/SSLContextWrapper.java","lines":[70,70],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/SSLUtilBase.java","lines":[552,562],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/SSLUtilBase.java","lines":[596,596],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/JSSESSLContext.java","lines":[45,45],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/JSSESSLContext.java","lines":[71,71],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/JSSESupport.java","lines":[132,132],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[329,329],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[407,407],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[527,527],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[566,574],"algorithm":"unknown","what":"key","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[593,593],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/jsse/PEMFile.java","lines":[615,615],"algorithm":"PBKDF2","what":"key-generation","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/openssl/OpenSSLX509Certificate.java","lines":[145,145],"algorithm":"X.509","what":"signature","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/openssl/OpenSSLX509Certificate.java","lines":[182,183],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/openssl/panama/OpenSSLX509Certificate.java","lines":[145,145],"algorithm":"X.509","what":"signature","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/openssl/panama/OpenSSLX509Certificate.java","lines":[182,183],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/net/openssl/panama/OpenSSLLibrary.java","lines":[243,243],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/security/ConcurrentMessageDigest.java","lines":[134,134],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27","file":"org/apache/tomcat/util/security/ConcurrentMessageDigest.java","lines":[172,172],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27","file":"org/apache/tomcat/websocket/DigestAuthenticator.java","lines":[158,158],"algorithm":"unknown","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27","file":"org/apache/tomcat/websocket/Util.java","lines":[141,141],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27","file":"org/apache/tomcat/websocket/Util.java","lines":[150,150],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27","file":"org/apache/tomcat/websocket/WsWebSocketContainer.java","lines":[979,979],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.2","file":"org/springframework/boot/autoconfigure/ssl/CertificateMatcher.java","lines":[54,54],"algorithm":"unknown","what":"signature","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot@4.1.2","file":"org/springframework/boot/ssl/SslManagerBundle.java","lines":[73,73],"algorithm":"unknown","what":"protocol","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot@4.1.2","file":"org/springframework/boot/ssl/pem/PemCertificateParser.java","lines":[77,77],"algorithm":"X.509","what":"certificate","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot@4.1.2","file":"org/springframework/boot/ssl/pem/PemPrivateKeyParser.java","lines":[244,253],"algorithm":"unknown","what":"key","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot@4.1.2","file":"org/springframework/boot/ssl/pem/PemPrivateKeyParser.java","lines":[442,447],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework.boot/spring-boot@4.1.2","file":"org/springframework/boot/system/ApplicationTemp.java","lines":[192,192],"algorithm":"SHA-1","what":"hash","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework/spring-core@7.0.10","file":"org/springframework/util/AlternativeJdkIdGenerator.java","lines":[42,42],"algorithm":"unknown","what":"other","verdict":"unreachable"},
+{"component":"pkg:maven/org.springframework/spring-core@7.0.10","file":"org/springframework/util/DigestUtils.java","lines":[115,115],"algorithm":"MD5","what":"hash","verdict":"unreachable"}
+]}
+```

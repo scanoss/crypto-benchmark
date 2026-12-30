@@ -294,6 +294,8 @@ Claim precision = supported / (supported + unsupported), where `supported_indire
 
 ### Suite E limits known before the run
 
+These were the conditions for the first run sets on 2026-12-21. The [v1 replication](#agent-replication) keeps the fixtures and scoring rules. Its hybrid scans have gaps in dependency coverage, so the complete-inventory assumption below applies only to the original run sets.
+
 - **The pool tilts `repo` recall toward the inventory.** See [the answer key](#suite-e-answer-key). Files recall is the view without that tilt, and it is small.
 - **`deps` is an upper bound.** Its fixtures were written for this benchmark by an author who saw crypto-finder's output, and the inventory is right on every pair. It shows what an agent does with a correct dependency inventory against reading installed library code. It does not show how good the inventory is on real dependencies, and cryptography in third-party packages of the fixtures (a web framework's own) is out of scope and not scored.
 - **The scan is not free.** Arms B and C start from a scan that arm A does not have. Its seconds are reported; its price is a SCANOSS key.
@@ -668,3 +670,5 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-30 | In the v1 suite B report, distinguish requests rejected for having no direct dependency. | After observing this response on Rust fixtures, add a fixed diagnostic to the resolution table. Keep the registered treatment of every failure and the original scans. |
 | 2026-12-30 | Clarify Java preparation and record fallback cache counts and inventory digests in the real-track runner. | The original hybrid runs used separate preparation and scan containers. Future replications now save the same diagnostics automatically. The archived inputs and scoring rules are unchanged. |
 | 2026-12-30 | After the first real dependency score, inspect a session with two result events. | The final notification in rclone C/4 had no claims. Keep the 135 original scores and report separately what changes if only its earlier answer is used. This is a post hoc sensitivity check. |
+| 2026-12-30 | Add a read-only [transcript audit](scripts/check-agent-results.py) during the v1 series after observing a background notification in a separate run. | Verify that each saved answer corresponds to a single result event. The runner continues to store the final result. This diagnostic never changes inclusion or scoring. |
+| 2026-12-30 | After the first v1 host score, add a descriptive [breakdown by inventory coverage](scripts/suite-e-inventory-view.py) for both run sets. | Show where access to code recovered items missing from the inventory. Group exact matches by the existing location overlap field in `items.tsv`. This does not change matching, scores or which sessions count. |

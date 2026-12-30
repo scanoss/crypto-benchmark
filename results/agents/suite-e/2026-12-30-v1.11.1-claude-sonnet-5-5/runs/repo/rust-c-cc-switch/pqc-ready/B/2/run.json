@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-cc-switch",
+  "question": "pqc-ready",
+  "arm": "B",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:50:11.881471985Z",
+  "seconds": 13.221213543,
+  "api_seconds": 12.296,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1383,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2884,
+      "cache_read": 11516
+    }
+  },
+  "cost_usd": 0.026533599999999997,
+  "cost_usd_reported": 0.0265336,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "mcp__inventory__inventory_search": 3,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+    "sha256": "a55fbc123d3fd8fc0a74858c260c00e4ca188052d20046f26943cb405a80bb8a"
+  }
+}

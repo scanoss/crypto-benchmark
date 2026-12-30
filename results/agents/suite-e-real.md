@@ -117,6 +117,10 @@ Only six applications returned dependency data for the target ecosystem. Memos a
 
 Across nine attempts, the scanner used 2,479 seconds plus 618 seconds to prepare Gradle inputs. A single question that requires a new inventory bears that upfront cost. The agent timings above model an inventory that already exists.
 
+## How this differs from the dependency fixtures
+
+The [separate v1 experiment](suite-e-v1.md#thirty-dependency-fixtures) asks about 15 pairs of small applications with controlled call paths. In its container runs, adding the inventory to code raised exact matches from 73 to 111 out of 132. Here the same comparison went from 808 to 639 out of 1,335. The dependency trees, answer keys and number of repetitions differ. Pooling the two tracks would hide this reversal.
+
 ## What this does not establish
 
 - The [Snyk Evo CBOM experiment](https://snyk.io/blog/evo-cbom-post-quantum-benchmark/) used three access conditions and 108 runs on an internal estate. It asked broader migration questions. This track asks one dependency question on nine pinned projects. The models, services, keys and scoring denominators differ. The percentages do not rank the products.

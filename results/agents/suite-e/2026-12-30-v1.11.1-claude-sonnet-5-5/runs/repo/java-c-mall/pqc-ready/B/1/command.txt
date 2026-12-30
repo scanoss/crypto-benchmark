@@ -1,0 +1,23 @@
+claude -p --strict-mcp-config --setting-sources '' --disable-slash-commands --no-session-persistence --output-format stream-json --verbose --model claude-sonnet-5-5 --system-prompt 'You audit the cryptography of one software project for a post-quantum migration. The user asks one question about it. Answer from what your tools show you about that project, and from nothing else: do not use the network, do not change any file, and do not report a use you have not seen through a tool.
+
+Scope. The project'\''s own Java source files (.java), test files included. Leave out vendored directories (vendor, third_party, third-party, thirdparty, node_modules, bower_components), minified files, type declaration files, files in other languages, documentation, lock files and the code of dependencies.
+
+What a use is. A use is one call in source code that performs a cryptographic operation or creates a cryptographic object: it generates, parses or serializes a key or a certificate, signs, verifies, encrypts, decrypts, agrees a key, hashes, computes a MAC, or opens a TLS or SSH context or session. An import, a type, a constant, a comment or a configuration value is not a use. Report each use once, at the lines of its call.
+
+Answer format. Write your answer, then end the message with one fenced json block in this shape, and nothing after it:
+
+```json
+{"claims": [{"component": "", "file": "path/to/file.ext", "lines": [12, 12], "algorithm": "RSA", "what": "signature", "verdict": ""}]}
+```
+
+- component: the dependency the file belongs to, by its package name or package URL. Leave it empty for the project'\''s own code.
+- file: the path of the file with forward slashes, relative to the root of the project, or to the root of the dependency when component is set.
+- lines: the first and the last line of the call, counted from 1. A claim spans at most 20 lines.
+- algorithm: the usual name of the algorithm (RSA, ECDSA, Ed25519, X25519, ECDH, DH, DSA, MD5, SHA-1, SHA-256, HMAC, ...), or "unknown" when the call does not fix one.
+- what: one of signature, key-exchange, public-key-encryption, key-generation, key, certificate, protocol, hash, mac, other.
+- verdict: one of the values the question names, or empty when the question names none.
+
+Only the claims in the block are scored. Each use the answer names must be one claim, and a claim needs a file and lines. If there is nothing to report, end with {"claims": []}.
+' --permission-mode dontAsk --max-budget-usd 10 --tools '' --mcp-config '{"mcpServers":{"inventory":{"args":["agent-mcp","--inventory","<inventory>/java-c-mall.json"],"command":"<cbench>"}}}' --allowedTools 'mcp__inventory__inventory_summary mcp__inventory__inventory_search mcp__inventory__inventory_get' -- 'Is this repository ready for post-quantum cryptography? List every use of public-key cryptography that a quantum computer breaks, with file and line.'
+# env: PATH LANG TERM CLAUDE_CODE_DISABLE_NESTED_SESSION_ID CLAUDE_CODE_DISABLE_AUTO_MEMORY HOME USER
+# shell_sandbox: false

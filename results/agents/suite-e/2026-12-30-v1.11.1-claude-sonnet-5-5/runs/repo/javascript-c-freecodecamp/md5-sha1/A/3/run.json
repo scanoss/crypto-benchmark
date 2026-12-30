@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "javascript-c-freecodecamp",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:58:09.198545065Z",
+  "seconds": 8.948827137,
+  "api_seconds": 7.998,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 960,
+      "cache_write_5m": 0,
+      "cache_write_1h": 1479,
+      "cache_read": 18171
+    }
+  },
+  "cost_usd": 0.0173451,
+  "cost_usd_reported": 0.0173451,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2,
+    "Read": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

@@ -1,5 +1,7 @@
 # Suite E: an agent with and without the crypto-finder inventory
 
+> This page preserves the original 2026-12-21 experiment. The [v1.11.1 replication](suite-e-v1.md) repeats both run sets with the new engine and hybrid dependency inventories. The earlier fixture scans used local analysis and covered all 15 pairs.
+
 Suite E asks whether the same agent answers questions about a project's cryptography better, faster and cheaper when it can query a crypto-finder inventory than when it only searches the code. The rules are in [METHODOLOGY.md](../../METHODOLOGY.md#suite-e), frozen before any agent ran. This page reports the first run set, [2026-12-21-claude-sonnet-5-5](suite-e/2026-12-21-claude-sonnet-5-5/README.md): 540 runs of Claude Code 2.1.352 with `claude-sonnet-5-5`. A second run set, [with a free shell in a container](#second-run-set-a-free-shell), repeats arms A and C with 360 runs. It changed how the dependencies result reads.
 
 ## Summary

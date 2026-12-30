@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "javascript-c-freecodecamp",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:58:18.167430484Z",
+  "seconds": 19.267457759,
+  "api_seconds": 17.918,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 2311,
+      "cache_write_5m": 0,
+      "cache_write_1h": 8949,
+      "cache_read": 36142
+    }
+  },
+  "cost_usd": 0.0625362,
+  "cost_usd_reported": 0.0625362,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 3
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}
