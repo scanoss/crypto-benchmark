@@ -19,6 +19,28 @@ cd "$root"
 source scripts/crypto-finder-v1.sh
 require_release "$cf"
 case "$work/" in "$root"/*) echo 'use a WORK directory outside the repository' >&2; exit 2 ;; esac
+# On a shared Linux host the hard cap alone cannot protect workloads
+# already using most of RAM. This optional admission check runs before
+# preparation and before the timer, so waiting never consumes scan time.
+wait_for_memory() {
+	local floor=${CBENCH_MIN_AVAILABLE_MIB:-0} available good=0
+	if [[ ! $floor =~ ^(0|[1-9][0-9]*)$ ]]; then
+		echo "CBENCH_MIN_AVAILABLE_MIB must be a non-negative integer" >&2
+		exit 2
+	fi
+	(( floor > 0 )) || return 0
+	if (( floor > $(awk '/^MemTotal:/ {print int($2/1024)}' /proc/meminfo) )); then
+		echo "requested headroom exceeds host memory" >&2
+		exit 2
+	fi
+	while (( good < 3 )); do
+		available=$(awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)
+		if (( available >= floor )); then good=$((good+1)); else good=0; fi
+		if (( good < 3 )); then sleep 10; fi
+	done
+}
+
+wait_for_memory
 raw=$work/scan-real/$SCAN_SET
 project=$work/real
 cap=$root/scripts/capped-scan.sh
@@ -91,7 +113,7 @@ java_scan() {
 	mkdir -p "$dir/build-user" "$cache"
 	cp -a --reflink=auto "$project/$id/app" "$dir/app"
 	cp -a --reflink=auto "$(java_cache "$id")" "$dir/build-user/.gradle"
-	common=(--rm --init --memory 12g --memory-swap 12g --cpus 2 --cpu-shares 128
+	common=(--rm --init --memory 12g --memory-swap 12g --cpus 2 --cpu-shares 128 --oom-score-adj 500
 		--user "$(id -u):$(id -g)" -e HOME=/out/build-user -e GRADLE_USER_HOME=/out/build-user/.gradle
 		-e MAVEN_CONFIG=/out/build-user/.m2 -v "$dir/build-user:/out/build-user" -v "$dir/tmp:/tmp"
 		-v "$dir/app:/app" -w /app)
@@ -102,6 +124,7 @@ java_scan() {
 	local t=$SECONDS
 	"${prepare[@]}" >"$dir/gradle.log" 2>&1
 	echo "$((SECONDS-t))" >"$dir/prepare-seconds"
+	wait_for_memory
 	mkdir -p "$dir/build-user/.gradle/init.d"
 	echo 'gradle.startParameter.offline = true' >"$dir/build-user/.gradle/init.d/offline.gradle"
 	cp -a "$lease" "$cache/"
@@ -117,15 +140,15 @@ java_scan() {
 }
 
 scan() {
-	local id=$1 dir=$raw/$1 status=0 started
+	local id=$1 dir=$raw/$1 status=0
 	if [[ ! -f $dir/out/exit ]]; then
 		if [[ -e $dir ]]; then
 			echo "incomplete attempt in $dir, inspect it before continuing" >&2
 			exit 1
 		fi
+		wait_for_memory
 		mkdir -p "$dir"/{mined,tmp,out}
 		date -u +%FT%TZ >"$dir/start"
-		started=$SECONDS
 		echo 0 >"$dir/prepare-seconds"
 		echo "$(cat "$dir/start") scanning $id"
 		case $id in
@@ -136,7 +159,7 @@ scan() {
 		if [[ ! -f $dir/out/exit ]]; then
 			# The kernel can also terminate the wrapper on a memory kill.
 			if [[ $status != 137 ]]; then echo "interrupted scan: $id" >&2; exit 1; fi
-			echo "$((SECONDS-started))" >"$dir/out/seconds"
+			echo "$(( $(date +%s) - $(stat -c %Y "$dir/out/started") ))" >"$dir/out/seconds"
 			echo unknown >"$dir/out/peak"
 			echo unknown >"$dir/out/swap"
 			echo unknown >"$dir/out/oom"

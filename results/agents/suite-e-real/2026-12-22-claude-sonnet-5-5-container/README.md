@@ -21,6 +21,8 @@ To repeat the experiment, set `RUN` and `INV` to new paths. To inspect the recor
 ```sh
 export GOTOOLCHAIN=go1.27.5 GOMAXPROCS=2
 scripts/prepare-suite-e-real.sh "$WORK"
+# Optional on shared hosts. Set to 0 or omit on smaller machines.
+export CBENCH_MIN_AVAILABLE_MIB=20480
 scripts/scan-suite-e-real.sh "$CF_BIN" "$WORK" "$CF_SOURCE" "$INV"
 CGO_ENABLED=0 go build -o "$WORK/cbench" ./cmd/cbench
 docker build -t cbench-suite-e-agent:2.1.352 docker/suite-e-agent
