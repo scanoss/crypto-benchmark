@@ -1,0 +1,27 @@
+schema_version: "1"
+entry: java-c-jadx
+labels:
+  - asset: gt-0001
+    question: md5-sha1
+    label: safe
+    notes: "md5Sum builds cache keys and directory names from input hashes (JadxArgs.java:868, PluginContext.java:114, XApkLoader.java:85), FileUtils.java:498."
+  - asset: gt-0002
+    question: pk-audit
+    label: undetermined
+    notes: "ApkVerifier verifies the signature of whatever APK the user opens; the signing key comes from the file, ApkSignatureNode.java:176."
+  - asset: gt-0003
+    question: pk-audit
+    label: undetermined
+    notes: "Certificates are read from an input stream of the opened APK, so the key comes from outside the repository, CertificateManager.java:42."
+  - asset: gt-0004
+    question: md5-sha1
+    label: safe
+    notes: "MD5 certificate thumbprint is only displayed to the user next to SHA-1 and SHA-256 in the certificate view, CertificateManager.java:83,158."
+  - asset: gt-0005
+    question: md5-sha1
+    label: safe
+    notes: "SHA-1 certificate thumbprint is only displayed to the user in the certificate view, CertificateManager.java:84,158."
+  - asset: gt-0007
+    question: pk-audit
+    label: undetermined
+    notes: "Encodes a certificate taken from the opened APK to compute a display thumbprint; its key is not fixed by the repository, CertificateManager.java:159."

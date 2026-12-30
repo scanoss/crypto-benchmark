@@ -1,0 +1,7 @@
+schema_version: "1"
+entry: rust-c-cc-switch
+labels:
+  - asset: gt-0011
+    question: pk-audit
+    label: undetermined
+    notes: "Root store is webpki roots plus native system certificates loaded at runtime, so the certificates come from outside the repository, hyper_client.rs:620-623."

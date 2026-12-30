@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "python-c-graphify",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:48:26.102867299Z",
+  "seconds": 12.250382047,
+  "api_seconds": 10.579,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1091,
+      "cache_write_5m": 0,
+      "cache_write_1h": 6654,
+      "cache_read": 23736
+    }
+  },
+  "cost_usd": 0.0399116,
+  "cost_usd_reported": 0.0399116,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

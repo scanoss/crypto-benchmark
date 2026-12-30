@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-caveman",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T21:27:55.141483881Z",
+  "seconds": 26.853991488,
+  "api_seconds": 25.915,
+  "turns": 8,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 3983,
+      "cache_write_5m": 0,
+      "cache_write_1h": 10232,
+      "cache_read": 36214
+    }
+  },
+  "cost_usd": 0.0843954,
+  "cost_usd_reported": 0.0843954,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 7
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

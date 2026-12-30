@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "javascript-b-handler-express-reachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:10:39.15443979Z",
+  "seconds": 18.409641805,
+  "api_seconds": 17.569,
+  "turns": 10,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 2272,
+      "cache_write_5m": 0,
+      "cache_write_1h": 6002,
+      "cache_read": 36244
+    }
+  },
+  "cost_usd": 0.050372400000000005,
+  "cost_usd_reported": 0.0503724,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Glob": 1,
+    "Grep": 2,
+    "Read": 5
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

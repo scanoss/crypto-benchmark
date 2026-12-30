@@ -1,0 +1,101 @@
+{
+  "schema_version": "1",
+  "entry": "java-c-mall",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "mall-demo/src/main/java/com/macro/mall/demo/config/SecurityConfig.java",
+      "start_line": 41,
+      "end_line": 41,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "family": "bcrypt",
+      "parameter_set": "10",
+      "library": "spring-security-crypto",
+      "api": "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e",
+      "match": "return new BCryptPasswordEncoder();",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 2,
+      "file": "mall-security/src/main/java/com/macro/mall/security/config/CommonSecurityConfig.java",
+      "start_line": 21,
+      "end_line": 21,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "family": "bcrypt",
+      "parameter_set": "10",
+      "library": "spring-security-crypto",
+      "api": "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e",
+      "match": "return new BCryptPasswordEncoder();",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 3,
+      "file": "mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java",
+      "start_line": 53,
+      "end_line": 53,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA256",
+      "family": "HMAC",
+      "hash": "SHA-256",
+      "parameter_set": "256",
+      "operation": "tag",
+      "library": "Hutool",
+      "api": "cn.hutool.jwt.JWTUtil.createToken",
+      "match": "return JWTUtil.createToken(claims, getSigningKey());",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "com.macro.mall.security.util.JwtTokenUtil.generateToken",
+        "cn.hutool.jwt.JWTUtil.createToken"
+      ],
+      "entry_kind": "no_callers"
+    },
+    {
+      "id": 4,
+      "file": "mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java",
+      "start_line": 62,
+      "end_line": 62,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC",
+      "family": "HMAC",
+      "operation": "verify",
+      "library": "Hutool",
+      "api": "cn.hutool.jwt.JWTUtil.verify",
+      "match": "if (!JWTUtil.verify(token, getSigningKey())) {",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "com.macro.mall.security.util.JwtTokenUtil.getUserNameFromToken",
+        "com.macro.mall.security.util.JwtTokenUtil.getPayloadFromToken",
+        "cn.hutool.jwt.JWTUtil.verify"
+      ],
+      "entry_kind": "framework_entry"
+    }
+  ]
+}

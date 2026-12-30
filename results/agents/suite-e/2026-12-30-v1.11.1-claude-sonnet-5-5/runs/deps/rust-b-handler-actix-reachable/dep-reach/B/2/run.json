@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "rust-b-handler-actix-reachable",
+  "question": "dep-reach",
+  "arm": "B",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:26:28.832186144Z",
+  "seconds": 7.648054169,
+  "api_seconds": 6.634,
+  "turns": 2,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 4,
+      "output": 783,
+      "cache_write_5m": 0,
+      "cache_write_1h": 1524,
+      "cache_read": 4910
+    }
+  },
+  "cost_usd": 0.014425,
+  "cost_usd_reported": 0.014425000000000002,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "mcp__inventory__inventory_search": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+    "sha256": "129bb0f7f62064f36c6737a8365744a02dac5752b0848a0dbcee4742ad41d3cc"
+  }
+}

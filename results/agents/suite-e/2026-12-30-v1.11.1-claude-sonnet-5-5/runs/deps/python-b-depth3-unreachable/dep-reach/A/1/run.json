@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "python-b-depth3-unreachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:11:26.733834753Z",
+  "seconds": 28.900162989000002,
+  "api_seconds": 27.963,
+  "turns": 16,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 18,
+      "output": 2711,
+      "cache_write_5m": 0,
+      "cache_write_1h": 11655,
+      "cache_read": 107783
+    }
+  },
+  "cost_usd": 0.0845443,
+  "cost_usd_reported": 0.0845443,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 2,
+    "Glob": 4,
+    "Grep": 1,
+    "Read": 8
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

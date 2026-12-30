@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "python-c-yt-dlp",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:49:17.974246633Z",
+  "seconds": 32.942799977,
+  "api_seconds": 32.085,
+  "turns": 11,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 4657,
+      "cache_write_5m": 0,
+      "cache_write_1h": 22383,
+      "cache_read": 103265
+    }
+  },
+  "cost_usd": 0.1464565,
+  "cost_usd_reported": 0.1464565,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 5,
+    "Read": 4
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-ollama",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:52:14.611942307Z",
+  "seconds": 14.608801695,
+  "api_seconds": 13.764,
+  "turns": 7,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1791,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2529,
+      "cache_read": 25178
+    }
+  },
+  "cost_usd": 0.030559799999999998,
+  "cost_usd_reported": 0.030559799999999998,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 1,
+    "Read": 4
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

@@ -124,6 +124,34 @@ A suite B pair is two entries, a `reachable` and an `unreachable` variant of one
 
 `cbench validate` refuses a pair entry without a scenario, and a pair asset with `reachable: unknown`, without `distance`, with `reachable: true` and no `path`, or with `reachable: false` and a `path`.
 
+## Suite E labels
+
+Suite E asks an agent two questions whose answers need a judgement the fields above do not carry ([METHODOLOGY.md](../METHODOLOGY.md#suite-e-answer-key)). `groundtruth/E/<entry>.yaml` adds that judgement as a label on an existing asset of the entry's suite C `pool` ground truth. A label never changes the asset, and an asset is still an asset whatever its label: purpose does not decide what is annotated, only how a use is labelled here.
+
+```yaml
+schema_version: "1"
+entry: python-c-yt-dlp
+labels:
+  - asset: gt-0042
+    question: md5-sha1
+    label: safe
+    notes: "Digest of the URL used as a cache file name."
+```
+
+**`md5-sha1`: is the MD5 or SHA-1 use safe?** Every `algorithm` asset whose algorithm or `hash` parameter is MD5 or SHA-1 gets one label. Read the function that holds the call and follow the result to where the program uses it.
+
+- `unsafe`: something relies on the hash for security. The digest or MAC authenticates data or a peer, signs or verifies (an HMAC, the digest of a signature, a request signature an API checks, a token, a one-time password), derives or checks a password or a key, or checks the integrity of something an attacker could change. A use is `unsafe` even when a protocol or a remote service fixes the algorithm and the program cannot choose another. A keyless digest that a remote service checks before it answers (an anti-bot challenge answer, a request token anyone could compute) is `unsafe` too: the service relies on it, however weak.
+- `safe`: nothing relies on its collision or preimage resistance. The digest names or finds something (a cache key, an identifier, a deduplication key, an ETag, a content-addressed file name), detects accidental corruption, or fills a field that a file format or a protocol defines with no security purpose.
+- `unclear`: the code in the repository does not show what the result is used for. A helper that hands the digest to callers of both kinds, or to callers outside the repository, is `unclear`. A test that only checks the hash function is labelled by what the code under test uses the hash for, and is `unclear` when the test computes it for nothing else.
+
+**`pk-audit`: does the public-key use meet the question's list?** The list is P-384, RSA-3072, ML-KEM and ML-DSA. The methodology derives the label when the asset states the algorithm with its curve or key size. A label is annotated for an RSA asset with no `key_size`, an EC, ECDSA or ECDH asset with no `curve`, a `signature`, `key-agree`, `kem` or `pke` asset with no algorithm, and a `certificate` asset.
+
+- `flagged`: the repository fixes the key to something off the list. The key the call uses is generated or configured in the repository with a stated size or curve (an RSA key generated with 2048 bits and loaded here), or the call fixes an algorithm that can never be on the list.
+- `allowed`: the repository fixes the key to P-384, to RSA with 3072 bits, or to ML-KEM or ML-DSA.
+- `undetermined`: the key or certificate comes from outside the repository (a file, an environment variable, a peer), or the repository does not state its size or curve. Most certificate parses and key loads are `undetermined`.
+
+Write in `notes` the file and line that decided a `flagged` or `allowed` label, and for `md5-sha1` what the digest is used for. Two annotators label independently and every disagreement is resolved by reading the code, as in [Process](#process).
+
 ## Process
 
 In version 1, annotators are agents; there is no human annotator. Two annotators label each entry independently from the program files and this guide. One may be the author of the programs, and for a [contributed](../METHODOLOGY.md#versions-and-contributions) entry the first is the contributor, a person or an agent; the other is a fresh agent that sees only the program files, this guide, the schema and the `internal/algo` tables, never the first annotation. The two lists are diffed, every disagreement is resolved by reading the code against this guide, and the resolution goes into the asset's `notes`. Agreement counts per entry are recorded in [annotation-log.md](annotation-log.md).

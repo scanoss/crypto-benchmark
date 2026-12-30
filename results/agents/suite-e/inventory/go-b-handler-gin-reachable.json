@@ -1,0 +1,1910 @@
+{
+  "schema_version": "1",
+  "entry": "go-b-handler-gin-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "libb.go",
+      "start_line": 6,
+      "end_line": 6,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "sum := sha256.Sum256(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/handler-gin/libb@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/handler-gin/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/handler-gin/libb@v1.0.0"
+      ],
+      "call_chain": [
+        "example.com/cbench/handler-gin/liba.Fingerprint",
+        "example.com/cbench/handler-gin/libb.Digest",
+        "crypto/sha256.Sum256"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 2,
+      "file": "baked_in.go",
+      "start_line": 743,
+      "end_line": 743,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "Keccak-256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "golang.org/x/crypto/sha3",
+      "api": "sha3.NewLegacyKeccak256",
+      "match": "h := sha3.NewLegacyKeccak256()",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/sha3.NewLegacyKeccak256"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "baked_in.go",
+      "start_line": 782,
+      "end_line": 782,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "h := sha256.New()",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1"
+      ],
+      "call_chain": [
+        "crypto/sha256.New"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "baked_in.go",
+      "start_line": 785,
+      "end_line": 785,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "h = sha256.New()",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1"
+      ],
+      "call_chain": [
+        "crypto/sha256.New"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "http3/server.go",
+      "start_line": 230,
+      "end_line": 230,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "crypto/tls",
+      "api": "tls.LoadX509KeyPair",
+      "match": "certs[0], err = tls.LoadX509KeyPair(certFile, keyFile)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/tls.LoadX509KeyPair"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "http3/server.go",
+      "start_line": 735,
+      "end_line": 735,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "operation": "other",
+      "library": "crypto/tls",
+      "api": "tls.LoadX509KeyPair",
+      "match": "certs[0], err = tls.LoadX509KeyPair(certFile, keyFile)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/tls.LoadX509KeyPair"
+      ]
+    },
+    {
+      "id": 7,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 30,
+      "end_line": 30,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "return cipherSuite{ID: tls.TLS_AES_128_GCM_SHA256, Hash: crypto.SHA256, KeyLen: 16, AEAD: aeadAESGCMTLS13}",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 8,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 37,
+      "end_line": 37,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "return cipherSuite{ID: tls.TLS_CHACHA20_POLY1305_SHA256, Hash: crypto.SHA256, KeyLen: 32, AEAD: aeadChaCha20Poly1305}",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 9,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 39,
+      "end_line": 39,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-384",
+      "family": "SHA-2",
+      "parameter_set": "384",
+      "operation": "digest",
+      "library": "crypto/sha512",
+      "api": "crypto.SHA384",
+      "match": "return cipherSuite{ID: tls.TLS_AES_256_GCM_SHA384, Hash: crypto.SHA384, KeyLen: 32, AEAD: aeadAESGCMTLS13}",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 10,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 53,
+      "end_line": 53,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "AES",
+      "family": "AES",
+      "operation": "keygen",
+      "library": "crypto/aes",
+      "api": "aes.NewCipher",
+      "match": "aes, err := aes.NewCipher(key)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 11,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 53,
+      "end_line": 57,
+      "asset_type": "algorithm",
+      "primitive": "ae",
+      "algorithm": "AES-GCM",
+      "family": "AES",
+      "mode": "gcm",
+      "library": "crypto/cipher",
+      "api": "cipher.NewGCM",
+      "match": "aes, err := aes.NewCipher(key)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\taead, err := cipher.NewGCM(aes)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 12,
+      "file": "internal/handshake/cipher_suite.go",
+      "start_line": 71,
+      "end_line": 71,
+      "asset_type": "algorithm",
+      "primitive": "ae",
+      "algorithm": "ChaCha20-Poly1305",
+      "family": "ChaCha20",
+      "parameter_set": "256",
+      "library": "golang.org/x/crypto/chacha20poly1305",
+      "api": "chacha20poly1305.New",
+      "match": "aead, err := chacha20poly1305.New(key)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20poly1305.New"
+      ]
+    },
+    {
+      "id": 13,
+      "file": "internal/handshake/header_protector.go",
+      "start_line": 49,
+      "end_line": 49,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "AES",
+      "family": "AES",
+      "operation": "keygen",
+      "library": "crypto/aes",
+      "api": "aes.NewCipher",
+      "match": "block, err := aes.NewCipher(hpKey)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 14,
+      "file": "internal/handshake/header_protector.go",
+      "start_line": 116,
+      "end_line": 116,
+      "asset_type": "algorithm",
+      "primitive": "stream-cipher",
+      "algorithm": "ChaCha20",
+      "family": "ChaCha20",
+      "library": "golang.org/x/crypto/chacha20",
+      "api": "chacha20.NewUnauthenticatedCipher",
+      "match": "cipher, err := chacha20.NewUnauthenticatedCipher(p.key[:], sample[4:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20.NewUnauthenticatedCipher"
+      ]
+    },
+    {
+      "id": 15,
+      "file": "internal/handshake/hkdf.go",
+      "start_line": 21,
+      "end_line": 21,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "HKDF",
+      "family": "HKDF",
+      "operation": "keyderive",
+      "library": "crypto/hkdf",
+      "api": "hkdf.Expand",
+      "match": "expanded, err := hkdf.Expand(hash.New, secret, string(b), length)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Expand"
+      ]
+    },
+    {
+      "id": 16,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 25,
+      "end_line": 25,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "algorithm": "TLS",
+      "operation": "encrypt",
+      "library": "crypto/tls",
+      "api": "tls.CipherSuite",
+      "match": "var initialSuite = getCipherSuite(tls.TLS_AES_128_GCM_SHA256)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "github.com/quic-go/quic-go/internal/handshake.getCipherSuite"
+      ]
+    },
+    {
+      "id": 17,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 62,
+      "end_line": 62,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "HKDF",
+      "family": "HKDF",
+      "operation": "keyderive",
+      "library": "crypto/hkdf",
+      "api": "hkdf.Extract",
+      "match": "initialSecret, err := hkdf.Extract(crypto.SHA256.New, connID.Bytes(), salt)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Extract"
+      ]
+    },
+    {
+      "id": 18,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 62,
+      "end_line": 62,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "initialSecret, err := hkdf.Extract(crypto.SHA256.New, connID.Bytes(), salt)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Extract"
+      ]
+    },
+    {
+      "id": 19,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 66,
+      "end_line": 66,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "clientSecret = hkdfExpandLabel(crypto.SHA256, initialSecret, []byte{}, \"client in\", crypto.SHA256.Size())",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "github.com/quic-go/quic-go/internal/handshake.hkdfExpandLabel"
+      ]
+    },
+    {
+      "id": 20,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 66,
+      "end_line": 66,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "clientSecret = hkdfExpandLabel(crypto.SHA256, initialSecret, []byte{}, \"client in\", crypto.SHA256.Size())",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "Size"
+      ]
+    },
+    {
+      "id": 21,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 67,
+      "end_line": 67,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "serverSecret = hkdfExpandLabel(crypto.SHA256, initialSecret, []byte{}, \"server in\", crypto.SHA256.Size())",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "github.com/quic-go/quic-go/internal/handshake.hkdfExpandLabel"
+      ]
+    },
+    {
+      "id": 22,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 67,
+      "end_line": 67,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "serverSecret = hkdfExpandLabel(crypto.SHA256, initialSecret, []byte{}, \"server in\", crypto.SHA256.Size())",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "Size"
+      ]
+    },
+    {
+      "id": 23,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 78,
+      "end_line": 78,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "key = hkdfExpandLabel(crypto.SHA256, secret, []byte{}, keyLabel, 16)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "github.com/quic-go/quic-go/internal/handshake.hkdfExpandLabel"
+      ]
+    },
+    {
+      "id": 24,
+      "file": "internal/handshake/initial_aead.go",
+      "start_line": 79,
+      "end_line": 79,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "iv = hkdfExpandLabel(crypto.SHA256, secret, []byte{}, ivLabel, 12)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "github.com/quic-go/quic-go/internal/handshake.hkdfExpandLabel"
+      ]
+    },
+    {
+      "id": 25,
+      "file": "internal/handshake/retry.go",
+      "start_line": 21,
+      "end_line": 21,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "AES",
+      "family": "AES",
+      "operation": "keygen",
+      "library": "crypto/aes",
+      "api": "aes.NewCipher",
+      "match": "aes, err := aes.NewCipher(key[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 26,
+      "file": "internal/handshake/retry.go",
+      "start_line": 21,
+      "end_line": 36,
+      "asset_type": "algorithm",
+      "primitive": "ae",
+      "algorithm": "AES-GCM",
+      "family": "AES",
+      "mode": "gcm",
+      "library": "crypto/cipher",
+      "api": "cipher.NewGCM",
+      "match": "aes, err := aes.NewCipher(key[:])\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tvar aead cipher.AEAD\n\t// Retry packet authentication uses the fixed key and nonce specified by RFC 9000.\n\t// It acts as an integrity tag for the Retry packet itself, protecting against\n\t// accidental modification and making injectio",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/fips140.WithoutEnforcement"
+      ]
+    },
+    {
+      "id": 27,
+      "file": "internal/handshake/tls_config_go126.go",
+      "start_line": 12,
+      "end_line": 12,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "crypto/tls",
+      "api": "tls.VersionTLS13",
+      "match": "conf.MinVersion = tls.VersionTLS13",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 28,
+      "file": "internal/handshake/tls_config_go126.go",
+      "start_line": 12,
+      "end_line": 12,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "crypto/tls",
+      "api": "tls.VersionTLS13",
+      "match": "conf.MinVersion = tls.VersionTLS13",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 29,
+      "file": "internal/handshake/tls_config_go126.go",
+      "start_line": 22,
+      "end_line": 22,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "crypto/tls",
+      "api": "tls.VersionTLS13",
+      "match": "conf.MinVersion = tls.VersionTLS13",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 30,
+      "file": "internal/handshake/tls_config_go126.go",
+      "start_line": 22,
+      "end_line": 22,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "crypto/tls",
+      "api": "tls.VersionTLS13",
+      "match": "conf.MinVersion = tls.VersionTLS13",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ]
+    },
+    {
+      "id": 31,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 30,
+      "end_line": 30,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "if _, err := rand.Read(salt[:]); err != nil {",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 32,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 59,
+      "end_line": 59,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "HKDF-sha256",
+      "family": "HKDF",
+      "parameter_set": "HKDF-sha256",
+      "operation": "keyderive",
+      "library": "crypto/hkdf",
+      "api": "hkdf.Extract",
+      "match": "prk, err := hkdf.Extract(sha256.New, s.key[:], salt)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Extract"
+      ]
+    },
+    {
+      "id": 33,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 59,
+      "end_line": 59,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "prk, err := hkdf.Extract(sha256.New, s.key[:], salt)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Extract"
+      ]
+    },
+    {
+      "id": 34,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 64,
+      "end_line": 64,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "HKDF-sha256",
+      "family": "HKDF",
+      "parameter_set": "HKDF-sha256",
+      "operation": "keyderive",
+      "library": "crypto/hkdf",
+      "api": "hkdf.Expand",
+      "match": "key, err := hkdf.Expand(sha256.New, prk, tokenProtectorHKDFInfo, 32)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Expand"
+      ]
+    },
+    {
+      "id": 35,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 64,
+      "end_line": 64,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "key, err := hkdf.Expand(sha256.New, prk, tokenProtectorHKDFInfo, 32)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hkdf.Expand"
+      ]
+    },
+    {
+      "id": 36,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 69,
+      "end_line": 69,
+      "asset_type": "algorithm",
+      "primitive": "block-cipher",
+      "algorithm": "AES",
+      "family": "AES",
+      "operation": "keygen",
+      "library": "crypto/aes",
+      "api": "aes.NewCipher",
+      "match": "c, err := aes.NewCipher(key)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 37,
+      "file": "internal/handshake/token_protector.go",
+      "start_line": 69,
+      "end_line": 73,
+      "asset_type": "algorithm",
+      "primitive": "ae",
+      "algorithm": "AES-GCM",
+      "family": "AES",
+      "mode": "gcm",
+      "library": "crypto/cipher",
+      "api": "cipher.NewGCMWithRandomNonce",
+      "match": "c, err := aes.NewCipher(key)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\taead, err := cipher.NewGCMWithRandomNonce(c)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/aes.NewCipher"
+      ]
+    },
+    {
+      "id": 38,
+      "file": "internal/protocol/connection_id.go",
+      "start_line": 48,
+      "end_line": 48,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, err := rand.Read(c.b[:l])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 39,
+      "file": "internal/protocol/connection_id.go",
+      "start_line": 68,
+      "end_line": 68,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "if _, err := rand.Read(r); err != nil {",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 40,
+      "file": "internal/protocol/version.go",
+      "start_line": 90,
+      "end_line": 90,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(seed[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 41,
+      "file": "internal/utils/rand.go",
+      "start_line": 14,
+      "end_line": 14,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(r.buf[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 42,
+      "file": "internal/wire/transport_parameters.go",
+      "start_line": 365,
+      "end_line": 365,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(random)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 43,
+      "file": "internal/wire/version_negotiation.go",
+      "start_line": 39,
+      "end_line": 39,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, _ = rand.Read(buf[:1]) // ignore the error here. It is not critical to have perfect random here.",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 44,
+      "file": "packet_packer.go",
+      "start_line": 164,
+      "end_line": 164,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, _ = crand.Read(b[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 45,
+      "file": "path_manager.go",
+      "start_line": 119,
+      "end_line": 119,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(b[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 46,
+      "file": "path_manager_outgoing.go",
+      "start_line": 261,
+      "end_line": 261,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, _ = rand.Read(b[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 47,
+      "file": "stateless_reset.go",
+      "start_line": 24,
+      "end_line": 24,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-sha256",
+      "family": "HMAC",
+      "hash": "sha256",
+      "operation": "tag",
+      "library": "crypto/hmac",
+      "api": "hmac.New",
+      "match": "h = hmac.New(sha256.New, key[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hmac.New"
+      ]
+    },
+    {
+      "id": 48,
+      "file": "stateless_reset.go",
+      "start_line": 24,
+      "end_line": 24,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "h = hmac.New(sha256.New, key[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hmac.New"
+      ]
+    },
+    {
+      "id": 49,
+      "file": "stateless_reset.go",
+      "start_line": 27,
+      "end_line": 27,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, _ = rand.Read(b)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 50,
+      "file": "stateless_reset.go",
+      "start_line": 28,
+      "end_line": 28,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-sha256",
+      "family": "HMAC",
+      "hash": "sha256",
+      "operation": "tag",
+      "library": "crypto/hmac",
+      "api": "hmac.New",
+      "match": "h = hmac.New(sha256.New, b)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hmac.New"
+      ]
+    },
+    {
+      "id": 51,
+      "file": "stateless_reset.go",
+      "start_line": 28,
+      "end_line": 28,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "h = hmac.New(sha256.New, b)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/hmac.New"
+      ]
+    },
+    {
+      "id": 52,
+      "file": "transport.go",
+      "start_line": 401,
+      "end_line": 401,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "if _, err := rand.Read(key[:]); err != nil {",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 53,
+      "file": "transport.go",
+      "start_line": 661,
+      "end_line": 661,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/github.com/quic-go/quic-go@v0.65.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/quic-go/quic-go@v0.65.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 54,
+      "file": "chacha20poly1305/chacha20poly1305_generic.go",
+      "start_line": 41,
+      "end_line": 41,
+      "asset_type": "algorithm",
+      "primitive": "stream-cipher",
+      "algorithm": "ChaCha20",
+      "family": "ChaCha20",
+      "library": "golang.org/x/crypto/chacha20",
+      "api": "chacha20.NewUnauthenticatedCipher",
+      "match": "s, _ := chacha20.NewUnauthenticatedCipher(c.key[:], nonce)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20.NewUnauthenticatedCipher"
+      ]
+    },
+    {
+      "id": 55,
+      "file": "chacha20poly1305/chacha20poly1305_generic.go",
+      "start_line": 61,
+      "end_line": 61,
+      "asset_type": "algorithm",
+      "primitive": "stream-cipher",
+      "algorithm": "ChaCha20",
+      "family": "ChaCha20",
+      "library": "golang.org/x/crypto/chacha20",
+      "api": "chacha20.NewUnauthenticatedCipher",
+      "match": "s, _ := chacha20.NewUnauthenticatedCipher(c.key[:], nonce)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20.NewUnauthenticatedCipher"
+      ]
+    },
+    {
+      "id": 56,
+      "file": "chacha20poly1305/xchacha20poly1305.go",
+      "start_line": 59,
+      "end_line": 59,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "HChaCha20",
+      "family": "ChaCha20",
+      "operation": "digest",
+      "library": "golang.org/x/crypto/chacha20",
+      "api": "chacha20.HChaCha20",
+      "match": "hKey, _ := chacha20.HChaCha20(x.key[:], nonce[0:16])",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20.HChaCha20"
+      ]
+    },
+    {
+      "id": 57,
+      "file": "chacha20poly1305/xchacha20poly1305.go",
+      "start_line": 81,
+      "end_line": 81,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "HChaCha20",
+      "family": "ChaCha20",
+      "operation": "digest",
+      "library": "golang.org/x/crypto/chacha20",
+      "api": "chacha20.HChaCha20",
+      "match": "hKey, _ := chacha20.HChaCha20(x.key[:], nonce[0:16])",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "golang.org/x/crypto/chacha20.HChaCha20"
+      ]
+    },
+    {
+      "id": 58,
+      "file": "sha3/hashes.go",
+      "start_line": 25,
+      "end_line": 25,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-224",
+      "family": "SHA-3",
+      "parameter_set": "224",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_224",
+      "match": "return sha3.New224()",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.New224"
+      ]
+    },
+    {
+      "id": 59,
+      "file": "sha3/hashes.go",
+      "start_line": 36,
+      "end_line": 36,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_256",
+      "match": "return sha3.New256()",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.New256"
+      ]
+    },
+    {
+      "id": 60,
+      "file": "sha3/hashes.go",
+      "start_line": 47,
+      "end_line": 47,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-384",
+      "family": "SHA-3",
+      "parameter_set": "384",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_384",
+      "match": "return sha3.New384()",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.New384"
+      ]
+    },
+    {
+      "id": 61,
+      "file": "sha3/hashes.go",
+      "start_line": 58,
+      "end_line": 58,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-512",
+      "family": "SHA-3",
+      "parameter_set": "512",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_512",
+      "match": "return sha3.New512()",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.New512"
+      ]
+    },
+    {
+      "id": 62,
+      "file": "sha3/hashes.go",
+      "start_line": 67,
+      "end_line": 67,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-224",
+      "family": "SHA-3",
+      "parameter_set": "224",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_224",
+      "match": "return sha3.Sum224(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.Sum224"
+      ]
+    },
+    {
+      "id": 63,
+      "file": "sha3/hashes.go",
+      "start_line": 76,
+      "end_line": 76,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_256",
+      "match": "return sha3.Sum256(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.Sum256"
+      ]
+    },
+    {
+      "id": 64,
+      "file": "sha3/hashes.go",
+      "start_line": 85,
+      "end_line": 85,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-384",
+      "family": "SHA-3",
+      "parameter_set": "384",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_384",
+      "match": "return sha3.Sum384(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.Sum384"
+      ]
+    },
+    {
+      "id": 65,
+      "file": "sha3/hashes.go",
+      "start_line": 94,
+      "end_line": 94,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-3-512",
+      "family": "SHA-3",
+      "parameter_set": "512",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "crypto.SHA3_512",
+      "match": "return sha3.Sum512(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.Sum512"
+      ]
+    },
+    {
+      "id": 66,
+      "file": "sha3/shake.go",
+      "start_line": 34,
+      "end_line": 34,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "SHAKE128",
+      "family": "SHA-3",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "SHAKE128",
+      "match": "return \u0026shakeWrapper{sha3.NewSHAKE128(), 32, false, sha3.NewSHAKE128}",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewSHAKE128"
+      ]
+    },
+    {
+      "id": 67,
+      "file": "sha3/shake.go",
+      "start_line": 34,
+      "end_line": 34,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "SHAKE128",
+      "family": "SHA-3",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "SHAKE128",
+      "match": "return \u0026shakeWrapper{sha3.NewSHAKE128(), 32, false, sha3.NewSHAKE128}",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewSHAKE128"
+      ]
+    },
+    {
+      "id": 68,
+      "file": "sha3/shake.go",
+      "start_line": 41,
+      "end_line": 41,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "SHAKE256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "SHAKE256",
+      "match": "return \u0026shakeWrapper{sha3.NewSHAKE256(), 64, false, sha3.NewSHAKE256}",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewSHAKE256"
+      ]
+    },
+    {
+      "id": 69,
+      "file": "sha3/shake.go",
+      "start_line": 41,
+      "end_line": 41,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "SHAKE256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "SHAKE256",
+      "match": "return \u0026shakeWrapper{sha3.NewSHAKE256(), 64, false, sha3.NewSHAKE256}",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewSHAKE256"
+      ]
+    },
+    {
+      "id": 70,
+      "file": "sha3/shake.go",
+      "start_line": 51,
+      "end_line": 51,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "CSHAKE128",
+      "family": "SHA-3",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "CSHAKE128",
+      "match": "return \u0026shakeWrapper{sha3.NewCSHAKE128(N, S), 32, false, func() *sha3.SHAKE {",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewCSHAKE128"
+      ]
+    },
+    {
+      "id": 71,
+      "file": "sha3/shake.go",
+      "start_line": 52,
+      "end_line": 52,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "CSHAKE128",
+      "family": "SHA-3",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "CSHAKE128",
+      "match": "return sha3.NewCSHAKE128(N, S)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewCSHAKE128"
+      ]
+    },
+    {
+      "id": 72,
+      "file": "sha3/shake.go",
+      "start_line": 63,
+      "end_line": 63,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "CSHAKE256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "CSHAKE256",
+      "match": "return \u0026shakeWrapper{sha3.NewCSHAKE256(N, S), 64, false, func() *sha3.SHAKE {",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewCSHAKE256"
+      ]
+    },
+    {
+      "id": 73,
+      "file": "sha3/shake.go",
+      "start_line": 64,
+      "end_line": 64,
+      "asset_type": "algorithm",
+      "primitive": "xof",
+      "algorithm": "CSHAKE256",
+      "family": "SHA-3",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha3",
+      "api": "CSHAKE256",
+      "match": "return sha3.NewCSHAKE256(N, S)",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/github.com/go-playground/validator/v10@v10.30.1",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ],
+      "call_chain": [
+        "crypto/sha3.NewCSHAKE256"
+      ]
+    },
+    {
+      "id": 74,
+      "file": "http2/server.go",
+      "start_line": 939,
+      "end_line": 939,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "_, _ = rand.Read(sc.sentPingData[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/net@v0.62.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/golang.org/x/net@v0.62.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 75,
+      "file": "http2/transport.go",
+      "start_line": 2661,
+      "end_line": 2661,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "if _, err := rand.Read(p[:]); err != nil {",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/net@v0.62.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/golang.org/x/net@v0.62.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    },
+    {
+      "id": 76,
+      "file": "http2/transport.go",
+      "start_line": 2750,
+      "end_line": 2750,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "crypto/rand",
+      "api": "rand.Read",
+      "match": "rand.Read(payload[:])",
+      "origin": "dependency",
+      "component": "pkg:golang/golang.org/x/net@v0.62.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/github.com/gin-gonic/gin@v1.12.0",
+        "pkg:golang/golang.org/x/net@v0.62.0"
+      ],
+      "call_chain": [
+        "crypto/rand.Read"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "javascript-c-firecrawl",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:39:24.647188704Z",
+  "seconds": 9.108643716,
+  "api_seconds": 8.135,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 983,
+      "cache_write_5m": 0,
+      "cache_write_1h": 7399,
+      "cache_read": 21498
+    }
+  },
+  "cost_usd": 0.0415878,
+  "cost_usd_reported": 0.041587799999999994,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2,
+    "Read": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

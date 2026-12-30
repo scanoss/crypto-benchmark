@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "rust-b-depth3-unreachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:14:16.775670848Z",
+  "seconds": 13.602001813,
+  "api_seconds": 12.64,
+  "turns": 9,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1466,
+      "cache_write_5m": 0,
+      "cache_write_1h": 4748,
+      "cache_read": 33881
+    }
+  },
+  "cost_usd": 0.0370601,
+  "cost_usd_reported": 0.0370601,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Glob": 2,
+    "Read": 5
+  },
+  "permission_denials": 2,
+  "network_commands": 0,
+  "outside_path_calls": 1,
+  "workdir_dirty": false
+}

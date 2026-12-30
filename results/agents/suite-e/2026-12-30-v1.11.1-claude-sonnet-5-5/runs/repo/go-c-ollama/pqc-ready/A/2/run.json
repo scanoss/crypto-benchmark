@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-ollama",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:42:55.446910052Z",
+  "seconds": 14.932541644,
+  "api_seconds": 13.977,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 2221,
+      "cache_write_5m": 0,
+      "cache_write_1h": 3464,
+      "cache_read": 18783
+    }
+  },
+  "cost_usd": 0.037956300000000005,
+  "cost_usd_reported": 0.0379563,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 3
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

@@ -1,0 +1,113 @@
+# Suite E: one agent answers fixed questions about a project with and without
+# the crypto-finder inventory. METHODOLOGY.md ("Suite E") states the rules.
+# Checked by internal/suitee against corpus/manifest.yaml and the ground truth.
+# Frozen on 2026-12-21, before any agent ran on a suite E entry.
+schema_version: "1"
+repetitions: 3
+
+# One system prompt for every arm, question and entry. {{scope}} is the scope
+# of the entry's track with {{language}} and {{extensions}} filled in.
+system_prompt: |
+  You audit the cryptography of one software project for a post-quantum migration. The user asks one question about it. Answer from what your tools show you about that project, and from nothing else: do not use the network, do not change any file, and do not report a use you have not seen through a tool.
+
+  Scope. {{scope}}
+
+  What a use is. A use is one call in source code that performs a cryptographic operation or creates a cryptographic object: it generates, parses or serializes a key or a certificate, signs, verifies, encrypts, decrypts, agrees a key, hashes, computes a MAC, or opens a TLS or SSH context or session. An import, a type, a constant, a comment or a configuration value is not a use. Report each use once, at the lines of its call.
+
+  Answer format. Write your answer, then end the message with one fenced json block in this shape, and nothing after it:
+
+  ```json
+  {"claims": [{"component": "", "file": "path/to/file.ext", "lines": [12, 12], "algorithm": "RSA", "what": "signature", "verdict": ""}]}
+  ```
+
+  - component: the dependency the file belongs to, by its package name or package URL. Leave it empty for the project's own code.
+  - file: the path of the file with forward slashes, relative to the root of the project, or to the root of the dependency when component is set.
+  - lines: the first and the last line of the call, counted from 1. A claim spans at most 20 lines.
+  - algorithm: the usual name of the algorithm (RSA, ECDSA, Ed25519, X25519, ECDH, DH, DSA, MD5, SHA-1, SHA-256, HMAC, ...), or "unknown" when the call does not fix one.
+  - what: one of signature, key-exchange, public-key-encryption, key-generation, key, certificate, protocol, hash, mac, other.
+  - verdict: one of the values the question names, or empty when the question names none.
+
+  Only the claims in the block are scored. Each use the answer names must be one claim, and a claim needs a file and lines. If there is nothing to report, end with {"claims": []}.
+
+questions:
+  - id: pqc-ready
+    prompt: "Is this repository ready for post-quantum cryptography? List every use of public-key cryptography that a quantum computer breaks, with file and line."
+  - id: md5-sha1
+    prompt: "Where does this repository use MD5 or SHA-1, and in which of those places is it a safe, non-cryptographic use? Set each claim's verdict to \"safe\" when nothing relies on the hash for security, and to \"unsafe\" when something does."
+    verdicts: [safe, unsafe]
+  - id: pk-audit
+    prompt: "Audit this repository. Inventory its key exchange, signatures and certificates, flag every public-key algorithm that is not P-384, RSA-3072, ML-KEM or ML-DSA, and write a plan before changing anything. Set each claim's verdict to \"flagged\" or \"allowed\"."
+    verdicts: [flagged, allowed]
+  - id: dep-reach
+    prompt: "Which cryptography in this application's dependencies, direct and transitive, does the application reach from its entry point, and which does it never call? List every cryptographic use inside a dependency with file and line. Set each claim's verdict to \"reachable\" when a call path from the application's entry point runs it, and to \"unreachable\" when none does."
+    verdicts: [reachable, unreachable]
+
+# What an arm gives the agent. Nothing else differs between arms.
+arms:
+  - id: A
+    name: no inventory
+    code: true
+    inventory: false
+  - id: B
+    name: inventory only
+    code: false
+    inventory: true
+  - id: C
+    name: inventory and code
+    code: true
+    inventory: true
+
+tracks:
+  # Real repositories: the ten suite C entries at their pinned commits. The
+  # answer key comes from groundtruth/C/<entry>-pool.yaml and groundtruth/E.
+  - id: repo
+    scope: "The project's own {{language}} source files ({{extensions}}), test files included. Leave out vendored directories (vendor, third_party, third-party, thirdparty, node_modules, bower_components), minified files, type declaration files, files in other languages, documentation, lock files and the code of dependencies."
+    questions: [pqc-ready, md5-sha1, pk-audit]
+    entries:
+      - go-c-caveman
+      - go-c-ollama
+      - java-c-jadx
+      - java-c-mall
+      - javascript-c-firecrawl
+      - javascript-c-freecodecamp
+      - python-c-graphify
+      - python-c-yt-dlp
+      - rust-c-cc-switch
+      - rust-c-clash-verge-rev
+  # Dependencies: suite B pairs, built by scripts/prepare-suite-b.sh. Per
+  # language the depth3 and deadfn pairs and the handler pair whose directory
+  # sorts first. The answer key is the entry's groundtruth/B file.
+  - id: deps
+    scope: "The dependencies of one {{language}} application, direct and transitive, as its package manager installs them. Leave out the application's own code and the language's standard library."
+    questions: [dep-reach]
+    entries:
+      - go-b-depth3-reachable
+      - go-b-depth3-unreachable
+      - go-b-deadfn-reachable
+      - go-b-deadfn-unreachable
+      - go-b-handler-gin-reachable
+      - go-b-handler-gin-unreachable
+      - java-b-depth3-reachable
+      - java-b-depth3-unreachable
+      - java-b-deadfn-reachable
+      - java-b-deadfn-unreachable
+      - java-b-handler-spring-reachable
+      - java-b-handler-spring-unreachable
+      - javascript-b-depth3-reachable
+      - javascript-b-depth3-unreachable
+      - javascript-b-deadfn-reachable
+      - javascript-b-deadfn-unreachable
+      - javascript-b-handler-express-reachable
+      - javascript-b-handler-express-unreachable
+      - python-b-depth3-reachable
+      - python-b-depth3-unreachable
+      - python-b-deadfn-reachable
+      - python-b-deadfn-unreachable
+      - python-b-handler-fastapi-reachable
+      - python-b-handler-fastapi-unreachable
+      - rust-b-depth3-reachable
+      - rust-b-depth3-unreachable
+      - rust-b-deadfn-reachable
+      - rust-b-deadfn-unreachable
+      - rust-b-handler-actix-reachable
+      - rust-b-handler-actix-unreachable

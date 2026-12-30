@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-clash-verge-rev",
+  "question": "pk-audit",
+  "arm": "C",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:51:49.2755398Z",
+  "seconds": 16.551713591,
+  "api_seconds": 15.804,
+  "turns": 7,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 1794,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2934,
+      "cache_read": 45129
+    }
+  },
+  "cost_usd": 0.034212900000000004,
+  "cost_usd_reported": 0.0342129,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Read": 1,
+    "mcp__inventory__inventory_search": 3,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+    "sha256": "2c2255930a3d1fe1e3d7516400fd4362ce1f1fc7be2249541857c77866299fa4"
+  }
+}

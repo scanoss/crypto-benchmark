@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "java-c-jadx",
+  "question": "pk-audit",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:44:40.229642159Z",
+  "seconds": 14.286878593,
+  "api_seconds": 13.357,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1800,
+      "cache_write_5m": 0,
+      "cache_write_1h": 4345,
+      "cache_read": 18522
+    }
+  },
+  "cost_usd": 0.0372442,
+  "cost_usd_reported": 0.037244200000000005,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2,
+    "Read": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

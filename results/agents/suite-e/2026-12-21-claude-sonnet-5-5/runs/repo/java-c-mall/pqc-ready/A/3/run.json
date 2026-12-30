@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "java-c-mall",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:53:21.48561617Z",
+  "seconds": 8.611048127,
+  "api_seconds": 7.648,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1082,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2243,
+      "cache_read": 18571
+    }
+  },
+  "cost_usd": 0.0216611,
+  "cost_usd_reported": 0.0216611,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

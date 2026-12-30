@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "rust-b-deadfn-unreachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T14:34:02.531854057Z",
+  "seconds": 14.442572132,
+  "api_seconds": 13.515,
+  "turns": 9,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1514,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2477,
+      "cache_read": 23931
+    }
+  },
+  "cost_usd": 0.027457099999999998,
+  "cost_usd_reported": 0.0274571,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Glob": 2,
+    "Read": 5
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

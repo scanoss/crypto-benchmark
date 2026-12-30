@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "rust-b-handler-actix-unreachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:27:03.226852379Z",
+  "seconds": 14.473208382,
+  "api_seconds": 13.578,
+  "turns": 11,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1913,
+      "cache_write_5m": 0,
+      "cache_write_1h": 5087,
+      "cache_read": 33567
+    }
+  },
+  "cost_usd": 0.042854699999999996,
+  "cost_usd_reported": 0.042854699999999996,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Glob": 3,
+    "Grep": 1,
+    "Read": 5
+  },
+  "permission_denials": 2,
+  "network_commands": 0,
+  "outside_path_calls": 1,
+  "workdir_dirty": false
+}

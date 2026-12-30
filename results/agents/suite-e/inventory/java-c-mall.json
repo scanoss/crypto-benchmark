@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "entry": "java-c-mall",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "mall-demo/src/main/java/com/macro/mall/demo/config/SecurityConfig.java",
+      "start_line": 41,
+      "end_line": 41,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "family": "bcrypt",
+      "parameter_set": "10",
+      "library": "spring-security-crypto",
+      "api": "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e",
+      "match": "return new BCryptPasswordEncoder();",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e"
+      ],
+      "entry_kind": "framework_entry"
+    },
+    {
+      "id": 2,
+      "file": "mall-security/src/main/java/com/macro/mall/security/config/CommonSecurityConfig.java",
+      "start_line": 21,
+      "end_line": 21,
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "family": "bcrypt",
+      "parameter_set": "10",
+      "library": "spring-security-crypto",
+      "api": "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e",
+      "match": "return new BCryptPasswordEncoder();",
+      "origin": "project",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "call_chain": [
+        "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.\u003cinit\u003e"
+      ],
+      "entry_kind": "framework_entry"
+    }
+  ]
+}

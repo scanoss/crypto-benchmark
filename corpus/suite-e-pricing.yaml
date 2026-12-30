@@ -1,0 +1,43 @@
+# Price table that `cbench agent-run` turns token counts into USD with.
+# USD per million tokens, list prices, read from
+# https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-21.
+# A run on a model that has no row here fails instead of guessing a price.
+# A price change is a new dated table, never an edit of a row a published
+# run used: runs.jsonl records the table's date.
+schema_version: "1"
+retrieved: 2026-12-21
+source: https://platform.claude.com/docs/en/about-claude/pricing
+models:
+  - id: claude-sonnet-5-5
+    input: 2.00
+    output: 10.00
+    cache_write_5m: 2.50
+    cache_write_1h: 4.00
+    cache_read: 0.10
+  - id: claude-opus-5-5
+    input: 4.00
+    output: 20.00
+    cache_write_5m: 5.00
+    cache_write_1h: 8.00
+    cache_read: 0.20
+  - id: claude-fable-5-2
+    input: 8.00
+    output: 40.00
+    cache_write_5m: 10.00
+    cache_write_1h: 16.00
+    cache_read: 0.20
+  # Haiku 5.5 is priced by prompt length. Rows are tried in order and the
+  # first whose max_prompt_tokens holds the request's prompt applies.
+  - id: claude-haiku-5-5
+    max_prompt_tokens: 100000
+    input: 0.10
+    output: 0.50
+    cache_write_5m: 0.125
+    cache_write_1h: 0.20
+    cache_read: 0.01
+  - id: claude-haiku-5-5
+    input: 0.50
+    output: 2.50
+    cache_write_5m: 0.625
+    cache_write_1h: 1.00
+    cache_read: 0.05

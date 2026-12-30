@@ -8,6 +8,9 @@ if [[ $# != 3 || -e $3 ]]; then
   exit 2
 fi
 cf=$(realpath "$1")
+# shellcheck source=crypto-finder-v1.sh
+source scripts/crypto-finder-v1.sh
+require_release "$cf"
 rules=$(realpath "$2")
 root=$(realpath -m "$3")
 export GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOMAXPROCS=4

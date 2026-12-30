@@ -1,0 +1,121 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "java-c-jadx-pool",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "jadx-core/src/main/java/jadx/core/utils/files/FileUtils.java",
+      "lines": [
+        498,
+        498
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "parameters": {
+        "key_size": 128
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/treemodel/ApkSignatureNode.java",
+      "lines": [
+        176,
+        176
+      ],
+      "asset_type": "algorithm",
+      "primitive": "signature",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "lines": [
+        42,
+        42
+      ],
+      "asset_type": "certificate",
+      "origin": "project",
+      "reachable": "false",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "lines": [
+        159,
+        159
+      ],
+      "asset_type": "certificate",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "lines": [
+        158,
+        158
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "parameters": {
+        "key_size": 128
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "lines": [
+        158,
+        158
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "jadx-gui/src/main/java/jadx/gui/utils/CertificateManager.java",
+      "lines": [
+        158,
+        158
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "parameters": {
+        "key_size": 256
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    }
+  ]
+}

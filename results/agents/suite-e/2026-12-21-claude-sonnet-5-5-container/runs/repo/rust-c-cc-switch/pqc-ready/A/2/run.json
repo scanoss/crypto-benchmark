@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-cc-switch",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T21:31:41.549233001Z",
+  "seconds": 17.218834634,
+  "api_seconds": 16.379,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1828,
+      "cache_write_5m": 0,
+      "cache_write_1h": 7749,
+      "cache_read": 28841
+    }
+  },
+  "cost_usd": 0.052176099999999996,
+  "cost_usd_reported": 0.0521761,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 3,
+    "Grep": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "java-b-deadfn-unreachable",
+  "question": "dep-reach",
+  "arm": "C",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T17:08:08.763117575Z",
+  "seconds": 13.144819697,
+  "api_seconds": 12.226,
+  "turns": 6,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1384,
+      "cache_write_5m": 0,
+      "cache_write_1h": 3284,
+      "cache_read": 37648
+    }
+  },
+  "cost_usd": 0.030760799999999998,
+  "cost_usd_reported": 0.030760799999999998,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 2,
+    "mcp__inventory__inventory_get": 1,
+    "mcp__inventory__inventory_search": 1
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+    "sha256": "2e0c0891155668ac5dbbf596179be408d43527114a48ea7c926d032087d33ceb"
+  }
+}

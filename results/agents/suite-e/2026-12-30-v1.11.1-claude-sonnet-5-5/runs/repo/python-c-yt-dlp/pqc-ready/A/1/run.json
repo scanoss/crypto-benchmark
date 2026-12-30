@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "python-c-yt-dlp",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:37:30.504838689Z",
+  "seconds": 30.02099894,
+  "api_seconds": 28.953,
+  "turns": 8,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 4147,
+      "cache_write_5m": 0,
+      "cache_write_1h": 13132,
+      "cache_read": 54757
+    }
+  },
+  "cost_usd": 0.09949369999999999,
+  "cost_usd_reported": 0.0994937,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 3,
+    "Read": 3
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

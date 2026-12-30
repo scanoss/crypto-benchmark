@@ -1,0 +1,64 @@
+{
+  "schema_version": "1",
+  "entry": "rust-b-depth3-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "src/lib.rs",
+      "start_line": 7,
+      "end_line": 7,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA256",
+      "family": "HMAC",
+      "hash": "SHA-256",
+      "operation": "tag",
+      "library": "hmac",
+      "api": "hmac.Hmac.new_from_slice",
+      "match": "let mut mac = Hmac::\u003cSha256\u003e::new_from_slice(KEY).expect(\"HMAC takes any key size\");",
+      "origin": "dependency",
+      "component": "pkg:cargo/cbench-depth3-libc@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/cbench-depth3-liba@1.0.0",
+        "pkg:cargo/cbench-depth3-libb@1.0.0",
+        "pkg:cargo/cbench-depth3-libc@1.0.0"
+      ],
+      "call_chain": [
+        "hmac.Hmac.expect"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "src/lib.rs",
+      "start_line": 7,
+      "end_line": 7,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-Sha256",
+      "family": "HMAC",
+      "operation": "tag",
+      "library": "hmac",
+      "match": "let mut mac = Hmac::\u003cSha256\u003e::new_from_slice(KEY).expect(\"HMAC takes any key size\");",
+      "origin": "dependency",
+      "component": "pkg:cargo/cbench-depth3-libc@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:cargo/cbench-depth3-liba@1.0.0",
+        "pkg:cargo/cbench-depth3-libb@1.0.0",
+        "pkg:cargo/cbench-depth3-libc@1.0.0"
+      ],
+      "call_chain": [
+        "hmac.Hmac.expect"
+      ]
+    }
+  ]
+}

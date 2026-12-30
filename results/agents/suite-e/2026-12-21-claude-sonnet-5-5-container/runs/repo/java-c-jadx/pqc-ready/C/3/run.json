@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "java-c-jadx",
+  "question": "pqc-ready",
+  "arm": "C",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T21:34:12.017994815Z",
+  "seconds": 11.957320119,
+  "api_seconds": 11.112,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1301,
+      "cache_write_5m": 0,
+      "cache_write_1h": 5264,
+      "cache_read": 29498
+    }
+  },
+  "cost_usd": 0.037031800000000004,
+  "cost_usd_reported": 0.037031800000000004,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 1,
+    "Read": 1,
+    "mcp__inventory__inventory_search": 1,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6",
+    "sha256": "0ba4e4cf94dd9fb5c098808ba50c6d5b665c56f81fa4ac7b18b9c869745fdb2d"
+  }
+}

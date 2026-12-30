@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "go-b-deadfn-reachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:58:22.435967409Z",
+  "seconds": 12.194493574,
+  "api_seconds": 11.251,
+  "turns": 7,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1114,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2370,
+      "cache_read": 23993
+    }
+  },
+  "cost_usd": 0.023035299999999998,
+  "cost_usd_reported": 0.0230353,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Glob": 1,
+    "Read": 4
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

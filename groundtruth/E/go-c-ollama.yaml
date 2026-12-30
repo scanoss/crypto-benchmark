@@ -1,0 +1,35 @@
+schema_version: "1"
+entry: go-c-ollama
+labels:
+  - asset: gt-0004
+    question: pk-audit
+    label: undetermined
+    notes: "Reads the signer certificate embedded in the downloaded installer through CryptQueryObject, so the certificate comes from outside the repository, updater_windows.go:275."
+  - asset: gt-0005
+    question: pk-audit
+    label: undetermined
+    notes: "Parses the signer certificate taken from the downloaded installer's store, updater_windows.go:324; its key is not fixed by the repository."
+  - asset: gt-0006
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the icon bytes only names a temp icon file, tray.go:436-438."
+  - asset: gt-0078
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of part hashes forms the S3-style multipart etag sent to complete the blob upload; the content is identified by its sha256 digest, upload.go:185-192."
+  - asset: gt-0079
+    question: md5-sha1
+    label: safe
+    notes: "Per-part MD5 is computed while uploading as the protocol's part etag, a transfer-corruption check, upload.go:230."
+  - asset: gt-0107
+    question: md5-sha1
+    label: safe
+    notes: "Composite MD5 of part hashes is the multipart etag in the finalize request (transfer/upload.go:584), a protocol field with no security role."
+  - asset: gt-0108
+    question: md5-sha1
+    label: safe
+    notes: "Per-part MD5 feeds the composite multipart etag returned by uploadOnePart (transfer/upload.go:634,719), a protocol field."
+  - asset: gt-0109
+    question: md5-sha1
+    label: safe
+    notes: "MD5 of the bytes streamed to the CDN feeds the composite etag, transfer/upload.go:731 and comment at :724."

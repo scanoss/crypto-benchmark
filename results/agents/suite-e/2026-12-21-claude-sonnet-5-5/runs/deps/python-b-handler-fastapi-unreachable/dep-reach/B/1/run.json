@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "python-b-handler-fastapi-unreachable",
+  "question": "dep-reach",
+  "arm": "B",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T14:32:59.71443561Z",
+  "seconds": 28.511400589,
+  "api_seconds": 27.802,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 4961,
+      "cache_write_5m": 0,
+      "cache_write_1h": 15647,
+      "cache_read": 22357
+    }
+  },
+  "cost_usd": 0.1144457,
+  "cost_usd_reported": 0.11444570000000001,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "mcp__inventory__inventory_get": 1,
+    "mcp__inventory__inventory_search": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6",
+    "sha256": "6a5f4933ae36b891f11f6a16f34c3333a2a262006c491ddfa5bb7ba058b44b89"
+  }
+}

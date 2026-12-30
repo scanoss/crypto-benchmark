@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "java-c-jadx",
+  "question": "pk-audit",
+  "arm": "C",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:45:44.895792771Z",
+  "seconds": 17.451675667,
+  "api_seconds": 16.679,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1717,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2978,
+      "cache_read": 29102
+    }
+  },
+  "cost_usd": 0.0320082,
+  "cost_usd_reported": 0.0320082,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 1,
+    "mcp__inventory__inventory_search": 1,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6",
+    "sha256": "0ba4e4cf94dd9fb5c098808ba50c6d5b665c56f81fa4ac7b18b9c869745fdb2d"
+  }
+}

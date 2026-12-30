@@ -1,0 +1,86 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "rust-b-handler-actix-reachable",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "examples/tls_rustls.rs",
+      "lines": [
+        46,
+        46
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "examples/tls_rustls.rs",
+      "lines": [
+        52,
+        52
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "examples/ws.rs",
+      "lines": [
+        86,
+        86
+      ],
+      "asset_type": "certificate",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "examples/ws.rs",
+      "lines": [
+        92,
+        92
+      ],
+      "asset_type": "protocol",
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    },
+    {
+      "file": "src/ws/proto.rs",
+      "lines": [
+        238,
+        238
+      ],
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "parameters": {
+        "key_size": 160
+      },
+      "origin": "dependency",
+      "component": "pkg:cargo/actix-http@3.20.0",
+      "reachable": "false",
+      "depth": 2,
+      "distance": 2
+    }
+  ]
+}

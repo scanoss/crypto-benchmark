@@ -1,0 +1,115 @@
+schema_version: "1"
+entry: go-c-caveman
+labels:
+  - asset: gt-0028
+    question: pk-audit
+    label: flagged
+    notes: "Test certificate is signed with an ECDSA P-256 key generated in the repository, config_test.go:715."
+  - asset: gt-0104
+    question: pk-audit
+    label: undetermined
+    notes: "RS256 verification uses RSA keys fetched from the remote JWKS; the repository only enforces a 2048-bit floor (oidc.go:165) and does not fix a size."
+  - asset: gt-0105
+    question: pk-audit
+    label: flagged
+    notes: "The verifier only accepts EC JWKs with crv P-256 and ES256, oidc.go:175, so the curve is fixed off the list."
+  - asset: gt-0107
+    question: pk-audit
+    label: flagged
+    notes: "The test signs with RSA keys the repository generates at 2048 bits, oidc_test.go:102."
+  - asset: gt-0108
+    question: pk-audit
+    label: flagged
+    notes: "The test signs with an ECDSA P-256 key generated in the repository, oidc_test.go:103."
+  - asset: gt-0134
+    question: pk-audit
+    label: undetermined
+    notes: "tls.LoadX509KeyPair loads server certificate and key files named by configuration, tls.go:63."
+  - asset: gt-0137
+    question: pk-audit
+    label: undetermined
+    notes: "Client CA certificates are parsed from a PEM file supplied by the operator, tls.go:113."
+  - asset: gt-0138
+    question: pk-audit
+    label: undetermined
+    notes: "Verifies the peer certificate against the operator-supplied client CA pool, tls.go:142; peer and CA keys are not fixed here."
+  - asset: gt-0141
+    question: pk-audit
+    label: flagged
+    notes: "Self-signed CA certificate created with an ECDSA P-256 key generated at tls_test.go:39."
+  - asset: gt-0142
+    question: pk-audit
+    label: flagged
+    notes: "Parses the CA certificate created from the P-256 key at tls_test.go:39."
+  - asset: gt-0145
+    question: pk-audit
+    label: flagged
+    notes: "Leaf certificate is issued for an ECDSA P-256 key generated at tls_test.go:53."
+  - asset: gt-0149
+    question: pk-audit
+    label: flagged
+    notes: "Key pair is built from a leaf certificate whose key is P-256 (tls_test.go:53)."
+  - asset: gt-0156
+    question: pk-audit
+    label: flagged
+    notes: "Key pair is built from a leaf certificate whose key is P-256 (tls_test.go:53), used at line 245."
+  - asset: gt-0159
+    question: pk-audit
+    label: flagged
+    notes: "Parses a leaf certificate issued with a P-256 key (tls_test.go:53)."
+  - asset: gt-0162
+    question: pk-audit
+    label: flagged
+    notes: "CA certificate created with an ECDSA P-256 key generated at tls_test.go:329."
+  - asset: gt-0163
+    question: pk-audit
+    label: flagged
+    notes: "Parses the CA certificate created from the P-256 key at tls_test.go:329."
+  - asset: gt-0164
+    question: pk-audit
+    label: flagged
+    notes: "Parses a leaf certificate issued with a P-256 key (tls_test.go:53) under the P-256 CA."
+  - asset: gt-0165
+    question: pk-audit
+    label: flagged
+    notes: "Verifies a certificate chain made of P-256 ECDSA keys generated in the test, tls_test.go:329 and :53."
+  - asset: gt-0197
+    question: pk-audit
+    label: flagged
+    notes: "CA certificate created with an ECDSA P-256 key generated at principal_sources_test.go:46."
+  - asset: gt-0198
+    question: pk-audit
+    label: flagged
+    notes: "Parses the CA certificate created from the P-256 key at principal_sources_test.go:46."
+  - asset: gt-0201
+    question: pk-audit
+    label: flagged
+    notes: "Leaf certificate created for an ECDSA P-256 key generated at principal_sources_test.go:52."
+  - asset: gt-0202
+    question: pk-audit
+    label: flagged
+    notes: "Parses a leaf certificate whose key is P-256 (principal_sources_test.go:52)."
+  - asset: gt-0209
+    question: pk-audit
+    label: flagged
+    notes: "Signs a JWT with an ECDSA P-256 key generated at principal_sources_test.go:71."
+  - asset: gt-0244
+    question: pk-audit
+    label: undetermined
+    notes: "Certificates are parsed from a CA bundle file supplied at runtime, cabundle.go:67."
+  - asset: gt-0247
+    question: pk-audit
+    label: flagged
+    notes: "Self-signed test certificate uses an ECDSA P-256 key generated at cabundle_test.go:19."
+  - asset: gt-0254
+    question: pk-audit
+    label: undetermined
+    notes: "CA certificates come from the operator-set CA environment variable, postgresconfig.go:67."
+  - asset: gt-0255
+    question: pk-audit
+    label: undetermined
+    notes: "Certificate is the built-in httptest TLS server certificate, whose key the repository does not state, postgresconfig_test.go:128."
+  - asset: gt-0256
+    question: pk-audit
+    label: undetermined
+    notes: "Certificate is the built-in httptest TLS server certificate, whose key the repository does not state, postgresconfig_test.go:209."

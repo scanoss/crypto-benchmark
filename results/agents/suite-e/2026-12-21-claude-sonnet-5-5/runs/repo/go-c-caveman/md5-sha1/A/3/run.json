@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-caveman",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:51:13.937724372Z",
+  "seconds": 7.419345955,
+  "api_seconds": 6.56,
+  "turns": 2,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 4,
+      "output": 721,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0,
+      "cache_read": 11905
+    }
+  },
+  "cost_usd": 0.0084085,
+  "cost_usd_reported": 0.0084085,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

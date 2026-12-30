@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "python-c-graphify",
+  "question": "md5-sha1",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:40:35.864332684Z",
+  "seconds": 29.370359977,
+  "api_seconds": 28.55,
+  "turns": 9,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 3812,
+      "cache_write_5m": 0,
+      "cache_write_1h": 9377,
+      "cache_read": 32126
+    }
+  },
+  "cost_usd": 0.0788566,
+  "cost_usd_reported": 0.0788566,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 1,
+    "Grep": 1,
+    "Read": 6
+  },
+  "permission_denials": 1,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

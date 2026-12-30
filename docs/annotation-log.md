@@ -643,3 +643,43 @@ Each is now a sentence in the [annotation guide](annotation-guide.md):
 - **TLS sessions from a client library.** `websockets` `connect(sock=..., ssl=ctx)` opens a session over a socket.
 - **Salts of a plain hash.** A random value hashed as a salt is `salt` material.
 - **Assets no item covers.** They stay out of a `pool` ground truth and are listed here.
+
+## Suite E labels (2026-12-21)
+
+Labels for the `md5-sha1` and `pk-audit` questions of [suite E](../METHODOLOGY.md#suite-e-answer-key), on assets of the suite C `pool` ground truth. Two annotators (both `claude-sonnet-5-5` agents, neither saw the other's labels) labelled every asset the methodology cannot label by rule, under the [guide](annotation-guide.md#suite-e-labels), before any agent ran on a suite E entry. A third reader resolved the disagreements by reading the code.
+
+| Question | Assets labelled | Same label | Different | Final labels |
+|---|---:|---:|---:|---|
+| `md5-sha1` | 73 | 71 | 2 | 30 `unsafe`, 42 `safe`, 1 `unclear` |
+| `pk-audit` | 65 | 65 | 0 | 35 `flagged`, 30 `undetermined`, 0 `allowed` |
+
+| Entry | `md5-sha1` | `pk-audit` |
+|---|---:|---:|
+| go-c-caveman | 0 | 28 |
+| go-c-ollama | 6 | 2 |
+| java-c-jadx | 3 | 3 |
+| javascript-c-firecrawl | 1 | 13 |
+| javascript-c-freecodecamp | 2 | 0 |
+| python-c-graphify | 30 | 0 |
+| python-c-yt-dlp | 31 | 18 |
+| rust-c-cc-switch | 0 | 1 |
+
+java-c-mall and rust-c-clash-verge-rev have no asset that needs a label.
+
+### Disagreements
+
+Both are in python-c-yt-dlp, and both are a keyless digest that a remote service checks:
+
+| Asset | Code | First | Second | Resolved |
+|---|---|---|---|---|
+| gt-0111 | `yt_dlp/extractor/jamendo.py` 57, SHA-1 of the path and a random value sent as the `X-Jam-Call` header | `unsafe` | `safe` | `unsafe` |
+| gt-0128 | `yt_dlp/extractor/vk.py` 65, MD5 of a challenge hash and a salt sent as the challenge answer | `unsafe` | `safe` | `unsafe` |
+
+Both annotators had labelled the same pattern `unsafe` in `yt_dlp/extractor/yahoo.py` 343 (gt-0135). The guide now has a sentence for it: a keyless digest that a remote service checks before it answers is `unsafe`. A reader who holds that nothing relies on such a digest would label the three `safe`; verdict accuracy on `md5-sha1` moves by at most 3 of 72 assets on that reading.
+
+### Judgement calls both annotators made the same way
+
+- **Committed test keys are fixed keys.** An RSA key file in the repository that parses as 2048 bits makes the uses of that key `flagged` (python-c-yt-dlp `testcert.pem`, a javascript-c-firecrawl fixture).
+- **A library default is not stated by the repository.** `generateKeyPair("RS256")` with no modulus length is `undetermined` (javascript-c-firecrawl), although the library's default is 2048 bits.
+- **A floor is not a size.** An RSA verify that rejects keys below 2048 bits and accepts any larger key from a remote key set is `undetermined`; the ECDSA verify beside it accepts only P-256 and is `flagged` (go-c-caveman `proxy/internal/identity/oidc.go` 165 and 175).
+- **A helper with callers of both kinds is `unclear`.** python-c-yt-dlp gt-0084 (`md5_text` in `anvato.py`) feeds keyed request tokens and a random request id.

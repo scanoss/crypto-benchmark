@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "go-c-ollama",
+  "question": "pqc-ready",
+  "arm": "B",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-21T13:44:39.218292651Z",
+  "seconds": 10.350904007,
+  "api_seconds": 9.434,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1031,
+      "cache_write_5m": 0,
+      "cache_write_1h": 2105,
+      "cache_read": 7799
+    }
+  },
+  "cost_usd": 0.019521900000000002,
+  "cost_usd_reported": 0.019521900000000002,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "mcp__inventory__inventory_search": 3,
+    "mcp__inventory__inventory_summary": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6",
+    "sha256": "e48b3bf07706c76507d3dc61a67900f505d6be77a91ddc8b6849f666ab45d1b6"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1",
+  "entry": "go-b-deadfn-reachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "0.54.0",
+    "ruleset_version": "v1.48.0",
+    "ruleset_checksum": "sha256:a142fbe607446599dac42ec979b92d6610f96c9880cc5ca813f22ab449d8e3e6"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "codec.go",
+      "start_line": 12,
+      "end_line": 12,
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-sha256",
+      "family": "HMAC",
+      "hash": "sha256",
+      "operation": "tag",
+      "library": "crypto/hmac",
+      "api": "hmac.New",
+      "match": "mac := hmac.New(sha256.New, key)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/deadfn/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0"
+      ],
+      "call_chain": [
+        "example.com/cbench/deadfn/liba.Sign",
+        "example.com/cbench/deadfn/libb.Sign",
+        "crypto/hmac.New"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 2,
+      "file": "codec.go",
+      "start_line": 12,
+      "end_line": 12,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "crypto/sha256",
+      "api": "crypto.SHA256",
+      "match": "mac := hmac.New(sha256.New, key)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/deadfn/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0"
+      ],
+      "call_chain": [
+        "example.com/cbench/deadfn/liba.Sign",
+        "example.com/cbench/deadfn/libb.Sign",
+        "crypto/hmac.New"
+      ],
+      "entry_kind": "main"
+    },
+    {
+      "id": 3,
+      "file": "codec.go",
+      "start_line": 26,
+      "end_line": 26,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "crypto/sha1",
+      "api": "crypto.SHA1",
+      "match": "sum := sha1.Sum(data)",
+      "origin": "dependency",
+      "component": "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:golang/example.com/cbench/deadfn/liba@v1.0.0",
+        "pkg:golang/example.com/cbench/deadfn/libb@v1.0.0"
+      ],
+      "call_chain": [
+        "crypto/sha1.Sum"
+      ]
+    }
+  ]
+}

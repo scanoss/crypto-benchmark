@@ -9,11 +9,13 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/scanoss/crypto-benchmark/internal/agentscore"
 	"github.com/scanoss/crypto-benchmark/internal/check"
 	"github.com/scanoss/crypto-benchmark/internal/corpus"
 	"github.com/scanoss/crypto-benchmark/internal/groundtruth"
 	"github.com/scanoss/crypto-benchmark/internal/libraries"
 	"github.com/scanoss/crypto-benchmark/internal/selection"
+	"github.com/scanoss/crypto-benchmark/internal/suitee"
 )
 
 // Run validates base and, when overlay is not empty, the overlay. The suite A
@@ -33,12 +35,26 @@ func Run(base, overlay string) *check.Report {
 			r.Warnf(e.File, e.Where, "%q is not annotated yet (no groundtruth/%s/%s.yaml)", e.ID, e.Suite, e.ID)
 		}
 	}
+	checkSuiteE(base, m, r)
 	return r
+}
+
+// checkSuiteE validates the suite E protocol and the ground truth its answer
+// key needs. A tree without corpus/suite-e.yaml has no suite E.
+func checkSuiteE(base string, m corpus.Manifest, r *check.Report) {
+	if _, err := os.Stat(suitee.ProtocolPath(base)); err != nil {
+		return
+	}
+	agentscore.Check(base, suitee.Load(base, r), m, r)
 }
 
 func checkTree(root string, overlay bool, m corpus.Manifest, annotated map[string]string, r *check.Report) {
 	dir := filepath.Join(root, "groundtruth")
 	err := filepath.WalkDir(dir, func(file string, d fs.DirEntry, err error) error {
+		if err == nil && d.IsDir() && file == filepath.Join(dir, "E") {
+			// Suite E label files are not ground truth; agentscore.Check reads them.
+			return fs.SkipDir
+		}
 		if err != nil || d.IsDir() || filepath.Ext(file) != ".yaml" {
 			return err
 		}
