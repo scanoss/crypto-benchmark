@@ -1,0 +1,2 @@
+env ${CF} scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability --timeout 2h --export-callgraph ${WORK}/scan/v1.11.1-v2.0.18/go-c-ollama.callgraph.json --output ${WORK}/scan/v1.11.1-v2.0.18/go-c-ollama.interim.json ${WORK}/corpus/go-c-ollama
+${WORK}/bin/cbench adapt crypto-finder --entry go-c-ollama --input ${WORK}/scan/v1.11.1-v2.0.18/go-c-ollama.interim.json --callgraph ${WORK}/scan/v1.11.1-v2.0.18/go-c-ollama.callgraph.json --out ${WORK}/publish/v1.11.1-v2.0.18/suite-c-include-tests/predictions/crypto-finder/go-c-ollama.json

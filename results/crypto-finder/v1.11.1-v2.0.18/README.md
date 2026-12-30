@@ -10,6 +10,12 @@ Recall counts the share of the key matched by a prediction. Precision counts the
 |---|---:|---:|---:|---:|---:|---:|
 | [A · library uses](suite-a/score.md) | 79 | 1,412 / 14 / 4 | 99.7% | 99.0% | -0.07 | -0.35 |
 | [B · installed dependencies](suite-b/score.md) | 90 | 62 / 0 / 42 | 59.6% | 100.0% | -40.38 | +0.00 |
+| [C · sampled files, default](suite-c/score.md) | 10 | 115 / 6 / 99 | 53.7% | 95.0% | +3.27 | +1.94 |
+| [C · sampled files, tests included](suite-c-include-tests/score.md) | 10 | 210 / 10 / 4 | 98.1% | 95.5% | +12.15 | +2.53 |
+| [C · pool, default](suite-c-pool/score.md) | 10 | 438 / 17 / 555 | 44.1% | 96.3% | -0.60 | +1.39 |
+| [C · pool, tests included](suite-c-pool-include-tests/score.md) | 10 | 955 / 47 / 38 | 96.2% | 95.3% | +7.55 | +0.17 |
+
+The C sample covers labelled files at ten pinned commits. Pool recall is relative to known sites found by the original tools and searches. It can overstate whole-project recall. Both scopes use the same scanner output for each configuration. Pool predictions outside the evaluation frame do not enter precision. The default configuration and the one with tests are separate measurements.
 
 ## A · Library coverage
 
@@ -79,6 +85,25 @@ done <"$WORK/publish/$series/B.tsv"
 
 These fixtures deliberately include unpublished libraries. The result measures both whether a dependency entered the inventory and whether a detected use got the right verdict. It cannot estimate coverage for applications that use only published packages.
 
+## C · Effect of including tests
+
+Including test files added 95 matches on the 214 sampled operations and four false positives. All four remaining misses are in [one yt-dlp data generator](https://github.com/yt-dlp/yt-dlp/blob/412e7f0a4b0588fe884a02b344ac66a06538475b/devscripts/generate_aes_testdata.py#L22-L43). The key marks an initialization vector at line 29 and three calls to a wrapper that runs OpenSSL at lines 31, 37 and 43. Of the ten false positives in the sample, seven are protocols, two are certificates and one is an algorithm.
+
+On the broader pool, 33 of the 38 remaining misses are in yt-dlp. The other five are in Caveman (three), freeCodeCamp (one) and Clash Verge Rev (one). The pool scores omit 146 predictions outside the registered language and path scope by default and 223 with tests. An in-scope finding on a use missing from the frozen pool counts as a false positive, even if a future annotation could support it. The comparison measures how much of this key is found when tests are included. It cannot estimate recall on production paths alone.
+
+| Entry | Sampled TP / FP / FN, default | Sampled TP / FP / FN, tests included | Pool TP / FP / FN, default | Pool TP / FP / FN, tests included |
+|---|---:|---:|---:|---:|
+| `go-c-caveman` | 12 / 0 / 18 | 30 / 0 / 0 | 103 / 0 / 155 | 255 / 11 / 3 |
+| `go-c-ollama` | 14 / 0 / 17 | 31 / 0 / 0 | 42 / 0 / 67 | 109 / 5 / 0 |
+| `java-c-jadx` | 2 / 0 / 0 | 2 / 0 / 0 | 7 / 0 / 0 | 7 / 0 / 0 |
+| `java-c-mall` | 1 / 0 / 0 | 1 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 |
+| `javascript-c-firecrawl` | 6 / 0 / 30 | 36 / 1 / 0 | 95 / 0 / 202 | 297 / 2 / 0 |
+| `javascript-c-freecodecamp` | 17 / 0 / 4 | 21 / 0 / 0 | 20 / 1 / 30 | 49 / 1 / 1 |
+| `python-c-graphify` | 12 / 0 / 4 | 16 / 0 / 0 | 45 / 0 / 13 | 58 / 0 / 0 |
+| `python-c-yt-dlp` | 21 / 5 / 24 | 41 / 8 / 4 | 70 / 13 / 84 | 121 / 22 / 33 |
+| `rust-c-cc-switch` | 21 / 1 / 2 | 23 / 1 / 0 | 40 / 3 / 3 | 43 / 6 / 0 |
+| `rust-c-clash-verge-rev` | 9 / 0 / 0 | 9 / 0 / 0 | 12 / 0 / 1 | 12 / 0 / 1 |
+
 ## Time and resource limits
 
 The runner uses one scanner at a time with a two-hour timeout, 12 GiB of cgroup memory, no swap and up to two CPU cores. The shared-host guard waited for three readings ten seconds apart before launching each scan. That wait, checkout and package preparation are outside the scanner timer. Times are elapsed whole seconds. A shared production service, local cache order and host load can change them.
@@ -87,6 +112,8 @@ The runner uses one scanner at a time with a two-hour timeout, 12 GiB of cgroup 
 |---|---:|---:|---:|
 | [A · library uses](A.tsv) | 79 | 2 [1, 5] | 188 |
 | [B · installed dependencies](B.tsv) | 90 | 3 [1, 24] | 425 |
+| [C · sampled files, default](C.tsv) | 10 | 18.5 [9, 100] | 313 |
+| [C · sampled files, tests included](C.tsv) | 10 | 23.5 [10, 132] | 458 |
 
 ## Reproduce the scores
 

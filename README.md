@@ -12,6 +12,10 @@ The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset 
 |---|---:|---|
 | [A · Library coverage](results/crypto-finder/v1.11.1-v2.0.18/suite-a/score.md) | 99.7% / 99.0% | 1,412 of 1,416 labelled uses in 79 entries |
 | [B · Reachability](results/crypto-finder/v1.11.1-v2.0.18/suite-b/score.md) | 26 of 45 pairs | Production API with local fallback, 90 applications |
+| [C · Sampled files](results/crypto-finder/v1.11.1-v2.0.18/suite-c/score.md) | 53.7% / 95.0% | Default scan, ten repositories |
+| [C · Sampled files with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-include-tests/score.md) | 98.1% / 95.5% | Same commits and key |
+| [C · Pooled sites](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool/score.md) | 44.1% / 96.3% | Recall relative to known sites |
+| [C · Pooled sites with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool-include-tests/score.md) | 96.2% / 95.3% | Same commits and pool |
 
 ### Frozen first results
 

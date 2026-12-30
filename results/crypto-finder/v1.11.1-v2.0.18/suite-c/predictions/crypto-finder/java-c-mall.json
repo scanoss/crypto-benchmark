@@ -1,0 +1,82 @@
+{
+  "schema_version": "1",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "config": {
+      "ruleset_checksum": "5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+      "ruleset_source": "remote",
+      "ruleset_version": "v2.0.18"
+    }
+  },
+  "entry": "java-c-mall",
+  "reachability_reported": true,
+  "assets": [
+    {
+      "file": "mall-demo/src/main/java/com/macro/mall/demo/config/SecurityConfig.java",
+      "lines": [
+        41,
+        41
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "parameters": {
+        "key_size": 10
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "mall-security/src/main/java/com/macro/mall/security/config/CommonSecurityConfig.java",
+      "lines": [
+        21,
+        21
+      ],
+      "asset_type": "algorithm",
+      "primitive": "kdf",
+      "algorithm": "bcrypt",
+      "parameters": {
+        "key_size": 10
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java",
+      "lines": [
+        53,
+        53
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC-SHA256",
+      "parameters": {
+        "key_size": 256,
+        "hash": "SHA-256"
+      },
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    },
+    {
+      "file": "mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java",
+      "lines": [
+        62,
+        62
+      ],
+      "asset_type": "algorithm",
+      "primitive": "mac",
+      "algorithm": "HMAC",
+      "origin": "project",
+      "reachable": "true",
+      "depth": 0,
+      "distance": 0
+    }
+  ]
+}
