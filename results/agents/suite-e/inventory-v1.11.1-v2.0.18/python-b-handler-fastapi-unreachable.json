@@ -1,0 +1,787 @@
+{
+  "schema_version": "1",
+  "entry": "python-b-handler-fastapi-unreachable",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "file": "anyio/streams/tls.py",
+      "start_line": 136,
+      "end_line": 136,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "ssl_context = ssl.create_default_context(purpose)",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/anyio@4.16.0"
+      ],
+      "call_chain": [
+        "ssl.create_default_context"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "anyio/streams/tls.py",
+      "start_line": 157,
+      "end_line": 162,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_bio",
+      "match": "ssl_object = ssl_context.wrap_bio(\n                bio_in,\n                bio_out,\n                server_side=server_side,\n                server_hostname=server_hostname,\n            )",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/anyio@4.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.wrap_bio"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "anyio/streams/tls.py",
+      "start_line": 427,
+      "end_line": 429,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "self.ssl_context: SSLContext = ssl_context or ssl.create_default_context(\n            ssl.Purpose.SERVER_AUTH\n        )",
+      "origin": "dependency",
+      "component": "pkg:pypi/anyio@4.16.0",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/anyio@4.16.0"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "libb/__init__.py",
+      "start_line": 5,
+      "end_line": 5,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "parameter_set": "256",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "match": "return hashlib.sha256(data).digest()",
+      "origin": "dependency",
+      "component": "pkg:pypi/cbench-handler-fastapi-libb@1.0.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/cbench-handler-fastapi-liba@1.0.0",
+        "pkg:pypi/cbench-handler-fastapi-libb@1.0.0"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "httpcore2/_backends/sync.py",
+      "start_line": 45,
+      "end_line": 49,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_bio",
+      "match": "self.ssl_obj = ssl_context.wrap_bio(\n            incoming=self._incoming,\n            outgoing=self._outgoing,\n            server_hostname=server_hostname,\n        )",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.wrap_bio"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "httpcore2/_ssl.py",
+      "start_line": 22,
+      "end_line": 22,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "return ssl.create_default_context(cafile=cafile)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.create_default_context"
+      ]
+    },
+    {
+      "id": 7,
+      "file": "httpcore2/_ssl.py",
+      "start_line": 24,
+      "end_line": 24,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "return ssl.create_default_context(capath=capath)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.create_default_context"
+      ]
+    },
+    {
+      "id": 8,
+      "file": "httpcore2/_ssl.py",
+      "start_line": 26,
+      "end_line": 26,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "truststore",
+      "api": "truststore._api.SSLContext.\u003cinit\u003e",
+      "match": "return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "truststore.SSLContext"
+      ]
+    },
+    {
+      "id": 9,
+      "file": "httpcore2/_ssl.py",
+      "start_line": 28,
+      "end_line": 28,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 10,
+      "file": "httpcore2/_ssl.py",
+      "start_line": 39,
+      "end_line": 39,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_verify_locations",
+      "match": "ctx.load_verify_locations(cafile, capath)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpcore2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpcore2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_verify_locations"
+      ]
+    },
+    {
+      "id": 11,
+      "file": "httpx2/_auth.py",
+      "start_line": 298,
+      "end_line": 298,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "os",
+      "api": "os.urandom",
+      "match": "s += os.urandom(8)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "pqc_status": "unassessed",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "os.urandom"
+      ]
+    },
+    {
+      "id": 12,
+      "file": "httpx2/_auth.py",
+      "start_line": 300,
+      "end_line": 300,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "SHA-1",
+      "family": "SHA-1",
+      "parameter_set": "160",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.sha1",
+      "match": "return hashlib.sha1(s).hexdigest()[:16].encode()",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "_hashlib.HASH.hexdigest"
+      ]
+    },
+    {
+      "id": 13,
+      "file": "httpx2/_config.py",
+      "start_line": 37,
+      "end_line": 37,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 14,
+      "file": "httpx2/_config.py",
+      "start_line": 38,
+      "end_line": 38,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.check_hostname",
+      "match": "ctx.check_hostname = False",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ]
+    },
+    {
+      "id": 15,
+      "file": "httpx2/_config.py",
+      "start_line": 39,
+      "end_line": 39,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.verify_mode",
+      "match": "ctx.verify_mode = ssl.CERT_NONE",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ]
+    },
+    {
+      "id": 16,
+      "file": "httpx2/_config.py",
+      "start_line": 54,
+      "end_line": 54,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "return ssl.create_default_context(capath=verify)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.create_default_context"
+      ]
+    },
+    {
+      "id": 17,
+      "file": "httpx2/_config.py",
+      "start_line": 55,
+      "end_line": 55,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "return ssl.create_default_context(cafile=verify)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.create_default_context"
+      ]
+    },
+    {
+      "id": 18,
+      "file": "httpx2/_config.py",
+      "start_line": 66,
+      "end_line": 66,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(cert)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 19,
+      "file": "httpx2/_config.py",
+      "start_line": 66,
+      "end_line": 66,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(cert)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 20,
+      "file": "httpx2/_config.py",
+      "start_line": 68,
+      "end_line": 68,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(*cert)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 21,
+      "file": "httpx2/_config.py",
+      "start_line": 68,
+      "end_line": 68,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(*cert)",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 22,
+      "file": "httpx2/_multipart.py",
+      "start_line": 225,
+      "end_line": 225,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "os",
+      "api": "os.urandom",
+      "match": "boundary = os.urandom(16).hex().encode(\"ascii\")",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "pqc_status": "unassessed",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ],
+      "call_chain": [
+        "httpx2._multipart.encode"
+      ]
+    },
+    {
+      "id": 23,
+      "file": "httpx2/websockets/_api.py",
+      "start_line": 1173,
+      "end_line": 1173,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "secrets",
+      "api": "secrets.token_bytes",
+      "match": "\"sec-websocket-key\": base64.b64encode(secrets.token_bytes(16)).decode(\"utf-8\"),",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ]
+    },
+    {
+      "id": 24,
+      "file": "httpx2/websockets/_ping.py",
+      "start_line": 11,
+      "end_line": 11,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "secrets",
+      "api": "secrets.token_bytes",
+      "match": "return secrets.token_bytes()",
+      "origin": "dependency",
+      "component": "pkg:pypi/httpx2@2.16.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/httpx2@2.16.0"
+      ]
+    },
+    {
+      "id": 25,
+      "file": "starlette/responses.py",
+      "start_line": 340,
+      "end_line": 340,
+      "asset_type": "algorithm",
+      "primitive": "hash",
+      "algorithm": "MD5",
+      "family": "MD5",
+      "parameter_set": "128",
+      "operation": "digest",
+      "library": "hashlib",
+      "api": "hashlib.md5",
+      "match": "etag = f'\"{hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()}\"'",
+      "origin": "dependency",
+      "component": "pkg:pypi/starlette@1.10.0",
+      "pqc_status": "not_applicable",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/starlette@1.10.0"
+      ]
+    },
+    {
+      "id": 26,
+      "file": "starlette/responses.py",
+      "start_line": 467,
+      "end_line": 467,
+      "asset_type": "algorithm",
+      "primitive": "drbg",
+      "algorithm": "CSPRNG",
+      "operation": "generate",
+      "library": "secrets",
+      "api": "secrets.token_hex",
+      "match": "boundary = token_hex(13)",
+      "origin": "dependency",
+      "component": "pkg:pypi/starlette@1.10.0",
+      "pqc_status": "unassessed",
+      "reachability": "unreachable",
+      "dependency_path": [
+        "pkg:pypi/starlette@1.10.0"
+      ]
+    },
+    {
+      "id": 27,
+      "file": "truststore/__init__.py",
+      "start_line": 17,
+      "end_line": 17,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.create_default_context",
+      "match": "_sslobj = _ssl.create_default_context().wrap_bio(",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.wrap_bio"
+      ]
+    },
+    {
+      "id": 28,
+      "file": "truststore/__init__.py",
+      "start_line": 17,
+      "end_line": 20,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.wrap_bio",
+      "match": "_sslobj = _ssl.create_default_context().wrap_bio(\n            _sslmem,\n            _sslmem,\n        )",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.wrap_bio"
+      ]
+    },
+    {
+      "id": 29,
+      "file": "truststore/_api.py",
+      "start_line": 85,
+      "end_line": 85,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "truststore",
+      "api": "truststore._api.SSLContext.\u003cinit\u003e",
+      "match": "truststore._api.SSLContext.\u003cinit\u003e",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "id": 30,
+      "file": "truststore/_api.py",
+      "start_line": 85,
+      "end_line": 85,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "truststore",
+      "api": "truststore._api.SSLContext.\u003cinit\u003e",
+      "match": "truststore._api.SSLContext.\u003cinit\u003e",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "id": 31,
+      "file": "truststore/_api.py",
+      "start_line": 85,
+      "end_line": 85,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "truststore",
+      "api": "truststore._api.SSLContext.\u003cinit\u003e",
+      "match": "truststore._api.SSLContext.\u003cinit\u003e",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "id": 32,
+      "file": "truststore/_api.py",
+      "start_line": 85,
+      "end_line": 85,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "truststore",
+      "api": "truststore._api.SSLContext.\u003cinit\u003e",
+      "match": "truststore._api.SSLContext.\u003cinit\u003e",
+      "origin": "dependency",
+      "component": "pkg:pypi/truststore@0.10.5",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "id": 33,
+      "file": "uvicorn/config.py",
+      "start_line": 79,
+      "end_line": 79,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.PROTOCOL_TLS",
+      "match": "SSL_PROTOCOL_VERSION: int = ssl.PROTOCOL_TLS_SERVER",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "reachable",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ]
+    },
+    {
+      "id": 34,
+      "file": "uvicorn/config.py",
+      "start_line": 129,
+      "end_line": 129,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext",
+      "match": "ctx = ssl.SSLContext(ssl_version)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext"
+      ]
+    },
+    {
+      "id": 35,
+      "file": "uvicorn/config.py",
+      "start_line": 131,
+      "end_line": 131,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(certfile, keyfile, get_password)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 36,
+      "file": "uvicorn/config.py",
+      "start_line": 131,
+      "end_line": 131,
+      "asset_type": "related-crypto-material",
+      "primitive": "other",
+      "material_type": "private-key",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_cert_chain",
+      "match": "ctx.load_cert_chain(certfile, keyfile, get_password)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_cert_chain"
+      ]
+    },
+    {
+      "id": 37,
+      "file": "uvicorn/config.py",
+      "start_line": 134,
+      "end_line": 134,
+      "asset_type": "certificate",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.load_verify_locations",
+      "match": "ctx.load_verify_locations(ca_certs)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.load_verify_locations"
+      ]
+    },
+    {
+      "id": 38,
+      "file": "uvicorn/config.py",
+      "start_line": 136,
+      "end_line": 136,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_ciphers",
+      "match": "ctx.set_ciphers(ciphers)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.set_ciphers"
+      ]
+    },
+    {
+      "id": 39,
+      "file": "uvicorn/config.py",
+      "start_line": 138,
+      "end_line": 138,
+      "asset_type": "protocol",
+      "primitive": "other",
+      "library": "ssl",
+      "api": "ssl.SSLContext.set_alpn_protocols",
+      "match": "ctx.set_alpn_protocols(alpn_protocols)",
+      "origin": "dependency",
+      "component": "pkg:pypi/uvicorn@0.54.0",
+      "reachability": "unknown",
+      "dependency_path": [
+        "pkg:pypi/uvicorn@0.54.0"
+      ],
+      "call_chain": [
+        "ssl.SSLContext.set_alpn_protocols"
+      ]
+    }
+  ]
+}
