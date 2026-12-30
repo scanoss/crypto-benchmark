@@ -6,7 +6,7 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 
 ### Crypto Finder v1.11.1
 
-The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). Recall comes first, then precision. Rates are pooled over operations.
+The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). For A and C, recall comes first, then precision. Rates are pooled over operations. Suite E compares access modes for one agent.
 
 | Measurement | Result | Scope |
 |---|---:|---|
@@ -16,6 +16,8 @@ The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset 
 | [C · Sampled files with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-include-tests/score.md) | 98.1% / 95.5% | Same commits and key |
 | [C · Pooled sites](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool/score.md) | 44.1% / 96.3% | Recall relative to known sites |
 | [C · Pooled sites with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool-include-tests/score.md) | 96.2% / 95.3% | Same commits and pool |
+| [E · Real dependencies, named recall](results/agents/suite-e-real.md) | 61.9% / 25.9% / 49.0% | Code / inventory / both, nine applications |
+| [E · Real dependencies, exact recall](results/agents/suite-e-real.md) | 60.5% / 25.3% / 47.9% | Same order, overlapping lines required |
 
 ### Frozen first results
 
@@ -153,6 +155,10 @@ The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-qua
 
 The inventory makes a question cheaper and faster, and it gives exact lines. On the dependency fixtures the code-only agent names the same cryptography and the same reachability almost every time (43 of 45 pairs, and 45 of 45 in a second run set with a free shell), and often gives the wrong line. On real repositories the gain in found crypto is a few points and comes from one repository; over the other nine the code-only agent finds more. The page says what else limits the result: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused in the first run set, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
 
+#### Cryptography in real dependencies
+
+The [real dependency experiment](results/agents/suite-e-real.md) uses nine applications, a question about reachability and 267 labelled dependency sites. Five repetitions per application and arm give 135 sessions. With code, inventory and both, respectively, recall requiring an **exact location and correct verdict** was 49.3% / 20.9% / 36.3%. The [scan log](results/agents/suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md) lists two missing target ecosystems and one memory kill. These cases stay in the results.
+
 ## How scoring works
 
 | Rule | In short |
@@ -277,7 +283,7 @@ scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
 | `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
 | `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
 | `cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]` | Suite E: lists the crypto calls in a Go program's dependencies and whether the program reaches them, with the Go type checker and no tool under test. |
-| `cbench real-score --run DIR --deps DIR` | Suite E: scores a run set of the real-dependencies track against its key and writes `runs.jsonl` and `score.md`. |
+| `cbench real-score --require-complete --run DIR --deps DIR --inventory DIR` | Suite E: scores a run set of the real-dependencies track against its key and writes `runs.jsonl` and `score.md`. |
 | `cbench agent-proxy --allow HOST:PORT` | Suite E: the one way out of the network that `agent-run --container IMAGE` puts its agents in. |
 | `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
 | `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |
@@ -289,6 +295,7 @@ corpus/manifest.yaml              every corpus entry: id, language, suite, split
 corpus/libraries.yaml             the frozen suite A library list
 corpus/suite-c.yaml               every suite C candidate examined and its outcome
 corpus/suite-e.yaml               the frozen suite E protocol: system prompt, questions, arms, entries
+corpus/suite-e-real.yaml          the protocol for nine applications and their dependencies
 corpus/suite-e-pricing.yaml       the model price table suite E costs are computed from
 groundtruth/<suite>/<entry>.yaml  annotated crypto assets for one entry
 groundtruth/E/<entry>.yaml        suite E labels on suite C assets (safe or unsafe hash use, flagged or allowed key)
@@ -296,9 +303,11 @@ fixtures/<language>/...           in-repo programs for suites A and B
 cmd/cbench                        the CLI
 internal/score                    the matching rules and metrics
 internal/adapter/<tool>           converters from each tool's output to predictions
+internal/realscore                real dependency keys, source checks, matching and reporting
 internal/inventory                suite E: the normalized inventory and its read-only tool
 internal/agentrun, agentscore     suite E: the agent runner, the answer key, scoring and adjudication
 results/<tool>/<run>/             published predictions, score reports and run records
+results/agents/suite-e-real/      the real dependency scans, sessions and scores
 results/agents/suite-e/           suite E: the inventories and, per run set, every transcript, answer and score
 docs/                             annotation guide, annotation log, strict-matching record
 METHODOLOGY.md                    how ground truth is made and how tools are scored
