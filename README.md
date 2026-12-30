@@ -6,7 +6,7 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 
 ### Crypto Finder v1.11.1
 
-The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). Recall comes first, then precision. Rates are pooled over operations.
+The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset `v2.0.18` and the [registered protocol](METHODOLOGY.md#crypto-finder-v1-replication). For A and C, recall comes first, then precision. Rates are pooled over operations. Suite E compares access modes for one agent.
 
 | Measurement | Result | Scope |
 |---|---:|---|
@@ -16,6 +16,10 @@ The [replication](results/crypto-finder/v1.11.1-v2.0.18/README.md) uses ruleset 
 | [C · Sampled files with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-include-tests/score.md) | 98.1% / 95.5% | Same commits and key |
 | [C · Pooled sites](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool/score.md) | 44.1% / 96.3% | Recall relative to known sites |
 | [C · Pooled sites with tests](results/crypto-finder/v1.11.1-v2.0.18/suite-c-pool-include-tests/score.md) | 96.2% / 95.3% | Same commits and pool |
+| [E · Repository recall on the host](results/agents/suite-e-v1.md) | 74.1% / 85.7% / 86.3% | Code / inventory / both, restricted shell |
+| [E · Repository recall in containers](results/agents/suite-e-v1.md) | 76.3% / 86.5% | Code / both, unrestricted shell inside the container |
+| [E · Dependency pairs on the host](results/agents/suite-e-v1.md#thirty-dependency-fixtures) | 37 / 27 / 40 of 45 | Code / inventory / both, 15 pairs repeated three times |
+| [E · Dependency pairs in containers](results/agents/suite-e-v1.md#thirty-dependency-fixtures) | 26 / 36 of 45 | Code / both, same pairs |
 
 ### Frozen first results
 
@@ -36,7 +40,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 - crypto-finder ran with remote ruleset v1.48.0: v0.54.0 for suites A and B, scored on 2026-11-17, and v0.53.1 for the suite C first score, scored on 2026-11-13. v0.54.0 changes only how the ruleset is downloaded, and gave the same predictions as v0.53.1 on every suite, C included.
 - Suite C shows the **first score**, frozen before any tool ran on it. Most of crypto-finder's suite C misses are test files that its default configuration left out. A later run with `--include-tests` scores 0.929 / 0.860 on `files` and 0.951 / 0.886 on the pool. It is published [beside the first score](#suite-c-real-repositories), never in its place.
 - Pool recall counts only the assets some tool or a grep found. It overstates true recall and is not comparable to suite A or `files` recall.
-- Suite E is one run set of 540 runs with `claude-sonnet-5-5` on 2026-12-21. The gain in found crypto comes from one repository; over the other nine the agent with the code alone finds more (82% against 78% and 80%). Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs. A second run set gave the code arms a free shell: the code-only agent then found 68% and got 27 pairs, mostly because it gave wrong lines and paths. By file, algorithm and verdict it got 45 of 45 pairs.
+- The first Suite E table covers 540 runs with `claude-sonnet-5-5` on 2026-12-21. The gain in found crypto comes from one repository; over the other nine the agent with the code alone finds more (82% against 78% and 80%). Its recall is pool recall, which favours the inventory, and the judge of its claim precision agreed with a second reviewer on 56% of a sample. The dependencies figure is after a rule change that raised the score of the agent without the inventory; the first score was 28 pairs. A second run set gave the code arms a free shell: the code-only agent then found 68% and got 27 pairs, mostly because it gave wrong lines and paths. By file, algorithm and verdict it got 45 of 45 pairs.
 
 ## Where to read more
 
@@ -45,7 +49,7 @@ Each results page starts with a summary like this one. The [Results](#results) s
 | Every suite A table: targets, per language, per asset type, known gaps, run history | [results/README.md](results/README.md) |
 | Suite B by language and scenario, and why the other tools score none | [results/suite-b.md](results/suite-b.md) |
 | Suite C, both scopes, every miss by cause, and the later run | [results/suite-c.md](results/suite-c.md) |
-| Suite E, the agent with and without the inventory: every arm, the deltas, misses by cause, what it does not prove | [results/agents/suite-e.md](results/agents/suite-e.md) |
+| Suite E, the agent with and without the inventory, including misses, costs and claim checks | [v1 results](results/agents/suite-e-v1.md) · [Original experiment](results/agents/suite-e.md) |
 | How ground truth is made and how a finding is matched | [METHODOLOGY.md](METHODOLOGY.md) |
 | What counts as an asset | [docs/annotation-guide.md](docs/annotation-guide.md) |
 | Agreement counts and resolutions per annotation round | [docs/annotation-log.md](docs/annotation-log.md) |
@@ -140,6 +144,12 @@ Details: [results/suite-c.md](results/suite-c.md), with every miss grouped by ca
 
 ### Suite E: an agent with and without the inventory
 
+The [v1.11.1 replication](results/agents/suite-e-v1.md) covers 900 sessions on ten public repositories and 30 dependency fixtures. On the host, adding the inventory to code raised pooled repository recall from 74.1% to 86.3%. The largest gain was on the public-key audit. On the narrower question about quantum-vulnerable public-key uses, the code-only arm found 125/141 and the combined arm found 121/141.
+
+Median host time per repository question fell from 16.7 to 13.2 seconds with the inventory already available. The ten scans took 458 seconds in total. The [separate container results](results/agents/suite-e-v1.md#ten-public-repositories) give the agent more shell access. The pool favours the inventory, and model agreement limits what can be inferred about claim precision.
+
+#### First run sets, 2026-12-21
+
 The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-quantum questions on the 10 suite C repositories and one reachability question on the 30 suite B fixtures, in three arms: the code alone, the crypto-finder inventory alone, and both. 540 runs, scored on 2026-12-21.
 
 | | Code only | Inventory only | Inventory and code |
@@ -151,7 +161,7 @@ The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-qua
 | Dependencies, found | 0.864 | 1.000 | 0.992 |
 | Dependencies, pairs right | 36 / 45 | 45 / 45 | 45 / 45 |
 
-The inventory makes a question cheaper and faster, and it gives exact lines. On the dependency fixtures the code-only agent names the same cryptography and the same reachability almost every time (43 of 45 pairs, and 45 of 45 in a second run set with a free shell), and often gives the wrong line. On real repositories the gain in found crypto is a few points and comes from one repository; over the other nine the code-only agent finds more. The page says what else limits the result: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused in the first run set, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
+In this earlier experiment, the agent answered faster at a lower estimated cost with the prepared inventory, which supplied exact source lines. On the dependency fixtures the code-only agent names the same cryptography and the same reachability almost every time (43 of 45 pairs, and 45 of 45 in a second run set with a free shell), and often gives the wrong line. On real repositories the gain in found crypto is a few points and comes from one repository; over the other nine the code-only agent finds more. The page says what else limits the result: pool recall favours the inventory, the judge of claim precision is weak, most shell calls of the code arms were refused in the first run set, and the dependency fixtures are an upper bound. [results/agents/suite-e.md](results/agents/suite-e.md) has every table and the comparison of method with Snyk's Evo CBOM benchmark.
 
 ## How scoring works
 
@@ -262,6 +272,7 @@ scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
 - Before redacting, use `python3 scripts/check-agent-results.py "$RUN"`. This [read-only audit](scripts/check-agent-results.py) flags a missing result, a second result after an answer, or a difference between the result and `answer.md`. Inspect flagged sessions and disclose any effect. The audit never selects a different answer or changes a score.
 - Inspect the transcripts for paths and credentials before publication. `scripts/redact-agent-transcripts.py RUN` checks the public copies. Use `--write` on new copies only.
 - The host set has 540 runs. For the 360 free-shell runs, build the image from `docker/suite-e-agent` and add `--container cbench-suite-e-agent:2.1.352 --arm A,C` to the runner with a second run ID. Judge and score that directory separately.
+- After scoring, `python3 scripts/suite-e-inventory-view.py "$RUN"` splits the exact matches by site coverage. `python3 scripts/suite-e-location-view.py "$RUN"` counts matches when the line requirement is relaxed. Both read the archived files without changing them.
 - For a [blind review](scripts/suite-e-review/README.md), export the balanced sample with `go run ./scripts/suite-e-review -run "$RUN"`. A separate copy can be reviewed and compared without changing the published scores.
 - `--require-complete` checks that every planned session is present once with consistent versions, permissions and pricing. A timed-out answer still counts. Omit this option for a partial diagnostic.
 
