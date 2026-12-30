@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "javascript-c-freecodecamp",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 3,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:57:49.762665538Z",
+  "seconds": 11.156193714,
+  "api_seconds": 10.257,
+  "turns": 3,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 1270,
+      "cache_write_5m": 0,
+      "cache_write_1h": 4613,
+      "cache_read": 21597
+    }
+  },
+  "cost_usd": 0.0333237,
+  "cost_usd_reported": 0.0333237,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}

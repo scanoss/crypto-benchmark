@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "rust-c-clash-verge-rev",
+  "question": "md5-sha1",
+  "arm": "C",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:51:35.331932Z",
+  "seconds": 7.002497819,
+  "api_seconds": 6.036,
+  "turns": 4,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 379,
+      "cache_write_5m": 0,
+      "cache_write_1h": 316,
+      "cache_read": 20476
+    }
+  },
+  "cost_usd": 0.0071136,
+  "cost_usd_reported": 0.007113600000000001,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 1,
+    "mcp__inventory__inventory_search": 2
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false,
+  "inventory": {
+    "tool": "crypto-finder",
+    "tool_version": "1.11.1",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4",
+    "sha256": "2c2255930a3d1fe1e3d7516400fd4362ce1f1fc7be2249541857c77866299fa4"
+  }
+}

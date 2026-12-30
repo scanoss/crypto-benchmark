@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "repo",
+  "entry": "python-c-graphify",
+  "question": "pqc-ready",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T16:36:33.420816813Z",
+  "seconds": 16.928764342,
+  "api_seconds": 16.098,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1529,
+      "cache_write_5m": 0,
+      "cache_write_1h": 9142,
+      "cache_read": 44023
+    }
+  },
+  "cost_usd": 0.056280300000000005,
+  "cost_usd_reported": 0.0562803,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Grep": 3,
+    "Read": 1
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 0,
+  "workdir_dirty": false
+}
