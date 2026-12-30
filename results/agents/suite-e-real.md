@@ -79,6 +79,36 @@ The [entry scores](suite-e-real/2026-12-22-claude-sonnet-5-5-container/score.md#
 
 In [rclone, arm C, repetition 4](suite-e-real/2026-12-22-claude-sonnet-5-5-container/runs/real/go-r-rclone/dep-reach-real/C/4/), the client emitted a complete answer and then a short notification about a background job. The [runner](../../internal/agentrun/claudecode.go#L237-L247) stores the final result. That notification has no claims block. The published score keeps all 36 expected items as misses for this run, with undefined precision. It retains the full elapsed time and final cumulative token counts. The transcript still contains both events. Each of the other 134 transcripts contains one result event. Even 36 extra exact matches would leave the combined arm below the code-only arm.
 
+**Post hoc sensitivity check.** Substituting just the first result in a temporary copy added 23 exact matches, eight with a correct verdict. C would have 49.6% exact recall (662/1,335), 36.9% exact recall with the correct verdict (493/1,335) and 81.6% claim precision (2,152/2,637). All three remain below A. No other row changed. The [first score](https://github.com/scanoss/crypto-benchmark/commit/59e2316) and all recorded inputs remain unchanged.
+
+<details>
+<summary>Reproduce the sensitivity check in Bash</summary>
+
+Use the repository root and the prepared `WORK/real` trees from the [run record](suite-e-real/2026-12-22-claude-sonnet-5-5-container/README.md).
+
+```bash
+set -euo pipefail
+export GOMAXPROCS=1 GOFLAGS=-p=1
+root=results/agents/suite-e-real
+run=$root/2026-12-22-claude-sonnet-5-5-container
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+copy="$tmp/${run##*/}"
+mkdir "$copy"
+cp -R "$run/runs" "$copy/"
+sample="$copy/runs/real/go-r-rclone/dep-reach-real/C/4"
+gzip -cd "$sample/transcript.jsonl.gz" | jq -ejs '
+  [.[] | select(.type == "result")] |
+  if length == 2 and (.[0].result | contains("\"claims\""))
+  then .[0].result else error("unexpected transcript") end
+' >"$sample/answer.md"
+go run ./cmd/cbench real-score --require-complete --run "$copy" \
+  --deps "$WORK/real" --inventory "$root/inventory-v1.11.1-v2.0.18-hybrid"
+sed -n '5,13p;139,147p' "$copy/score.md"
+```
+
+</details>
+
 ## Time to prepare the evidence
 
 The [hybrid run](suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md) used the published v1.11.1 release, ruleset v2.0.18, the production API and an initially empty shared cache for local fallback. Across eight completed scans, 2,225.8 of 2,423 seconds (91.9%) were spent in the dependency phase, which includes local analysis. The API answered 1,354 of 1,645 reported dependency instances. Another 192 were answered locally and 99 went unanswered. These totals exclude entire omitted ecosystems. One missing result can require work on other packages. Prometheus produced 99 new cache entries for one answer credited to local analysis.
