@@ -259,3 +259,92 @@ exit 1
 		t.Fatalf("%v: %s", err, out)
 	}
 }
+
+func TestResumeProtectsInventoryAndTimings(t *testing.T) {
+	for _, name := range []string{"bash", "sha256sum", "cmp"} {
+		if _, err := exec.LookPath(name); err != nil {
+			t.Skip(name + " unavailable")
+		}
+	}
+	dir := t.TempDir()
+	cmd := exec.Command("bash", "-eu", "-c", `
+  source ./crypto-finder-v1.sh
+  mkdir "$1/inventory dir" "$1/run"
+  cd "$1"
+  printf 'one' >'inventory dir/one.json'
+  printf 'two' >'inventory dir/two.json'
+  printf 'time' >'inventory dir/scans.tsv'
+  record_scan_inputs 'inventory dir' run one two
+  mkdir run/runs
+  (cd 'inventory dir' && sha256sum --status -c ../run/inventories.sha256)
+  record_scan_inputs 'inventory dir' run one two
+  cp run/inventories.sha256 before
+  for f in one.json scans.tsv; do
+   cp "inventory dir/$f" old
+   printf 'replaced' >"inventory dir/$f"
+   if record_scan_inputs 'inventory dir' run one two; then exit 10; fi
+   cmp before run/inventories.sha256
+   mv old "inventory dir/$f"
+  done
+  mv run/inventories.sha256 absent
+  if record_scan_inputs 'inventory dir' run one two; then exit 11; fi
+  test ! -f run/inventories.sha256
+ `, "test", dir)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}
+
+func TestAgentSuiteEUsesSelectedInventoryForSetupAndRun(t *testing.T) {
+	for _, name := range []string{"bash", "sha256sum", "jq"} {
+		if _, err := exec.LookPath(name); err != nil {
+			t.Skip(name + " unavailable")
+		}
+	}
+	dir := t.TempDir()
+	cmd := exec.Command("bash", "-eu", "-c", `
+  source ./crypto-finder-v1.sh
+  mkdir -p "$1/project"/{scripts,corpus} "$1/work"/{deps/t-b-entry,corpus/t-c-entry} "$1/my inv" "$1/bin"
+  cp crypto-finder-v1.sh run-agent-suite-e.sh "$1/project/scripts/"
+  cd "$1"
+  export PATH="$PWD/bin:$PATH" RUN_ARGS="$PWD/args" CBENCH_MIN_AVAILABLE_MIB=0
+  cat >project/corpus/suite-e.yaml <<'YAML'
+  - id: repo
+      - t-c-entry
+  - id: deps
+      - t-b-entry
+YAML
+  printf '  - id: t-c-entry\n    sha: abc\n' >project/corpus/manifest.yaml
+  touch work/deps/t-b-entry/.prepared
+  printf '#!/bin/bash\nif [[ $3 == rev-parse ]]; then echo abc; fi\n' >bin/git
+  printf '#!/bin/bash\nif [[ $1 == version ]]; then echo "crypto-finder version %s"; else exit 42; fi\n' "$CF_VERSION" >bin/cf
+  cat >bin/go <<'BUILD'
+#!/bin/bash
+cp "$PWD/../bin/cbench" "$3"
+BUILD
+  cat >bin/cbench <<'RUN'
+#!/bin/bash
+[[ $1 == agent-run ]] || exit 44
+printf '%s\n' "$@" >"$RUN_ARGS"
+RUN
+  chmod +x bin/*
+  for id in t-b-entry t-c-entry; do
+    jq -n --arg id "$id" --arg v "$CF_VERSION" --arg rs "$RS_VERSION" --arg sha "sha256:$RS_SHA256" \
+      '{entry:$id,findings:[],tool:{name:"crypto-finder",version:$v,ruleset_version:$rs,ruleset_checksum:$sha}}' >"my inv/$id.json"
+  done
+  printf 'entry\tseconds\tfindings\nt-b-entry\t2\t0\nt-c-entry\t1\t0\n' >"my inv/scans.tsv"
+  bash project/scripts/run-agent-suite-e.sh bin/cf work test-run model --inventory "my inv" --parallel 2
+  test "$(grep -xc -- --inventory args)" = 1
+  grep -Fxq -- "$PWD/my inv" args
+  grep -Fxq -- --parallel args
+  test ! -d "project/results/agents/suite-e/inventory-$SCAN_SET"
+  (cd 'my inv' && sha256sum --status -c ../project/results/agents/suite-e/test-run/inventories.sha256)
+  mv args first
+  echo ' ' >>'my inv/t-b-entry.json'
+  if bash project/scripts/run-agent-suite-e.sh bin/cf work test-run model --inventory="$PWD/my inv"; then exit 45; fi
+  test ! -e args
+ `, "test", dir)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+}

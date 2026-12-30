@@ -226,18 +226,23 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 
 ### Run the agent suite
 
-Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). New inventories go to `results/agents/suite-e/inventory-v1.11.1-v2.0.18/`. The unversioned `inventory/` directory belongs to the first score. Only scanning needs a SCANOSS key.
+Suite E compares the same agent with and without an inventory. The [replication protocol](METHODOLOGY.md#agent-replication) fixes the questions, the two run sets and how to review the claims. Use a new run ID and a work directory outside this repository so agents cannot read the answer key.
+
+The script uses the published `results/agents/suite-e/inventory-v1.11.1-v2.0.18/` by default. To measure a fresh service response, pass `--inventory "$WORK/fresh"` to both the runner and the scorer with a fresh work directory. Only scanning needs a SCANOSS key. To reproduce the shared cache order, run the scanner suites first in the same `WORK`. See the [limits and toolchains](#run-a-tool-yourself) above. Keep the unversioned `inventory/` with the original measurements.
 
 ```sh
-scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
-WORK/bin/cbench agent-judge --run results/agents/suite-e/RUN_ID --corpus WORK/corpus --model MODEL
-WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/corpus
+MODEL=claude-sonnet-5-5
+RUN="results/agents/suite-e/$RUN_ID"
+scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
+  --parallel 2 --stop-at-usage five_hour=0.80,seven_day=0.92
+"$WORK/bin/cbench" agent-judge --run "$RUN" --corpus "$WORK/corpus" --model "$MODEL" --parallel 2
+# Record the blind agreement sample before scoring.
+"$WORK/bin/cbench" agent-score --require-complete --run "$RUN" --corpus "$WORK/corpus"
 ```
 
-- `WORK` must be outside this repository: the agents work there, and the ground truth must not be reachable from it.
-- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). It can resume an unfinished run set with the same inventory. Choose a new run ID for a replication.
-- Each run directory holds the exact command, the full transcript, the answer and a record with time, tokens, cost and tool calls.
-- `--stop-at-usage five_hour=0.85` ends the run set before a subscription window fills. Run the script again to continue.
+- Run again with the same arguments to finish an interrupted collection. The runner verifies the inventory and timing digests before resuming. Each run stores its command, answer, transcript, usage and tool counts. Inspect the transcripts for paths and credentials before publication. `scripts/redact-agent-transcripts.py RUN` checks the public copies. Use `--write` on new copies only.
+- The host set has 540 runs. For the 360 free-shell runs, build the image from `docker/suite-e-agent` and add `--container cbench-suite-e-agent:2.1.352 --arm A,C` to the runner with a second run ID. Judge and score that directory separately.
+- `--require-complete` checks that every planned session is present once with consistent versions, permissions and pricing. A timed-out answer still counts. Omit this option for a partial diagnostic.
 
 ### cbench commands
 

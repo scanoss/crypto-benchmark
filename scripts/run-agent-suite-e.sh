@@ -21,6 +21,8 @@
 #      results/agents/suite-e/inventory-SET/scans.tsv   seconds and findings per scan
 #   6. results/agents/suite-e/RUN_ID                cbench agent-run
 #
+# Pass --inventory DIR to generate or reuse another inventory outside the
+# published set. Setup, the agent and the resume check must use the same files.
 # It does not judge or score. Run those next, as it prints at the end.
 set -euo pipefail
 
@@ -44,9 +46,27 @@ esac
 # shellcheck source=crypto-finder-v1.sh
 source "$root/scripts/crypto-finder-v1.sh"
 require_release "$cf"
+# Resolve the inventory from the caller's directory before changing cwd.
+# Passing this flag twice would let the agent bypass setup and verification.
+inv=results/agents/suite-e/inventory-$SCAN_SET
+args=()
+while (( $# )); do
+	case $1 in
+	--inventory|-inventory)
+		shift
+		[[ -n ${1:-} ]] || { echo "missing --inventory directory" >&2; exit 2; }
+		inv=$(realpath -m "$1")
+		;;
+	--inventory=*|-inventory=*)
+		[[ -n ${1#*=} ]] || { echo "missing --inventory directory" >&2; exit 2; }
+		inv=$(realpath -m "${1#*=}")
+		;;
+	*) args+=("$1") ;;
+	esac
+	shift
+done
 cd "$root"
 scan_dir=$work/scan/$SCAN_SET
-inv=results/agents/suite-e/inventory-$SCAN_SET
 run=results/agents/suite-e/$run_id
 if [[ -f $run/runs.jsonl || ( -d $run/runs && ! -f $run/scan-set.txt ) ]]; then
 	echo "$0: refusing to modify a scored or historical run set" >&2
@@ -142,12 +162,14 @@ if [[ ! -f $inv/scans.tsv ]]; then
 fi
 
 mkdir -p "$run"
+mapfile -t all_ids < <(printf '%s\n' "$repo_ids" "$deps_ids")
+record_scan_inputs "$inv" "$run" "${all_ids[@]}"
 echo "$SCAN_SET" >"$run/scan-set.txt"
 "$cbench" agent-run --out "$run" --model "$model" \
-	--corpus "$work/corpus" --deps "$work/deps" --inventory "$inv" "$@"
+	--corpus "$work/corpus" --deps "$work/deps" --inventory "$inv" "${args[@]}"
 
-cat <<NEXT
-agent-run done. Next:
-  $cbench agent-judge --run results/agents/suite-e/$run_id --corpus $work/corpus
-  $cbench agent-score --run results/agents/suite-e/$run_id --corpus $work/corpus --inventory $inv
-NEXT
+echo 'After collecting the complete run set:'
+printf '%q ' "$cbench" agent-judge --run "$run" --corpus "$work/corpus" --model "$model" --parallel 2
+echo
+printf '%q ' "$cbench" agent-score --require-complete --run "$run" --corpus "$work/corpus" --inventory "$inv"
+echo

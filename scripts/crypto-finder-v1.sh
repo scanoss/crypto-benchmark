@@ -139,3 +139,24 @@ check_checkout() {
 		return 1
 	fi
 }
+
+# A service refresh can change a file without changing either version.
+# Keep the time table as well as the agent inputs fixed across resumes.
+record_scan_inputs() {
+	local inventory=$1 run=$2 digest id
+	shift 2
+	local -a files=(scans.tsv)
+	for id; do files+=("$id.json"); done
+	digest=$(cd "$inventory" && sha256sum -- "${files[@]}") || return 1
+	if [[ -f $run/inventories.sha256 ]]; then
+		if ! cmp -s "$run/inventories.sha256" <<<"$digest"; then
+			echo "inventory or scan timing changed since the first session" >&2
+			return 1
+		fi
+	elif [[ -d $run/runs ]]; then
+		echo "cannot verify the original inventories for $run" >&2
+		return 1
+	else
+		printf '%s\n' "$digest" >"$run/inventories.sha256"
+	fi
+}

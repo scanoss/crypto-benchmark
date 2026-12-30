@@ -14,8 +14,10 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/scanoss/crypto-benchmark/internal/agentrun"
 	"github.com/scanoss/crypto-benchmark/internal/agentscore"
 	"github.com/scanoss/crypto-benchmark/internal/check"
+	"github.com/scanoss/crypto-benchmark/internal/suitee"
 )
 
 const defaultInventoryDir = "results/agents/suite-e/inventory"
@@ -165,6 +167,7 @@ func runAgentScore(args []string, stdout, stderr io.Writer) int {
 	fs.SetOutput(stderr)
 	runDir := fs.String("run", "", "run set directory (holds runs/)")
 	corpusDir := fs.String("corpus", "", "directory of the repo track's checkouts, DIR/<entry>")
+	complete := fs.Bool("require-complete", false, "require all host A/B/C runs or all container A/C runs with one configuration")
 	inventory := fs.String("inventory", "", "inventory directory, holding <entry>.json and scans.tsv (relative paths are under --root)")
 	root := fs.String("root", ".", "benchmark repository root")
 	if fs.Parse(args) != nil {
@@ -194,6 +197,11 @@ func runAgentScore(args []string, stdout, stderr io.Writer) int {
 	env, rs, err := loadScoreEnv(*root, *runDir, *corpusDir, stderr)
 	if err != nil {
 		return exitOn(err, stderr)
+	}
+	if *complete {
+		if err := checkAgentSet(env.Protocol, rs); err != nil {
+			return exitOn(err, stderr)
+		}
 	}
 	if err := agentscore.VerifyInventories(rs.Runs, invDir); err != nil {
 		return exitOn(err, stderr)
@@ -252,4 +260,56 @@ func readJudgeMeta(runDir string) *agentscore.JudgeMeta {
 		return nil
 	}
 	return &m
+}
+
+// The independent container replication runs A and C only. Published host
+// results always use all three arms. A failed answer is still an observation.
+func checkAgentSet(p suitee.Protocol, rs agentscore.RunSet) error {
+	var arms []string
+	if len(rs.Runs) > 0 && rs.Runs[0].Record.Container != "" {
+		arms = []string{"A", "C"}
+	}
+	return checkRunPlan(p, rs, arms)
+}
+
+// checkRunPlan protects the first score from partial and mixed runs.
+// Inventory digests are verified against the files in a separate step.
+func checkRunPlan(p suitee.Protocol, rs agentscore.RunSet, arms []string) error {
+	plan, err := agentrun.BuildPlan(p, agentrun.Filter{Arms: arms})
+	if err != nil {
+		return err
+	}
+	if rs.Incomplete != 0 || len(rs.Runs) != len(plan) || len(rs.Runs) == 0 {
+		return fmt.Errorf("suite E: have %d runs and %d incomplete, want %d complete runs", len(rs.Runs), rs.Incomplete, len(plan))
+	}
+	pending := make(map[suitee.RunKey]bool, len(plan))
+	for _, k := range plan {
+		pending[k] = true
+	}
+	first := rs.Runs[0].Record
+	var scanner *suitee.InventoryRef
+	for _, run := range rs.Runs {
+		k, r := run.Key(), run.Record
+		if !pending[k] {
+			return fmt.Errorf("suite E: unexpected or duplicate run %s", k.Dir())
+		}
+		delete(pending, k)
+		if r.Model != first.Model || r.Agent != first.Agent || r.AgentVersion != first.AgentVersion || r.Container != first.Container ||
+			r.ShellSandbox != first.ShellSandbox || r.Effort != first.Effort || r.PricingDate != first.PricingDate {
+			return fmt.Errorf("suite E: different agent, model, environment, effort or prices in %s", k.Dir())
+		}
+		arm, _ := p.Arm(k.Arm)
+		if arm.Inventory != (r.Inventory != nil) {
+			return fmt.Errorf("suite E: incorrect inventory access in %s", k.Dir())
+		}
+		if ref := r.Inventory; ref != nil {
+			if scanner == nil {
+				scanner = ref
+			}
+			if ref.Tool != scanner.Tool || ref.ToolVersion != scanner.ToolVersion || ref.RulesetVersion != scanner.RulesetVersion || ref.RulesetChecksum != scanner.RulesetChecksum {
+				return fmt.Errorf("suite E: different scanner or ruleset in %s", k.Dir())
+			}
+		}
+	}
+	return nil
 }
