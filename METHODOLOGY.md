@@ -423,6 +423,24 @@ The first two that pass are the entries. At most 60 candidates per language are 
 - **Published as is.** The first score is published whatever it shows, with every miss grouped by cause.
 - **Later runs are separate.** Another model, agent, prompt, inventory version or rule, tried after the first score was seen, is a new dated run set beside the first score, never in its place.
 
+## Crypto Finder v1 replication
+
+Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
+
+The earlier predictions, inventories, transcripts and scores retain their original versions. The scanner, engine and ruleset have changed together. A difference between dates cannot identify the effect of any one change.
+
+### Scanner runs
+
+Use all 79 A programs, all 45 pairs in B, and the same ten commits in C. Keep the existing keys, scope, matching and aggregation. Scan A and C with `--include-tests --export-callgraph-project-reachability`. Repeat C without `--include-tests` as a separate configuration. Adapt each C scan twice, once against the annotated files and once against the pool. Do not expand the pool using the new findings. Report both scopes even if they disagree.
+
+Build each B application with its original package manager and scan it with `--scan-dependencies --offline --offline-memory-mb 8192` and a separate empty `--offline-cache-dir`. The v1 offline mode replaces the two retired v0 flags for avoiding hosted dependency findings and cache reuse. It still needs a leased ruleset. Run one scanner at a time with a two-hour timeout, a hard 12 GiB limit, swap disabled and at most two CPUs. The memory flag controls scheduling and Go garbage collection. The operating system enforces the hard limit. Save both the interim report and graph outside the repository. Publish the exact commands with machine paths replaced by variables, normalized predictions and scores in a new directory. Report failures and their scope. Never silently omit an entry or use a v0 prediction in its place.
+
+### Agent replication
+
+Use the same 40 entries, questions, arm permissions, key, matching, verdicts, pricing, effort setting and adjudication rules as the two 2026-12-21 sets, including the published correction to component matching. Use Claude Code 2.1.352 and `claude-sonnet-5-5`. The agent does not expose a temperature control. The provider can change the model served by a name. Save the resolved names in the usage record. Rerun all three arms on the host (540 sessions) and A and C with the free shell in containers (360 sessions). Compare container A with container C. Any comparison with B uses the new host B and says so. Run at most two agents at once. Each free-shell agent has one CPU and 3 GiB without swap. Keep the existing per-session timeout, spending limit and rules for missing answers and provider outages.
+
+Generate the inventory once per entry from the corresponding B or C scan with tests included for C. Record its elapsed time and report it separately from agent time. Check the inventory digest against each run before scoring. A resumed run must keep its original scanner and ruleset. Preserve the first scores and register any scoring change separately. The repository and dependency tracks remain separate. Show the exact-line results beside the existing location-insensitive diagnostic for the dependency fixtures. Publish disagreements, including the blind adjudication samples. Model review is not human validation.
+
 ## Matching rules
 
 How a tool finding is matched to a ground-truth asset. These rules are pre-registered here before any results are published, and they do not change after results are seen. `cbench score` implements them in `internal/score`; the constants below are the ones in the code.
@@ -610,3 +628,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-22 | Suite E real dependencies: crypto-finder v1.9.0 with ruleset `crypto-cards` v2.0.18 replaces v0.54.0 with v1.48.0. The inventories of v0.54.0 are removed, its 63 runs of arms B and C are discarded, and the 30 runs of arm A stay. | Asked for by the benchmark's owner: v0.54.0 is not the current engine. Written before v1.9.0 scanned an entry and before a run was scored. |
 | 2026-12-22 | Suite E real dependencies: crypto-finder `1.9.0+fix.47da32bc.reach.a661562` (v1.9.0 + `crypto-finder` `47da32bc` + `reach` `a661562`) with ruleset `crypto-cards` v2.0.18 replaces unpatched v1.9.0. The four partial v1.9.0 inventories and their 40 arm B/C runs are discarded; the 38 arm A runs stay. | Asked for by the benchmark's owner after investigating three v1.9.0 defects (Go stdlib callback stitch blowup on `go-r-memos`, Gradle `java-platform` missing source JARs on `java-r-halo`, and online HTTP 413 on large requests). Written before any fixed inventory is generated and before any run is scored. |
 | 2026-12-22 | Suite E real dependencies: the published crypto-finder v1.9.1 replaces the development build of the row above, and no inventory of that build is used. | A release can be downloaded and checked by a reader, a local build cannot. Written before v1.9.1 scanned an entry and before a run was scored. |
+| 2026-12-30 | [Versioned v1 replication](#crypto-finder-v1-replication) of A, B, C and both E run sets with the published v1.11.1 binary and ruleset v2.0.18. Keep the first scores frozen. | The v1 engine changes scanning and dependency analysis. Isolate inventories by version, check their digests and bound resources before comparing the arms. |

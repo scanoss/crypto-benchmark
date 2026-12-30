@@ -4,6 +4,8 @@ A public, reproducible accuracy benchmark for crypto inventory tools. It measure
 
 ## Results at a glance
 
+The original scores below retain the scanner versions used on their measurement dates. The [v1 replication](METHODOLOGY.md#crypto-finder-v1-replication) uses separate result directories.
+
 **Found** is the share of the crypto in the code that a tool reported (recall). **Right** is the share of a tool's findings that are real crypto (precision).
 
 | Suite | What it asks | crypto-finder | sonar-cryptography 1.7.0 | cdxgen 13.6.0 |
@@ -184,10 +186,17 @@ Every `results/<tool>/<run>/score.md` is the output of `cbench score` on the pre
 3. **Adapt** its output into a prediction file with `cbench adapt`.
 4. **Score** the predictions with `cbench score`.
 
-**crypto-finder.** Its detection rules are served remotely, so a scan needs a SCANOSS API key in the `SCANOSS_API_KEY` environment variable. Do not commit a key to this repository. Pin the ruleset with `--ruleset-version`. From v0.54.0, crypto-finder downloads the ruleset from `/v3/cryptography/rulesets` as a bundle with a signed lease, so the key needs access to that endpoint. The interim report still records the ruleset checksum, the same for every key, so a run can be checked against the published one.
+**crypto-finder.** New runs use the released v1.11.1 binary and ruleset v2.0.18. The runners check the version, ruleset and checksum. Use `scripts/run-crypto-finder-v1.sh CF_BIN WORK [A|B|C|all]` with an external work directory to reproduce the scanner measurements. It needs Bash, jq, Python 3 and the language toolchains. The raw scans go to `WORK/scan/` and the normalized results to `WORK/publish/`. The [resource limits](METHODOLOGY.md#scanner-runs) for the published runs apply to the scanner process tree. On Linux with a user systemd instance, run the script like this.
 
 ```sh
-crypto-finder scan --ruleset-version v1.48.0 --include-tests --export-callgraph-project-reachability \
+GOMAXPROCS=2 systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=0 -p CPUQuota=200% \
+  scripts/run-crypto-finder-v1.sh "$CF_BIN" "$WORK" all
+```
+
+Its detection rules are served remotely, so a scan needs a SCANOSS API key in the `SCANOSS_API_KEY` environment variable. Do not commit a key to this repository. Pin the ruleset with `--ruleset-version`. From v0.54.0, crypto-finder downloads the ruleset from `/v3/cryptography/rulesets` as a bundle with a signed lease, so the key needs access to that endpoint. The interim report still records the ruleset checksum, the same for every key, so a run can be checked against the published one.
+
+```sh
+crypto-finder scan --ruleset-version v2.0.18 --include-tests --export-callgraph-project-reachability \
   --export-callgraph work/ID.callgraph.json --output work/ID.interim.json fixtures/go/stdlib
 go run ./cmd/cbench adapt crypto-finder --entry ID --input work/ID.interim.json \
   --callgraph work/ID.callgraph.json --out predictions/crypto-finder/ID.json
@@ -217,7 +226,7 @@ For the Sonatype Guide CBOM preview, follow the [comparison protocol](docs/sonat
 
 ### Run the agent suite
 
-Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). The published inventories are in `results/agents/suite-e/inventory/`, so the agent runs need no SCANOSS key. Scanning again does.
+Suite E runs an agent with and without the crypto-finder inventory ([METHODOLOGY.md](METHODOLOGY.md#suite-e)). New inventories go to `results/agents/suite-e/inventory-v1.11.1-v2.0.18/`. The unversioned `inventory/` directory belongs to the first score. Only scanning needs a SCANOSS key.
 
 ```sh
 scripts/run-agent-suite-e.sh CF_BIN WORK RUN_ID MODEL [agent-run flags...]
@@ -226,7 +235,7 @@ WORK/bin/cbench agent-score --run results/agents/suite-e/RUN_ID --corpus WORK/co
 ```
 
 - `WORK` must be outside this repository: the agents work there, and the ground truth must not be reachable from it.
-- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). Every step is skipped when its output exists.
+- The script fetches the repositories, builds the suite B entries, scans what has no inventory yet, and runs the 540 agent sessions with Claude Code headless (`claude -p`). It can resume an unfinished run set with the same inventory. Choose a new run ID for a replication.
 - Each run directory holds the exact command, the full transcript, the answer and a record with time, tokens, cost and tool calls.
 - `--stop-at-usage five_hour=0.85` ends the run set before a subscription window fills. Run the script again to continue.
 
