@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Generate the nine real-track inventories in sequence. WORK holds real/,
-# cand-java/ and cand-python/ as described in the real-track run record.
+# Generate nine hybrid inventories in sequence. The API receives the pinned
+# dependencies and application call sites of these public repositories.
+# WORK holds real/, cand-java/ and cand-python/ as described in the real-track run record.
 # CF_SOURCE is a crypto-finder checkout that includes the release tag.
 # Use an external OUT for reproduction. No raw scanner reports are published.
 set -euo pipefail
@@ -51,10 +52,17 @@ wait_for_memory() {
 }
 
 wait_for_memory
-raw=$work/scan-real/$SCAN_SET
+raw=$work/scan-real/$SCAN_SET-hybrid
 project=$work/real
 cap=$root/scripts/capped-scan.sh
-mkdir -p "$raw" "$out/commands"
+mkdir -p "$raw/mined"
+if [[ -d $out && ! -f $out/mode && -n $(ls -A "$out") ]] ||
+	[[ -f $out/mode && $(cat "$out/mode") != hybrid ]]; then
+	echo "use a fresh directory for hybrid inventories" >&2
+	exit 1
+fi
+mkdir -p "$out/commands" "$out/dependencies"
+echo hybrid >"$out/mode"
 exec 9>"$raw/lock"
 flock -n 9 || { echo "another scan is active" >&2; exit 1; }
 git -C "$src" show "v$CF_VERSION:internal/dependency/gradle_export.init.gradle" >"$raw/export.gradle"
@@ -63,7 +71,8 @@ image=maven:3.9-eclipse-temurin-21
 docker image inspect "$image" --format '{{.Id}}' >"$raw/image"
 "$cf" version >"$raw/version"
 sha256sum "$cf" | awk '{print $1 "  crypto-finder"}' >"$raw/binary.sha256"
-flags=(--ruleset-version "$RS_VERSION" --scan-dependencies --offline --offline-memory-mb 8192 --timeout 2h)
+flags=(--ruleset-version "$RS_VERSION" --scan-dependencies --api-url https://api.scanoss.com
+	--progress --offline-memory-mb 8192 --timeout 2h)
 ids=(go-r-open-code-review python-r-strix java-r-halo python-r-moneyprinterturbo
 	go-r-memos go-r-rclone go-r-gitea go-r-prometheus java-r-conductor)
 
@@ -107,14 +116,37 @@ host_scan() {
 	cmd=(systemd-run --user --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0
 		-p CPUQuota=200% -p CPUWeight=10 -p IOWeight=10 nice -n 15
 		env "TMPDIR=$dir/tmp" "${envs[@]}" "$cap" "$dir/out" "$cf" scan "${flags[@]}"
-		--offline-cache-dir "$dir/mined" --export-callgraph "$dir/out/graph.json"
+		--offline-cache-dir "$raw/mined" --export-callgraph "$dir/out/graph.json"
 		--output "$dir/out/report.json" "$project/$id/app")
 	record "$dir/command" "${cmd[@]}"
 	"${cmd[@]}" >"$dir/scan.log" 2>&1 || status=$?
 }
 
-# Resolve Gradle before exposing the scanner and its leased cache. The timed
-# container runs with no network. Use disposable copies of the build trees.
+# Only the API can be reached from the timed Java container. Prepare the
+# build with public registries first, without a scanner key or ruleset.
+proxy_id=
+network_id=
+cleanup_proxy() {
+	if [[ -n $proxy_id ]]; then docker rm -f "$proxy_id" >/dev/null || true; proxy_id=; fi
+	if [[ -n $network_id ]]; then docker network rm "$network_id" >/dev/null || true; network_id=; fi
+}
+trap cleanup_proxy EXIT
+
+start_proxy() {
+	local dir=$1
+	local -a create proxy connect
+	create=(docker network create --internal "cbench-scan-$$")
+	record "$dir/command" "${create[@]}"
+	network_id=$("${create[@]}")
+	proxy=(docker run --rm -d --read-only --cap-drop ALL --memory 256m --memory-swap 256m --cpus 0.5
+		--user "$(id -u):$(id -g)" -v "$raw/cbench:/cbench:ro" --entrypoint /cbench "$image"
+		agent-proxy --listen :3128 --allow api.scanoss.com:443)
+	record "$dir/command" "${proxy[@]}"
+	proxy_id=$("${proxy[@]}")
+	connect=(docker network connect --alias scan-proxy "$network_id" "$proxy_id")
+	record "$dir/command" "${connect[@]}"
+	"${connect[@]}"
+}
 java_scan() {
 	local id=$1 dir=$2
 	local -a common prepare cmd
@@ -138,14 +170,17 @@ java_scan() {
 	mkdir -p "$dir/build-user/.gradle/init.d"
 	echo 'gradle.startParameter.offline = true' >"$dir/build-user/.gradle/init.d/offline.gradle"
 	cp -a "$lease" "$cache/"
-	cmd=(docker run "${common[@]}" --network none -e SCANOSS_API_KEY
+	start_proxy "$dir"
+	printf '%s\n' "$network_id" "$proxy_id" >"$dir/proxy-ids"
+	cmd=(docker run "${common[@]}" --network "$network_id" -e HTTPS_PROXY=http://scan-proxy:3128 -e SCANOSS_API_KEY
 		-v "$dir/cache:/out/build-user/.scanoss/crypto-finder/cache" -v "$dir/out:/out/scan"
-		-v "$dir/mined:/mined" -v "$cf:/usr/local/bin/crypto-finder:ro" -v "$cap:/capped-scan.sh:ro"
+		-v "$raw/mined:/mined" -v "$cf:/usr/local/bin/crypto-finder:ro" -v "$cap:/capped-scan.sh:ro"
 		"$image" /capped-scan.sh /out/scan crypto-finder scan "${flags[@]}" --offline-cache-dir /mined
 		--export-callgraph /out/scan/graph.json --output /out/scan/report.json /app)
 	record "$dir/command" "${cmd[@]}"
 	SCANOSS_API_KEY="${SCANOSS_API_KEY:-$(jq -er .api_key "$HOME/.scanoss/crypto-finder/config.json")}" \
 		"${cmd[@]}" >"$dir/scan.log" 2>&1 || status=$?
+	cleanup_proxy
 	rm -f "$cache/$RS_VERSION/bundle.enc" "$cache/$RS_VERSION/lease.json"
 }
 
@@ -157,7 +192,7 @@ scan() {
 			exit 1
 		fi
 		wait_for_memory
-		mkdir -p "$dir"/{mined,tmp,out}
+		mkdir -p "$dir"/{tmp,out}
 		date -u +%FT%TZ >"$dir/start"
 		echo 0 >"$dir/prepare-seconds"
 		echo "$(cat "$dir/start") scanning $id"
@@ -188,12 +223,19 @@ scan() {
 	fi
 	check_inventory "$id" "$dir/inventory.json"
 	cp "$dir/inventory.json" "$out/$id.json"
+	jq -Rn -f scripts/hybrid-stats.jq <"$dir/scan.log" >"$out/dependencies/$id.json"
 	python3 - "$cf" "$work" "$root" "$HOME" "$dir/command" >"$out/commands/$id.txt" <<'PY'
 from pathlib import Path
 import sys
 text = Path(sys.argv[-1]).read_text()
 for path, name in zip(sys.argv[1:5], ["CF", "WORK", "ROOT", "HOME"]):
     text = text.replace(path, "$"+"{"+name+"}")
+ids = Path(sys.argv[-1]).with_name("proxy-ids")
+if ids.exists():
+    for value, name in zip(ids.read_text().splitlines(), ["NETWORK_ID", "PROXY_ID"]):
+        if not value:
+            raise ValueError("empty Docker identifier")
+        text = text.replace(value, "$"+"{"+name+"}")
 print(text, end="")
 PY
 	local count
