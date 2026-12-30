@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "phase_ms": 19094,
+  "ecosystems": [
+    "node"
+  ],
+  "skipped_ecosystems": [
+    "go"
+  ],
+  "skip_details": [
+    {
+      "ecosystem": "go",
+      "reason": "resolution_failed",
+      "error_code": "dependency_resolution_failed"
+    }
+  ],
+  "api": 175,
+  "local": 0,
+  "unanswered": 32,
+  "total": 207
+}

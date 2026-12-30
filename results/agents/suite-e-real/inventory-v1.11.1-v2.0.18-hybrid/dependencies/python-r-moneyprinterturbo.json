@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "phase_ms": 167338,
+  "ecosystems": [
+    "python"
+  ],
+  "skipped_ecosystems": [
+    "rust"
+  ],
+  "skip_details": [
+    {
+      "ecosystem": "rust",
+      "reason": "resolution_failed",
+      "error_code": "dependency_resolution_failed"
+    }
+  ],
+  "api": 102,
+  "local": 21,
+  "unanswered": 2,
+  "total": 125
+}
