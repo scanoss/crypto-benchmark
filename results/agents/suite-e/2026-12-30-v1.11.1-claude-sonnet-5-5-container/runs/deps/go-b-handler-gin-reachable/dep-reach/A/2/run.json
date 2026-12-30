@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "deps",
+  "entry": "go-b-handler-gin-reachable",
+  "question": "dep-reach",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-30T18:20:29.280244486Z",
+  "seconds": 13.121205605,
+  "api_seconds": 12.294,
+  "turns": 5,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 879,
+      "cache_write_5m": 0,
+      "cache_write_1h": 3013,
+      "cache_read": 32676
+    }
+  },
+  "cost_usd": 0.024129599999999998,
+  "cost_usd_reported": 0.0241296,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 4
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 1,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}
