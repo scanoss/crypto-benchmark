@@ -1,6 +1,6 @@
 # Real dependencies · 31 December follow-up
 
-[Findings](../../suite-e-real-diagnosis.md) · [Tables](tables.md) · [Site and claim audit](evidence/README.md) · [Scan attempts](scanner/README.md) · [First score](../../suite-e-real.md)
+[Findings](../../suite-e-real-diagnosis.md) · [Tables](tables.md) · [Site and claim audit](evidence/README.md) · [Scan attempts](scanner/README.md) · [First score](../../suite-e-real.md) · [Transitive Go audit](transitive/)
 
 The [first comparison](../2026-12-22-claude-sonnet-5-5-container/README.md) motivated these experiments. This directory keeps the new observations separate. All comparisons use the [frozen key](../../../../groundtruth/E/real/) and the same exact matching rules. The site audit also checks the [seven verdict disagreements](evidence/disagreements/README.md).
 
