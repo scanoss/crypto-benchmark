@@ -2,6 +2,7 @@ package realscore
 
 import (
 	"encoding/csv"
+	"encoding/json"
 	"fmt"
 	"io"
 	"io/fs"
@@ -105,7 +106,7 @@ func (s *sourceIndex) sourceCandidates(findings []inventory.Finding) ([]candidat
 }
 
 // Preserve the first claim at a location, even when a later one disagrees.
-func (s *sourceIndex) supplement(claims []suitee.Claim, extra []candidate) ([]suitee.Claim, []string) {
+func (s *sourceIndex) supplement(claims []suitee.Claim, extra []candidate) ([]suitee.Claim, []int) {
 	merged := slices.Clone(claims)
 	seen := map[place][]span{}
 	for _, c := range claims {
@@ -113,7 +114,7 @@ func (s *sourceIndex) supplement(claims []suitee.Claim, extra []candidate) ([]su
 			seen[p] = append(seen[p], span{c.Start, c.End})
 		}
 	}
-	var ordinals []string
+	var ordinals []int
 	for _, item := range extra {
 		p, c := item.p, item.claim
 		if slices.ContainsFunc(seen[p], func(x span) bool { return overlap(c, x.from, x.to) }) {
@@ -121,7 +122,7 @@ func (s *sourceIndex) supplement(claims []suitee.Claim, extra []candidate) ([]su
 		}
 		seen[p] = append(seen[p], span{c.Start, c.End})
 		merged = append(merged, c)
-		ordinals = append(ordinals, strconv.Itoa(item.ordinal))
+		ordinals = append(ordinals, item.ordinal)
 	}
 	return merged, ordinals
 }
@@ -162,11 +163,54 @@ func WriteAdditions(out io.Writer, dir string, entries map[string]*Entry, rs age
 			n := Result{entry: e, Score: score}.counts(all)
 			row = append(row, strconv.Itoa(n.exact), strconv.Itoa(n.exactRight), strconv.Itoa(score.Supported), strconv.Itoa(score.Claims))
 		}
-		row = append(row, strconv.Itoa(len(ordinals)), strconv.Itoa(augmented.Ignored-original.Ignored), strings.Join(ordinals, ","))
+		positions := make([]string, len(ordinals))
+		for i, ordinal := range ordinals {
+			positions[i] = strconv.Itoa(ordinal)
+		}
+		row = append(row, strconv.Itoa(len(ordinals)), strconv.Itoa(augmented.Ignored-original.Ignored), strings.Join(positions, ","))
 		if err := w.Write(row); err != nil {
 			return err
 		}
 	}
 	w.Flush()
 	return w.Error()
+}
+
+// WriteProposals runs the same selection as the replay with no answer key.
+// The scanner's verdict remains a proposal for a reviewer. Literal source
+// verification checks the location and does not prove a path from an entry.
+func WriteProposals(out io.Writer, lang corpus.Language, deps string, inv inventory.File, answer string) error {
+	claims, ok := agentscore.ParseAnswer(answer)
+	if !ok {
+		return fmt.Errorf("agent-additions: expected an answer with a claims array")
+	}
+	s := newSourceIndex(lang)
+	if err := s.indexFiles(deps); err != nil {
+		return fmt.Errorf("agent-additions: index dependency sources: %w", err)
+	}
+	if len(s.archives) == 0 {
+		return fmt.Errorf("agent-additions: no versioned dependency directories in %q", deps)
+	}
+	extra, err := s.sourceCandidates(inv.Findings)
+	if err != nil {
+		return fmt.Errorf("agent-additions: verify dependency sources: %w", err)
+	}
+	merged, ordinals := s.supplement(claims, extra)
+	type proposal struct {
+		Ordinal   int    `json:"inventory_ordinal"`
+		Component string `json:"component"`
+		File      string `json:"file"`
+		Start     int    `json:"start_line"`
+		End       int    `json:"end_line"`
+		Algorithm string `json:"algorithm"`
+		Verdict   string `json:"inventory_verdict"`
+	}
+	items := make([]proposal, len(ordinals))
+	for i, c := range merged[len(claims):] {
+		items[i] = proposal{ordinals[i], c.Component, c.File, c.Start, c.End, c.Algorithm, c.Verdict}
+	}
+	return json.NewEncoder(out).Encode(struct {
+		Entry     string     `json:"entry"`
+		Proposals []proposal `json:"proposals"`
+	}{inv.Entry, items})
 }

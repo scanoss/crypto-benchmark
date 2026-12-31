@@ -96,11 +96,11 @@ func TestAdditionsKeepOriginalClaimsAndFirstOverlappingCandidate(t *testing.T) {
 	}
 	original := []suitee.Claim{claim("", "deps/x.org/a@v1/b.go", 3, "RSA", unreachable)}
 	got, ord := s.supplement(original, candidates)
-	if !slices.Equal(ord, []string{"3"}) || len(got) != 2 || got[0] != original[0] || got[1].Verdict != reachable || got[1].Start != 4 {
+	if !slices.Equal(ord, []int{3}) || len(got) != 2 || got[0] != original[0] || got[1].Verdict != reachable || got[1].Start != 4 {
 		t.Fatalf("%v %v", got, ord)
 	}
 	original[0].Start = 0
-	if _, ord := s.supplement(original, candidates); !slices.Equal(ord, []string{"2", "3"}) {
+	if _, ord := s.supplement(original, candidates); !slices.Equal(ord, []int{2, 3}) {
 		t.Fatal(ord)
 	}
 }
