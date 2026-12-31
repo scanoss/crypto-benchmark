@@ -465,6 +465,18 @@ Use the first hybrid attempts from the diagnostic v1.12.0 build at commit `4353d
 
 After collecting the nine-application comparison, run the same three conditions, rotation, agent binary, image, question and scoring protocol on these two Go applications, three times each (18 additional sessions). Use new A and C controls. Give C and C+ the same recovered findings. Report exact recall, exact recall with the correct verdict, supported claims, median time, cost and calls, per-entry counts, and differences between conditions. Keep scan time separate. This cannot identify the effect of changing one scanner commit, measure the proposed service change, or predict performance outside the two affected applications. Keep the 81-session experiment and the first score unchanged.
 
+#### Offline check of additions to a code-only answer
+
+Register this exploratory replay during the 81 sessions, after seeing the original results, traces and scan diagnostics and before computing the replay. Use every new A answer from each of the two follow-ups with the inventory available to its matching C. Keep every A claim in order. Append eligible inventory claims in their published order. This measures a deterministic second step after independent source search. It involves no additional model call. It cannot measure how an agent would have used these candidates.
+
+Select candidates using only the question, inventory, prepared source and claims already in the answer. Require all of the following.
+
+- A dependency algorithm record in the target ecosystem with a definite reachable or unreachable verdict. The algorithm field itself must name RSA, DSA, elliptic curve, Curve25519, MD5 or SHA-1 under the existing family parser.
+- A unique source directory for the normalized package name, the same version, and a regular file at the stated relative path. Accept the existing Go archive prefix under its version check. Require 1–20 valid lines and a trimmed match containing an opening parenthesis that appears verbatim within those lines, normalizing CRLF.
+- No overlap in the same resolved dependency file with a valid span in A or a previously appended claim. Keep the first claim even if a later record disagrees.
+
+Do not consult the answer key, exclusions, compiled packages or index of supported calls when making additions. Score both lists with the unchanged rules, including exclusions. Publish inventory ordinals, exact and correct-verdict counts, supported and assessed counts, and ignored additions for every answer. Report both cohorts separately even if performance falls. Matching text alone cannot establish that an operation runs. Do not assign new agent latency or cost to this replay.
+
 ## Crypto Finder v1 replication
 
 Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
@@ -697,3 +709,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-31 | Register the [dependency follow-up](#real-dependency-follow-up-on-2026-12-31) after seeing the first result and before new sessions or scans. | Separate changes to the agent tool from changes to the scanner. Keep contemporaneous controls and all nine applications. |
 | 2026-12-31 | Audit [seven disagreements](results/agents/suite-e-real/2026-12-31-dependency-follow-up/evidence/disagreements/README.md) after the first score. Add an opt-in Go key diagnostic for function literals. | A stored callback can run later than its enclosing initializer. Keep both agent comparisons on the original labels. |
 | 2026-12-31 | Register a separate [Go recovery check](#supplemental-check-with-recovered-go-inventories) after inspecting the first repaired Memos inventory and before running any agents on it. | Check whether a local recovery reaches the final answers on both affected applications. No replacement of published data. |
+| 2026-12-31 | Specify the [offline addition check](#offline-check-of-additions-to-a-code-only-answer) before computing it. | Measure what an independent code search can retain when a separate pass adds source-backed candidates. Keep the agent outcomes frozen. |
