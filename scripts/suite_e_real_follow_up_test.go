@@ -85,6 +85,7 @@ func TestRealDiagnosticTables(t *testing.T) {
 	for _, want := range []string{"808/1335 (60.5%)", "639/1335 (47.9%)", "| No | 805 | 376 | 0 | 230 | -146 |", "| C | 1 | 1 | 210 | 1704 | 45 | 268/268 | 33 |",
 		"| C | 7 [0, 21] | 210 | 246 | 2010/2256 (89.1%) |",
 		"| java-r-halo | 0 | 0 | 0 | 0 | 9 | 20 |",
+		"| C | 210 | 141 | 2 | 210 |",
 	} {
 		if !bytes.Contains(got, []byte(want)) {
 			t.Errorf("archived report does not include %q", want)
@@ -98,6 +99,13 @@ func TestRealDiagnosticTables(t *testing.T) {
 	}
 	lines := bytes.SplitN(raw, []byte("\n"), 3)
 	bad := t.TempDir()
+	unlocated, err := os.ReadFile(evidence + "/original-unlocated.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(bad, "original-unlocated.tsv"), unlocated, 0600); err != nil {
+		t.Fatal(err)
+	}
 	for _, data := range [][]byte{
 		bytes.Join([][]byte{lines[0], lines[2]}, []byte("\n")),
 		append(append([]byte(nil), raw...), lines[1]...),

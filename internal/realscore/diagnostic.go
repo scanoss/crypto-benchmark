@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"io"
 	"strconv"
+	"strings"
 
 	"github.com/scanoss/crypto-benchmark/internal/agentscore"
+	"github.com/scanoss/crypto-benchmark/internal/inventory"
 	"github.com/scanoss/crypto-benchmark/internal/suitee"
 )
 
@@ -135,4 +137,86 @@ func WriteInventoryEvidence(out io.Writer, dir, id string, e *Entry) error {
 	}
 	w.Flush()
 	return w.Error()
+}
+
+// WriteUnlocated traces claims that the scorer cannot locate back to the
+// inventory visible to that run. It never gives credit for a match here.
+func WriteUnlocated(out io.Writer, dir string, entries map[string]*Entry, rs agentscore.RunSet) error {
+	w := csv.NewWriter(out)
+	w.Comma = '\t'
+	if err := w.Write([]string{"entry", "arm", "repetition", "claim", "component_resolved", "inventory_ordinals", "valid_span"}); err != nil {
+		return err
+	}
+	loaded := map[string]inventory.File{}
+	for _, r := range rs.Runs {
+		k := r.Key()
+		e := entries[k.Entry]
+		if e == nil {
+			return fmt.Errorf("realscore: missing key for %s", k.Entry)
+		}
+		claims, _ := agentscore.ParseAnswer(r.Answer)
+		for j, c := range claims {
+			if strings.HasPrefix(c.File, "app/") {
+				continue
+			}
+			if _, ok := e.locate(c); ok {
+				continue
+			}
+			var matches string
+			if r.Record.Inventory != nil {
+				f, ok := loaded[k.Entry]
+				if !ok {
+					var err error
+					f, err = readInventory(dir, k.Entry)
+					if err != nil {
+						return err
+					}
+					loaded[k.Entry] = f
+				}
+				matches = inventoryOrdinals(c, f.Findings)
+			}
+			_, _, resolved := e.component(c.Component)
+			if err := w.Write([]string{k.Entry, k.Arm, strconv.Itoa(k.Repetition), strconv.Itoa(j + 1), strconv.FormatBool(resolved), matches, strconv.FormatBool(c.Start > 0 && c.End >= c.Start && c.End-c.Start < suitee.MaxClaimSpan)}); err != nil {
+				return err
+			}
+		}
+	}
+	w.Flush()
+	return w.Error()
+}
+
+// Require the full module (including its version if supplied), relative
+// path and overlapping lines. This is a conservative provenance check,
+// independent of the claim's algorithm or verdict. Flag overlong spans
+// separately. An overlap is evidence of a possible source even when the
+// span exceeds the scoring limit.
+func inventoryOrdinals(c suitee.Claim, findings []inventory.Finding) string {
+	name := purl.ReplaceAllString(c.Component, "")
+	if name == "" || c.File == "" || c.Start <= 0 || c.End < c.Start {
+		return ""
+	}
+	var matches []string
+	for i, f := range findings {
+		if f.Origin != inventory.OriginDependency || f.StartLine <= 0 || f.EndLine < c.Start || c.End < f.StartLine {
+			continue
+		}
+		full := purl.ReplaceAllString(f.Component, "")
+		unpinned, _, _ := strings.Cut(full, "@")
+		if name != full && name != unpinned {
+			continue
+		}
+		if strings.HasPrefix(c.Component, "pkg:") && !strings.HasPrefix(f.Component, strings.SplitN(c.Component, "/", 2)[0]+"/") {
+			continue
+		}
+		file := f.File
+		if strings.HasPrefix(f.Component, "pkg:golang/") {
+			if _, archive, ok := strings.Cut(full, "/"); ok {
+				file = strings.TrimPrefix(file, archive+"/")
+			}
+		}
+		if c.File == f.File || c.File == file {
+			matches = append(matches, strconv.Itoa(i+1))
+		}
+	}
+	return strings.Join(matches, ",")
 }

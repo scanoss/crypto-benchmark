@@ -58,6 +58,31 @@ def run_key(r):
     return r["entry"], r["arm"], int(r["repetition"])
 
 
+def check_unlocated(path, runs):
+    seen = set()
+    for r in runs.values():
+        r["unlocated"] = Counter()
+    with path.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = run_key(row)
+            i = int(row["claim"])
+            require(i > 0 and (key, i) not in seen, f"invalid claim at {key} {i}")
+            seen.add((key, i))
+            r = runs[key]
+            require(i <= r["claims"] + r["claims_ignored"], f"claim index out of bounds at {key}")
+            ordinals = [int(x) for x in row["inventory_ordinals"].split(",") if x]
+            require(ordinals == sorted(set(ordinals)) and all(i > 0 for i in ordinals),
+                    f"invalid inventory positions at {key} {i}")
+            require(not ordinals or r.get("inventory"), f"unexpected inventory trace at {key} {i}")
+            require({row["component_resolved"], row["valid_span"]} <= {"true", "false"},
+                    f"bad claim evidence at {key} {i}")
+            r["unlocated"].update(total=1, traced=int(bool(ordinals)),
+                                  unknown=int(row["component_resolved"] == "false"),
+                                  invalid=int(row["valid_span"] == "false"))
+    for key, r in runs.items():
+        require(r["unlocated"]["total"] == r["claims_unlocated"], f"unlocated count at {key}")
+
+
 def load(root, evidence, arms, reps, pins, sites, recovery=False):
     site_count = 61 if recovery else 267
     runs = {}
@@ -106,6 +131,7 @@ def load(root, evidence, arms, reps, pins, sites, recovery=False):
             hit = row["exact"] == "true"
             require(hit or not right, f"right verdict without a hit at {key}")
             rec[i] = (reason, hit, right)
+    check_unlocated(evidence.with_name(evidence.stem + "-unlocated.tsv"), runs)
     by_arm = defaultdict(list)
     for key, r in runs.items():
         rec = r["sites"]
@@ -162,6 +188,10 @@ def report(arms, base, comparisons):
           ([a, spread(rows, "other_tools", 0), sum(r["claims_unlocated"] for r in rows),
             sum(r["located"] - r["claims_supported"] for r in rows),
             fraction(*metric(rows, "claims_supported", "located"))] for a, rows in arms.items()))
+    print("Unlocated claim subsets overlap. An inventory overlap alone earns no credit.\n")
+    table(["Arm", "Unlocated", "Unresolved component", "Invalid span", "Inventory overlap"],
+          ([a, t["total"], t["unknown"], t["invalid"], t["traced"]] for a, rows in arms.items()
+           for t in [sum((r["unlocated"] for r in rows), Counter())]))
     by_entry = defaultdict(Counter)
     for a, rows in arms.items():
         for r in rows:

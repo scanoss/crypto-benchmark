@@ -29,3 +29,21 @@ The normalized files retain the verdict but omit the scanner's reason. To reprod
 | `dependency_without_graph` | 14 |
 
 All 14 sites with a missing graph were in Halo. These codes describe the scanner's view. The experiment does not establish that the answer key is infallible.
+
+## Unlocated citations
+
+[original-unlocated.tsv](original-unlocated.tsv) has one row per assessed citation the source lookup could not locate. `claim` is the one-based index in the parsed claims array. `component_resolved` uses the same component lookup as the scorer. `valid_span` checks the original limit of 20 lines. `inventory_ordinals` lists possible sources in the inventory the run was given. A blank list means no match under the check, including when a run had no inventory.
+
+`cbench real-score --unlocated` compares the full component name, any version and package type supplied, a full relative file path, and overlapping lines. It also recognizes a Go archive path below the module host. This check is deliberately separate from scoring. Even an overlong citation can overlap an inventory record. The presence of an overlap does not establish that the agent read or copied the record, or prove that its algorithm and verdict are right.
+
+| Original C citations | Unlocated | Overlap in inventory | Explanation in the prepared tree |
+|---|---:|---:|---|
+| Gitea | 119 | 119 | Five modules absent, including 92 citations in `github.com/go-jose/go-jose/v4` |
+| Prometheus | 22 | 22 | Two modules absent, `go-winio` and `libopenapi-validator` |
+| Strix | 69 | 69 | The installed `cryptography` wheel has a compiled extension, with no corresponding Rust source files |
+
+For the Go entries, check the [package lists](../../../../../groundtruth/E/real/) and the prepared `deps/<module>@<version>` trees. A pin in `go.mod` need not provide a package to the selected Linux build. The Strix wheel has `cryptography/hazmat/bindings/_rust.abi3.so`. Two citations to `rust/src/backend/ec.rs` span lines 215–243 and would exceed the 20-line limit even with the source installed.
+
+All 210 citations count as unsupported in the frozen score. Of B's 237 unlocated citations, 236 overlap an inventory record. The remaining one supplied a malformed package URL. The inventory includes information about a wider set of components and source distributions than the code arm can read.
+
+[Separate check on seven disagreements over reachability](disagreements/README.md)

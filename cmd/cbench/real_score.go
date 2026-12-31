@@ -26,6 +26,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	deps := fs.String("deps", "", "directory of the laid-out entries, <entry>/deps")
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
 	project := fs.String("inventory-entry", "", "measure inventory evidence for one entry without scoring agent runs")
+	unlocated := fs.Bool("unlocated", false, "trace claims without a matching source file to served inventory positions (TSV, read only)")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
 	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- prefix for the two-project recovery check")
 	complete := fs.Bool("require-complete", false, "require the full protocol, fixed agent and matching inventories")
@@ -45,12 +46,16 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "real-score: a complete run set requires --inventory")
 		return 2
 	}
+	if *unlocated && (*diagnose || *inv == "") {
+		fmt.Fprintln(stderr, "real-score: --unlocated requires --inventory and cannot be combined with --diagnose")
+		return 2
+	}
 	if *diagnose && *inv == "" {
 		fmt.Fprintln(stderr, "real-score: --diagnose requires --inventory")
 		return 2
 	}
 	if *project != "" {
-		if *run != "" || *complete || *diagnose || *inv == "" || *deps == "" {
+		if *run != "" || *complete || *diagnose || *unlocated || *inv == "" || *deps == "" {
 			fmt.Fprintln(stderr, "real-score: --inventory-entry takes only --deps, --inventory and an optional --root")
 			return 2
 		}
@@ -110,6 +115,9 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 				return exitOn(err, stderr)
 			}
 		}
+	}
+	if *unlocated {
+		return exitOn(realscore.WriteUnlocated(stdout, *inv, entries, rs), stderr)
 	}
 	results, err := realscore.ScoreRuns(rs, entries)
 	if err != nil {

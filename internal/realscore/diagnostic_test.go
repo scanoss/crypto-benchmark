@@ -115,3 +115,31 @@ func TestWriteInventoryEvidence(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestUnlocatedInventoryOrdinals(t *testing.T) {
+	f := inventory.Finding{Origin: inventory.OriginDependency, Component: "pkg:golang/x.org/a@v1", File: "a@v1/sub/f.go", StartLine: 10, EndLine: 12}
+	c := claim("x.org/a", "sub/f.go", 11, "SHA-1", reachable)
+	wide := c
+	wide.End = wide.Start + suitee.MaxClaimSpan
+	if got := inventoryOrdinals(wide, []inventory.Finding{f}); got != "1" || overlap(wide, f.StartLine, f.EndLine) {
+		t.Fatalf("provenance and scoring must distinguish overlong claims: %s", got)
+	}
+	for _, tc := range []struct {
+		component, file string
+		line            int
+		want            string
+	}{
+		{c.Component, c.File, 11, "1,2"},
+		{"pkg:golang/x.org/a@v1", f.File, 10, "1,2"},
+		{"x.org/a@v2", c.File, 10, ""},
+		{"pkg:other/x.org/a@v1", c.File, 10, ""},
+		{c.Component, "f.go", 11, ""},
+		{c.Component, c.File, 13, ""},
+		{"", c.File, 10, ""},
+	} {
+		got := inventoryOrdinals(claim(tc.component, tc.file, tc.line, "SHA-1", reachable), []inventory.Finding{f, f})
+		if got != tc.want {
+			t.Errorf("%+v: got %s", tc, got)
+		}
+	}
+}

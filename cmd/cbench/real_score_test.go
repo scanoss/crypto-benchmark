@@ -48,7 +48,7 @@ func TestCheckRealSet(t *testing.T) {
 }
 
 func TestRealScoreOptions(t *testing.T) {
-	for _, args := range [][]string{{"--diagnose"}, {"--follow-up", "control"}, {"--follow-up", "unknown", "--inventory", "unused"}} {
+	for _, args := range [][]string{{"--diagnose"}, {"--unlocated"}, {"--unlocated", "--diagnose", "--inventory", "unused"}, {"--follow-up", "control"}, {"--follow-up", "unknown", "--inventory", "unused"}} {
 		var err bytes.Buffer
 		if status := runRealScore(args, io.Discard, &err); status != 2 || !strings.Contains(err.String(), args[0]) && !strings.Contains(err.String(), "--inventory") {
 			t.Errorf("%v returned %d and %s", args, status, err.String())
