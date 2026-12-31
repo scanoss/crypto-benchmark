@@ -232,3 +232,29 @@ func TestRealRecoveryInventories(t *testing.T) {
 		t.Fatal("emitted unverified inventory")
 	}
 }
+
+func TestRealWarmGoInventories(t *testing.T) {
+	if _, err := exec.LookPath("python3"); err != nil {
+		t.Skip("python3 unavailable")
+	}
+	const root = "../results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner"
+	for _, trial := range []string{"repeat", "latest"} {
+		dir := filepath.Join(root, "go-warm", trial)
+		for _, id := range []string{"go-r-memos", "go-r-rclone"} {
+			out, err := exec.Command("python3", root+"/restore.py", dir, id).Output()
+			if err != nil {
+				t.Fatalf("restore %s/%s: %v", trial, id, err)
+			}
+			var restored struct {
+				Entry    string
+				Findings json.RawMessage
+			}
+			if err := json.Unmarshal(out, &restored); err != nil || restored.Entry != id || len(restored.Findings) == 0 {
+				t.Fatalf("invalid normalized output for %s/%s: %v", trial, id, err)
+			}
+		}
+		if out, err := exec.Command("python3", root+"/restore.py", dir, "java-r-conductor").Output(); err == nil || len(out) != 0 {
+			t.Fatalf("emitted unrecorded Java result for %s", trial)
+		}
+	}
+}
