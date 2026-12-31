@@ -156,6 +156,8 @@ The [real dependency experiment](results/agents/suite-e-real.md) uses nine appli
 
 The [follow-up investigation](results/agents/suite-e-real-diagnosis.md) traces the original 169 lost matches to individual sites. It compares two inventory tools on the same nine snapshots, then repeats the comparison on recovered inventories for Memos, rclone and Conductor. See the [replay instructions](results/agents/suite-e-real/2026-12-31-dependency-follow-up/README.md) to verify the scores without running an agent.
 
+The [Go transitive dependency audit](results/agents/suite-e-real/2026-12-31-dependency-follow-up/transitive/) traces 72 labelled sites across five builds. It checks the source behind a reported certificate path and a disabled branch, and separates reachable uses from sites ruled out.
+
 #### First run sets, 2026-12-21
 
 The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-quantum questions on the 10 suite C repositories and one reachability question on the 30 suite B fixtures, in three arms: the code alone, the crypto-finder inventory alone, and both. 540 runs, scored on 2026-12-21.
