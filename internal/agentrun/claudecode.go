@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/scanoss/crypto-benchmark/internal/agentscore"
 	"github.com/scanoss/crypto-benchmark/internal/suitee"
 )
 
@@ -180,12 +181,22 @@ var (
 func (ClaudeCode) Parse(r io.Reader) (Outcome, error) {
 	out := Outcome{Models: map[string]suitee.Tokens{}, Usage: map[string]Window{}}
 	seen := map[string]bool{}
+	background := false
 	br := bufio.NewReaderSize(r, 1<<20)
 	for {
 		line, err := br.ReadBytes('\n')
 		if len(bytes.TrimSpace(line)) > 0 {
 			var ev ccEvent
 			if json.Unmarshal(line, &ev) == nil {
+				switch {
+				case ev.Type == "system" && ev.Subtype == "task_notification":
+					background = true
+				case ev.Type == "result":
+					if background && keepAuditAnswer(out, ev) {
+						ev.Result = out.Answer
+					}
+					background = false
+				}
 				out.add(ev, seen)
 			}
 		}
@@ -201,6 +212,18 @@ func (ClaudeCode) Parse(r io.Reader) (Outcome, error) {
 	}
 	out.AuthFailed = out.HasResult && out.IsError && authText.MatchString(out.Answer)
 	return out, nil
+}
+
+// A background job can start a second exchange after the audit. Retain the
+// answer only for a notification with no replacement claims. Always take
+// cumulative usage from the final event.
+func keepAuditAnswer(out Outcome, next ccEvent) bool {
+	if !out.HasResult || out.IsError || next.IsError || out.Subtype != "success" || next.Subtype != "success" {
+		return false
+	}
+	_, original := agentscore.ParseAnswer(out.Answer)
+	_, revised := agentscore.ParseAnswer(next.Result)
+	return original && !revised
 }
 
 func (o *Outcome) add(ev ccEvent, seen map[string]bool) {
