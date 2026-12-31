@@ -18,6 +18,7 @@ func TestAgentAdditionsWithoutBenchmarkFiles(t *testing.T) {
    {"component":"pkg:golang/x.org/dep@v1","origin":"dependency","file":"dep@v1/a.go","start_line":2,"end_line":2,"algorithm":"SHA-1","asset_type":"algorithm","reachability":"unreachable","match":"sha1.Sum(b)"}
   ]}`,
 		"bad.md":      "search stopped",
+		"pin.md":      `{"claims":[{"component":"pkg:golang/x.org/dep@v2","file":"a.go","line":1}]}`,
 		"mismatch.md": `{"claims":[{"component":"x.org/unrelated","file":"a.go","line":1},{"component":"x.org/unrelated","file":"z.go","line":1}]}`,
 		"bad.json":    "{}",
 		"empty.json":  `{"entry":"demo","schema_version":"1","findings":[]}`,
@@ -30,6 +31,7 @@ func TestAgentAdditionsWithoutBenchmarkFiles(t *testing.T) {
 	}{
 		{"go", "deps", "inv.json", "answer.md", 0, `{"entry":"demo","proposals":[{"inventory_ordinal":2,"component":"pkg:golang/x.org/dep@v1","file":"a.go","start_line":2,"end_line":2,"algorithm":"SHA-1","inventory_verdict":"unreachable"}]}`},
 		{"go", "deps", "empty.json", "answer.md", 0, `{"entry":"demo","proposals":[]}`},
+		{"go", "deps", "empty.json", "pin.md", 0, `{"entry":"demo","proposals":[],"version_conflicts":[1]}`},
 		{"go", "deps", "empty.json", "mismatch.md", 0, `{"entry":"demo","proposals":[],"unlocated_claims":[2],"component_conflicts":[1]}`},
 		{"go", "deps", "inv.json", "bad.md", 1, "claims"},
 		{"go", "missing", "inv.json", "answer.md", 1, "missing"},

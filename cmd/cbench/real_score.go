@@ -27,7 +27,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
 	project := fs.String("inventory-entry", "", "measure inventory evidence for one entry without scoring agent runs")
 	additions := fs.Bool("supplement-check", false, "audit source-checked additions to code-only answers (TSV, read only, requires a control follow-up)")
-	components := fs.Bool("component-check", false, "audit file matches after an unresolved component (TSV, read only)")
+	components := fs.Bool("component-check", false, "audit file matches with an unresolved component or a conflicting version (TSV, read only)")
 	unlocated := fs.Bool("unlocated", false, "trace claims without a matching source file to served inventory positions (TSV, read only)")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
 	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- or java- prefix for a recovery check")
