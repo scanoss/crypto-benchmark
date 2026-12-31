@@ -114,6 +114,13 @@ func inventoryClaims(dir, id string) ([]suitee.Claim, error) {
 	if err != nil {
 		return nil, err
 	}
+	claims, _ := dependencyClaims(inv)
+	return claims, nil
+}
+
+// IDs stay relative to the complete inventory, including project findings.
+func dependencyClaims(inv inventory.File) ([]suitee.Claim, []int) {
+	var ids []int
 	var claims []suitee.Claim
 	for _, f := range inv.Findings {
 		if f.Origin != inventory.OriginDependency {
@@ -123,7 +130,8 @@ func inventoryClaims(dir, id string) ([]suitee.Claim, error) {
 		if algorithm == "" {
 			algorithm = f.Family
 		}
+		ids = append(ids, f.ID)
 		claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
 	}
-	return claims, nil
+	return claims, ids
 }

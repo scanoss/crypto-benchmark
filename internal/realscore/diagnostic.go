@@ -13,14 +13,16 @@ import (
 )
 
 // WriteEvidence reuses the ordinary one-to-one matcher. Site is the one-based
-// position in the entry's labelled key. No scanner finding ID is required.
+// position in the entry's labelled key. Matching IDs refer to the public
+// normalized inventory. No private scanner identifiers are needed.
 func WriteEvidence(out io.Writer, dir string, entries map[string]*Entry, results []Result) error {
 	w := csv.NewWriter(out)
 	w.Comma = '\t'
-	if err := w.Write([]string{"entry", "arm", "repetition", "site", "inventory", "exact", "exact_right"}); err != nil {
+	if err := w.Write([]string{"entry", "arm", "repetition", "site", "inventory", "matching_ids", "exact", "exact_right"}); err != nil {
 		return err
 	}
 	reasons := map[string][]string{}
+	matches := map[string][]string{}
 	for _, r := range results {
 		id := r.Record.Entry
 		e := entries[id]
@@ -28,20 +30,50 @@ func WriteEvidence(out io.Writer, dir string, entries map[string]*Entry, results
 			return fmt.Errorf("realscore: missing key or incomplete hits for %s", id)
 		}
 		if _, ok := reasons[id]; !ok {
-			claims, err := inventoryClaims(dir, id)
+			inv, err := readInventory(dir, id)
 			if err != nil {
 				return err
 			}
-			reasons[id] = e.inventoryReasons(claims, e.Score(claims).Hits)
+			claims, ids := dependencyClaims(inv)
+			hits := e.Score(claims).Hits
+			reasons[id] = e.inventoryReasons(claims, hits)
+			matches[id] = e.matchingIDs(claims, ids, hits)
 		}
 		for i, h := range r.Score.Hits {
-			if err := w.Write([]string{id, r.Record.Arm, strconv.Itoa(r.Record.Repetition), strconv.Itoa(i + 1), reasons[id][i], strconv.FormatBool(h.Exact), strconv.FormatBool(h.ExactRight)}); err != nil {
+			if err := w.Write([]string{id, r.Record.Arm, strconv.Itoa(r.Record.Repetition), strconv.Itoa(i + 1), reasons[id][i], matches[id][i], strconv.FormatBool(h.Exact), strconv.FormatBool(h.ExactRight)}); err != nil {
 				return err
 			}
 		}
 	}
 	w.Flush()
 	return w.Error()
+}
+
+// Only sites with an exact one-to-one inventory hit are eligible. Multiple
+// records can describe that site. Include every overlapping record from the
+// same family so the page diagnostic is independent of tie breaking.
+func (e *Entry) matchingIDs(claims []suitee.Claim, ids []int, hits []Hit) []string {
+	byFile := map[place][]int{}
+	for i, c := range claims {
+		if p, ok := e.locate(c); ok && !strings.HasPrefix(c.File, "app/") && !e.ignored(p) {
+			byFile[p] = append(byFile[p], i)
+		}
+	}
+	out := make([]string, len(e.Items))
+	for j, it := range e.Items {
+		if !hits[j].Exact {
+			continue
+		}
+		var matches []string
+		for _, i := range byFile[place{it.Module, it.File}] {
+			c := claims[i]
+			if overlap(c, it.Lines[0], it.Lines[1]) && share(it.families, agentscore.Families(c.Algorithm)) {
+				matches = append(matches, strconv.Itoa(ids[i]))
+			}
+		}
+		out[j] = strings.Join(matches, ",")
+	}
+	return out
 }
 
 // Describe which part of the evidence is absent. A component with no

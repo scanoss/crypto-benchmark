@@ -28,10 +28,27 @@ def table(header, rows):
     print()
 
 
+def inline_ids(body):
+    """IDs in a structured MCP reply only. A preview of a saved file is not a page."""
+    if isinstance(body, list) and len(body) == 1 and isinstance(body[0], dict) and body[0].get("type") == "text":
+        body = body[0].get("text")
+    if not isinstance(body, str):
+        return set()
+    try:
+        payload = json.loads(body)
+    except ValueError:
+        return set()
+    if not isinstance(payload, dict):
+        return set()
+    findings = [payload] if "id" in payload else payload.get("findings") or []
+    return {f["id"] for f in findings if isinstance(f, dict) and type(f.get("id")) is int and f["id"] > 0}
+
+
 def tool_results(path):
     """Count inventory replies moved out of line, using matching tool IDs."""
-    calls = set()
+    calls = {}
     replies = {}
+    inline = set()
     first = None
     with gzip.open(path / "transcript.jsonl.gz") as stream:
         for line in stream:
@@ -45,13 +62,17 @@ def tool_results(path):
                     name = block["name"]
                     first = first or name
                     if name.startswith("mcp__inventory__"):
-                        calls.add(block["id"])
+                        calls[block["id"]] = name
                 elif block["type"] == "tool_result" and block["tool_use_id"] in calls:
                     body = str(block.get("content", ""))
-                    replies[block["tool_use_id"]] = ("<persisted-output>" in body or
-                                                    "exceeds maximum allowed tokens" in body)
+                    call = block["tool_use_id"]
+                    replies[call] = "<persisted-output>" in body or "exceeds maximum allowed tokens" in body
+                    if not replies[call] and not block.get("is_error") and calls[call] in {
+                        "mcp__inventory__inventory_get", "mcp__inventory__inventory_search"
+                    }:
+                        inline.update(inline_ids(block.get("content")))
     return Counter(queries=len(calls), replies=len(replies), saved=sum(replies.values()),
-                   first=int((first or "").startswith("mcp__inventory__")))
+                   first=int((first or "").startswith("mcp__inventory__"))), inline
 
 
 def run_key(r):
@@ -104,7 +125,9 @@ def load(root, evidence, arms, reps, pins, sites, recovery=False):
             for field in ("tool", "tool_version", "ruleset_version", "ruleset_checksum"):
                 require(ref[field] == pins.setdefault(field, ref[field]), f"different {field} at {key}")
         require(r["claims"] == r["claims_supported"] + r["claims_unsupported"], f"claim totals at {key}")
-        r["tools"] = tool_results(root / "runs/real" / r["entry"] / r["question"] / r["arm"] / str(key[2]))
+        transcript_dir = root / "runs/real" / r["entry"] / r["question"] / r["arm"] / str(key[2])
+        r["tools"], r["inline"] = tool_results(transcript_dir)
+        r["shown"] = set()
         require(r["tools"]["queries"] == sum(n for k, n in r["tool_calls"].items()
                                             if k.startswith("mcp__inventory__")), f"tool count at {key}")
         r["other_tools"] = r["tool_calls_total"] - r["tools"]["queries"]
@@ -125,7 +148,13 @@ def load(root, evidence, arms, reps, pins, sites, recovery=False):
             reason = row["inventory"]
             require(reason in {"correct", "unknown", "wrong", "mixed", "no_component", "no_file",
                                "assigned_elsewhere", "other_family", "no_overlap"}, f"unknown evidence at {key}")
-            require(reason == sites.setdefault((key[0], i), reason), f"different evidence at {key} {i}")
+            ids = tuple(int(x) for x in row["matching_ids"].split(",") if x)
+            require(ids == tuple(sorted(set(ids))) and all(x > 0 for x in ids) and
+                    bool(ids) == (reason in {"correct", "unknown", "wrong", "mixed"}),
+                    f"invalid matching IDs at {key} {i}")
+            require((reason, ids) == sites.setdefault((key[0], i), (reason, ids)), f"different evidence at {key} {i}")
+            if runs[key]["inline"].intersection(ids):
+                runs[key]["shown"].add(i)
             require({row["exact"], row["exact_right"]} <= {"true", "false"}, f"bad hit at {key}")
             right = row["exact_right"] == "true"
             hit = row["exact"] == "true"
@@ -226,6 +255,31 @@ def report(arms, base, comparisons):
     table(["Application", *(a + " unlocated" for a in arms), *(a + " replies on disk" for a in arms)],
           ([entry, *(c[a, "unlocated"] for a in arms), *(c[a, "saved"] for a in arms)]
            for entry, c in sorted(by_entry.items()) if sum(c.values())))
+
+    print("Matching inventory records in structured search pages or individual replies. "
+          "The other column includes records saved to disk, which a later command could still read. "
+          "Rows group opportunities by the inventory verdict. Query choice and answer quality can be related.\n")
+
+    def exposure():
+        for arm, runs in arms.items():
+            if arm == "A":
+                continue
+            groups = defaultdict(Counter)
+            for run in runs:
+                for i, (reason, hit, right) in run["sites"].items():
+                    if reason in {"correct", "unknown", "wrong", "mixed"}:
+                        kind = "inline" if i in run["shown"] else "other"
+                        for g in (reason, "all"):
+                            groups[g][kind] += 1
+                            groups[g][kind, "exact"] += hit
+                            groups[g][kind, "right"] += right
+            for reason, c in sorted(groups.items()):
+                yield [arm, reason, fraction(c["inline"], c["inline"] + c["other"]),
+                       *(fraction(c[kind, field], c[kind]) for kind in ("inline", "other")
+                         for field in ("exact", "right"))]
+
+    table(["Arm", "Inventory", "Inline / available", "Exact inline", "With verdict", "Exact other", "With verdict"],
+          exposure())
 
     def counts(group, select):
         out = defaultdict(Counter)

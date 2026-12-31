@@ -44,8 +44,24 @@ func TestWriteEvidence(t *testing.T) {
 	if err := WriteEvidence(&b, dir, map[string]*Entry{"e": e}, []Result{r}); err != nil {
 		t.Fatal(err)
 	}
-	if bytes.Count(b.Bytes(), []byte("\n")) != 4 || !bytes.Contains(b.Bytes(), []byte("e\tC\t3\t1\tno_component\ttrue\ttrue\n")) {
+	if bytes.Count(b.Bytes(), []byte("\n")) != 4 || !bytes.Contains(b.Bytes(), []byte("e\tC\t3\t1\tno_component\t\ttrue\ttrue\n")) {
 		t.Fatal(b.String())
+	}
+	f := inventory.Finding{Origin: inventory.OriginDependency, Component: "pkg:golang/x.org/a@v1", File: "b.go", StartLine: 10, EndLine: 10, Family: "SHA-1", Reachability: reachable}
+	wrongFamily := f
+	wrongFamily.Algorithm = "RSA"
+	inv := inventory.File{SchemaVersion: inventory.SchemaVersion, Entry: "e", Findings: []inventory.Finding{{Origin: "project"}, f, wrongFamily, f}}
+	for i := range inv.Findings {
+		inv.Findings[i].ID = i + 1
+	}
+	data, err = inventory.Marshal(inv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(dir, "e.json"), string(data))
+	b.Reset()
+	if err := WriteEvidence(&b, dir, map[string]*Entry{"e": e}, []Result{r}); err != nil || !bytes.Contains(b.Bytes(), []byte("e\tC\t3\t1\tcorrect\t2,4\ttrue\ttrue\n")) {
+		t.Fatalf("matching findings: %s (%v)", b.String(), err)
 	}
 	r.Score.Hits = nil
 	if err := WriteEvidence(&b, dir, map[string]*Entry{"e": e}, []Result{r}); err == nil {

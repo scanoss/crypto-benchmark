@@ -2,6 +2,10 @@
 
 Each row of `original.tsv` is one labelled call site in one answer, including misses. Its number is the one-based index in the labelled key returned by `realscore.LoadEntry`, after resolving the sampled annotations and excluding undetermined sites. All three arms use the same site order. `exact` and `exact_right` come from the original one-to-one matcher.
 
+The `matching_ids` column lists the one-based IDs from the normalized inventory for sites with an exact one-to-one inventory hit. Multiple records can name the same site. The list includes every overlapping record with the matching component, file and algorithm family for that site.
+
+The [table generator](../../../../../scripts/summarize-suite-e-real.py) joins those IDs to successful `inventory_search` and `inventory_get` replies in the same transcript, using the tool call ID. The inline group requires at least one complete structured reply containing a matching ID. The other group can include hits read from a file, an answer based on source, or a record never requested. Summary totals, file previews and shell output provide no direct evidence of a complete inline reply. This exploratory grouping does not establish that the agent read or trusted a record. Different queries can also reflect task difficulty.
+
 The `inventory` field describes the dependency records a tool could have returned for the site, even when the agent had no tool. It says nothing about whether the agent actually inspected the record.
 
 | Value | Meaning |

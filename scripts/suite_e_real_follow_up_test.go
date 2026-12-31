@@ -87,6 +87,8 @@ func TestRealDiagnosticTables(t *testing.T) {
 		"| java-r-halo | 0 | 0 | 0 | 0 | 9 | 20 |",
 		"| C − A | Exact | 1 | 0 | 8 | -10.6 | -16.1, -3.0, -8.6, -24.3, -11.2 |",
 		"| C | 210 | 141 | 2 | 210 |",
+		"| C | correct | 214/240 (89.2%) | 210/214 (98.1%) | 209/214 (97.7%) |",
+		"| C | wrong | 32/35 (91.4%) | 32/32 (100.0%) | 3/32 (9.4%) |",
 	} {
 		if !bytes.Contains(got, []byte(want)) {
 			t.Errorf("archived report does not include %q", want)
@@ -110,6 +112,7 @@ func TestRealDiagnosticTables(t *testing.T) {
 	for _, data := range [][]byte{
 		bytes.Join([][]byte{lines[0], lines[2]}, []byte("\n")),
 		append(append([]byte(nil), raw...), lines[1]...),
+		bytes.Replace(raw, []byte("\tno_file\t\t"), []byte("\tno_file\t1\t"), 1),
 		bytes.Replace(raw, []byte("\ttrue\ttrue\n"), []byte("\tfalse\tfalse\n"), 1),
 	} {
 		if err := os.WriteFile(filepath.Join(bad, "original.tsv"), data, 0600); err != nil {
