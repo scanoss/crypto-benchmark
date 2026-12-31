@@ -188,6 +188,9 @@ def load(root, evidence, arms, reps, pins, sites, recovery=""):
         require(rec.keys() == set(range(1, r["items_expected"] + 1)), f"incomplete evidence at {key}")
         require(sum(x[1] for x in rec.values()) == r["items_exact"] and
                 sum(x[2] for x in rec.values()) == r["items_exact_right_verdict"], f"score mismatch at {key}")
+        require(r["items_exact"] <= r["items_named"] <= r["items_expected"] and
+                r["items_exact_right_verdict"] <= r["items_named_right_verdict"] <= r["items_named"],
+                f"invalid named totals at {key}")
         by_arm[arms[r["arm"]]].append(r)
     for arm, rows in by_arm.items():
         require(sum(r["items_expected"] for r in rows) == site_count * reps, f"wrong opportunities for {arm}")
@@ -252,6 +255,12 @@ def report(arms, base, comparisons):
             *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+{fmt}}"
               for k, fmt in resources)] for a, b in comparisons))
     consistency(arms, comparisons)
+    print("A named match requires the same component, file and algorithm family. "
+          "The last column counts named matches whose cited lines missed the call.\n")
+    table(["Arm", "Named", "Named + verdict", "Named only, lines missed"],
+          ([a, fraction(*metric(rows, "items_named", "items_expected")),
+            fraction(*metric(rows, "items_named_right_verdict", "items_expected")),
+            sum(r["items_named"] - r["items_exact"] for r in rows)] for a, rows in arms.items()))
     print("The last result event records how each session ended. The client reports a separate cost "
           "from the estimate based on the versioned price table. The budget comes from each recorded command.\n")
     table(["Arm", "Successful end_turn", "USD 10 budget", "Highest client-reported USD"],
