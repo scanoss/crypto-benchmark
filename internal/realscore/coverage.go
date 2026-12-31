@@ -20,7 +20,15 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		arm   map[string]*tally
 	}
 	groups := []group{{name: "No exact match"}, {name: "Exact, wrong or unknown verdict"}, {name: "Exact, correct verdict"}}
-	arms := []string{"A", "B", "C"}
+	var arms []string
+	for _, id := range []string{"A", "B", "C"} {
+		for _, r := range results {
+			if r.Record.Arm == id {
+				arms = append(arms, id)
+				break
+			}
+		}
+	}
 	for i := range groups {
 		groups[i].arm = map[string]*tally{}
 		for _, arm := range arms {
@@ -58,7 +66,7 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 	var b strings.Builder
 	b.WriteString("\n## Exact answers by inventory coverage\n\n" +
 		"Each cell counts answers with the exact site and correct verdict over all opportunities in that group. Sites are counted once, opportunities once per repetition. Arm A never saw the inventory. This breakdown does not tell us which findings an agent read.\n\n" +
-		"| Inventory evidence | Sites | A | B | C |\n|---|---:|---:|---:|---:|\n")
+		"| Inventory evidence | Sites | " + strings.Join(arms, " | ") + " |\n|---|---:|" + strings.Repeat("---:|", len(arms)) + "\n")
 	for _, g := range groups {
 		fmt.Fprintf(&b, "| %s | %d |", g.name, g.sites)
 		for _, arm := range arms {

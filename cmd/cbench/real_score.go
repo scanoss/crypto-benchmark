@@ -8,6 +8,8 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 
 	"github.com/scanoss/crypto-benchmark/internal/agentrun"
 	"github.com/scanoss/crypto-benchmark/internal/agentscore"
@@ -25,18 +27,19 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
 	project := fs.String("inventory-entry", "", "measure inventory evidence for one entry without scoring agent runs")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
-	follow := fs.String("follow-up", "", "require the registered three-repetition control (A/C) or coverage (C+) cohort")
+	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- prefix for the two-project recovery check")
 	complete := fs.Bool("require-complete", false, "require the full protocol, fixed agent and matching inventories")
 	root := fs.String("root", ".", "benchmark repository root")
 	if fs.Parse(args) != nil {
 		return 2
 	}
-	if *follow != "" {
-		if *follow != "control" && *follow != "coverage" {
-			fmt.Fprintln(stderr, "real-score: --follow-up must be control or coverage")
-			return 2
-		}
+	switch *follow {
+	case "":
+	case "control", "coverage", "go-control", "go-coverage":
 		*complete = true
+	default:
+		fmt.Fprintln(stderr, "real-score: --follow-up must be control, coverage, go-control or go-coverage")
+		return 2
 	}
 	if *complete && *inv == "" {
 		fmt.Fprintln(stderr, "real-score: a complete run set requires --inventory")
@@ -103,7 +106,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 			}
 		}
 		for id := range entries {
-			if err := realscore.CheckCoverage(*inv, id, *follow == "coverage"); err != nil {
+			if err := realscore.CheckCoverage(*inv, id, strings.HasSuffix(*follow, "coverage")); err != nil {
 				return exitOn(err, stderr)
 			}
 		}
@@ -142,6 +145,16 @@ func checkRealSet(p suitee.Protocol, rs agentscore.RunSet) error {
 // unchanged. C+ has the same access permissions and run key as C.
 func followUpProtocol(p suitee.Protocol, cohort string) suitee.Protocol {
 	p.Repetitions = 3
+	if strings.HasPrefix(cohort, "go-") {
+		cohort = strings.TrimPrefix(cohort, "go-")
+		entries := []string{"go-r-memos", "go-r-rclone"}
+		p.Tracks = slices.Clone(p.Tracks)
+		p.Tracks[0].Entries = entries
+		p.Programs = maps.Clone(p.Programs)
+		maps.DeleteFunc(p.Programs, func(id string, _ suitee.Program) bool {
+			return !slices.Contains(entries, id)
+		})
+	}
 	var arms []suitee.Arm
 	for _, arm := range p.Arms {
 		if arm.ID == "C" || (arm.ID == "A" && cohort == "control") {

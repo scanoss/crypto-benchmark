@@ -3,8 +3,8 @@
 # separate roots because both inventory conditions use the protocol's C arm.
 set -euo pipefail
 umask 077
-if [[ $# != 3 ]]; then
-	echo "usage: $0 CBENCH PREPARED_DEPS NEW_RUN_ROOT" >&2
+if [[ $# != 3 && ! ( $# == 4 && $4 == --go-recovery ) ]]; then
+	echo "usage: $0 CBENCH PREPARED_DEPS NEW_RUN_ROOT [--go-recovery]" >&2
 	exit 2
 fi
 bin=$(realpath "$1")
@@ -19,6 +19,10 @@ image=cbench-suite-e-agent:2.1.352
 expected=sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c
 mapfile -t entries < <(awk '/^      - [a-z]+-r-/ { print $2 }' "$protocol")
 [[ ${#entries[@]} == 9 ]]
+if [[ ${4:-} == --go-recovery ]]; then
+	original=results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner/patched
+	entries=(go-r-memos go-r-rclone)
+fi
 mkdir -p "$out"
 exec 9>"$out/lock"
 flock -n 9 || { echo "another follow-up is active" >&2; exit 1; }

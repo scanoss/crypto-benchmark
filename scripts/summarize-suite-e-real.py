@@ -6,9 +6,11 @@ the Go matcher. This script never inspects answers or computes new matches.
 """
 import argparse
 from collections import Counter, defaultdict
+from contextlib import redirect_stdout
 import csv
 import gzip
 import json
+from io import StringIO
 from pathlib import Path
 from statistics import median
 
@@ -56,7 +58,8 @@ def run_key(r):
     return r["entry"], r["arm"], int(r["repetition"])
 
 
-def load(root, evidence, arms, reps, pins, sites):
+def load(root, evidence, arms, reps, pins, sites, recovery=False):
+    site_count = 61 if recovery else 267
     runs = {}
     for line in (root / "runs.jsonl").read_text().splitlines():
         r = json.loads(line)
@@ -77,11 +80,17 @@ def load(root, evidence, arms, reps, pins, sites):
                 require(ref[field] == pins.setdefault(field, ref[field]), f"different {field} at {key}")
         require(r["claims"] == r["claims_supported"] + r["claims_unsupported"], f"claim totals at {key}")
         r["tools"] = tool_results(root / "runs/real" / r["entry"] / r["question"] / r["arm"] / str(key[2]))
+        require(r["tools"]["queries"] == sum(n for k, n in r["tool_calls"].items()
+                                            if k.startswith("mcp__inventory__")), f"tool count at {key}")
+        r["other_tools"] = r["tool_calls_total"] - r["tools"]["queries"]
+        r["located"] = r["claims"] - r["claims_unlocated"]
+        require(0 <= r["claims_supported"] <= r["located"] <= r["claims"], f"location totals at {key}")
         r["sites"] = {}
         runs[key] = r
     entries = {k[0] for k in runs}
     expected = {(e, arm, n) for e in entries for arm in arms for n in range(1, reps + 1)}
-    require(len(entries) == 9 and runs.keys() == expected, f"incomplete or unexpected cohort in {root}")
+    scope = entries == {"go-r-memos", "go-r-rclone"} if recovery else len(entries) == 9
+    require(scope and runs.keys() == expected, f"incomplete or unexpected cohort in {root}")
     with evidence.open() as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             key = run_key(row)
@@ -105,8 +114,8 @@ def load(root, evidence, arms, reps, pins, sites):
                 sum(x[2] for x in rec.values()) == r["items_exact_right_verdict"], f"score mismatch at {key}")
         by_arm[arms[r["arm"]]].append(r)
     for arm, rows in by_arm.items():
-        require(sum(r["items_expected"] for r in rows) == 267 * reps, f"wrong opportunities for {arm}")
-    require(len(sites) == 267, "different site sets across cohorts")
+        require(sum(r["items_expected"] for r in rows) == site_count * reps, f"wrong opportunities for {arm}")
+    require(len(sites) == site_count, "different site sets across cohorts")
     return by_arm
 
 
@@ -147,6 +156,21 @@ def report(arms, base, comparisons):
             t["first"], f'{t["replies"]}/{t["queries"]}', t["saved"]]
            for a, rows in arms.items() for t in [sum((r["tools"] for r in rows), Counter())]))
 
+    print("Exploratory breakdown. Non-inventory calls include shell commands that process inventory files. "
+          "The last column conditions on finding the cited file. Unlocated claims remain unsupported in the score.\n")
+    table(["Arm", "Non-inventory calls", "Unlocated claims", "Located, unsupported", "Supported / located"],
+          ([a, spread(rows, "other_tools", 0), sum(r["claims_unlocated"] for r in rows),
+            sum(r["located"] - r["claims_supported"] for r in rows),
+            fraction(*metric(rows, "claims_supported", "located"))] for a, rows in arms.items()))
+    by_entry = defaultdict(Counter)
+    for a, rows in arms.items():
+        for r in rows:
+            by_entry[r["entry"]][a, "unlocated"] += r["claims_unlocated"]
+            by_entry[r["entry"]][a, "saved"] += r["tools"]["saved"]
+    table(["Application", *(a + " unlocated" for a in arms), *(a + " replies on disk" for a in arms)],
+          ([entry, *(c[a, "unlocated"] for a in arms), *(c[a, "saved"] for a in arms)]
+           for entry, c in sorted(by_entry.items()) if sum(c.values())))
+
     def counts(group, select):
         out = defaultdict(Counter)
         for a, rows in arms.items():
@@ -178,6 +202,7 @@ def main():
     parser.add_argument("original", type=Path)
     parser.add_argument("evidence", type=Path, help="directory with original.tsv and optional control.tsv, coverage.tsv")
     parser.add_argument("--follow-up", type=Path)
+    parser.add_argument("--go-recovery", type=Path, help="separate two-project run and evidence directory")
     args = parser.parse_args()
     pins, sites = {}, {}
     original = load(args.original, args.evidence / "original.tsv", {"A": "A", "B": "B", "C": "C"}, 5, pins, sites)
@@ -189,11 +214,26 @@ def main():
     print("## First score · five repetitions\n")
     report(ordered, "A", [("C", "A")])
     if args.follow_up:
-        control = load(args.follow_up / "control", args.evidence / "control.tsv", {"A": "A", "C": "C"}, 3, pins, sites)
-        coverage = load(args.follow_up / "coverage", args.evidence / "coverage.tsv", {"C": "C+"}, 3, pins, sites)
         print("## Matched follow-up · three repetitions\n")
-        report({"A": control["A"], "C": control["C"], "C+": coverage["C+"]}, "A", [("C+", "C"), ("C+", "A")])
+        matched(args.follow_up, args.evidence, pins, sites, False)
+    if args.go_recovery:
+        # Keep environment and ruleset fixed. The scanner version, inventory
+        # digests and evidence at each site differ from the main comparison.
+        recovery = {k: v for k, v in pins.items() if isinstance(k, str)}
+        recovery["tool_version"] = "1.12.0+hybrid.4353df60"
+        print("## Supplemental Go recovery check · three repetitions\n")
+        matched(args.go_recovery, args.go_recovery / "evidence", recovery, {}, True)
+
+
+def matched(root, evidence, pins, sites, recovery):
+    control = load(root / "control", evidence / "control.tsv", {"A": "A", "C": "C"}, 3, pins, sites, recovery)
+    coverage = load(root / "coverage", evidence / "coverage.tsv", {"C": "C+"}, 3, pins, sites, recovery)
+    report({"A": control["A"], "C": control["C"], "C+": coverage["C+"]}, "A",
+           [("C", "A"), ("C+", "C"), ("C+", "A")])
 
 
 if __name__ == "__main__":
-    main()
+    # Publish only after every requested cohort has passed validation.
+    with redirect_stdout(StringIO()) as output:
+        main()
+    print(output.getvalue().rstrip())

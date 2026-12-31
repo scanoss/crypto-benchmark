@@ -59,7 +59,7 @@ func TestRealScoreOptions(t *testing.T) {
 func TestFollowUpPlans(t *testing.T) {
 	rep := &check.Report{}
 	p := suitee.LoadFile(suitee.RealProtocolPath(filepath.Join("..", "..")), rep)
-	for name, n := range map[string]int{"control": 54, "coverage": 27} {
+	for name, n := range map[string]int{"control": 54, "coverage": 27, "go-control": 12, "go-coverage": 6} {
 		q := followUpProtocol(p, name)
 		plan, err := agentrun.BuildPlan(q, agentrun.Filter{})
 		if rep.HasErrors() || err != nil || len(plan) != n {
@@ -67,7 +67,10 @@ func TestFollowUpPlans(t *testing.T) {
 		}
 		var rs agentscore.RunSet
 		for _, k := range plan {
-			if k.Repetition > 3 || (k.Arm != "C" && !(name == "control" && k.Arm == "A")) {
+			if strings.HasPrefix(name, "go-") && k.Entry != "go-r-memos" && k.Entry != "go-r-rclone" {
+				t.Fatalf("unexpected recovery entry %s", k.Entry)
+			}
+			if k.Repetition > 3 || (k.Arm != "C" && !(strings.HasSuffix(name, "control") && k.Arm == "A")) {
 				t.Fatal(k)
 			}
 			r := suitee.Record{RunKey: k}
@@ -78,6 +81,9 @@ func TestFollowUpPlans(t *testing.T) {
 		}
 		if err := checkRealSet(q, rs); err != nil {
 			t.Fatal(err)
+		}
+		if len(p.Programs) != 9 || len(p.Tracks[0].Entries) != 9 {
+			t.Fatal("filter modified original protocol")
 		}
 		if err := checkRealSet(p, rs); err == nil {
 			t.Fatal("follow-up accepted as the original cohort")
