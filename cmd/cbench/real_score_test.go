@@ -65,7 +65,7 @@ func TestRealScoreOptions(t *testing.T) {
 func TestFollowUpPlans(t *testing.T) {
 	rep := &check.Report{}
 	p := suitee.LoadFile(suitee.RealProtocolPath(filepath.Join("..", "..")), rep)
-	for name, n := range map[string]int{"control": 54, "coverage": 27, "go-control": 12, "go-coverage": 6} {
+	for name, n := range map[string]int{"control": 54, "coverage": 27, "go-control": 12, "go-coverage": 6, "java-control": 6, "java-coverage": 3} {
 		q := followUpProtocol(p, name)
 		plan, err := agentrun.BuildPlan(q, agentrun.Filter{})
 		if rep.HasErrors() || err != nil || len(plan) != n {
@@ -75,6 +75,9 @@ func TestFollowUpPlans(t *testing.T) {
 		for _, k := range plan {
 			if strings.HasPrefix(name, "go-") && k.Entry != "go-r-memos" && k.Entry != "go-r-rclone" {
 				t.Fatalf("unexpected recovery entry %s", k.Entry)
+			}
+			if strings.HasPrefix(name, "java-") && k.Entry != "java-r-conductor" {
+				t.Fatalf("unexpected Java entry %s", k.Entry)
 			}
 			if k.Repetition > 3 || (k.Arm != "C" && !(strings.HasSuffix(name, "control") && k.Arm == "A")) {
 				t.Fatal(k)

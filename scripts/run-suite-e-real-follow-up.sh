@@ -3,8 +3,8 @@
 # separate roots because both inventory conditions use the protocol's C arm.
 set -euo pipefail
 umask 077
-if [[ $# != 3 && ! ( $# == 4 && $4 == --go-recovery ) ]]; then
-	echo "usage: $0 CBENCH PREPARED_DEPS NEW_RUN_ROOT [--go-recovery]" >&2
+if [[ $# != 3 && ! ( $# == 4 && ( $4 == --go-recovery || $4 == --java-recovery ) ) ]]; then
+	echo "usage: $0 CBENCH PREPARED_DEPS NEW_RUN_ROOT [--go-recovery|--java-recovery]" >&2
 	exit 2
 fi
 bin=$(realpath "$1")
@@ -22,6 +22,9 @@ mapfile -t entries < <(awk '/^      - [a-z]+-r-/ { print $2 }' "$protocol")
 if [[ ${4:-} == --go-recovery ]]; then
 	original=results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner/patched
 	entries=(go-r-memos go-r-rclone)
+elif [[ ${4:-} == --java-recovery ]]; then
+	original=results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner/conductor/final-tagged
+	entries=(java-r-conductor)
 fi
 mkdir -p "$out"
 exec 9>"$out/lock"

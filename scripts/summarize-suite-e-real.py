@@ -104,8 +104,8 @@ def check_unlocated(path, runs):
         require(r["unlocated"]["total"] == r["claims_unlocated"], f"unlocated count at {key}")
 
 
-def load(root, evidence, arms, reps, pins, sites, recovery=False):
-    site_count = 61 if recovery else 267
+def load(root, evidence, arms, reps, pins, sites, recovery=""):
+    site_count = {"": 267, "go": 61, "java": 39}[recovery]
     runs = {}
     for line in (root / "runs.jsonl").read_text().splitlines():
         r = json.loads(line)
@@ -137,7 +137,8 @@ def load(root, evidence, arms, reps, pins, sites, recovery=False):
         runs[key] = r
     entries = {k[0] for k in runs}
     expected = {(e, arm, n) for e in entries for arm in arms for n in range(1, reps + 1)}
-    scope = entries == {"go-r-memos", "go-r-rclone"} if recovery else len(entries) == 9
+    expected_apps = {"go": {"go-r-memos", "go-r-rclone"}, "java": {"java-r-conductor"}}
+    scope = entries == expected_apps[recovery] if recovery else len(entries) == 9
     require(scope and runs.keys() == expected, f"incomplete or unexpected cohort in {root}")
     with evidence.open() as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
@@ -362,6 +363,7 @@ def main():
     parser.add_argument("evidence", type=Path, help="directory with original.tsv and optional control.tsv, coverage.tsv")
     parser.add_argument("--follow-up", type=Path)
     parser.add_argument("--go-recovery", type=Path, help="separate two-project run and evidence directory")
+    parser.add_argument("--java-recovery", type=Path, help="separate Conductor run and evidence directory")
     args = parser.parse_args()
     pins, sites = {}, {}
     original = load(args.original, args.evidence / "original.tsv", {"A": "A", "B": "B", "C": "C"}, 5, pins, sites)
@@ -374,14 +376,19 @@ def main():
     report(ordered, "A", [("C", "A")])
     if args.follow_up:
         print("## Matched follow-up · three repetitions\n")
-        matched(args.follow_up, args.evidence, pins, sites, False)
-    if args.go_recovery:
+        matched(args.follow_up, args.evidence, pins, sites, "")
+    for folder, label, name, version in (
+        (args.go_recovery, "Go", "go", "1.12.0+hybrid.4353df60"),
+        (args.java_recovery, "Conductor", "java", "1.12.0+local.36b6bf09.b99f540c"),
+    ):
+        if not folder:
+            continue
         # Keep environment and ruleset fixed. The scanner version, inventory
         # digests and evidence at each site differ from the main comparison.
         recovery = {k: v for k, v in pins.items() if isinstance(k, str)}
-        recovery["tool_version"] = "1.12.0+hybrid.4353df60"
-        print("## Supplemental Go recovery check · three repetitions\n")
-        matched(args.go_recovery, args.go_recovery / "evidence", recovery, {}, True)
+        recovery["tool_version"] = version
+        print(f"## Supplemental {label} recovery check · three repetitions\n")
+        matched(folder, folder / "evidence", recovery, {}, name)
 
 
 def matched(root, evidence, pins, sites, recovery):

@@ -29,7 +29,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	additions := fs.Bool("supplement-check", false, "audit source-checked additions to code-only answers (TSV, read only, requires a control follow-up)")
 	unlocated := fs.Bool("unlocated", false, "trace claims without a matching source file to served inventory positions (TSV, read only)")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
-	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- prefix for the two-project recovery check")
+	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- or java- prefix for a recovery check")
 	complete := fs.Bool("require-complete", false, "require the full protocol, fixed agent and matching inventories")
 	root := fs.String("root", ".", "benchmark repository root")
 	if fs.Parse(args) != nil {
@@ -37,14 +37,14 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	}
 	switch *follow {
 	case "":
-	case "control", "coverage", "go-control", "go-coverage":
+	case "control", "coverage", "go-control", "go-coverage", "java-control", "java-coverage":
 		*complete = true
 	default:
-		fmt.Fprintln(stderr, "real-score: --follow-up must be control, coverage, go-control or go-coverage")
+		fmt.Fprintln(stderr, "real-score: --follow-up must be control or coverage, optionally prefixed by go- or java-")
 		return 2
 	}
-	if *additions && ((*follow != "control" && *follow != "go-control") || *diagnose || *unlocated || *project != "") {
-		fmt.Fprintln(stderr, "real-score: --supplement-check requires --follow-up control or go-control and no other diagnostic")
+	if *additions && (!strings.HasSuffix(*follow, "control") || *diagnose || *unlocated || *project != "") {
+		fmt.Fprintln(stderr, "real-score: --supplement-check requires a control follow-up and no other diagnostic")
 		return 2
 	}
 	if *complete && *inv == "" {
@@ -161,9 +161,12 @@ func checkRealSet(p suitee.Protocol, rs agentscore.RunSet) error {
 // unchanged. C+ has the same access permissions and run key as C.
 func followUpProtocol(p suitee.Protocol, cohort string) suitee.Protocol {
 	p.Repetitions = 3
-	if strings.HasPrefix(cohort, "go-") {
-		cohort = strings.TrimPrefix(cohort, "go-")
-		entries := []string{"go-r-memos", "go-r-rclone"}
+	if group, condition, ok := strings.Cut(cohort, "-"); ok {
+		cohort = condition
+		entries := map[string][]string{
+			"go":   {"go-r-memos", "go-r-rclone"},
+			"java": {"java-r-conductor"},
+		}[group]
 		p.Tracks = slices.Clone(p.Tracks)
 		p.Tracks[0].Entries = entries
 		p.Programs = maps.Clone(p.Programs)
