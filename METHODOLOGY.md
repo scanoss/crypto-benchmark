@@ -507,6 +507,12 @@ After all the agent scores were available, we saw that some Conductor inventory 
 
 Reproduce the Gradle dependency export from the scanner on the same commit using the prepared build cache with network access disabled. Compare the workspace's version choices with those on `server`'s own runtime classpath. Test a separate export scoped to that project. Report disagreements in the original inventory, including records for dependencies that are absent from the prepared source tree. Check claims against that original inventory. This uses no further agent sessions, scans, label changes or replacement of any agent input. A better aligned build manifest cannot establish a change in agent performance.
 
+#### Explicit version review
+
+The workspace check confirmed disagreement on 56 runtime modules. We saw 76 explicit version differences in one set of three Conductor answers before registering this review. A claim naming a different version can currently match an identical path and line.
+
+For all recorded sessions, flag a located claim when its component explicitly names the matched module at a different version from its unique source archive. Accept an exact module with an @ version or a Java group, artifact and version separated by colons. Leave unversioned claims and ambiguous archives alone. Compare the frozen answer with one that counts just those citations as unlocated. Repeat the one-to-one assignment, report support and match deltas, and publish claim positions. Keep this check separate from the unresolved-name check. Do not edit the answers, scores or additions.
+
 ## Crypto Finder v1 replication
 
 Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
@@ -746,3 +752,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-31 | Specify a [third-party Go call audit](#third-party-go-call-audit) after examining unsupported additions in the nine-application replay. | Check the effect of a gap in the precision index on all arms using typed call sites. Preserve every frozen score. |
 | 2026-12-31 | Specify a separate [check for unresolved dependencies](#review-of-unresolved-dependencies) after inspecting the Go recovery results. | A file in a different dependency can have the same relative path. Measure the effect without rescoring the benchmark in place. |
 | 2026-12-31 | Specify a [Gradle version check](#gradle-version-check) after examining Conductor claim failures. | A scan of a whole multi-project build can pin another version from the runtime of the application being evaluated. |
+| 2026-12-31 | Specify a separate [version review](#explicit-version-review) after inspecting Conductor claims and Gradle resolution. | Measure how many citations receive credit at a different explicit version of the same dependency. |
