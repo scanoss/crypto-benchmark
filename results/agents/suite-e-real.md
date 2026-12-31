@@ -1,6 +1,6 @@
 # Suite E · Cryptography inside real dependencies
 
-[Run record](suite-e-real/2026-12-22-claude-sonnet-5-5-container/README.md) · [Full score](suite-e-real/2026-12-22-claude-sonnet-5-5-container/score.md) · [All 135 rows](suite-e-real/2026-12-22-claude-sonnet-5-5-container/runs.jsonl) · [Inventory and scan records](suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md)
+[Run record](suite-e-real/2026-12-22-claude-sonnet-5-5-container/README.md) · [Full score](suite-e-real/2026-12-22-claude-sonnet-5-5-container/score.md) · [All 135 rows](suite-e-real/2026-12-22-claude-sonnet-5-5-container/runs.jsonl) · [Inventory and scan records](suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md) · [Follow-up investigation](suite-e-real-diagnosis.md)
 
 **The agent answered faster with an inventory and found fewer sites. Adding the inventory to code reduced median time from 136.1 to 79.2 seconds and estimated median cost from USD 0.425 to 0.390. Exact recall fell from 60.5% to 47.9% and claim precision from 89.1% to 81.5%.**
 
