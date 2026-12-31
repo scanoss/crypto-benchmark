@@ -1,0 +1,1 @@
+systemd-run --user --scope --quiet -p MemoryMax=2G -p MemorySwapMax=0 -p CPUQuota=75% -p CPUWeight=10 -p IOWeight=10 nice -n 17 env TMPDIR=${CASE}/tmp GOMAXPROCS=1 GOMEMLIMIT=1250MiB ${CF} scan --verbose --ruleset-version v2.0.18 --scan-dependencies --no-offline-fallback --api-url https://api.scanoss.com --timeout 120s --output ${CASE}/out/report.json ${CASE}/app
