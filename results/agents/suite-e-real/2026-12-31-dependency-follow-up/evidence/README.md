@@ -66,3 +66,32 @@ For the Go entries, check the [package lists](../../../../../groundtruth/E/real/
 All 210 citations count as unsupported in the frozen score. Of B's 237 unlocated citations, 236 overlap an inventory record. The remaining one supplied a malformed package URL. The inventory includes information about a wider set of components and source distributions than the code arm can read.
 
 [Separate check on seven disagreements over reachability](disagreements/README.md)
+
+## When a file name belongs to another dependency
+
+The original scorer accepts a file name by itself when the path is unique among the prepared dependencies. It also tried that fallback when an answer supplied a module name it could not resolve. This could assign a claim to an unrelated module. The [separate check](../../../../../METHODOLOGY.md#review-of-unresolved-dependencies) disables this second case on a copy of the locator, keeps every claim in order and repeats the whole one-to-one assignment.
+
+The [comparison](components.tsv) lists all 243 sessions. Its positions are one-based in the claims array of the corresponding answer. The columns beginning with `delta_` give counts under the stricter check minus counts with the original matcher. The three paths below account for 26 citations in all.
+
+| Application | Component in the answer | Relative path | Sole owner in the prepared sources | Citations |
+|---|---|---|---|---:|
+| Prometheus | `github.com/stretchr/objx` | `security.go` | `github.com/digitalocean/godo` | 15 |
+| Memos | `github.com/johannesboyne/gofakes3` | `hash.go` | `github.com/google/uuid` | 5 |
+| rclone | `github.com/minio/minio-go/v7` | `checksum.go` | `github.com/rclone/gofakes3` | 6 |
+
+Every affected citation was already assessed and unsupported. The stricter check changed only the count of unlocated claims. There was no change to support, exclusions, named or exact matches, or verdict matches in any session. In the first C arm, 210 citations were originally unlocated and five more had this file-name conflict. The conditional 89.1% diagnostic uses the frozen count of 210.
+
+To repeat the check on a saved set, add `--component-check` to the matching `cbench real-score` command in the [replay script](../../../../../scripts/check-suite-e-real-follow-up.sh). The standalone [answer review](../README.md#adding-evidence-after-independent-search) also flags such conflicts without loading the key.
+
+## Claims at another version
+
+The `version_` columns of [components.tsv](components.tsv) compare each complete answer with a replay that rejects a citation at an explicitly conflicting version of the same module. This comparison starts from the frozen lookup independently of the name check above. It requires a full module name and an unambiguous source archive. It cannot catch drift in an unversioned claim. A citation still counts in the denominator when rejected. The [method](../../../../../METHODOLOGY.md#explicit-version-review) was specified after seeing the recovered Conductor answers.
+
+| Set | Arm | Cited another pin | Originally supported | Fewer exact | Fewer exact with verdict |
+|---|---|---:|---:|---:|---:|
+| Recovered rclone | C | 2 | 2 | 2 | 2 |
+| Recovered Conductor | C | 76 | 24 | 8 | 8 |
+| Recovered Conductor | C+ | 4 | 4 | 2 | 2 |
+| All other sessions | All | 0 | 0 | 0 | 0 |
+
+Two claims in the [first rclone C answer](../go-recovery/control/runs/real/go-r-rclone/dep-reach-real/C/1/answer.md) named `github.com/google/uuid@v1.6.4`. The inventory and build both used `v1.6.0`. For Conductor the [workspace export](../scanner/gradle-scope/README.md) had different versions from the server. In the separate check, exact matches would fall from 31 to 23 in C and from 53 to 51 in C+ out of 117. The first comparison of 135 sessions is unaffected. No archived score uses the stricter rule.

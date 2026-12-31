@@ -63,3 +63,5 @@ The times below are seconds since `started_utc` in each `scans.tsv`. This timest
 ### Verify the normalized inventory
 
 The successful attempts share one [normalized inventory](final-tagged/java-r-conductor.json). For identical findings the only field that can differ is `tool.version`. Each attempt keeps its own digest from the original output. From this directory run `python3 ../restore.py single-cold java-r-conductor >"$WORK/java-r-conductor.json"`, substituting the desired attempt directory. The [restorer](../restore.py) checks the SHA-256 digest before emitting any bytes. Failed attempts retain their empty inventories.
+
+The [offline Gradle check](../gradle-scope/README.md) compares the workspace dependency versions in the successful exports with the server runtime used for evaluation.

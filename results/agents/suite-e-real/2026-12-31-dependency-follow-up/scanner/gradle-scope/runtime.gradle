@@ -1,0 +1,19 @@
+// Independent of the export walk. Match the runtime artifacts used for the key.
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+gradle.projectsLoaded {
+    def root = gradle.rootProject
+    root.tasks.create(name: 'cbenchRuntime') {
+        doLast {
+            def server = root.allprojects.find { it.projectDir.path == '/app/server' }
+            def runtime = server.configurations.runtimeClasspath.incoming
+            def rows = runtime.artifacts.artifacts.collect { it.id.componentIdentifier }
+                .findAll { it instanceof ModuleComponentIdentifier }
+                .collect { it.group + ':' + it.module + '\t' + it.version }
+                .unique().sort()
+            if (rows.empty) throw new GradleException('Empty server runtime classpath')
+            def name = System.getProperty('scanoss.crypto.finder.output')
+            new File(name + '.runtime').text = rows.join('\n') + '\n'
+        }
+    }
+}

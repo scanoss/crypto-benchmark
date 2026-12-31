@@ -101,6 +101,15 @@ func TestRealDiagnosticTables(t *testing.T) {
 			t.Errorf("archived report does not include %q", want)
 		}
 	}
+	full, err := run(evidence, "--follow-up", follow, "--go-recovery", follow+"/go-recovery", "--java-recovery", follow+"/java-recovery")
+	if err != nil {
+		t.Fatalf("full report: %v: %s", err, full)
+	}
+	wantTables, err := os.ReadFile(follow + "/tables.md")
+	if err != nil || !bytes.Equal(full, wantTables) {
+		t.Fatalf("published tables differ from the run and evidence records: %v", err)
+	}
+
 	// A plausible-looking table must not be produced from partial, duplicated
 	// or mis-scored opportunities even when all runs have a final status.
 	raw, err := os.ReadFile(evidence + "/original.tsv")
@@ -262,5 +271,15 @@ func TestRealWarmGoInventories(t *testing.T) {
 		if out, err := exec.Command("python3", root+"/restore.py", dir, "java-r-conductor").Output(); err == nil || len(out) != 0 {
 			t.Fatalf("emitted unrecorded Java result for %s", trial)
 		}
+	}
+}
+
+func TestRealGradleScope(t *testing.T) {
+	if _, err := exec.LookPath("python3"); err != nil {
+		t.Skip("python3 unavailable")
+	}
+	const script = "../results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner/gradle-scope/check.py"
+	if out, err := exec.Command("python3", script).CombinedOutput(); err != nil {
+		t.Fatalf("check Gradle pins and claim status: %v: %s", err, out)
 	}
 }

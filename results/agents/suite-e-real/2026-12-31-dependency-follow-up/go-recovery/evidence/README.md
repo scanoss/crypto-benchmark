@@ -26,7 +26,7 @@ cmp "$WORK/modules.tsv" "$go_evidence/modules.tsv"
 
 ## Located citations
 
-The [separate type check](../../evidence/third-party/README.md) verified calls that the standard index does not cover. If those spans are accepted, precision on all assessed claims becomes 89.0% for A, 72.4% for C and 76.4% for C+. No other metric changes in that check.
+The [separate type check](../../evidence/third-party/README.md) verified calls that the standard index does not cover. If those spans are accepted, precision on all assessed claims becomes 89.0% for A, 72.4% for C and 76.4% for C+. Recall and verdict counts remain unchanged.
 
 The remaining rows include different kinds of evidence. In the [first rclone C+ answer](../coverage/runs/real/go-r-rclone/dep-reach-real/C/1/answer.md), claims 184–186 cite lines 32–34 of `digest.go` in `github.com/go-resty/resty/v2`. The source stores the `md5.New` function in a map. Claim 86 cites `ssh/keys.go` line 965 in `golang.org/x/crypto`, a conversion to an Ed25519 public key. Neither location calls the named cryptographic function. Both are useful distinctions when comparing a general-purpose inventory with a call-based key. These examples do not classify the full residual.
 

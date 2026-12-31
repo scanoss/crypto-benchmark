@@ -1,0 +1,9 @@
+bash probe.sh "${CF}" "${REAL}/java-r-conductor/app" "${GRADLE_HOME_PREPARED}" "${OUT}"
+python3 compare.py manifest "${OUT}" > "${OUT}/versions.tsv"
+cmp versions.tsv "${OUT}/versions.tsv"
+python3 compare.py check "${REAL}/java-r-conductor/deps" > "${OUT}/inventory.tsv"
+cmp inventory.tsv "${OUT}/inventory.tsv"
+# From the benchmark repository root
+g=results/agents/suite-e-real/2026-12-31-dependency-follow-up/scanner/gradle-scope
+python3 "$g/citations.py" "${REAL}/java-r-conductor/deps" > "${OUT}/citations.tsv"
+cmp "$g/citations.tsv" "${OUT}/citations.tsv"
