@@ -521,6 +521,19 @@ Recreate the Linux amd64, CGO-disabled imports for the pinned main packages with
 
 Use each labelled site once per application and separate reachable from unreachable, including agreed annotations as in the original key. For each group report exact evidence at the pinned version, correct, wrong and unknown verdicts, missing sites and the number of correct reachable matches with nonempty call chains. Show a separate sensitivity check for the two disputed Go callback labels. Compare the archived hybrid inputs first. Show the recovered Memos and rclone inventories separately on the same pair. Compare code alone and code plus inventory by exact location plus verdict on the same sites, using the original five runs per arm and the three repetitions of each follow-up separately. Do not combine scanner or agent cohorts. Distinguish a reported chain from a verified path. For examples check the actual source and recorded entry, and identify where the evidence stops. No changes to the first score.
 
+### Transitive reachability in the real Java and Python builds
+
+Registered on 2026-12-31 after the [Go breakdown](#transitive-reachability-in-the-real-go-builds) was published, before grouping any Java or Python result by depth. The question, key, matcher, verdicts, repetitions and publication rules are those of the Go breakdown. It covers the other four applications, Conductor and Halo in Java, Strix and MoneyPrinterTurbo in Python, and it is exploratory for the same reasons.
+
+Depth comes from the package manager, not from imports. These counts must not be pooled with the Go ones, because a declared dependency is not always imported.
+
+- **Java.** Gradle's own resolution of `runtimeClasspath` for the application module that holds the main class, offline, from the cache that built the key. Constraint edges are left out. Every project of the repository collapses into the application. Require the external modules to equal the runtime classpath archived for the key.
+- **Python.** The `uv.lock` of the pinned commit. Follow the dependencies of the root project, and the extras each edge asks for, with markers evaluated for CPython 3.12 on Linux x86_64. Require every reached package at its locked version to be in the prepared dependency directory, and the reverse.
+
+Direct means one hop, transitive two or more. If an equality check fails, publish the difference and leave the application out.
+
+Conductor's archived hybrid inventory holds no dependency result. Report it as it is and, separately, on the [recovered inventory](results/agents/suite-e-real/2026-12-31-dependency-follow-up/java-recovery/) with its own agent runs. Do not combine the two.
+
 ## Crypto Finder v1 replication
 
 Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
