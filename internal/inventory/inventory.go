@@ -87,6 +87,19 @@ type Step struct {
 	// CalledAt is the line of the call in the previous step's file. It is zero
 	// on the first step and where the export has no line, as for an import.
 	CalledAt int `json:"called_at,omitempty"`
+	// Conditions are what this function checks before the call to the next
+	// step, or before the cryptographic call on the last one. Empty means the
+	// source has none. Absent means the export did not record them.
+	Conditions []Condition `json:"conditions,omitzero"`
+}
+
+// Condition is one condition as the source writes it.
+type Condition struct {
+	Kind       string `json:"kind"` // if, else, case, default or after_exit
+	Expression string `json:"expression,omitempty"`
+	Subject    string `json:"subject,omitempty"`
+	Negated    bool   `json:"negated,omitempty"`
+	Line       int    `json:"line"`
 }
 
 // The decoding structs are lenient (unknown fields allowed) and declare only
@@ -158,6 +171,7 @@ type chainStep struct {
 	CryptoCall *struct {
 		FunctionName string `json:"function_name"`
 	} `json:"crypto_call"`
+	Conditions []Condition `json:"conditions"`
 }
 
 type graphKey struct{ findingID, occurrenceKey string }
@@ -318,7 +332,7 @@ func (cg *callgraph) route(g findingGraph) ([]Step, error) {
 			return nil, fmt.Errorf("call chain index %d is outside the %d functions", index, len(cg.Functions))
 		}
 		fn := cg.Functions[index]
-		s := Step{Function: fn.FunctionName, File: fn.FilePath, Line: fn.StartLine}
+		s := Step{Function: fn.FunctionName, File: fn.FilePath, Line: fn.StartLine, Conditions: chain[i].Conditions}
 		if fn.DependencyInfo != nil {
 			s.Component = fn.DependencyInfo.PURL
 		}

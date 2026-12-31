@@ -3,6 +3,7 @@ package inventory
 import (
 	"bytes"
 	"encoding/json"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -97,18 +98,19 @@ func TestRouteStartsInTheApplication(t *testing.T) {
 	    {"function_name": "liba.Init", "file_path": "a.go", "start_line": 7, "dependency_info": {"purl": "pkg:golang/example.com/liba@v1.0.0"}},
 	    {"function_name": "libc.Tag", "file_path": "lib/z.go", "start_line": 9, "dependency_info": {"purl": "pkg:golang/example.com/libc@v1.0.0"}}],
 	  "finding_graphs": [{"finding_id": "f3", "occurrence_key": "k3", "reachability": "reachable", "call_chain_indexes": [[INDEXES]],
-	    "call_chains": [[{}, {"entry_call": {"function_name": "liba.Init", "line": 4}}, {"crypto_call": {"function_name": "crypto/hmac.New"}}]]}]}`
+	    "call_chains": [[{"conditions": [{"kind": "after_exit", "expression": "!on", "negated": true, "line": 3}]},
+	      {"conditions": [], "entry_call": {"function_name": "liba.Init", "line": 4}}, {"crypto_call": {"function_name": "crypto/hmac.New"}}]]}]}`
 	f, err := BuildWithRoutes("e1", []byte(interimJSON), []byte(strings.Replace(graph, "INDEXES", "0, 1, 2", 1)))
 	if err != nil {
 		t.Fatal(err)
 	}
 	hmac := f.Findings[2]
 	want := []Step{
-		{Function: "app.main", File: "main.go", Line: 3},
-		{Function: "liba.Init", File: "a.go", Line: 7, Component: "pkg:golang/example.com/liba@v1.0.0", CalledAt: 4},
+		{Function: "app.main", File: "main.go", Line: 3, Conditions: []Condition{{Kind: "after_exit", Expression: "!on", Negated: true, Line: 3}}},
+		{Function: "liba.Init", File: "a.go", Line: 7, Component: "pkg:golang/example.com/liba@v1.0.0", CalledAt: 4, Conditions: []Condition{}},
 		{Function: "libc.Tag", File: "lib/z.go", Line: 9, Component: "pkg:golang/example.com/libc@v1.0.0"},
 	}
-	if !slices.Equal(hmac.Route, want) || hmac.CallChain != nil {
+	if !reflect.DeepEqual(hmac.Route, want) || hmac.CallChain != nil {
 		t.Errorf("route = %+v, chain = %v", hmac.Route, hmac.CallChain)
 	}
 	for _, bad := range []string{"0, 1", "0, 1, 3", "-1, 1, 2"} {

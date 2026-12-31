@@ -544,27 +544,31 @@ Registered on 2026-12-31, before any session. This becomes the main track of sui
 
 | Arm | Dependency sources | Inventory with [routes](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/) |
 |---|---|---|
-| N | None prepared. The container can reach the public package registries of the application's ecosystem, and nothing else besides the model | No |
+| N | None prepared. The container can reach the package registry of the application's ecosystem, and nothing else besides the model | No |
 | I | As in N | Yes |
 | A | Prepared on disk | No |
 | C | Prepared on disk | Yes |
 
 The main comparison is I against N, the case of a team that has only its own repository. C against A shows what the inventory adds when somebody has already collected the sources. Arm N is not blocked from doing the work. It has to find and download the code, and that cost is part of the result.
 
+**Network.** The hosts are `proxy.golang.org` and `sum.golang.org` for Go, `repo.maven.apache.org` for Java, and `pypi.org` and `files.pythonhosted.org` for Python. All four arms get the same hosts. The Go proxy also serves this repository and the scanner's, so an agent could download the answers. Two rules prevent that. The key of a held-out application stays private until its last session ends. Its SHA-256 is committed before the first session. A session that requests any `scanoss` module is invalid, is reported, and is repeated once. The proxy records the hosts and bytes of each session.
+
+**Prompt.** The real-track prompt forbids the network and says the sources are in `deps/`. This track needs its own protocol file, committed before the first session. Its one prompt says that dependency sources are the versions the application pins, that `deps/` may be empty, and that the registry may be used. Each reachable claim also gives the application function with the line of its call, the ordered steps with file and line, and the conditions.
+
 **Applications.** Two sets, never pooled.
 
 1. *Known set:* the nine applications already used. Their Go sites served to improve the detection rules, so their results describe the change and cannot support a claim about new code.
-2. *Held-out set:* two new applications per language, Go, Java and Python. Repeat the [selection](#suite-e-real-dependencies) search on the day it starts, with the same filters, and take the first two that pass and that no earlier list examined. Examine at most 60 more per language and publish fewer if fewer pass. The annotators' draw takes up to 15 undetermined sites from transitive dependencies, before any direct one. Select the applications, build their keys and commit both after the scanner and ruleset below are released, and before scanning them. No rule, engine or prompt change may follow from them. The headline uses this set only.
+2. *Held-out set:* two new applications per language, Go, Java and Python. Repeat the [selection](#suite-e-real-dependencies) search on the day it starts, with the same filters, and take the first two that pass and that no earlier list examined. Examine at most 60 more per language and publish fewer if fewer pass. The annotators' draw takes up to 15 undetermined sites from transitive dependencies, before any direct one. Select the applications and build their keys after the scanner and ruleset below are released. Commit the list and the hash of each key before scanning them. No rule, engine or prompt change may follow from them. The headline uses this set only.
 
-**Pins.** Use a released crypto-finder and ruleset, and record the date of the service's data. No local build. Start only when the fixes from this follow-up are released, and name them in the run set. Use `claude-sonnet-5-5`, three repetitions per arm, one session at a time.
+**Pins.** Use a released crypto-finder and ruleset, and record the date of the service's data. No local build. Start only when the fixes from this follow-up are released, and name them in the run set. The Go graphs the service holds must be rebuilt first. Report how many steps of the inventory's Go routes have recorded conditions, because a graph built earlier has none. Use `claude-sonnet-5-5`, three repetitions per arm, one session at a time.
 
 **Scoring.** The location and verdict rules do not change. Report each level on its own, by direct and transitive depth, with reachable and unreachable sites apart. Depth follows the registered audits of [Go](#transitive-reachability-in-the-real-go-builds) and [Java and Python](#transitive-reachability-in-the-real-java-and-python-builds).
 
 1. **Located.** The site, at the pinned version.
 2. **Verdict.** Located with the right verdict.
 3. **Entry.** A reachable site, with an application function and a line in it that names the first dependency function of the path.
-4. **Path.** Level 3, and every step names its callee at the stated file and line. The [step check](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/check.py) decides this for agents and scanner alike, always against the prepared sources.
-5. **Conditions.** Two annotators judge up to 15 sites per application that some arm brought to level 4, without seeing the arm. A condition counts when it is on the path and stated the right way round. Report wrong and omitted conditions.
+4. **Path.** Level 3, and every step names its callee at the stated file and line. The [step check](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/check.py) decides this for agents and scanner alike, always against the prepared sources. The check proves that each call exists. It does not prove which implementation an interface call runs. Report paths with such a step on their own line.
+5. **Conditions.** Two annotators judge up to 15 sites per application that some arm brought to level 4, without seeing the arm. A condition counts when it is on the path and stated the right way round. Report wrong and omitted conditions. The conditions are those between the application function of level 3 and the cryptographic call: the branch or `switch` clause that holds a call, and an earlier exit that skips it. An exit on a returned error does not count. Only the Go graphs record conditions, so report this level by language. In Java and Python the inventory has nothing to add here, and the table must say so.
 
 Report recall at every level. Report precision at levels 2 to 4 as the share of assessed claims that hold, including claims outside the key when their steps can be checked. A path with a false step is a wrong path, not a missing one.
 
@@ -818,3 +822,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-31 | Specify [transitive reachability in the real Java and Python builds](#transitive-reachability-in-the-real-java-and-python-builds) before grouping their results by depth. | Cover the other four applications. Their package managers define depth, so the counts stay apart from the Go ones. |
 | 2026-12-31 | Report that the converter [dropped the application function](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/) from every call chain, and add `agent-inventory --routes`. Found after all the comparisons of the real track. | The agents never had the evidence that this track should measure. Published inventories and scores stay as they are. |
 | 2026-12-31 | Register the [transitive evidence track](#transitive-evidence-track) as the main track of suite E, before any session. | Measure the entry function, path and conditions, and include an arm without prepared dependency sources. |
+| 2026-12-31 | Amend the [transitive evidence track](#transitive-evidence-track) before any session: exact registry hosts, private held-out keys with a published hash, a separate prompt, interface steps reported apart, and what counts as a condition. | The Go module proxy serves this public repository, so an agent with registry access could have downloaded the key. The earlier prompt forbade the network that two arms need. |
