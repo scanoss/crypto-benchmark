@@ -325,7 +325,8 @@ def additions(path, controls):
         for record in csv.DictReader(stream, delimiter="\t"):
             key = record.pop("entry"), int(record.pop("repetition"))
             require(key in source and key not in rows, f"invalid replay key {key}")
-            ordinals = [int(x) for x in record.pop("inventory_ordinals").split(",") if x]
+            positions = record.pop("inventory_ordinals")
+            ordinals = [] if positions == "-" else [int(x) for x in positions.split(",")]
             d = {k: int(v) for k, v in record.items()}
             rows[key] = d
             require(all(v >= 0 for v in d.values()), f"negative counts at {key}")

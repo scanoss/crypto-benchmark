@@ -167,7 +167,11 @@ func WriteAdditions(out io.Writer, dir string, entries map[string]*Entry, rs age
 		for i, ordinal := range ordinals {
 			positions[i] = strconv.Itoa(ordinal)
 		}
-		row = append(row, strconv.Itoa(len(ordinals)), strconv.Itoa(augmented.Ignored-original.Ignored), strings.Join(positions, ","))
+		list := "-"
+		if len(positions) > 0 {
+			list = strings.Join(positions, ",")
+		}
+		row = append(row, strconv.Itoa(len(ordinals)), strconv.Itoa(augmented.Ignored-original.Ignored), list)
 		if err := w.Write(row); err != nil {
 			return err
 		}

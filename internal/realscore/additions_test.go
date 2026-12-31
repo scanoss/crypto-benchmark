@@ -128,4 +128,14 @@ func TestAdditionAuditKeepsIgnoredCandidatesInOutput(t *testing.T) {
 	if bytes.Count(out.Bytes(), []byte("\n")) != 2 || !strings.HasSuffix(out.String(), "\t1\t1\t1\n") {
 		t.Fatal(out.String())
 	}
+
+	noFindings, err := inventory.Marshal(inventory.File{SchemaVersion: inventory.SchemaVersion, Entry: "sample", Findings: []inventory.Finding{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(dir, "sample.json"), string(noFindings))
+	out.Reset()
+	if err := WriteAdditions(&out, dir, map[string]*Entry{"sample": e}, rs); err != nil || !strings.HasSuffix(out.String(), "\t0\t0\t-\n") {
+		t.Fatalf("no additions: %v: %s", err, out.String())
+	}
 }
