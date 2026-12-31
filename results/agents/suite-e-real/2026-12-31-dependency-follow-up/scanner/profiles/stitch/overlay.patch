@@ -1,0 +1,86 @@
+--- a/engine/graphfrag/stitch.go
++++ b/engine/graphfrag/stitch.go
+@@ -6,0 +7,5 @@
++ "fmt"
++ "os"
++ "runtime"
++ "runtime/pprof"
++
+@@ -259 +264,2 @@
+-	var hierarchy *typeHierarchy
++	sample("pre-hier")
++    var hierarchy *typeHierarchy
+@@ -280,2 +286,4 @@
+-	functionsBySignature, functionsByCanonicalSignature, dispatchSurfaces, aliasByKey := indexFunctions(closure, fragments)
+-	functionsByNode := indexFunctionsByNode(closure, fragments)
++	sample("pre-index")
++    functionsBySignature, functionsByCanonicalSignature, dispatchSurfaces, aliasByKey := indexFunctions(closure, fragments)
++	sample("by-node")
++    functionsByNode := indexFunctionsByNode(closure, fragments)
+@@ -290,2 +298,4 @@
+-	adjacency, ambiguousCandidates, nameOnly := buildAdjacency(closure, deps, fragments, functionsBySignature, functionsByCanonicalSignature, functionsByNode, dispatchSurfaces, aliasByKey, hierarchy, opts, closureTargets, classpath, suppressed)
+-	if slices.Contains(opts.EnvironmentTargets, "python") {
++	sample("pre-adj")
++    adjacency, ambiguousCandidates, nameOnly := buildAdjacency(closure, deps, fragments, functionsBySignature, functionsByCanonicalSignature, functionsByNode, dispatchSurfaces, aliasByKey, hierarchy, opts, closureTargets, classpath, suppressed)
++	sample("narrow")
++    if slices.Contains(opts.EnvironmentTargets, "python") {
+@@ -308 +318,2 @@
+-	var ambiguousOnly, ambiguousSymbolOnly map[graphNode]bool
++	sample("ambiguous")
++    var ambiguousOnly, ambiguousSymbolOnly map[graphNode]bool
+@@ -323 +334,2 @@
+-	out := Result{
++	sample("result")
++    out := Result{
+@@ -342 +354,2 @@
+-	if len(opts.SelectorCalls) > 0 {
++	sample("selectors")
++    if len(opts.SelectorCalls) > 0 {
+@@ -375,2 +388,4 @@
+-		callers := callerLists(adjacency)
+-		composeDependencyEntryPoints(root, closure, fragments, adjacency, callers, ambiguousCandidates, &out)
++		sample("callers")
++    callers := callerLists(adjacency)
++		sample("compose")
++    composeDependencyEntryPoints(root, closure, fragments, adjacency, callers, ambiguousCandidates, &out)
+@@ -379 +394,2 @@
+-		traceBackward(adjacency, callers, opsByNode, supportingByNode, fragments, functionsByNode, roots,
++		sample("trace")
++    traceBackward(adjacency, callers, opsByNode, supportingByNode, fragments, functionsByNode, roots,
+@@ -810,2 +826,4 @@
+-	ownerTypes := indexOwnerTypes(closure, fragments)
+-	byMethodArity := indexFunctionsByMethodArity(functionsByNode)
++	sample("owners")
++    ownerTypes := indexOwnerTypes(closure, fragments)
++	sample("arities")
++    byMethodArity := indexFunctionsByMethodArity(functionsByNode)
+@@ -818,3 +836,4 @@
+-	for _, key := range closure {
+-		fragment := fragments[key]
+-		componentSigs := indexComponentSignatures(key, fragment, adjacency)
++	for n, key := range closure {
++        fragment := fragments[key]
++        if n%25==0 || len(fragment.InternalEdges)>40000 {sample(fmt.Sprintf("edge-%d-%d-%d",n,len(fragment.InternalEdges),len(fragment.ExternalCalls)))}
++        componentSigs := indexComponentSignatures(key, fragment, adjacency)
+@@ -877 +896,2 @@
+-		dispatchGroups := applyImmediateEdgePolicy(key, edges, immediate, adjacency, suppressed, dispatchSurfaces, ownerTypes, fragments, functionsByNode, ambiguous, nameOnly)
++		if len(edges)>50000 {sample(fmt.Sprintf("imm-%d-%d",n,len(edges)))}
++        dispatchGroups := applyImmediateEdgePolicy(key, edges, immediate, adjacency, suppressed, dispatchSurfaces, ownerTypes, fragments, functionsByNode, ambiguous, nameOnly)
+@@ -879 +899,2 @@
+-		if fallback != nil && len(*unresolved) > 0 {
++		if len(edges)>50000 {sample(fmt.Sprintf("tracked-%d",n))}
++        if fallback != nil && len(*unresolved) > 0 {
+@@ -3053,0 +3075,13 @@
++}
++
++func sample(name string) {
++    var ms runtime.MemStats
++    runtime.ReadMemStats(&ms)
++    fmt.Fprintf(os.Stderr,"DECODE %s heap=%d system=%d released=%d\n",name,ms.HeapAlloc>>20,ms.Sys>>20,ms.HeapReleased>>20)
++    if ms.HeapAlloc<7200<<20 && name!="pre-adj" {return}
++    f,err:=os.Create("/out/scan/stitch-"+name+".pprof");if err!=nil{return}
++    defer f.Close()
++    runtime.GC()
++    pprof.WriteHeapProfile(f)
++    runtime.ReadMemStats(&ms)
++    fmt.Fprintf(os.Stderr,"PROFILE %s heap=%d system=%d released=%d\n",name,ms.HeapAlloc>>20,ms.Sys>>20,ms.HeapReleased>>20)
