@@ -1,0 +1,908 @@
+entry	module	imports
+java-r-conductor	app	co.elastic.clients:elasticsearch-java@8.19.11 com.azure:azure-storage-blob@12.25.1 com.datastax.cassandra:cassandra-driver-core@3.10.2 com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.github.ben-manes.caffeine:caffeine@3.2.4 com.google.auth:google-auth-library-oauth2-http@1.42.1 com.google.cloud:google-cloud-storage@2.36.1 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java@4.35.1 com.jayway.jsonpath:json-path@2.10.0 com.netflix.runtime:health-api@1.1.4 com.networknt:json-schema-validator@3.0.7 com.pgvector:pgvector@0.1.4 com.rabbitmq:amqp-client@5.38.0 com.spotify:completable-futures@0.3.3 com.squareup.okhttp3:okhttp@4.12.0 com.thoughtworks.xstream:xstream@1.4.21 com.vladsch.flexmark:flexmark-all@0.64.8 com.zaxxer:HikariCP@7.0.2 commons-codec:commons-codec@1.21.0 commons-io:commons-io@2.18.0 io.grpc:grpc-netty@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-services@1.83.1 io.grpc:grpc-stub@1.83.1 io.grpc:grpc-xds@1.83.1 io.micrometer:micrometer-core@1.17.1 io.micrometer:micrometer-registry-azure-monitor@1.17.1 io.micrometer:micrometer-registry-cloudwatch2@1.17.1 io.micrometer:micrometer-registry-otlp@1.17.1 io.micrometer:micrometer-registry-prometheus@1.17.1 io.modelcontextprotocol.sdk:mcp-core@1.0.1 io.nats:java-nats-streaming@2.2.3 io.nats:jnats@2.27.0 io.netty:netty-transport-native-epoll@4.2.17.Final io.orkes.queues:orkes-conductor-queues@2.0.0.rc4 io.pinecone:pinecone-client@3.0.0 io.projectreactor.netty:reactor-netty-http@1.3.7 io.projectreactor:reactor-core@3.8.7 io.reactivex:rxjava@1.2.2 jakarta.activation:jakarta.activation-api@2.1.4 jakarta.annotation:jakarta.annotation-api@3.0.0 jakarta.xml.bind:jakarta.xml.bind-api@4.0.5 javax.annotation:javax.annotation-api@1.3.2 mysql:mysql-connector-java@8.0.33 net.thisptr:jackson-jq@2.0.0-alpha1 org.apache.bval:bval-jsr@2.0.5 org.apache.commons:commons-lang3@3.20.0 org.apache.commons:commons-pool2@2.13.1 org.apache.httpcomponents.client5:httpclient5@5.6.4 org.apache.httpcomponents:httpclient@4.5.14 org.apache.kafka:kafka-clients@4.2.1 org.apache.logging.log4j:log4j-api@2.25.5 org.apache.logging.log4j:log4j-core@2.25.5 org.apache.logging.log4j:log4j-jul@2.25.5 org.apache.logging.log4j:log4j-slf4j-impl@2.25.5 org.apache.logging.log4j:log4j-web@2.25.5 org.apache.pdfbox:pdfbox@3.0.5 org.apache.tomcat.embed:tomcat-embed-core@11.0.25 org.codehaus.jettison:jettison@1.5.4 org.elasticsearch.client:elasticsearch-rest-client@8.19.11 org.flywaydb:flyway-core@12.4.0 org.flywaydb:flyway-database-postgresql@12.4.0 org.flywaydb:flyway-mysql@12.4.0 org.glassfish.jaxb:jaxb-runtime@4.0.9 org.graalvm.js:js-scriptengine@25.0.5 org.graalvm.js:js@25.0.5 org.graalvm.polyglot:polyglot@25.0.5 org.graalvm.polyglot:python@25.0.5 org.graalvm.sdk:graal-sdk@25.0.5 org.graalvm.truffle:truffle-runtime@25.0.5 org.jsoup:jsoup@1.23.2 org.mongodb:bson@5.8.1 org.mongodb:mongodb-driver-core@5.8.1 org.mongodb:mongodb-driver-sync@5.8.1 org.postgresql:postgresql@42.7.13 org.rarefiedredis.redis:redis-java@0.0.17 org.redisson:redisson@3.22.0 org.slf4j:slf4j-api@2.0.18 org.springdoc:springdoc-openapi-starter-webmvc-ui@3.1.0 org.springframework.ai:spring-ai-bedrock-converse@2.0.1 org.springframework.ai:spring-ai-client-chat@2.0.1 org.springframework.ai:spring-ai-mistral-ai@2.0.1 org.springframework.ai:spring-ai-model@2.0.1 org.springframework.ai:spring-ai-ollama@2.0.1 org.springframework.boot:spring-boot-autoconfigure@4.1.1 org.springframework.boot:spring-boot-flyway@4.1.1 org.springframework.boot:spring-boot-jdbc@4.1.1 org.springframework.boot:spring-boot-opentelemetry@4.1.1 org.springframework.boot:spring-boot-restclient@4.1.1 org.springframework.boot:spring-boot-starter-actuator@4.1.1 org.springframework.boot:spring-boot-starter-jdbc@4.1.1 org.springframework.boot:spring-boot-starter-log4j2@4.1.1 org.springframework.boot:spring-boot-starter-validation@4.1.1 org.springframework.boot:spring-boot-starter-web@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1 org.springframework.data:spring-data-redis@4.1.1 org.springframework.security:spring-security-core@7.1.1 org.springframework:spring-webmvc@7.0.9 org.xerial:sqlite-jdbc@3.53.2.1 redis.clients:jedis@7.4.1 software.amazon.awssdk:bedrockagentruntime@2.31.68 software.amazon.awssdk:s3@2.31.68 software.amazon.awssdk:sqs@2.31.68 software.amazon.awssdk:sts@2.51.2 tools.jackson.core:jackson-core@3.1.7 tools.jackson.core:jackson-databind@3.1.7 tools.jackson.module:jackson-module-kotlin@3.1.7
+java-r-conductor	at.yawk.lz4:lz4-java@1.11.4	-
+java-r-conductor	co.elastic.clients:elasticsearch-java@8.19.11	com.google.code.findbugs:jsr305@3.0.2 io.opentelemetry:opentelemetry-api@1.67.0 jakarta.json:jakarta.json-api@2.1.3 org.eclipse.parsson:parsson@1.0.5 org.elasticsearch.client:elasticsearch-rest-client@8.19.11
+java-r-conductor	com.azure:azure-core-http-netty@1.13.11	com.azure:azure-core@1.45.1 io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-http2@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-codec@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler-proxy@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-tcnative-boringssl-static@2.0.81.Final io.netty:netty-transport-native-epoll@4.2.17.Final io.netty:netty-transport-native-kqueue@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.projectreactor.netty:reactor-netty-http@1.3.7
+java-r-conductor	com.azure:azure-core@1.45.1	com.azure:azure-json@1.1.0 com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.7 io.projectreactor:reactor-core@3.8.7 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.azure:azure-json@1.1.0	-
+java-r-conductor	com.azure:azure-storage-blob@12.25.1	com.azure:azure-core-http-netty@1.13.11 com.azure:azure-core@1.45.1 com.azure:azure-storage-common@12.24.1 com.azure:azure-storage-internal-avro@12.10.1 com.fasterxml.jackson.dataformat:jackson-dataformat-xml@2.21.7
+java-r-conductor	com.azure:azure-storage-common@12.24.1	com.azure:azure-core-http-netty@1.13.11 com.azure:azure-core@1.45.1 com.fasterxml.jackson.dataformat:jackson-dataformat-xml@2.21.7
+java-r-conductor	com.azure:azure-storage-internal-avro@12.10.1	com.azure:azure-core@1.45.1 com.azure:azure-storage-common@12.24.1 com.fasterxml.jackson.dataformat:jackson-dataformat-xml@2.21.7
+java-r-conductor	com.datastax.cassandra:cassandra-driver-core@3.10.2	com.fasterxml.jackson.core:jackson-databind@2.21.7 com.github.jnr:jnr-ffi@2.1.7 com.github.jnr:jnr-posix@3.0.44 com.google.guava:guava@33.7.2-jre io.dropwizard.metrics:metrics-core@3.2.2 io.netty:netty-handler@4.2.17.Final org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.esotericsoftware:kryo@5.5.0	com.esotericsoftware:minlog@1.3.1 com.esotericsoftware:reflectasm@1.11.9 org.objenesis:objenesis@3.3
+java-r-conductor	com.esotericsoftware:minlog@1.3.1	-
+java-r-conductor	com.esotericsoftware:reflectasm@1.11.9	-
+java-r-conductor	com.ethlo.time:itu@1.14.0	-
+java-r-conductor	com.fasterxml.jackson.core:jackson-annotations@2.21	-
+java-r-conductor	com.fasterxml.jackson.core:jackson-core@2.21.7	com.fasterxml.jackson:jackson-bom@2.21.7
+java-r-conductor	com.fasterxml.jackson.core:jackson-databind@2.21.7	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson:jackson-bom@2.21.7
+java-r-conductor	com.fasterxml.jackson.dataformat:jackson-dataformat-xml@2.21.7	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson:jackson-bom@2.21.7 com.fasterxml.woodstox:woodstox-core@7.1.1 org.codehaus.woodstox:stax2-api@4.2.2
+java-r-conductor	com.fasterxml.jackson.dataformat:jackson-dataformat-yaml@2.21.7	com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson:jackson-bom@2.21.7 org.yaml:snakeyaml@2.6
+java-r-conductor	com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.7	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson:jackson-bom@2.21.7
+java-r-conductor	com.fasterxml.jackson:jackson-bom@2.21.7	-
+java-r-conductor	com.fasterxml.woodstox:woodstox-core@7.1.1	org.codehaus.woodstox:stax2-api@4.2.2
+java-r-conductor	com.fasterxml:classmate@1.7.3	-
+java-r-conductor	com.github.ben-manes.caffeine:caffeine@3.2.4	com.google.errorprone:error_prone_annotations@2.50.0 org.jspecify:jspecify@1.0.1
+java-r-conductor	com.github.jnr:jffi@1.2.16	-
+java-r-conductor	com.github.jnr:jnr-constants@0.9.9	-
+java-r-conductor	com.github.jnr:jnr-ffi@2.1.7	com.github.jnr:jffi@1.2.16 com.github.jnr:jnr-x86asm@1.0.2 org.ow2.asm:asm-analysis@5.0.3 org.ow2.asm:asm-commons@5.0.3 org.ow2.asm:asm-tree@5.0.3 org.ow2.asm:asm-util@5.0.3 org.ow2.asm:asm@9.7.1
+java-r-conductor	com.github.jnr:jnr-posix@3.0.44	com.github.jnr:jnr-constants@0.9.9 com.github.jnr:jnr-ffi@2.1.7
+java-r-conductor	com.github.jnr:jnr-x86asm@1.0.2	-
+java-r-conductor	com.github.luben:zstd-jni@1.5.6-10	-
+java-r-conductor	com.github.victools:jsonschema-generator@5.0.0	com.fasterxml:classmate@1.7.3 org.slf4j:slf4j-api@2.0.18 tools.jackson.core:jackson-core@3.1.7 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	com.github.victools:jsonschema-module-jackson@5.0.0	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.github.victools:jsonschema-module-swagger-2@5.0.0	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.google.android:annotations@4.1.1.4	-
+java-r-conductor	com.google.api-client:google-api-client@2.4.0	-
+java-r-conductor	com.google.api.grpc:gapic-google-cloud-storage-v2@2.36.1-alpha	-
+java-r-conductor	com.google.api.grpc:grpc-google-cloud-storage-v2@2.36.1-alpha	-
+java-r-conductor	com.google.api.grpc:proto-google-cloud-storage-v2@2.36.1-alpha	-
+java-r-conductor	com.google.api.grpc:proto-google-common-protos@2.64.1	com.google.protobuf:protobuf-java@4.35.1
+java-r-conductor	com.google.api.grpc:proto-google-iam-v1@1.32.1	-
+java-r-conductor	com.google.api:api-common@2.53.0	com.google.auto.value:auto-value-annotations@1.11.0 com.google.code.findbugs:jsr305@3.0.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.j2objc:j2objc-annotations@3.1 javax.annotation:javax.annotation-api@1.3.2
+java-r-conductor	com.google.api:gax-grpc@2.46.1	-
+java-r-conductor	com.google.api:gax-httpjson@2.46.1	-
+java-r-conductor	com.google.api:gax@2.46.1	-
+java-r-conductor	com.google.apis:google-api-services-storage@v1-rev20240311-2.0.0	-
+java-r-conductor	com.google.auth:google-auth-library-credentials@1.42.1	-
+java-r-conductor	com.google.auth:google-auth-library-oauth2-http@1.42.1	com.google.api:api-common@2.53.0 com.google.auth:google-auth-library-credentials@1.42.1 com.google.auto.value:auto-value-annotations@1.11.0 com.google.code.findbugs:jsr305@3.0.2 com.google.code.gson:gson@2.13.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre com.google.http-client:google-http-client-gson@2.1.0 com.google.http-client:google-http-client@2.1.0
+java-r-conductor	com.google.auto.value:auto-value-annotations@1.11.0	-
+java-r-conductor	com.google.cloud:google-cloud-core-grpc@2.36.1	-
+java-r-conductor	com.google.cloud:google-cloud-core-http@2.36.1	-
+java-r-conductor	com.google.cloud:google-cloud-core@2.36.1	-
+java-r-conductor	com.google.cloud:google-cloud-storage@2.36.1	com.fasterxml.jackson.core:jackson-core@2.21.7 com.google.android:annotations@4.1.1.4 com.google.api-client:google-api-client@2.4.0 com.google.api.grpc:gapic-google-cloud-storage-v2@2.36.1-alpha com.google.api.grpc:grpc-google-cloud-storage-v2@2.36.1-alpha com.google.api.grpc:proto-google-cloud-storage-v2@2.36.1-alpha com.google.api.grpc:proto-google-common-protos@2.64.1 com.google.api.grpc:proto-google-iam-v1@1.32.1 com.google.api:api-common@2.53.0 com.google.api:gax-grpc@2.46.1 com.google.api:gax-httpjson@2.46.1 com.google.api:gax@2.46.1 com.google.apis:google-api-services-storage@v1-rev20240311-2.0.0 com.google.auth:google-auth-library-credentials@1.42.1 com.google.auth:google-auth-library-oauth2-http@1.42.1 com.google.auto.value:auto-value-annotations@1.11.0 com.google.cloud:google-cloud-core-grpc@2.36.1 com.google.cloud:google-cloud-core-http@2.36.1 com.google.cloud:google-cloud-core@2.36.1 com.google.code.findbugs:jsr305@3.0.2 com.google.code.gson:gson@2.13.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:failureaccess@1.0.3 com.google.guava:guava@33.7.2-jre com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava com.google.http-client:google-http-client-apache-v2@1.44.1 com.google.http-client:google-http-client-appengine@1.44.1 com.google.http-client:google-http-client-gson@2.1.0 com.google.http-client:google-http-client-jackson2@1.44.1 com.google.http-client:google-http-client@2.1.0 com.google.j2objc:j2objc-annotations@3.1 com.google.oauth-client:google-oauth-client@1.35.0 com.google.protobuf:protobuf-java-util@4.35.1 com.google.protobuf:protobuf-java@4.35.1 com.google.re2j:re2j@1.8 commons-codec:commons-codec@1.21.0 io.grpc:grpc-alts@1.83.1 io.grpc:grpc-api@1.83.1 io.grpc:grpc-auth@1.83.1 io.grpc:grpc-context@1.83.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-googleapis@1.83.1 io.grpc:grpc-grpclb@1.83.1 io.grpc:grpc-inprocess@1.83.1 io.grpc:grpc-netty-shaded@1.83.1 io.grpc:grpc-protobuf-lite@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-rls@1.83.1 io.grpc:grpc-services@1.83.1 io.grpc:grpc-stub@1.83.1 io.grpc:grpc-util@1.83.1 io.grpc:grpc-xds@1.83.1 io.opencensus:opencensus-api@0.31.1 io.opencensus:opencensus-contrib-http-util@0.31.1 io.opencensus:opencensus-proto@0.2.0 io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-context@1.67.0 io.perfmark:perfmark-api@0.27.0 javax.annotation:javax.annotation-api@1.3.2 org.checkerframework:checker-qual@3.55.1 org.codehaus.mojo:animal-sniffer-annotations@1.27 org.conscrypt:conscrypt-openjdk-uber@2.5.2 org.threeten:threetenbp@1.6.8
+java-r-conductor	com.google.code.findbugs:jsr305@3.0.2	-
+java-r-conductor	com.google.code.gson:gson@2.13.2	com.google.errorprone:error_prone_annotations@2.50.0
+java-r-conductor	com.google.errorprone:error_prone_annotations@2.50.0	-
+java-r-conductor	com.google.guava:failureaccess@1.0.3	-
+java-r-conductor	com.google.guava:guava@33.7.2-jre	com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:failureaccess@1.0.3 com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava com.google.j2objc:j2objc-annotations@3.1 org.jspecify:jspecify@1.0.1
+java-r-conductor	com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava	-
+java-r-conductor	com.google.http-client:google-http-client-apache-v2@1.44.1	-
+java-r-conductor	com.google.http-client:google-http-client-appengine@1.44.1	-
+java-r-conductor	com.google.http-client:google-http-client-gson@2.1.0	com.google.code.gson:gson@2.13.2 com.google.http-client:google-http-client@2.1.0
+java-r-conductor	com.google.http-client:google-http-client-jackson2@1.44.1	-
+java-r-conductor	com.google.http-client:google-http-client@2.1.0	com.google.code.findbugs:jsr305@3.0.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre com.google.j2objc:j2objc-annotations@3.1 io.grpc:grpc-context@1.83.1 io.opencensus:opencensus-api@0.31.1 io.opencensus:opencensus-contrib-http-util@0.31.1 org.apache.httpcomponents:httpclient@4.5.14 org.apache.httpcomponents:httpcore@4.4.16
+java-r-conductor	com.google.j2objc:j2objc-annotations@3.1	-
+java-r-conductor	com.google.oauth-client:google-oauth-client@1.35.0	-
+java-r-conductor	com.google.protobuf:protobuf-java-util@4.35.1	com.google.code.findbugs:jsr305@3.0.2 com.google.code.gson:gson@2.13.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.protobuf:protobuf-java@4.35.1
+java-r-conductor	com.google.protobuf:protobuf-java@4.35.1	-
+java-r-conductor	com.google.re2j:re2j@1.8	-
+java-r-conductor	com.ibm.icu:icu4j@72.1	-
+java-r-conductor	com.jayway.jsonpath:json-path@2.10.0	net.minidev:json-smart@2.6.0 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.knuddels:jtokkit@1.1.0	-
+java-r-conductor	com.microsoft.azure:applicationinsights-core@2.6.4	-
+java-r-conductor	com.mysql:mysql-connector-j@9.7.0	com.google.protobuf:protobuf-java@4.35.1
+java-r-conductor	com.netflix.runtime:health-api@1.1.4	-
+java-r-conductor	com.networknt:json-schema-validator@3.0.7	com.ethlo.time:itu@1.14.0 org.slf4j:slf4j-api@2.0.18 tools.jackson.core:jackson-databind@3.1.7 tools.jackson.dataformat:jackson-dataformat-yaml@3.1.7
+java-r-conductor	com.openhtmltopdf:openhtmltopdf-core@1.0.10	-
+java-r-conductor	com.openhtmltopdf:openhtmltopdf-rtl-support@1.0.10	com.openhtmltopdf:openhtmltopdf-core@1.0.10
+java-r-conductor	com.pgvector:pgvector@0.1.4	org.postgresql:postgresql@42.7.13
+java-r-conductor	com.rabbitmq:amqp-client@5.38.0	io.netty:netty-codec@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-transport@4.2.17.Final org.slf4j:slf4j-api@2.0.18
+java-r-conductor	com.spotify:completable-futures@0.3.3	-
+java-r-conductor	com.squareup.okhttp3:logging-interceptor@4.12.0	com.squareup.okhttp3:okhttp@4.12.0 org.jetbrains.kotlin:kotlin-stdlib-jdk8@2.3.21
+java-r-conductor	com.squareup.okhttp3:okhttp@4.12.0	com.squareup.okio:okio@3.6.0 org.jetbrains.kotlin:kotlin-stdlib-jdk8@2.3.21
+java-r-conductor	com.squareup.okio:okio-jvm@3.6.0	org.jetbrains.kotlin:kotlin-stdlib-common@2.3.21 org.jetbrains.kotlin:kotlin-stdlib-jdk8@2.3.21
+java-r-conductor	com.squareup.okio:okio@3.6.0	com.squareup.okio:okio-jvm@3.6.0
+java-r-conductor	com.sun.istack:istack-commons-runtime@4.1.2	-
+java-r-conductor	com.thoughtworks.xstream:xstream@1.4.21	io.github.x-stream:mxparser@1.2.2
+java-r-conductor	com.vladsch.flexmark:flexmark-all@0.64.8	com.vladsch.flexmark:flexmark-ext-abbreviation@0.64.8 com.vladsch.flexmark:flexmark-ext-admonition@0.64.8 com.vladsch.flexmark:flexmark-ext-anchorlink@0.64.8 com.vladsch.flexmark:flexmark-ext-aside@0.64.8 com.vladsch.flexmark:flexmark-ext-attributes@0.64.8 com.vladsch.flexmark:flexmark-ext-autolink@0.64.8 com.vladsch.flexmark:flexmark-ext-definition@0.64.8 com.vladsch.flexmark:flexmark-ext-emoji@0.64.8 com.vladsch.flexmark:flexmark-ext-enumerated-reference@0.64.8 com.vladsch.flexmark:flexmark-ext-escaped-character@0.64.8 com.vladsch.flexmark:flexmark-ext-footnotes@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-issues@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-strikethrough@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-tasklist@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-users@0.64.8 com.vladsch.flexmark:flexmark-ext-gitlab@0.64.8 com.vladsch.flexmark:flexmark-ext-ins@0.64.8 com.vladsch.flexmark:flexmark-ext-jekyll-front-matter@0.64.8 com.vladsch.flexmark:flexmark-ext-jekyll-tag@0.64.8 com.vladsch.flexmark:flexmark-ext-macros@0.64.8 com.vladsch.flexmark:flexmark-ext-media-tags@0.64.8 com.vladsch.flexmark:flexmark-ext-resizable-image@0.64.8 com.vladsch.flexmark:flexmark-ext-superscript@0.64.8 com.vladsch.flexmark:flexmark-ext-tables@0.64.8 com.vladsch.flexmark:flexmark-ext-toc@0.64.8 com.vladsch.flexmark:flexmark-ext-typographic@0.64.8 com.vladsch.flexmark:flexmark-ext-wikilink@0.64.8 com.vladsch.flexmark:flexmark-ext-xwiki-macros@0.64.8 com.vladsch.flexmark:flexmark-ext-yaml-front-matter@0.64.8 com.vladsch.flexmark:flexmark-ext-youtube-embedded@0.64.8 com.vladsch.flexmark:flexmark-html2md-converter@0.64.8 com.vladsch.flexmark:flexmark-jira-converter@0.64.8 com.vladsch.flexmark:flexmark-pdf-converter@0.64.8 com.vladsch.flexmark:flexmark-profile-pegdown@0.64.8 com.vladsch.flexmark:flexmark-util-ast@0.64.8 com.vladsch.flexmark:flexmark-util-builder@0.64.8 com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-dependency@0.64.8 com.vladsch.flexmark:flexmark-util-format@0.64.8 com.vladsch.flexmark:flexmark-util-html@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-options@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 com.vladsch.flexmark:flexmark-util-visitor@0.64.8 com.vladsch.flexmark:flexmark-youtrack-converter@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-abbreviation@0.64.8	com.vladsch.flexmark:flexmark-ext-autolink@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-admonition@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-anchorlink@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-aside@0.64.8	com.vladsch.flexmark:flexmark-jira-converter@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-attributes@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-autolink@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8 org.nibor.autolink:autolink@0.6.0
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-definition@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-emoji@0.64.8	com.vladsch.flexmark:flexmark-jira-converter@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-enumerated-reference@0.64.8	com.vladsch.flexmark:flexmark-ext-attributes@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-escaped-character@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-footnotes@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-gfm-issues@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-gfm-strikethrough@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-gfm-tasklist@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-gfm-users@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-gitlab@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-ins@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-jekyll-front-matter@0.64.8	com.vladsch.flexmark:flexmark-ext-yaml-front-matter@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-jekyll-tag@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-macros@0.64.8	com.vladsch.flexmark:flexmark-ext-gitlab@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-media-tags@0.64.8	com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-resizable-image@0.64.8	com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-superscript@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-tables@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-toc@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-typographic@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-wikilink@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-xwiki-macros@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-yaml-front-matter@0.64.8	com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-ext-youtube-embedded@0.64.8	com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-html2md-converter@0.64.8	com.vladsch.flexmark:flexmark-ext-emoji@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8 org.jsoup:jsoup@1.23.2
+java-r-conductor	com.vladsch.flexmark:flexmark-jira-converter@0.64.8	com.vladsch.flexmark:flexmark-ext-gfm-strikethrough@0.64.8 com.vladsch.flexmark:flexmark-ext-ins@0.64.8 com.vladsch.flexmark:flexmark-ext-superscript@0.64.8 com.vladsch.flexmark:flexmark-ext-tables@0.64.8 com.vladsch.flexmark:flexmark-ext-wikilink@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-pdf-converter@0.64.8	com.ibm.icu:icu4j@72.1 com.openhtmltopdf:openhtmltopdf-core@1.0.10 com.openhtmltopdf:openhtmltopdf-rtl-support@1.0.10 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8 org.jsoup:jsoup@1.23.2
+java-r-conductor	com.vladsch.flexmark:flexmark-profile-pegdown@0.64.8	com.vladsch.flexmark:flexmark-ext-abbreviation@0.64.8 com.vladsch.flexmark:flexmark-ext-anchorlink@0.64.8 com.vladsch.flexmark:flexmark-ext-aside@0.64.8 com.vladsch.flexmark:flexmark-ext-autolink@0.64.8 com.vladsch.flexmark:flexmark-ext-definition@0.64.8 com.vladsch.flexmark:flexmark-ext-emoji@0.64.8 com.vladsch.flexmark:flexmark-ext-escaped-character@0.64.8 com.vladsch.flexmark:flexmark-ext-footnotes@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-strikethrough@0.64.8 com.vladsch.flexmark:flexmark-ext-gfm-tasklist@0.64.8 com.vladsch.flexmark:flexmark-ext-ins@0.64.8 com.vladsch.flexmark:flexmark-ext-jekyll-front-matter@0.64.8 com.vladsch.flexmark:flexmark-ext-superscript@0.64.8 com.vladsch.flexmark:flexmark-ext-tables@0.64.8 com.vladsch.flexmark:flexmark-ext-toc@0.64.8 com.vladsch.flexmark:flexmark-ext-typographic@0.64.8 com.vladsch.flexmark:flexmark-ext-wikilink@0.64.8 com.vladsch.flexmark:flexmark-util-ast@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark-util-ast@0.64.8	com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 com.vladsch.flexmark:flexmark-util-visitor@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-builder@0.64.8	com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-collection@0.64.8	com.vladsch.flexmark:flexmark-util-misc@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-data@0.64.8	com.vladsch.flexmark:flexmark-util-misc@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-dependency@0.64.8	com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-format@0.64.8	com.vladsch.flexmark:flexmark-util-ast@0.64.8 com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-html@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-html@0.64.8	com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-misc@0.64.8	org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-options@0.64.8	com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-sequence@0.64.8	com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util-visitor@0.64.8	org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-util@0.64.8	com.vladsch.flexmark:flexmark-util-ast@0.64.8 com.vladsch.flexmark:flexmark-util-builder@0.64.8 com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-dependency@0.64.8 com.vladsch.flexmark:flexmark-util-format@0.64.8 com.vladsch.flexmark:flexmark-util-html@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-options@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 com.vladsch.flexmark:flexmark-util-visitor@0.64.8 org.jetbrains:annotations@24.0.1
+java-r-conductor	com.vladsch.flexmark:flexmark-youtrack-converter@0.64.8	com.vladsch.flexmark:flexmark-ext-gfm-strikethrough@0.64.8 com.vladsch.flexmark:flexmark-ext-tables@0.64.8 com.vladsch.flexmark:flexmark-util@0.64.8 com.vladsch.flexmark:flexmark@0.64.8
+java-r-conductor	com.vladsch.flexmark:flexmark@0.64.8	com.vladsch.flexmark:flexmark-util-ast@0.64.8 com.vladsch.flexmark:flexmark-util-builder@0.64.8 com.vladsch.flexmark:flexmark-util-collection@0.64.8 com.vladsch.flexmark:flexmark-util-data@0.64.8 com.vladsch.flexmark:flexmark-util-dependency@0.64.8 com.vladsch.flexmark:flexmark-util-format@0.64.8 com.vladsch.flexmark:flexmark-util-html@0.64.8 com.vladsch.flexmark:flexmark-util-misc@0.64.8 com.vladsch.flexmark:flexmark-util-sequence@0.64.8 com.vladsch.flexmark:flexmark-util-visitor@0.64.8
+java-r-conductor	com.zaxxer:HikariCP@7.0.2	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	commons-codec:commons-codec@1.21.0	-
+java-r-conductor	commons-io:commons-io@2.18.0	-
+java-r-conductor	commons-logging:commons-logging@1.3.6	-
+java-r-conductor	dev.cel:common@0.13.0	com.google.auto.value:auto-value-annotations@1.11.0 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java@4.35.1 com.google.re2j:re2j@1.8 org.jspecify:jspecify@1.0.1
+java-r-conductor	dev.cel:protobuf@0.13.0	com.google.auto.value:auto-value-annotations@1.11.0 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java@4.35.1 dev.cel:common@0.13.0 org.jspecify:jspecify@1.0.1
+java-r-conductor	dev.cel:runtime@0.13.0	com.google.auto.value:auto-value-annotations@1.11.0 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java@4.35.1 com.google.re2j:re2j@1.8 dev.cel:common@0.13.0 org.jspecify:jspecify@1.0.1 org.threeten:threeten-extra@1.8.0
+java-r-conductor	io.dropwizard.metrics:metrics-core@3.2.2	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	io.github.x-stream:mxparser@1.2.2	xmlpull:xmlpull@1.1.3.1
+java-r-conductor	io.grpc:grpc-alts@1.83.1	com.google.auth:google-auth-library-oauth2-http@1.42.1 com.google.protobuf:protobuf-java@4.35.1 io.grpc:grpc-auth@1.83.1 io.grpc:grpc-context@1.83.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-netty-shaded@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-stub@1.83.1 org.conscrypt:conscrypt-openjdk-uber@2.5.2
+java-r-conductor	io.grpc:grpc-api@1.83.1	com.google.code.findbugs:jsr305@3.0.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre
+java-r-conductor	io.grpc:grpc-auth@1.83.1	com.google.auth:google-auth-library-credentials@1.42.1 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1
+java-r-conductor	io.grpc:grpc-context@1.83.1	io.grpc:grpc-api@1.83.1
+java-r-conductor	io.grpc:grpc-core@1.83.1	com.google.android:annotations@4.1.1.4 com.google.code.gson:gson@2.13.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1 io.grpc:grpc-context@1.83.1 io.perfmark:perfmark-api@0.27.0 org.codehaus.mojo:animal-sniffer-annotations@1.27
+java-r-conductor	io.grpc:grpc-googleapis@1.83.1	-
+java-r-conductor	io.grpc:grpc-grpclb@1.83.1	io.grpc:grpc-util@1.83.1
+java-r-conductor	io.grpc:grpc-inprocess@1.83.1	-
+java-r-conductor	io.grpc:grpc-netty-shaded@1.83.1	com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-util@1.83.1 io.perfmark:perfmark-api@0.27.0 org.codehaus.mojo:animal-sniffer-annotations@1.27
+java-r-conductor	io.grpc:grpc-netty@1.83.1	com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-util@1.83.1 io.netty:netty-codec-http2@4.2.17.Final io.netty:netty-handler-proxy@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.perfmark:perfmark-api@0.27.0 org.codehaus.mojo:animal-sniffer-annotations@1.27
+java-r-conductor	io.grpc:grpc-protobuf-lite@1.83.1	com.google.code.findbugs:jsr305@3.0.2 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1
+java-r-conductor	io.grpc:grpc-protobuf@1.83.1	com.google.api.grpc:proto-google-common-protos@2.64.1 com.google.code.findbugs:jsr305@3.0.2 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java@4.35.1 io.grpc:grpc-api@1.83.1 io.grpc:grpc-protobuf-lite@1.83.1
+java-r-conductor	io.grpc:grpc-rls@1.83.1	-
+java-r-conductor	io.grpc:grpc-services@1.83.1	com.google.code.gson:gson@2.13.2 com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java-util@4.35.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-stub@1.83.1 io.grpc:grpc-util@1.83.1
+java-r-conductor	io.grpc:grpc-stub@1.83.1	com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1 org.codehaus.mojo:animal-sniffer-annotations@1.27
+java-r-conductor	io.grpc:grpc-util@1.83.1	com.google.guava:guava@33.7.2-jre io.grpc:grpc-api@1.83.1 io.grpc:grpc-core@1.83.1 org.codehaus.mojo:animal-sniffer-annotations@1.27
+java-r-conductor	io.grpc:grpc-xds@1.83.1	com.google.auto.value:auto-value-annotations@1.11.0 com.google.code.gson:gson@2.13.2 com.google.guava:guava@33.7.2-jre com.google.protobuf:protobuf-java-util@4.35.1 com.google.re2j:re2j@1.8 dev.cel:protobuf@0.13.0 dev.cel:runtime@0.13.0 io.grpc:grpc-alts@1.83.1 io.grpc:grpc-auth@1.83.1 io.grpc:grpc-core@1.83.1 io.grpc:grpc-netty-shaded@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-services@1.83.1 io.grpc:grpc-stub@1.83.1 io.grpc:grpc-util@1.83.1
+java-r-conductor	io.gsonfire:gson-fire@1.8.5	com.google.code.gson:gson@2.13.2
+java-r-conductor	io.micrometer:context-propagation@1.2.1	org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-commons@1.17.1	org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-core@1.17.1	io.micrometer:micrometer-commons@1.17.1 io.micrometer:micrometer-observation@1.17.1 org.hdrhistogram:HdrHistogram@2.2.2 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-jakarta9@1.17.1	io.micrometer:micrometer-commons@1.17.1 io.micrometer:micrometer-core@1.17.1 io.micrometer:micrometer-observation@1.17.1 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-observation@1.17.1	io.micrometer:micrometer-commons@1.17.1 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-registry-azure-monitor@1.17.1	com.microsoft.azure:applicationinsights-core@2.6.4 io.micrometer:micrometer-core@1.17.1 org.jspecify:jspecify@1.0.1 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	io.micrometer:micrometer-registry-cloudwatch2@1.17.1	io.micrometer:micrometer-core@1.17.1 org.jspecify:jspecify@1.0.1 org.slf4j:slf4j-api@2.0.18 software.amazon.awssdk:cloudwatch@2.46.21
+java-r-conductor	io.micrometer:micrometer-registry-otlp@1.17.1	io.micrometer:micrometer-core@1.17.1 io.opentelemetry.proto:opentelemetry-proto@1.10.0-alpha org.jspecify:jspecify@1.0.1
+java-r-conductor	io.micrometer:micrometer-registry-prometheus@1.17.1	io.micrometer:micrometer-core@1.17.1 io.prometheus:prometheus-metrics-core@1.7.0 io.prometheus:prometheus-metrics-exposition-formats@1.7.0 io.prometheus:prometheus-metrics-tracer-common@1.7.0 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.modelcontextprotocol.sdk:mcp-core@1.0.1	com.fasterxml.jackson.core:jackson-annotations@2.21 io.projectreactor:reactor-core@3.8.7 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	io.nats:java-nats-streaming@2.2.3	com.google.protobuf:protobuf-java@4.35.1 io.nats:jnats@2.27.0
+java-r-conductor	io.nats:jnats@2.27.0	org.bouncycastle:bcprov-lts8on@2.73.13 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.netty:netty-buffer@4.2.17.Final	io.netty:netty-common@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-base@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-classes-quic@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-compression@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-dns@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-http2@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-http3@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-classes-quic@4.2.17.Final io.netty:netty-codec-compression@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-codec-native-quic@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-resolver@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-http@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-compression@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-marshalling@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-native-quic@4.2.17.Final	io.netty:netty-codec-classes-quic@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-protobuf@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec-socks@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-codec@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-compression@4.2.17.Final io.netty:netty-codec-marshalling@4.2.17.Final io.netty:netty-codec-protobuf@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-common@4.2.17.Final	-
+java-r-conductor	io.netty:netty-handler-proxy@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-codec-socks@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-handler@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-resolver@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-resolver-dns-classes-macos@4.2.17.Final	io.netty:netty-common@4.2.17.Final io.netty:netty-resolver-dns@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final
+java-r-conductor	io.netty:netty-resolver-dns-native-macos@4.2.17.Final	io.netty:netty-resolver-dns-classes-macos@4.2.17.Final
+java-r-conductor	io.netty:netty-resolver-dns@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-base@4.2.17.Final io.netty:netty-codec-dns@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-resolver@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-resolver@4.2.17.Final	io.netty:netty-common@4.2.17.Final
+java-r-conductor	io.netty:netty-tcnative-boringssl-static@2.0.81.Final	io.netty:netty-tcnative-classes@2.0.81.Final
+java-r-conductor	io.netty:netty-tcnative-classes@2.0.81.Final	-
+java-r-conductor	io.netty:netty-transport-classes-epoll@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-transport-classes-kqueue@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-transport-native-epoll@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport-classes-epoll@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-transport-native-kqueue@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport-classes-kqueue@4.2.17.Final io.netty:netty-transport-native-unix-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-transport-native-unix-common@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-transport@4.2.17.Final
+java-r-conductor	io.netty:netty-transport@4.2.17.Final	io.netty:netty-buffer@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-resolver@4.2.17.Final
+java-r-conductor	io.opencensus:opencensus-api@0.31.1	io.grpc:grpc-context@1.83.1
+java-r-conductor	io.opencensus:opencensus-contrib-http-util@0.31.1	com.google.guava:guava@33.7.2-jre io.opencensus:opencensus-api@0.31.1
+java-r-conductor	io.opencensus:opencensus-proto@0.2.0	-
+java-r-conductor	io.opentelemetry.proto:opentelemetry-proto@1.10.0-alpha	com.google.protobuf:protobuf-java@4.35.1
+java-r-conductor	io.opentelemetry:opentelemetry-api@1.67.0	io.opentelemetry:opentelemetry-context@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-common@1.67.0	-
+java-r-conductor	io.opentelemetry:opentelemetry-context@1.67.0	io.opentelemetry:opentelemetry-common@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-sdk-common@1.67.0	io.opentelemetry:opentelemetry-api@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-sdk-logs@1.67.0	io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-sdk-common@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-sdk-metrics@1.67.0	io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-sdk-common@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-sdk-trace@1.67.0	io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-sdk-common@1.67.0
+java-r-conductor	io.opentelemetry:opentelemetry-sdk@1.67.0	io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-sdk-common@1.67.0 io.opentelemetry:opentelemetry-sdk-logs@1.67.0 io.opentelemetry:opentelemetry-sdk-metrics@1.67.0 io.opentelemetry:opentelemetry-sdk-trace@1.67.0
+java-r-conductor	io.orkes.queues:orkes-conductor-queues@2.0.0.rc4	app com.google.guava:guava@33.7.2-jre org.apache.commons:commons-lang3@3.20.0 org.apache.logging.log4j:log4j-api@2.25.5 org.apache.logging.log4j:log4j-core@2.25.5 org.apache.logging.log4j:log4j-jul@2.25.5 org.apache.logging.log4j:log4j-slf4j-impl@2.25.5 org.apache.logging.log4j:log4j-web@2.25.5 redis.clients:jedis@7.4.1
+java-r-conductor	io.perfmark:perfmark-api@0.27.0	-
+java-r-conductor	io.pinecone:pinecone-client@3.0.0	com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.google.api.grpc:proto-google-common-protos@2.64.1 com.google.code.gson:gson@2.13.2 com.google.protobuf:protobuf-java@4.35.1 com.squareup.okhttp3:logging-interceptor@4.12.0 com.squareup.okhttp3:okhttp@4.12.0 io.grpc:grpc-netty@1.83.1 io.grpc:grpc-protobuf@1.83.1 io.grpc:grpc-stub@1.83.1 io.gsonfire:gson-fire@1.8.5 io.netty:netty-tcnative-boringssl-static@2.0.81.Final org.openapitools:jackson-databind-nullable@0.2.6 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	io.projectreactor.netty:reactor-netty-core@1.3.7	io.netty:netty-handler-proxy@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-resolver-dns-native-macos@4.2.17.Final io.netty:netty-resolver-dns@4.2.17.Final io.netty:netty-transport-native-epoll@4.2.17.Final io.projectreactor:reactor-core@3.8.7 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.projectreactor.netty:reactor-netty-http@1.3.7	io.netty:netty-codec-http2@4.2.17.Final io.netty:netty-codec-http3@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-resolver-dns-native-macos@4.2.17.Final io.netty:netty-resolver-dns@4.2.17.Final io.netty:netty-transport-native-epoll@4.2.17.Final io.projectreactor.netty:reactor-netty-core@1.3.7 io.projectreactor:reactor-core@3.8.7 org.jspecify:jspecify@1.0.1
+java-r-conductor	io.projectreactor:reactor-core@3.8.7	org.jspecify:jspecify@1.0.1 org.reactivestreams:reactive-streams@1.0.4
+java-r-conductor	io.prometheus:prometheus-metrics-config@1.7.0	-
+java-r-conductor	io.prometheus:prometheus-metrics-core@1.7.0	io.prometheus:prometheus-metrics-config@1.7.0 io.prometheus:prometheus-metrics-model@1.7.0
+java-r-conductor	io.prometheus:prometheus-metrics-exposition-formats@1.7.0	io.prometheus:prometheus-metrics-exposition-textformats@1.7.0
+java-r-conductor	io.prometheus:prometheus-metrics-exposition-textformats@1.7.0	io.prometheus:prometheus-metrics-config@1.7.0 io.prometheus:prometheus-metrics-model@1.7.0
+java-r-conductor	io.prometheus:prometheus-metrics-model@1.7.0	io.prometheus:prometheus-metrics-config@1.7.0
+java-r-conductor	io.prometheus:prometheus-metrics-tracer-common@1.7.0	-
+java-r-conductor	io.reactivex.rxjava3:rxjava@3.1.12	org.reactivestreams:reactive-streams@1.0.4
+java-r-conductor	io.reactivex:rxjava@1.2.2	-
+java-r-conductor	io.swagger.core.v3:swagger-annotations-jakarta@2.2.52	-
+java-r-conductor	io.swagger.core.v3:swagger-core-jakarta@2.2.52	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson.dataformat:jackson-dataformat-yaml@2.21.7 com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.7 io.swagger.core.v3:swagger-annotations-jakarta@2.2.52 io.swagger.core.v3:swagger-models-jakarta@2.2.52 jakarta.validation:jakarta.validation-api@3.1.1 jakarta.xml.bind:jakarta.xml.bind-api@4.0.5 org.apache.commons:commons-lang3@3.20.0 org.slf4j:slf4j-api@2.0.18 org.yaml:snakeyaml@2.6
+java-r-conductor	io.swagger.core.v3:swagger-models-jakarta@2.2.52	com.fasterxml.jackson.core:jackson-annotations@2.21
+java-r-conductor	jakarta.activation:jakarta.activation-api@2.1.4	-
+java-r-conductor	jakarta.annotation:jakarta.annotation-api@3.0.0	-
+java-r-conductor	jakarta.json:jakarta.json-api@2.1.3	-
+java-r-conductor	jakarta.validation:jakarta.validation-api@3.1.1	-
+java-r-conductor	jakarta.xml.bind:jakarta.xml.bind-api@4.0.5	jakarta.activation:jakarta.activation-api@2.1.4
+java-r-conductor	javax.annotation:javax.annotation-api@1.3.2	-
+java-r-conductor	javax.cache:cache-api@1.1.1	-
+java-r-conductor	mysql:mysql-connector-java@8.0.33	com.mysql:mysql-connector-j@9.7.0
+java-r-conductor	net.bytebuddy:byte-buddy@1.18.11	-
+java-r-conductor	net.minidev:accessors-smart@2.6.0	org.ow2.asm:asm@9.7.1
+java-r-conductor	net.minidev:json-smart@2.6.0	net.minidev:accessors-smart@2.6.0
+java-r-conductor	net.thisptr:jackson-jq@2.0.0-alpha1	com.fasterxml.jackson.core:jackson-annotations@2.21 org.jruby.joni:joni@2.2.6 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.antlr:ST4@4.3.4	org.antlr:antlr-runtime@3.5.3
+java-r-conductor	org.antlr:antlr-runtime@3.5.3	-
+java-r-conductor	org.antlr:antlr4-runtime@4.13.1	-
+java-r-conductor	org.apache.bval:bval-jsr@2.0.5	-
+java-r-conductor	org.apache.commons:commons-lang3@3.20.0	-
+java-r-conductor	org.apache.commons:commons-pool2@2.13.1	-
+java-r-conductor	org.apache.httpcomponents.client5:httpclient5@5.6.4	org.apache.httpcomponents.core5:httpcore5-h2@5.4.3 org.apache.httpcomponents.core5:httpcore5@5.4.3 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	org.apache.httpcomponents.core5:httpcore5-h2@5.4.3	org.apache.httpcomponents.core5:httpcore5@5.4.3
+java-r-conductor	org.apache.httpcomponents.core5:httpcore5@5.4.3	-
+java-r-conductor	org.apache.httpcomponents:httpasyncclient@4.1.5	commons-logging:commons-logging@1.3.6 org.apache.httpcomponents:httpclient@4.5.14 org.apache.httpcomponents:httpcore-nio@4.4.16 org.apache.httpcomponents:httpcore@4.4.16
+java-r-conductor	org.apache.httpcomponents:httpclient@4.5.14	commons-codec:commons-codec@1.21.0 commons-logging:commons-logging@1.3.6 org.apache.httpcomponents:httpcore@4.4.16
+java-r-conductor	org.apache.httpcomponents:httpcore-nio@4.4.16	org.apache.httpcomponents:httpcore@4.4.16
+java-r-conductor	org.apache.httpcomponents:httpcore@4.4.16	-
+java-r-conductor	org.apache.kafka:kafka-clients@4.2.1	at.yawk.lz4:lz4-java@1.11.4 com.github.luben:zstd-jni@1.5.6-10 org.slf4j:slf4j-api@2.0.18 org.xerial.snappy:snappy-java@1.1.10.9
+java-r-conductor	org.apache.logging.log4j:log4j-api@2.25.5	-
+java-r-conductor	org.apache.logging.log4j:log4j-core@2.25.5	org.apache.logging.log4j:log4j-api@2.25.5
+java-r-conductor	org.apache.logging.log4j:log4j-jul@2.25.5	org.apache.logging.log4j:log4j-api@2.25.5
+java-r-conductor	org.apache.logging.log4j:log4j-slf4j-impl@2.25.5	org.apache.logging.log4j:log4j-api@2.25.5 org.apache.logging.log4j:log4j-core@2.25.5 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	org.apache.logging.log4j:log4j-slf4j2-impl@2.25.5	org.apache.logging.log4j:log4j-api@2.25.5 org.apache.logging.log4j:log4j-core@2.25.5 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	org.apache.logging.log4j:log4j-web@2.25.5	org.apache.logging.log4j:log4j-api@2.25.5 org.apache.logging.log4j:log4j-core@2.25.5
+java-r-conductor	org.apache.pdfbox:fontbox@3.0.5	commons-logging:commons-logging@1.3.6 org.apache.pdfbox:pdfbox-io@3.0.5
+java-r-conductor	org.apache.pdfbox:pdfbox-io@3.0.5	commons-logging:commons-logging@1.3.6
+java-r-conductor	org.apache.pdfbox:pdfbox@3.0.5	commons-logging:commons-logging@1.3.6 org.apache.pdfbox:fontbox@3.0.5 org.apache.pdfbox:pdfbox-io@3.0.5
+java-r-conductor	org.apache.tomcat.embed:tomcat-embed-core@11.0.25	org.apache.tomcat:tomcat-annotations-api@11.0.25
+java-r-conductor	org.apache.tomcat.embed:tomcat-embed-el@11.0.25	-
+java-r-conductor	org.apache.tomcat.embed:tomcat-embed-websocket@11.0.25	org.apache.tomcat.embed:tomcat-embed-core@11.0.25
+java-r-conductor	org.apache.tomcat:tomcat-annotations-api@11.0.25	-
+java-r-conductor	org.bouncycastle:bcprov-lts8on@2.73.13	-
+java-r-conductor	org.checkerframework:checker-qual@3.55.1	-
+java-r-conductor	org.codehaus.jettison:jettison@1.5.4	-
+java-r-conductor	org.codehaus.mojo:animal-sniffer-annotations@1.27	-
+java-r-conductor	org.codehaus.woodstox:stax2-api@4.2.2	-
+java-r-conductor	org.conscrypt:conscrypt-openjdk-uber@2.5.2	-
+java-r-conductor	org.eclipse.angus:angus-activation@2.0.3	jakarta.activation:jakarta.activation-api@2.1.4
+java-r-conductor	org.eclipse.parsson:parsson@1.0.5	jakarta.json:jakarta.json-api@2.1.3
+java-r-conductor	org.elasticsearch.client:elasticsearch-rest-client@8.19.11	commons-codec:commons-codec@1.21.0 commons-logging:commons-logging@1.3.6 org.apache.httpcomponents:httpasyncclient@4.1.5 org.apache.httpcomponents:httpclient@4.5.14 org.apache.httpcomponents:httpcore-nio@4.4.16 org.apache.httpcomponents:httpcore@4.4.16
+java-r-conductor	org.flywaydb:flyway-core@12.4.0	tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.flywaydb:flyway-database-postgresql@12.4.0	org.flywaydb:flyway-core@12.4.0
+java-r-conductor	org.flywaydb:flyway-mysql@12.4.0	org.flywaydb:flyway-core@12.4.0
+java-r-conductor	org.glassfish.jaxb:jaxb-core@4.0.9	com.sun.istack:istack-commons-runtime@4.1.2 jakarta.activation:jakarta.activation-api@2.1.4 jakarta.xml.bind:jakarta.xml.bind-api@4.0.5 org.eclipse.angus:angus-activation@2.0.3 org.glassfish.jaxb:txw2@4.0.9
+java-r-conductor	org.glassfish.jaxb:jaxb-runtime@4.0.9	org.glassfish.jaxb:jaxb-core@4.0.9
+java-r-conductor	org.glassfish.jaxb:txw2@4.0.9	-
+java-r-conductor	org.graalvm.js:js-language@25.0.5	org.graalvm.polyglot:polyglot@25.0.5 org.graalvm.regex:regex@25.0.5 org.graalvm.shadowed:icu4j@25.0.5 org.graalvm.truffle:truffle-api@25.0.5
+java-r-conductor	org.graalvm.js:js-scriptengine@25.0.5	org.graalvm.polyglot:polyglot@25.0.5
+java-r-conductor	org.graalvm.js:js@25.0.5	org.graalvm.js:js-language@25.0.5 org.graalvm.truffle:truffle-runtime@25.0.5
+java-r-conductor	org.graalvm.polyglot:polyglot@25.0.5	org.graalvm.sdk:collections@25.0.5 org.graalvm.sdk:nativeimage@25.0.5
+java-r-conductor	org.graalvm.polyglot:python@25.0.5	org.graalvm.python:python@25.0.5
+java-r-conductor	org.graalvm.python:python-language@25.0.5	org.graalvm.polyglot:polyglot@25.0.5 org.graalvm.regex:regex@25.0.5 org.graalvm.sdk:collections@25.0.5 org.graalvm.sdk:nativeimage@25.0.5 org.graalvm.shadowed:icu4j@25.0.5 org.graalvm.shadowed:xz@25.0.5 org.graalvm.tools:profiler-tool@25.0.5 org.graalvm.truffle:truffle-api@25.0.5 org.graalvm.truffle:truffle-nfi-libffi@25.0.5 org.graalvm.truffle:truffle-nfi-panama@25.0.5 org.graalvm.truffle:truffle-nfi@25.0.5
+java-r-conductor	org.graalvm.python:python-resources@25.0.5	org.graalvm.truffle:truffle-api@25.0.5
+java-r-conductor	org.graalvm.python:python@25.0.5	org.graalvm.python:python-language@25.0.5 org.graalvm.python:python-resources@25.0.5 org.graalvm.truffle:truffle-runtime@25.0.5
+java-r-conductor	org.graalvm.regex:regex@25.0.5	org.graalvm.shadowed:icu4j@25.0.5 org.graalvm.truffle:truffle-api@25.0.5
+java-r-conductor	org.graalvm.sdk:collections@25.0.5	-
+java-r-conductor	org.graalvm.sdk:graal-sdk@25.0.5	org.graalvm.polyglot:polyglot@25.0.5 org.graalvm.sdk:collections@25.0.5 org.graalvm.sdk:nativeimage@25.0.5 org.graalvm.sdk:word@25.0.5
+java-r-conductor	org.graalvm.sdk:jniutils@25.0.5	org.graalvm.sdk:collections@25.0.5 org.graalvm.sdk:nativeimage@25.0.5
+java-r-conductor	org.graalvm.sdk:nativeimage@25.0.5	org.graalvm.sdk:word@25.0.5
+java-r-conductor	org.graalvm.sdk:word@25.0.5	-
+java-r-conductor	org.graalvm.shadowed:icu4j@25.0.5	org.graalvm.sdk:nativeimage@25.0.5 org.graalvm.shadowed:xz@25.0.5
+java-r-conductor	org.graalvm.shadowed:json@25.0.5	-
+java-r-conductor	org.graalvm.shadowed:xz@25.0.5	-
+java-r-conductor	org.graalvm.tools:profiler-tool@25.0.5	org.graalvm.shadowed:json@25.0.5 org.graalvm.truffle:truffle-api@25.0.5
+java-r-conductor	org.graalvm.truffle:truffle-api@25.0.5	org.graalvm.polyglot:polyglot@25.0.5 org.graalvm.sdk:collections@25.0.5 org.graalvm.sdk:nativeimage@25.0.5
+java-r-conductor	org.graalvm.truffle:truffle-compiler@25.0.5	-
+java-r-conductor	org.graalvm.truffle:truffle-nfi-libffi@25.0.5	org.graalvm.truffle:truffle-nfi@25.0.5
+java-r-conductor	org.graalvm.truffle:truffle-nfi-panama@25.0.5	org.graalvm.truffle:truffle-nfi@25.0.5
+java-r-conductor	org.graalvm.truffle:truffle-nfi@25.0.5	org.graalvm.truffle:truffle-api@25.0.5
+java-r-conductor	org.graalvm.truffle:truffle-runtime@25.0.5	org.graalvm.sdk:jniutils@25.0.5 org.graalvm.truffle:truffle-api@25.0.5 org.graalvm.truffle:truffle-compiler@25.0.5
+java-r-conductor	org.hdrhistogram:HdrHistogram@2.2.2	-
+java-r-conductor	org.hibernate.validator:hibernate-validator@9.1.3.Final	com.fasterxml:classmate@1.7.3 jakarta.validation:jakarta.validation-api@3.1.1 org.jboss.logging:jboss-logging@3.6.3.Final
+java-r-conductor	org.jboss.logging:jboss-logging@3.6.3.Final	-
+java-r-conductor	org.jboss.marshalling:jboss-marshalling-river@2.0.11.Final	org.jboss.marshalling:jboss-marshalling@2.0.11.Final
+java-r-conductor	org.jboss.marshalling:jboss-marshalling@2.0.11.Final	-
+java-r-conductor	org.jetbrains.kotlin:kotlin-reflect@2.3.21	org.jetbrains.kotlin:kotlin-stdlib@2.3.21
+java-r-conductor	org.jetbrains.kotlin:kotlin-stdlib-common@2.3.21	org.jetbrains.kotlin:kotlin-stdlib@2.3.21
+java-r-conductor	org.jetbrains.kotlin:kotlin-stdlib-jdk7@2.3.21	org.jetbrains.kotlin:kotlin-stdlib@2.3.21
+java-r-conductor	org.jetbrains.kotlin:kotlin-stdlib-jdk8@2.3.21	org.jetbrains.kotlin:kotlin-stdlib-jdk7@2.3.21 org.jetbrains.kotlin:kotlin-stdlib@2.3.21
+java-r-conductor	org.jetbrains.kotlin:kotlin-stdlib@2.3.21	org.jetbrains:annotations@24.0.1
+java-r-conductor	org.jetbrains:annotations@24.0.1	-
+java-r-conductor	org.jodd:jodd-bean@5.1.6	org.jodd:jodd-core@5.1.6
+java-r-conductor	org.jodd:jodd-core@5.1.6	-
+java-r-conductor	org.jruby.jcodings:jcodings@1.0.63	-
+java-r-conductor	org.jruby.joni:joni@2.2.6	org.jruby.jcodings:jcodings@1.0.63
+java-r-conductor	org.json:json@20260719	-
+java-r-conductor	org.jsoup:jsoup@1.23.2	-
+java-r-conductor	org.jspecify:jspecify@1.0.1	-
+java-r-conductor	org.luaj:luaj-jse@3.0	-
+java-r-conductor	org.mongodb:bson-record-codec@5.8.1	org.mongodb:bson@5.8.1
+java-r-conductor	org.mongodb:bson@5.8.1	-
+java-r-conductor	org.mongodb:mongodb-driver-core@5.8.1	org.mongodb:bson-record-codec@5.8.1 org.mongodb:bson@5.8.1
+java-r-conductor	org.mongodb:mongodb-driver-sync@5.8.1	org.mongodb:bson@5.8.1 org.mongodb:mongodb-driver-core@5.8.1
+java-r-conductor	org.nibor.autolink:autolink@0.6.0	-
+java-r-conductor	org.objenesis:objenesis@3.3	-
+java-r-conductor	org.openapitools:jackson-databind-nullable@0.2.6	com.fasterxml.jackson.core:jackson-databind@2.21.7
+java-r-conductor	org.ow2.asm:asm-analysis@5.0.3	org.ow2.asm:asm-tree@5.0.3
+java-r-conductor	org.ow2.asm:asm-commons@5.0.3	org.ow2.asm:asm-tree@5.0.3
+java-r-conductor	org.ow2.asm:asm-tree@5.0.3	org.ow2.asm:asm@9.7.1
+java-r-conductor	org.ow2.asm:asm-util@5.0.3	org.ow2.asm:asm-tree@5.0.3
+java-r-conductor	org.ow2.asm:asm@9.7.1	-
+java-r-conductor	org.postgresql:postgresql@42.7.13	org.checkerframework:checker-qual@3.55.1
+java-r-conductor	org.rarefiedredis.redis:redis-java@0.0.17	org.luaj:luaj-jse@3.0 redis.clients:jedis@7.4.1
+java-r-conductor	org.reactivestreams:reactive-streams@1.0.4	-
+java-r-conductor	org.redisson:redisson@3.22.0	com.esotericsoftware:kryo@5.5.0 com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.7 com.fasterxml.jackson.core:jackson-databind@2.21.7 com.fasterxml.jackson.dataformat:jackson-dataformat-yaml@2.21.7 io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-resolver-dns@4.2.17.Final io.netty:netty-resolver@4.2.17.Final io.netty:netty-transport@4.2.17.Final io.projectreactor:reactor-core@3.8.7 io.reactivex.rxjava3:rxjava@3.1.12 javax.cache:cache-api@1.1.1 net.bytebuddy:byte-buddy@1.18.11 org.jboss.marshalling:jboss-marshalling-river@2.0.11.Final org.jboss.marshalling:jboss-marshalling@2.0.11.Final org.jodd:jodd-bean@5.1.6 org.reactivestreams:reactive-streams@1.0.4 org.slf4j:slf4j-api@2.0.18
+java-r-conductor	org.slf4j:jul-to-slf4j@2.0.18	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	org.slf4j:slf4j-api@2.0.18	-
+java-r-conductor	org.snakeyaml:snakeyaml-engine@3.0.1	-
+java-r-conductor	org.springdoc:springdoc-openapi-starter-common@3.1.0	io.swagger.core.v3:swagger-core-jakarta@2.2.52 org.springframework.boot:spring-boot-autoconfigure@4.1.1 org.springframework.boot:spring-boot-jackson@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1 org.springframework.boot:spring-boot-validation@4.1.1
+java-r-conductor	org.springdoc:springdoc-openapi-starter-webmvc-api@3.1.0	org.springdoc:springdoc-openapi-starter-common@3.1.0 org.springframework.boot:spring-boot-web-server@4.1.1 org.springframework.boot:spring-boot-webmvc@4.1.1
+java-r-conductor	org.springdoc:springdoc-openapi-starter-webmvc-ui@3.1.0	org.springdoc:springdoc-openapi-starter-webmvc-api@3.1.0 org.webjars:swagger-ui@5.32.11 org.webjars:webjars-locator-lite@1.1.4
+java-r-conductor	org.springframework.ai:spring-ai-bedrock-converse@2.0.1	org.apache.httpcomponents.client5:httpclient5@5.6.4 org.springframework.ai:spring-ai-model@2.0.1 org.springframework.ai:spring-ai-retry@2.0.1 software.amazon.awssdk:apache-client@2.51.2 software.amazon.awssdk:bedrockruntime@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:sts@2.51.2
+java-r-conductor	org.springframework.ai:spring-ai-client-chat@2.0.1	com.github.victools:jsonschema-generator@5.0.0 com.github.victools:jsonschema-module-swagger-2@5.0.0 com.knuddels:jtokkit@1.1.0 com.networknt:json-schema-validator@3.0.7 io.projectreactor:reactor-core@3.8.7 io.swagger.core.v3:swagger-annotations-jakarta@2.2.52 org.springframework.ai:spring-ai-model@2.0.1 org.springframework:spring-context@7.0.9
+java-r-conductor	org.springframework.ai:spring-ai-commons@2.0.1	com.knuddels:jtokkit@1.1.0 io.micrometer:context-propagation@1.2.1 io.micrometer:micrometer-core@1.17.1 org.springframework:spring-context@7.0.9 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.springframework.ai:spring-ai-mistral-ai@2.0.1	org.springframework.ai:spring-ai-model@2.0.1 org.springframework.ai:spring-ai-retry@2.0.1 org.springframework:spring-context-support@7.0.9 org.springframework:spring-webflux@7.0.9
+java-r-conductor	org.springframework.ai:spring-ai-model@2.0.1	com.github.victools:jsonschema-generator@5.0.0 com.github.victools:jsonschema-module-jackson@5.0.0 com.github.victools:jsonschema-module-swagger-2@5.0.0 io.micrometer:micrometer-observation@1.17.1 io.projectreactor:reactor-core@3.8.7 io.swagger.core.v3:swagger-annotations-jakarta@2.2.52 org.antlr:antlr4-runtime@4.13.1 org.springframework.ai:spring-ai-commons@2.0.1 org.springframework.ai:spring-ai-template-st@2.0.1 org.springframework:spring-messaging@7.0.9 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.springframework.ai:spring-ai-ollama@2.0.1	org.springframework.ai:spring-ai-model@2.0.1 org.springframework.ai:spring-ai-retry@2.0.1 org.springframework:spring-webflux@7.0.9 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.springframework.ai:spring-ai-retry@2.0.1	org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework.ai:spring-ai-template-st@2.0.1	org.antlr:ST4@4.3.4 org.antlr:antlr4-runtime@4.13.1 org.springframework.ai:spring-ai-commons@2.0.1
+java-r-conductor	org.springframework.boot:spring-boot-actuator-autoconfigure@4.1.1	org.springframework.boot:spring-boot-actuator@4.1.1 org.springframework.boot:spring-boot-autoconfigure@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-actuator@4.1.1	org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-autoconfigure@4.1.1	org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-flyway@4.1.1	org.flywaydb:flyway-core@12.4.0 org.springframework.boot:spring-boot-jdbc@4.1.1 org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-health@4.1.1	org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-http-client@4.1.1	org.springframework.boot:spring-boot-http-converter@4.1.1 org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-http-converter@4.1.1	org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-jackson@4.1.1	org.springframework.boot:spring-boot@4.1.1 tools.jackson.core:jackson-databind@3.1.7
+java-r-conductor	org.springframework.boot:spring-boot-jdbc@4.1.1	org.springframework.boot:spring-boot-sql@4.1.1 org.springframework.boot:spring-boot-transaction@4.1.1 org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-jdbc@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-micrometer-metrics@4.1.1	io.micrometer:micrometer-core@1.17.1 org.springframework.boot:spring-boot-micrometer-observation@4.1.1 org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-micrometer-observation@4.1.1	io.micrometer:micrometer-observation@1.17.1 org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-opentelemetry@4.1.1	io.opentelemetry:opentelemetry-api@1.67.0 io.opentelemetry:opentelemetry-sdk@1.67.0 org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-persistence@4.1.1	org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-tx@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-restclient@4.1.1	org.springframework.boot:spring-boot-http-client@4.1.1 org.springframework.boot:spring-boot-http-converter@4.1.1 org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-servlet@4.1.1	org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-sql@4.1.1	org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-actuator@4.1.1	io.micrometer:micrometer-jakarta9@1.17.1 io.micrometer:micrometer-observation@1.17.1 org.springframework.boot:spring-boot-actuator-autoconfigure@4.1.1 org.springframework.boot:spring-boot-health@4.1.1 org.springframework.boot:spring-boot-starter-micrometer-metrics@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-jackson@4.1.1	org.springframework.boot:spring-boot-jackson@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-jdbc@4.1.1	com.zaxxer:HikariCP@7.0.2 org.springframework.boot:spring-boot-jdbc@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-log4j2@4.1.1	org.apache.logging.log4j:log4j-core@2.25.5 org.apache.logging.log4j:log4j-jul@2.25.5 org.apache.logging.log4j:log4j-slf4j2-impl@2.25.5
+java-r-conductor	org.springframework.boot:spring-boot-starter-logging@4.1.1	org.slf4j:jul-to-slf4j@2.0.18
+java-r-conductor	org.springframework.boot:spring-boot-starter-micrometer-metrics@4.1.1	org.springframework.boot:spring-boot-micrometer-metrics@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-tomcat-runtime@4.1.1	jakarta.annotation:jakarta.annotation-api@3.0.0 org.apache.tomcat.embed:tomcat-embed-core@11.0.25 org.apache.tomcat.embed:tomcat-embed-el@11.0.25 org.apache.tomcat.embed:tomcat-embed-websocket@11.0.25 org.springframework.boot:spring-boot-tomcat@4.1.1 org.springframework.boot:spring-boot-web-server@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-tomcat@4.1.1	org.springframework.boot:spring-boot-starter-tomcat-runtime@4.1.1 org.springframework.boot:spring-boot-starter@4.1.1 org.springframework.boot:spring-boot-tomcat@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-validation@4.1.1	org.springframework.boot:spring-boot-starter@4.1.1 org.springframework.boot:spring-boot-validation@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter-web@4.1.1	org.springframework.boot:spring-boot-http-converter@4.1.1 org.springframework.boot:spring-boot-starter-jackson@4.1.1 org.springframework.boot:spring-boot-starter-tomcat@4.1.1 org.springframework.boot:spring-boot-webmvc@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-starter@4.1.1	jakarta.annotation:jakarta.annotation-api@3.0.0 org.springframework.boot:spring-boot-autoconfigure@4.1.1 org.springframework.boot:spring-boot-starter-logging@4.1.1 org.yaml:snakeyaml@2.6
+java-r-conductor	org.springframework.boot:spring-boot-tomcat@4.1.1	jakarta.annotation:jakarta.annotation-api@3.0.0 org.apache.tomcat.embed:tomcat-embed-core@11.0.25 org.springframework.boot:spring-boot-web-server@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-transaction@4.1.1	org.springframework.boot:spring-boot-persistence@4.1.1 org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-tx@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-validation@4.1.1	org.apache.tomcat.embed:tomcat-embed-el@11.0.25 org.hibernate.validator:hibernate-validator@9.1.3.Final org.springframework.boot:spring-boot@4.1.1
+java-r-conductor	org.springframework.boot:spring-boot-web-server@4.1.1	org.springframework.boot:spring-boot@4.1.1 org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot-webmvc@4.1.1	org.springframework.boot:spring-boot-http-converter@4.1.1 org.springframework.boot:spring-boot-servlet@4.1.1 org.springframework:spring-web@7.0.9 org.springframework:spring-webmvc@7.0.9
+java-r-conductor	org.springframework.boot:spring-boot@4.1.1	org.springframework:spring-context@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework.data:spring-data-commons@4.1.1	org.slf4j:slf4j-api@2.0.18 org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework.data:spring-data-keyvalue@4.1.1	org.slf4j:slf4j-api@2.0.18 org.springframework.data:spring-data-commons@4.1.1 org.springframework:spring-context@7.0.9 org.springframework:spring-tx@7.0.9
+java-r-conductor	org.springframework.data:spring-data-redis@4.1.1	org.slf4j:slf4j-api@2.0.18 org.springframework.data:spring-data-keyvalue@4.1.1 org.springframework:spring-aop@7.0.9 org.springframework:spring-context-support@7.0.9 org.springframework:spring-oxm@7.0.9 org.springframework:spring-tx@7.0.9
+java-r-conductor	org.springframework.security:spring-security-core@7.1.1	io.micrometer:micrometer-observation@1.17.1 org.springframework.security:spring-security-crypto@7.1.1 org.springframework:spring-aop@7.0.9 org.springframework:spring-beans@7.0.9 org.springframework:spring-context@7.0.9 org.springframework:spring-core@7.0.9 org.springframework:spring-expression@7.0.9
+java-r-conductor	org.springframework.security:spring-security-crypto@7.1.1	-
+java-r-conductor	org.springframework:spring-aop@7.0.9	org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-beans@7.0.9	org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-context-support@7.0.9	org.springframework:spring-beans@7.0.9 org.springframework:spring-context@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-context@7.0.9	io.micrometer:micrometer-observation@1.17.1 org.springframework:spring-aop@7.0.9 org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9 org.springframework:spring-expression@7.0.9
+java-r-conductor	org.springframework:spring-core@7.0.9	commons-logging:commons-logging@1.3.6 org.jspecify:jspecify@1.0.1
+java-r-conductor	org.springframework:spring-expression@7.0.9	org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-jdbc@7.0.9	org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9 org.springframework:spring-tx@7.0.9
+java-r-conductor	org.springframework:spring-messaging@7.0.9	org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-oxm@7.0.9	jakarta.xml.bind:jakarta.xml.bind-api@4.0.5 org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-tx@7.0.9	org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-web@7.0.9	io.micrometer:micrometer-observation@1.17.1 org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9
+java-r-conductor	org.springframework:spring-webflux@7.0.9	io.projectreactor:reactor-core@3.8.7 org.springframework:spring-beans@7.0.9 org.springframework:spring-core@7.0.9 org.springframework:spring-web@7.0.9
+java-r-conductor	org.springframework:spring-webmvc@7.0.9	org.springframework:spring-aop@7.0.9 org.springframework:spring-beans@7.0.9 org.springframework:spring-context@7.0.9 org.springframework:spring-core@7.0.9 org.springframework:spring-expression@7.0.9 org.springframework:spring-web@7.0.9
+java-r-conductor	org.threeten:threeten-extra@1.8.0	-
+java-r-conductor	org.threeten:threetenbp@1.6.8	-
+java-r-conductor	org.webjars:swagger-ui@5.32.11	-
+java-r-conductor	org.webjars:webjars-locator-lite@1.1.4	org.jspecify:jspecify@1.0.1
+java-r-conductor	org.xerial.snappy:snappy-java@1.1.10.9	-
+java-r-conductor	org.xerial:sqlite-jdbc@3.53.2.1	-
+java-r-conductor	org.yaml:snakeyaml@2.6	-
+java-r-conductor	redis.clients.authentication:redis-authx-core@0.1.1-beta2	org.slf4j:slf4j-api@2.0.18
+java-r-conductor	redis.clients:jedis@7.4.1	com.google.code.gson:gson@2.13.2 org.apache.commons:commons-pool2@2.13.1 org.json:json@20260719 org.slf4j:slf4j-api@2.0.18 redis.clients.authentication:redis-authx-core@0.1.1-beta2
+java-r-conductor	software.amazon.awssdk:annotations@2.51.2	-
+java-r-conductor	software.amazon.awssdk:apache-client@2.51.2	commons-codec:commons-codec@1.21.0 org.apache.httpcomponents:httpclient@4.5.14 org.apache.httpcomponents:httpcore@4.4.16 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:apache5-client@2.51.2	org.apache.httpcomponents.client5:httpclient5@5.6.4 org.apache.httpcomponents.core5:httpcore5@5.4.3 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:arns@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:auth@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:http-auth-aws-eventstream@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2 software.amazon.eventstream:eventstream@1.0.1
+java-r-conductor	software.amazon.awssdk:aws-core@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:retries@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils-lite@2.51.2 software.amazon.awssdk:utils@2.51.2 software.amazon.eventstream:eventstream@1.0.1
+java-r-conductor	software.amazon.awssdk:aws-json-protocol@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:third-party-jackson-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:aws-query-protocol@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:aws-xml-protocol@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-query-protocol@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:bedrockagentruntime@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache-client@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-json-protocol@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:bedrockruntime@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache5-client@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-json-protocol@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:checksums-spi@2.51.2	software.amazon.awssdk:annotations@2.51.2
+java-r-conductor	software.amazon.awssdk:checksums@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:cloudwatch@2.46.21	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache5-client@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-json-protocol@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:smithy-rpcv2-protocol@2.46.21 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:crt-core@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:endpoints-spi@2.51.2	software.amazon.awssdk:annotations@2.51.2
+java-r-conductor	software.amazon.awssdk:http-auth-aws-eventstream@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.eventstream:eventstream@1.0.1
+java-r-conductor	software.amazon.awssdk:http-auth-aws@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:checksums@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:http-auth-spi@2.51.2	org.reactivestreams:reactive-streams@1.0.4 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:http-auth@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:http-client-spi@2.51.2	org.reactivestreams:reactive-streams@1.0.4 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:identity-spi@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:json-utils@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:third-party-jackson-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:metrics-spi@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:netty-nio-client@2.51.2	io.netty:netty-buffer@4.2.17.Final io.netty:netty-codec-http2@4.2.17.Final io.netty:netty-codec-http@4.2.17.Final io.netty:netty-codec@4.2.17.Final io.netty:netty-common@4.2.17.Final io.netty:netty-handler@4.2.17.Final io.netty:netty-resolver@4.2.17.Final io.netty:netty-transport-classes-epoll@4.2.17.Final io.netty:netty-transport@4.2.17.Final org.reactivestreams:reactive-streams@1.0.4 org.slf4j:slf4j-api@2.0.18 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:profiles@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:protocol-core@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:regions@2.51.2	org.slf4j:slf4j-api@2.0.18 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:retries-spi@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:retries@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:s3@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache-client@2.51.2 software.amazon.awssdk:arns@2.31.68 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-xml-protocol@2.31.68 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:checksums@2.51.2 software.amazon.awssdk:crt-core@2.31.68 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:sdk-core@2.51.2	org.reactivestreams:reactive-streams@1.0.4 org.slf4j:slf4j-api@2.0.18 software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:checksums-spi@2.51.2 software.amazon.awssdk:checksums@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:retries@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:smithy-rpcv2-protocol@2.46.21	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:aws-json-protocol@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:third-party-jackson-core@2.51.2 software.amazon.awssdk:third-party-jackson-dataformat-cbor@2.46.21 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:sqs@2.31.68	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache-client@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-json-protocol@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:sts@2.51.2	software.amazon.awssdk:annotations@2.51.2 software.amazon.awssdk:apache5-client@2.51.2 software.amazon.awssdk:auth@2.51.2 software.amazon.awssdk:aws-core@2.51.2 software.amazon.awssdk:aws-query-protocol@2.51.2 software.amazon.awssdk:endpoints-spi@2.51.2 software.amazon.awssdk:http-auth-aws@2.51.2 software.amazon.awssdk:http-auth-spi@2.51.2 software.amazon.awssdk:http-auth@2.51.2 software.amazon.awssdk:http-client-spi@2.51.2 software.amazon.awssdk:identity-spi@2.51.2 software.amazon.awssdk:json-utils@2.51.2 software.amazon.awssdk:metrics-spi@2.51.2 software.amazon.awssdk:netty-nio-client@2.51.2 software.amazon.awssdk:profiles@2.51.2 software.amazon.awssdk:protocol-core@2.51.2 software.amazon.awssdk:regions@2.51.2 software.amazon.awssdk:retries-spi@2.51.2 software.amazon.awssdk:sdk-core@2.51.2 software.amazon.awssdk:utils@2.51.2
+java-r-conductor	software.amazon.awssdk:third-party-jackson-core@2.51.2	-
+java-r-conductor	software.amazon.awssdk:third-party-jackson-dataformat-cbor@2.46.21	software.amazon.awssdk:third-party-jackson-core@2.51.2
+java-r-conductor	software.amazon.awssdk:utils-lite@2.51.2	software.amazon.awssdk:annotations@2.51.2
+java-r-conductor	software.amazon.awssdk:utils@2.51.2	org.reactivestreams:reactive-streams@1.0.4 org.slf4j:slf4j-api@2.0.18 software.amazon.awssdk:annotations@2.51.2
+java-r-conductor	software.amazon.eventstream:eventstream@1.0.1	-
+java-r-conductor	tools.jackson.core:jackson-core@3.1.7	tools.jackson:jackson-bom@3.1.7
+java-r-conductor	tools.jackson.core:jackson-databind@3.1.7	com.fasterxml.jackson.core:jackson-annotations@2.21 tools.jackson.core:jackson-core@3.1.7 tools.jackson:jackson-bom@3.1.7
+java-r-conductor	tools.jackson.dataformat:jackson-dataformat-yaml@3.1.7	org.snakeyaml:snakeyaml-engine@3.0.1 tools.jackson.core:jackson-core@3.1.7 tools.jackson.core:jackson-databind@3.1.7 tools.jackson:jackson-bom@3.1.7
+java-r-conductor	tools.jackson.module:jackson-module-kotlin@3.1.7	com.fasterxml.jackson.core:jackson-annotations@2.21 org.jetbrains.kotlin:kotlin-reflect@2.3.21 tools.jackson.core:jackson-databind@3.1.7 tools.jackson:jackson-bom@3.1.7
+java-r-conductor	tools.jackson:jackson-bom@3.1.7	-
+java-r-conductor	xmlpull:xmlpull@1.1.3.1	-
+java-r-halo	app	com.github.ben-manes.caffeine:caffeine@3.3.1 com.github.java-json-tools:json-patch@1.13 com.github.therapi:therapi-runtime-javadoc@0.15.0 com.github.ua-parser:uap-java@1.6.1 com.google.guava:guava@33.7.2-jre com.j256.two-factor-auth:two-factor-auth@1.3 com.networknt:json-schema-validator@3.0.9 io.asyncer:r2dbc-mysql@1.4.3 io.github.java-diff-utils:java-diff-utils@4.17 io.github.resilience4j:resilience4j-reactor@2.4.0 io.github.resilience4j:resilience4j-spring-boot4@2.4.0 io.micrometer:context-propagation@1.2.1 io.r2dbc:r2dbc-h2@1.1.0.RELEASE io.seruco.encoding:base62@0.1.3 name.nkonev.r2dbc-migrate:r2dbc-migrate-spring-boot-starter@4.1.0 net.bytebuddy:byte-buddy@1.18.17 net.coobird:thumbnailator@0.4.21 org.apache.commons:commons-lang3@3.21.0 org.apache.lucene:lucene-analysis-common@10.5.2 org.apache.lucene:lucene-backward-codecs@10.5.2 org.apache.lucene:lucene-core@10.5.2 org.apache.lucene:lucene-highlighter@10.5.2 org.apache.lucene:lucene-queryparser@10.5.2 org.apache.tika:tika-core@4.1.0 org.bouncycastle:bcpkix-jdk18on@1.86 org.jsoup:jsoup@1.23.2 org.jspecify:jspecify@1.0.1 org.mariadb:r2dbc-mariadb@1.4.2 org.pf4j:pf4j@3.16.0 org.postgresql:postgresql@42.7.14 org.postgresql:r2dbc-postgresql@1.1.3.RELEASE org.springdoc:springdoc-openapi-starter-webflux-ui@3.2.1 org.springframework.boot:spring-boot-dependencies@4.2.0 org.springframework.boot:spring-boot-integration@4.2.0 org.springframework.boot:spring-boot-jackson2@4.2.0 org.springframework.boot:spring-boot-session@4.2.0 org.springframework.boot:spring-boot-starter-actuator@4.2.0 org.springframework.boot:spring-boot-starter-cache@4.2.0 org.springframework.boot:spring-boot-starter-data-r2dbc@4.2.0 org.springframework.boot:spring-boot-starter-mail@4.2.0 org.springframework.boot:spring-boot-starter-security@4.2.0 org.springframework.boot:spring-boot-starter-thymeleaf@4.2.0 org.springframework.boot:spring-boot-starter-validation@4.2.0 org.springframework.boot:spring-boot-starter-webflux@4.2.0 org.springframework.integration:spring-integration-core@7.2.0 org.springframework.security:spring-security-oauth2-client@7.2.0 org.springframework.security:spring-security-oauth2-jose@7.2.0 org.springframework.security:spring-security-oauth2-resource-server@7.2.0 org.springframework.session:spring-session-core@4.2.0 org.thymeleaf.extras:thymeleaf-extras-springsecurity6@3.1.7.RELEASE org.webjars.npm:jsencrypt@3.5.4 org.webjars.npm:normalize.css@8.0.1
+java-r-halo	ch.qos.logback:logback-classic@1.6.6	ch.qos.logback:logback-core@1.6.6 org.slf4j:slf4j-api@2.0.20
+java-r-halo	ch.qos.logback:logback-core@1.6.6	-
+java-r-halo	com.ethlo.time:itu@1.17.0	-
+java-r-halo	com.fasterxml.jackson.core:jackson-annotations@2.21	-
+java-r-halo	com.fasterxml.jackson.core:jackson-core@2.21.8	com.fasterxml.jackson:jackson-bom@2.21.8
+java-r-halo	com.fasterxml.jackson.core:jackson-databind@2.21.8	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.8 com.fasterxml.jackson:jackson-bom@2.21.8
+java-r-halo	com.fasterxml.jackson.datatype:jackson-datatype-jdk8@2.21.8	com.fasterxml.jackson.core:jackson-core@2.21.8 com.fasterxml.jackson.core:jackson-databind@2.21.8 com.fasterxml.jackson:jackson-bom@2.21.8
+java-r-halo	com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.8	com.fasterxml.jackson.core:jackson-annotations@2.21 com.fasterxml.jackson.core:jackson-core@2.21.8 com.fasterxml.jackson.core:jackson-databind@2.21.8 com.fasterxml.jackson:jackson-bom@2.21.8
+java-r-halo	com.fasterxml.jackson.module:jackson-module-parameter-names@2.21.8	com.fasterxml.jackson.core:jackson-core@2.21.8 com.fasterxml.jackson.core:jackson-databind@2.21.8 com.fasterxml.jackson:jackson-bom@2.21.8
+java-r-halo	com.fasterxml.jackson:jackson-bom@2.21.8	-
+java-r-halo	com.fasterxml:classmate@1.8.0	-
+java-r-halo	com.github.ben-manes.caffeine:caffeine@3.3.1	com.google.errorprone:error_prone_annotations@2.50.0 org.jspecify:jspecify@1.0.1
+java-r-halo	com.github.java-json-tools:btf@1.3	com.google.code.findbugs:jsr305@3.0.2
+java-r-halo	com.github.java-json-tools:jackson-coreutils@2.0	com.fasterxml.jackson.core:jackson-databind@2.21.8 com.github.java-json-tools:msg-simple@1.2 com.google.code.findbugs:jsr305@3.0.2
+java-r-halo	com.github.java-json-tools:json-patch@1.13	com.fasterxml.jackson.core:jackson-databind@2.21.8 com.github.java-json-tools:jackson-coreutils@2.0 com.github.java-json-tools:msg-simple@1.2
+java-r-halo	com.github.java-json-tools:msg-simple@1.2	com.github.java-json-tools:btf@1.3 com.google.code.findbugs:jsr305@3.0.2
+java-r-halo	com.github.stephenc.jcip:jcip-annotations@1.0-1	-
+java-r-halo	com.github.therapi:therapi-runtime-javadoc@0.15.0	-
+java-r-halo	com.github.ua-parser:uap-java@1.6.1	org.apache.commons:commons-collections4@4.4 org.yaml:snakeyaml@2.7
+java-r-halo	com.github.zafarkhaja:java-semver@0.10.2	-
+java-r-halo	com.google.code.findbugs:jsr305@3.0.2	-
+java-r-halo	com.google.errorprone:error_prone_annotations@2.50.0	-
+java-r-halo	com.google.guava:failureaccess@1.0.3	-
+java-r-halo	com.google.guava:guava@33.7.2-jre	com.google.errorprone:error_prone_annotations@2.50.0 com.google.guava:failureaccess@1.0.3 com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava com.google.j2objc:j2objc-annotations@3.1 org.jspecify:jspecify@1.0.1
+java-r-halo	com.google.guava:listenablefuture@9999.0-empty-to-avoid-conflict-with-guava	-
+java-r-halo	com.google.j2objc:j2objc-annotations@3.1	-
+java-r-halo	com.h2database:h2@2.5.252	-
+java-r-halo	com.j256.two-factor-auth:two-factor-auth@1.3	-
+java-r-halo	com.networknt:json-schema-validator@3.0.9	com.ethlo.time:itu@1.17.0 org.slf4j:slf4j-api@2.0.20 tools.jackson.core:jackson-databind@3.1.8 tools.jackson.dataformat:jackson-dataformat-yaml@3.1.8
+java-r-halo	com.nimbusds:content-type@2.3	-
+java-r-halo	com.nimbusds:lang-tag@1.7	-
+java-r-halo	com.nimbusds:nimbus-jose-jwt@10.9.1	-
+java-r-halo	com.nimbusds:oauth2-oidc-sdk@11.38.2	com.github.stephenc.jcip:jcip-annotations@1.0-1 com.nimbusds:content-type@2.3 com.nimbusds:lang-tag@1.7 com.nimbusds:nimbus-jose-jwt@10.9.1 net.minidev:json-smart@2.6.1
+java-r-halo	com.ongres.scram:scram-client@3.2	com.ongres.scram:scram-common@3.2 com.ongres.stringprep:saslprep@2.2 com.ongres.stringprep:stringprep@2.2
+java-r-halo	com.ongres.scram:scram-common@3.2	com.ongres.stringprep:saslprep@2.2 com.ongres.stringprep:stringprep@2.2
+java-r-halo	com.ongres.stringprep:saslprep@2.2	-
+java-r-halo	com.ongres.stringprep:stringprep@2.2	-
+java-r-halo	commons-io:commons-io@2.22.0	-
+java-r-halo	commons-logging:commons-logging@1.4.0	-
+java-r-halo	io.asyncer:r2dbc-mysql@1.4.3	io.projectreactor.netty:reactor-netty-core@1.4.0 io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE
+java-r-halo	io.github.java-diff-utils:java-diff-utils@4.17	-
+java-r-halo	io.github.resilience4j:resilience4j-annotations@2.4.0	org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-bulkhead@2.4.0	io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-circuitbreaker@2.4.0	io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-circularbuffer@2.4.0	org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-consumer@2.4.0	io.github.resilience4j:resilience4j-circularbuffer@2.4.0 io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-core@2.4.0	org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-framework-common@2.4.0	io.github.resilience4j:resilience4j-bulkhead@2.4.0 io.github.resilience4j:resilience4j-circuitbreaker@2.4.0 io.github.resilience4j:resilience4j-micrometer@2.4.0 io.github.resilience4j:resilience4j-ratelimiter@2.4.0 io.github.resilience4j:resilience4j-retry@2.4.0 io.github.resilience4j:resilience4j-timelimiter@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-micrometer@2.4.0	io.github.resilience4j:resilience4j-bulkhead@2.4.0 io.github.resilience4j:resilience4j-circuitbreaker@2.4.0 io.github.resilience4j:resilience4j-ratelimiter@2.4.0 io.github.resilience4j:resilience4j-retry@2.4.0 io.github.resilience4j:resilience4j-timelimiter@2.4.0 io.micrometer:micrometer-core@1.18.0 io.micrometer:micrometer-observation@1.18.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-ratelimiter@2.4.0	io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-reactor@2.4.0	io.github.resilience4j:resilience4j-bulkhead@2.4.0 io.github.resilience4j:resilience4j-circuitbreaker@2.4.0 io.github.resilience4j:resilience4j-micrometer@2.4.0 io.github.resilience4j:resilience4j-ratelimiter@2.4.0 io.github.resilience4j:resilience4j-retry@2.4.0 io.github.resilience4j:resilience4j-timelimiter@2.4.0 io.projectreactor:reactor-core@3.9.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-retry@2.4.0	io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-spring-boot4@2.4.0	io.github.resilience4j:resilience4j-micrometer@2.4.0 io.github.resilience4j:resilience4j-spring6@2.4.0 org.slf4j:slf4j-api@2.0.20 org.springframework.boot:spring-boot-autoconfigure@4.2.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	io.github.resilience4j:resilience4j-spring6@2.4.0	io.github.resilience4j:resilience4j-annotations@2.4.0 io.github.resilience4j:resilience4j-consumer@2.4.0 io.github.resilience4j:resilience4j-framework-common@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.github.resilience4j:resilience4j-timelimiter@2.4.0	io.github.resilience4j:resilience4j-core@2.4.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	io.micrometer:context-propagation@1.2.1	org.jspecify:jspecify@1.0.1
+java-r-halo	io.micrometer:micrometer-commons@1.18.0	org.jspecify:jspecify@1.0.1
+java-r-halo	io.micrometer:micrometer-core@1.18.0	io.micrometer:micrometer-commons@1.18.0 io.micrometer:micrometer-observation@1.18.0 org.hdrhistogram:HdrHistogram@2.2.2 org.jspecify:jspecify@1.0.1
+java-r-halo	io.micrometer:micrometer-jakarta9@1.18.0	io.micrometer:micrometer-commons@1.18.0 io.micrometer:micrometer-core@1.18.0 io.micrometer:micrometer-observation@1.18.0 org.jspecify:jspecify@1.0.1
+java-r-halo	io.micrometer:micrometer-observation@1.18.0	io.micrometer:micrometer-commons@1.18.0 org.jspecify:jspecify@1.0.1
+java-r-halo	io.netty:netty-buffer@4.2.20.Final	io.netty:netty-common@4.2.20.Final
+java-r-halo	io.netty:netty-codec-base@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-classes-quic@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-compression@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-dns@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-http2@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-codec-http@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-http3@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-codec-classes-quic@4.2.20.Final io.netty:netty-codec-http@4.2.20.Final io.netty:netty-codec-native-quic@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-http@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-codec-compression@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-codec-native-quic@4.2.20.Final	io.netty:netty-codec-classes-quic@4.2.20.Final
+java-r-halo	io.netty:netty-codec-socks@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-common@4.2.20.Final	-
+java-r-halo	io.netty:netty-handler-proxy@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-codec-http@4.2.20.Final io.netty:netty-codec-socks@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-handler@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-resolver@4.2.20.Final io.netty:netty-transport-native-unix-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-resolver-dns-classes-macos@4.2.20.Final	io.netty:netty-common@4.2.20.Final io.netty:netty-resolver-dns@4.2.20.Final io.netty:netty-transport-native-unix-common@4.2.20.Final
+java-r-halo	io.netty:netty-resolver-dns-native-macos@4.2.20.Final	io.netty:netty-resolver-dns-classes-macos@4.2.20.Final
+java-r-halo	io.netty:netty-resolver-dns@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-codec-base@4.2.20.Final io.netty:netty-codec-dns@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-resolver@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-resolver@4.2.20.Final	io.netty:netty-common@4.2.20.Final
+java-r-halo	io.netty:netty-transport-classes-epoll@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport-native-unix-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-transport-native-epoll@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport-classes-epoll@4.2.20.Final io.netty:netty-transport-native-unix-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-transport-native-unix-common@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-transport@4.2.20.Final
+java-r-halo	io.netty:netty-transport@4.2.20.Final	io.netty:netty-buffer@4.2.20.Final io.netty:netty-common@4.2.20.Final io.netty:netty-resolver@4.2.20.Final
+java-r-halo	io.projectreactor.addons:reactor-pool@1.3.0	io.projectreactor:reactor-core@3.9.0 org.jspecify:jspecify@1.0.1
+java-r-halo	io.projectreactor.netty:reactor-netty-core@1.4.0	io.netty:netty-handler-proxy@4.2.20.Final io.netty:netty-handler@4.2.20.Final io.netty:netty-resolver-dns-native-macos@4.2.20.Final io.netty:netty-resolver-dns@4.2.20.Final io.netty:netty-transport-native-epoll@4.2.20.Final io.projectreactor:reactor-core@3.9.0 org.jspecify:jspecify@1.0.1
+java-r-halo	io.projectreactor.netty:reactor-netty-http@1.4.0	io.netty:netty-codec-http2@4.2.20.Final io.netty:netty-codec-http3@4.2.20.Final io.netty:netty-codec-http@4.2.20.Final io.netty:netty-resolver-dns-native-macos@4.2.20.Final io.netty:netty-resolver-dns@4.2.20.Final io.netty:netty-transport-native-epoll@4.2.20.Final io.projectreactor.netty:reactor-netty-core@1.4.0 io.projectreactor:reactor-core@3.9.0 org.jspecify:jspecify@1.0.1
+java-r-halo	io.projectreactor:reactor-core@3.9.0	org.jspecify:jspecify@1.0.1 org.reactivestreams:reactive-streams@1.0.4
+java-r-halo	io.r2dbc:r2dbc-h2@1.1.0.RELEASE	com.h2database:h2@2.5.252 io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE
+java-r-halo	io.r2dbc:r2dbc-pool@1.0.2.RELEASE	io.projectreactor.addons:reactor-pool@1.3.0 io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE
+java-r-halo	io.r2dbc:r2dbc-spi@1.0.0.RELEASE	org.reactivestreams:reactive-streams@1.0.4
+java-r-halo	io.seruco.encoding:base62@0.1.3	-
+java-r-halo	io.swagger.core.v3:swagger-annotations@3.0.0	-
+java-r-halo	io.swagger.core.v3:swagger-core@3.0.0	com.fasterxml.jackson.core:jackson-annotations@2.21 io.swagger.core.v3:swagger-annotations@3.0.0 io.swagger.core.v3:swagger-models@3.0.0 jakarta.validation:jakarta.validation-api@3.1.1 jakarta.xml.bind:jakarta.xml.bind-api@4.0.5 org.slf4j:slf4j-api@2.0.20 tools.jackson.core:jackson-databind@3.1.8 tools.jackson.dataformat:jackson-dataformat-yaml@3.1.8
+java-r-halo	io.swagger.core.v3:swagger-models@3.0.0	com.fasterxml.jackson.core:jackson-annotations@2.21
+java-r-halo	jakarta.activation:jakarta.activation-api@2.1.4	-
+java-r-halo	jakarta.annotation:jakarta.annotation-api@3.0.0	-
+java-r-halo	jakarta.mail:jakarta.mail-api@2.1.5	jakarta.activation:jakarta.activation-api@2.1.4
+java-r-halo	jakarta.validation:jakarta.validation-api@3.1.1	-
+java-r-halo	jakarta.xml.bind:jakarta.xml.bind-api@4.0.5	jakarta.activation:jakarta.activation-api@2.1.4
+java-r-halo	name.nkonev.r2dbc-migrate:r2dbc-migrate-core@4.1.0	io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE name.nkonev.r2dbc-migrate:r2dbc-migrate-resource-reader-api@4.1.0 org.apache.commons:commons-text@1.12.0
+java-r-halo	name.nkonev.r2dbc-migrate:r2dbc-migrate-resource-reader-api@4.1.0	-
+java-r-halo	name.nkonev.r2dbc-migrate:r2dbc-migrate-resource-reader-spring@4.1.0	name.nkonev.r2dbc-migrate:r2dbc-migrate-resource-reader-api@4.1.0 org.slf4j:slf4j-api@2.0.20 org.springframework:spring-core@7.1.0
+java-r-halo	name.nkonev.r2dbc-migrate:r2dbc-migrate-spring-boot-starter@4.1.0	name.nkonev.r2dbc-migrate:r2dbc-migrate-core@4.1.0 name.nkonev.r2dbc-migrate:r2dbc-migrate-resource-reader-spring@4.1.0 org.springframework.boot:spring-boot-starter-logging@4.2.0 org.springframework.boot:spring-boot-starter-r2dbc@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	net.bytebuddy:byte-buddy@1.18.17	-
+java-r-halo	net.coobird:thumbnailator@0.4.21	-
+java-r-halo	net.minidev:accessors-smart@2.6.1	org.ow2.asm:asm@9.11.1
+java-r-halo	net.minidev:json-smart@2.6.1	net.minidev:accessors-smart@2.6.1
+java-r-halo	org.apache.commons:commons-collections4@4.4	-
+java-r-halo	org.apache.commons:commons-lang3@3.21.0	-
+java-r-halo	org.apache.commons:commons-text@1.12.0	org.apache.commons:commons-lang3@3.21.0
+java-r-halo	org.apache.logging.log4j:log4j-api@2.26.1	-
+java-r-halo	org.apache.logging.log4j:log4j-to-slf4j@2.26.1	org.apache.logging.log4j:log4j-api@2.26.1 org.slf4j:slf4j-api@2.0.20
+java-r-halo	org.apache.lucene:lucene-analysis-common@10.5.2	org.apache.lucene:lucene-core@10.5.2
+java-r-halo	org.apache.lucene:lucene-backward-codecs@10.5.2	org.apache.lucene:lucene-core@10.5.2
+java-r-halo	org.apache.lucene:lucene-core@10.5.2	-
+java-r-halo	org.apache.lucene:lucene-facet@10.5.2	org.apache.lucene:lucene-core@10.5.2
+java-r-halo	org.apache.lucene:lucene-highlighter@10.5.2	org.apache.lucene:lucene-core@10.5.2 org.apache.lucene:lucene-memory@10.5.2 org.apache.lucene:lucene-queries@10.5.2
+java-r-halo	org.apache.lucene:lucene-memory@10.5.2	org.apache.lucene:lucene-core@10.5.2
+java-r-halo	org.apache.lucene:lucene-queries@10.5.2	org.apache.lucene:lucene-core@10.5.2
+java-r-halo	org.apache.lucene:lucene-queryparser@10.5.2	org.apache.lucene:lucene-core@10.5.2 org.apache.lucene:lucene-queries@10.5.2 org.apache.lucene:lucene-sandbox@10.5.2
+java-r-halo	org.apache.lucene:lucene-sandbox@10.5.2	org.apache.lucene:lucene-core@10.5.2 org.apache.lucene:lucene-facet@10.5.2 org.apache.lucene:lucene-queries@10.5.2
+java-r-halo	org.apache.tika:tika-core@4.1.0	commons-io:commons-io@2.22.0 org.commonmark:commonmark-ext-gfm-strikethrough@0.30.0 org.commonmark:commonmark-ext-gfm-tables@0.30.0 org.commonmark:commonmark@0.30.0 org.slf4j:slf4j-api@2.0.20
+java-r-halo	org.apache.tomcat.embed:tomcat-embed-el@11.0.27	-
+java-r-halo	org.attoparser:attoparser@2.0.10.RELEASE	-
+java-r-halo	org.bouncycastle:bcpkix-jdk18on@1.86	org.bouncycastle:bcutil-jdk18on@1.86
+java-r-halo	org.bouncycastle:bcprov-jdk18on@1.86	-
+java-r-halo	org.bouncycastle:bcutil-jdk18on@1.86	org.bouncycastle:bcprov-jdk18on@1.86
+java-r-halo	org.checkerframework:checker-qual@3.55.1	-
+java-r-halo	org.commonmark:commonmark-ext-gfm-strikethrough@0.30.0	org.commonmark:commonmark@0.30.0
+java-r-halo	org.commonmark:commonmark-ext-gfm-tables@0.30.0	org.commonmark:commonmark@0.30.0
+java-r-halo	org.commonmark:commonmark@0.30.0	-
+java-r-halo	org.eclipse.angus:angus-activation@2.0.3	jakarta.activation:jakarta.activation-api@2.1.4
+java-r-halo	org.eclipse.angus:angus-mail@2.0.5	jakarta.activation:jakarta.activation-api@2.1.4 jakarta.mail:jakarta.mail-api@2.1.5 org.eclipse.angus:angus-activation@2.0.3
+java-r-halo	org.hdrhistogram:HdrHistogram@2.2.2	-
+java-r-halo	org.hibernate.validator:hibernate-validator@9.1.6.Final	com.fasterxml:classmate@1.8.0 jakarta.validation:jakarta.validation-api@3.1.1 org.jboss.logging:jboss-logging@3.6.3.Final
+java-r-halo	org.jboss.logging:jboss-logging@3.6.3.Final	-
+java-r-halo	org.jsoup:jsoup@1.23.2	-
+java-r-halo	org.jspecify:jspecify@1.0.1	-
+java-r-halo	org.mariadb:r2dbc-mariadb@1.4.2	io.projectreactor.netty:reactor-netty-core@1.4.0 io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE
+java-r-halo	org.ow2.asm:asm@9.11.1	-
+java-r-halo	org.pf4j:pf4j@3.16.0	com.github.zafarkhaja:java-semver@0.10.2 org.slf4j:slf4j-api@2.0.20
+java-r-halo	org.postgresql:postgresql@42.7.14	org.checkerframework:checker-qual@3.55.1
+java-r-halo	org.postgresql:r2dbc-postgresql@1.1.3.RELEASE	com.ongres.scram:scram-client@3.2 com.ongres.scram:scram-common@3.2 io.projectreactor.netty:reactor-netty-core@1.4.0 io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE
+java-r-halo	org.reactivestreams:reactive-streams@1.0.4	-
+java-r-halo	org.slf4j:jul-to-slf4j@2.0.20	org.slf4j:slf4j-api@2.0.20
+java-r-halo	org.slf4j:slf4j-api@2.0.20	-
+java-r-halo	org.snakeyaml:snakeyaml-engine@3.0.1	-
+java-r-halo	org.springdoc:springdoc-openapi-starter-common@3.2.1	io.swagger.core.v3:swagger-core@3.0.0 org.apache.commons:commons-lang3@3.21.0 org.springframework.boot:spring-boot-autoconfigure@4.2.0 org.springframework.boot:spring-boot-jackson@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0 org.springframework.boot:spring-boot-validation@4.2.0 tools.jackson.dataformat:jackson-dataformat-yaml@3.1.8
+java-r-halo	org.springdoc:springdoc-openapi-starter-webflux-api@3.2.1	org.springdoc:springdoc-openapi-starter-common@3.2.1 org.springframework.boot:spring-boot-web-server@4.2.0 org.springframework.boot:spring-boot-webflux@4.2.0
+java-r-halo	org.springdoc:springdoc-openapi-starter-webflux-ui@3.2.1	org.springdoc:springdoc-openapi-starter-webflux-api@3.2.1 org.webjars:swagger-ui@5.35.1 org.webjars:webjars-locator-lite@1.1.5
+java-r-halo	org.springframework.boot:spring-boot-actuator-autoconfigure@4.2.0	org.springframework.boot:spring-boot-actuator@4.2.0 org.springframework.boot:spring-boot-autoconfigure@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-actuator@4.2.0	org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-autoconfigure@4.2.0	org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-cache@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-context-support@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-data-commons@4.2.0	org.springframework.boot:spring-boot-persistence@4.2.0 org.springframework.boot:spring-boot@4.2.0 org.springframework.data:spring-data-commons@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-data-r2dbc@4.2.0	io.r2dbc:r2dbc-pool@1.0.2.RELEASE io.r2dbc:r2dbc-spi@1.0.0.RELEASE org.springframework.boot:spring-boot-data-commons@4.2.0 org.springframework.boot:spring-boot-r2dbc@4.2.0 org.springframework.data:spring-data-r2dbc@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-dependencies@4.2.0	-
+java-r-halo	org.springframework.boot:spring-boot-health@4.2.0	org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-http-codec@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-integration@4.2.0	org.springframework.boot:spring-boot-transaction@4.2.0 org.springframework.integration:spring-integration-core@7.2.0
+java-r-halo	org.springframework.boot:spring-boot-jackson2@4.2.0	com.fasterxml.jackson.core:jackson-databind@2.21.8 com.fasterxml.jackson.datatype:jackson-datatype-jdk8@2.21.8 com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.21.8 com.fasterxml.jackson.module:jackson-module-parameter-names@2.21.8 org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-jackson@4.2.0	org.springframework.boot:spring-boot@4.2.0 tools.jackson.core:jackson-databind@3.1.8
+java-r-halo	org.springframework.boot:spring-boot-mail@4.2.0	jakarta.mail:jakarta.mail-api@2.1.5 org.eclipse.angus:angus-mail@2.0.5 org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-context-support@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-micrometer-metrics@4.2.0	io.micrometer:micrometer-core@1.18.0 org.springframework.boot:spring-boot-micrometer-observation@4.2.0 org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-micrometer-observation@4.2.0	io.micrometer:micrometer-observation@1.18.0 org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-netty@4.2.0	io.netty:netty-common@4.2.20.Final org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-persistence@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-r2dbc@4.2.0	org.springframework.boot:spring-boot-sql@4.2.0 org.springframework.boot:spring-boot-transaction@4.2.0 org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-r2dbc@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-reactor-netty@4.2.0	io.projectreactor.netty:reactor-netty-http@1.4.0 org.springframework.boot:spring-boot-netty@4.2.0 org.springframework.boot:spring-boot-web-server@4.2.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-reactor@4.2.0	io.projectreactor:reactor-core@3.9.0 org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-security@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework.security:spring-security-config@7.2.0 org.springframework.security:spring-security-web@7.2.0
+java-r-halo	org.springframework.boot:spring-boot-session@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework.session:spring-session-core@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-sql@4.2.0	org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-actuator@4.2.0	io.micrometer:micrometer-jakarta9@1.18.0 io.micrometer:micrometer-observation@1.18.0 org.springframework.boot:spring-boot-actuator-autoconfigure@4.2.0 org.springframework.boot:spring-boot-health@4.2.0 org.springframework.boot:spring-boot-starter-micrometer-metrics@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-cache@4.2.0	org.springframework.boot:spring-boot-cache@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-data-r2dbc@4.2.0	org.springframework.boot:spring-boot-data-r2dbc@4.2.0 org.springframework.boot:spring-boot-r2dbc@4.2.0 org.springframework.boot:spring-boot-reactor@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-jackson@4.2.0	org.springframework.boot:spring-boot-jackson@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-logging@4.2.0	ch.qos.logback:logback-classic@1.6.6 org.apache.logging.log4j:log4j-to-slf4j@2.26.1 org.slf4j:jul-to-slf4j@2.0.20
+java-r-halo	org.springframework.boot:spring-boot-starter-mail@4.2.0	org.springframework.boot:spring-boot-mail@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-micrometer-metrics@4.2.0	org.springframework.boot:spring-boot-micrometer-metrics@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-r2dbc@4.2.0	org.springframework.boot:spring-boot-r2dbc@4.2.0 org.springframework.boot:spring-boot-reactor@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-reactor-netty@4.2.0	org.springframework.boot:spring-boot-reactor-netty@4.2.0 org.springframework.boot:spring-boot-reactor@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-security@4.2.0	org.springframework.boot:spring-boot-security@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0 org.springframework:spring-aop@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-starter-thymeleaf@4.2.0	org.springframework.boot:spring-boot-starter@4.2.0 org.springframework.boot:spring-boot-thymeleaf@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-validation@4.2.0	org.springframework.boot:spring-boot-starter@4.2.0 org.springframework.boot:spring-boot-validation@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter-webflux@4.2.0	org.springframework.boot:spring-boot-reactor@4.2.0 org.springframework.boot:spring-boot-starter-jackson@4.2.0 org.springframework.boot:spring-boot-starter-reactor-netty@4.2.0 org.springframework.boot:spring-boot-starter@4.2.0 org.springframework.boot:spring-boot-webflux@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-starter@4.2.0	jakarta.annotation:jakarta.annotation-api@3.0.0 org.springframework.boot:spring-boot-autoconfigure@4.2.0 org.springframework.boot:spring-boot-starter-logging@4.2.0 org.yaml:snakeyaml@2.7
+java-r-halo	org.springframework.boot:spring-boot-thymeleaf@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-web@7.1.0 org.thymeleaf:thymeleaf-spring6@3.1.7.RELEASE
+java-r-halo	org.springframework.boot:spring-boot-transaction@4.2.0	org.springframework.boot:spring-boot-persistence@4.2.0 org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-validation@4.2.0	org.apache.tomcat.embed:tomcat-embed-el@11.0.27 org.hibernate.validator:hibernate-validator@9.1.6.Final org.springframework.boot:spring-boot@4.2.0
+java-r-halo	org.springframework.boot:spring-boot-web-server@4.2.0	org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.boot:spring-boot-webflux@4.2.0	org.springframework.boot:spring-boot-http-codec@4.2.0 org.springframework.boot:spring-boot-web-server@4.2.0 org.springframework.boot:spring-boot@4.2.0 org.springframework:spring-webflux@7.1.0
+java-r-halo	org.springframework.boot:spring-boot@4.2.0	org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.data:spring-data-commons@4.2.0	org.slf4j:slf4j-api@2.0.20 org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.data:spring-data-r2dbc@4.2.0	io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE org.slf4j:slf4j-api@2.0.20 org.springframework.data:spring-data-commons@4.2.0 org.springframework.data:spring-data-relational@4.2.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-jdbc@7.1.0 org.springframework:spring-r2dbc@7.1.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework.data:spring-data-relational@4.2.0	org.slf4j:slf4j-api@2.0.20 org.springframework.data:spring-data-commons@4.2.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework.integration:spring-integration-core@7.2.0	io.micrometer:micrometer-observation@1.18.0 io.projectreactor:reactor-core@3.9.0 org.springframework:spring-aop@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-messaging@7.1.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework.security:spring-security-config@7.2.0	org.springframework.security:spring-security-core@7.2.0 org.springframework:spring-aop@7.1.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.security:spring-security-core@7.2.0	io.micrometer:micrometer-observation@1.18.0 org.springframework.security:spring-security-crypto@7.2.0 org.springframework:spring-aop@7.1.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-expression@7.1.0
+java-r-halo	org.springframework.security:spring-security-crypto@7.2.0	-
+java-r-halo	org.springframework.security:spring-security-oauth2-client@7.2.0	com.nimbusds:oauth2-oidc-sdk@11.38.2 org.springframework.security:spring-security-core@7.2.0 org.springframework.security:spring-security-oauth2-core@7.2.0 org.springframework.security:spring-security-web@7.2.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.security:spring-security-oauth2-core@7.2.0	org.springframework.security:spring-security-core@7.2.0 org.springframework:spring-core@7.1.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.security:spring-security-oauth2-jose@7.2.0	com.nimbusds:nimbus-jose-jwt@10.9.1 org.springframework.security:spring-security-core@7.2.0 org.springframework.security:spring-security-oauth2-core@7.2.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.security:spring-security-oauth2-resource-server@7.2.0	org.springframework.security:spring-security-core@7.2.0 org.springframework.security:spring-security-oauth2-core@7.2.0 org.springframework.security:spring-security-web@7.2.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework.security:spring-security-web@7.2.0	org.springframework.security:spring-security-core@7.2.0 org.springframework:spring-aop@7.1.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-expression@7.1.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.springframework.session:spring-session-core@4.2.0	commons-logging:commons-logging@1.4.0
+java-r-halo	org.springframework:spring-aop@7.1.0	org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-beans@7.1.0	org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-context-support@7.1.0	org.springframework:spring-beans@7.1.0 org.springframework:spring-context@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-context@7.1.0	io.micrometer:micrometer-observation@1.18.0 org.springframework:spring-aop@7.1.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-expression@7.1.0
+java-r-halo	org.springframework:spring-core@7.1.0	commons-logging:commons-logging@1.4.0 org.jspecify:jspecify@1.0.1
+java-r-halo	org.springframework:spring-expression@7.1.0	org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-jdbc@7.1.0	org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework:spring-messaging@7.1.0	org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-r2dbc@7.1.0	io.projectreactor:reactor-core@3.9.0 io.r2dbc:r2dbc-spi@1.0.0.RELEASE org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-tx@7.1.0
+java-r-halo	org.springframework:spring-tx@7.1.0	org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-web@7.1.0	io.micrometer:micrometer-observation@1.18.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0
+java-r-halo	org.springframework:spring-webflux@7.1.0	io.projectreactor:reactor-core@3.9.0 org.springframework:spring-beans@7.1.0 org.springframework:spring-core@7.1.0 org.springframework:spring-web@7.1.0
+java-r-halo	org.thymeleaf.extras:thymeleaf-extras-springsecurity6@3.1.7.RELEASE	org.slf4j:slf4j-api@2.0.20 org.thymeleaf:thymeleaf-spring6@3.1.7.RELEASE
+java-r-halo	org.thymeleaf:thymeleaf-spring6@3.1.7.RELEASE	org.slf4j:slf4j-api@2.0.20 org.thymeleaf:thymeleaf@3.1.7.RELEASE
+java-r-halo	org.thymeleaf:thymeleaf@3.1.7.RELEASE	org.attoparser:attoparser@2.0.10.RELEASE org.slf4j:slf4j-api@2.0.20 org.unbescape:unbescape@1.1.8.RELEASE
+java-r-halo	org.unbescape:unbescape@1.1.8.RELEASE	-
+java-r-halo	org.webjars.npm:jsencrypt@3.5.4	-
+java-r-halo	org.webjars.npm:normalize.css@8.0.1	-
+java-r-halo	org.webjars:swagger-ui@5.35.1	-
+java-r-halo	org.webjars:webjars-locator-lite@1.1.5	org.jspecify:jspecify@1.0.1
+java-r-halo	org.yaml:snakeyaml@2.7	-
+java-r-halo	tools.jackson.core:jackson-core@3.1.8	tools.jackson:jackson-bom@3.1.8
+java-r-halo	tools.jackson.core:jackson-databind@3.1.8	com.fasterxml.jackson.core:jackson-annotations@2.21 tools.jackson.core:jackson-core@3.1.8 tools.jackson:jackson-bom@3.1.8
+java-r-halo	tools.jackson.dataformat:jackson-dataformat-yaml@3.1.8	org.snakeyaml:snakeyaml-engine@3.0.1 tools.jackson.core:jackson-core@3.1.8 tools.jackson.core:jackson-databind@3.1.8 tools.jackson:jackson-bom@3.1.8
+java-r-halo	tools.jackson:jackson-bom@3.1.8	-
+python-r-moneyprinterturbo	aiohappyeyeballs@2.6.1	-
+python-r-moneyprinterturbo	aiohttp@3.14.5	aiohappyeyeballs@2.6.1 aiosignal@1.4.0 attrs@26.1.0 frozenlist@1.8.0 multidict@6.9.1 propcache@0.4.1 typing-extensions@4.15.0 yarl@1.25.1
+python-r-moneyprinterturbo	aiosignal@1.4.0	frozenlist@1.8.0 typing-extensions@4.15.0
+python-r-moneyprinterturbo	altair@5.5.0	jinja2@3.1.6 jsonschema@4.23.0 narwhals@2.18.1 packaging@24.2 typing-extensions@4.15.0
+python-r-moneyprinterturbo	annotated-doc@0.0.4	-
+python-r-moneyprinterturbo	annotated-types@0.7.0	-
+python-r-moneyprinterturbo	anyio@4.14.2	idna@3.17 typing-extensions@4.15.0
+python-r-moneyprinterturbo	app	av@17.0.0 azure-cognitiveservices-speech@1.41.1 dashscope@1.20.14 edge-tts@7.3.1 fastapi@0.136.3 faster-whisper@1.1.0 filelock@4.4.1 freetype-py@2.5.1 google-genai@2.11.0 imageio-ffmpeg@0.6.0 khatt@0.4.0 litellm@1.103.1 loguru@0.7.3 moviepy@2.2.1 openai@2.24.0 packaging@24.2 pydub@0.25.1 pyjwt@2.15.1 python-multipart@0.0.31 pyyaml@6.0.3 redis@5.2.0 requests@2.33.1 socksio@1.0.0 starlette@1.3.1 streamlit-tour@1.1.0 streamlit@1.66.1 toml@0.10.2 uvicorn@0.32.1
+python-r-moneyprinterturbo	attrs@26.1.0	-
+python-r-moneyprinterturbo	av@17.0.0	-
+python-r-moneyprinterturbo	azure-cognitiveservices-speech@1.41.1	-
+python-r-moneyprinterturbo	boto3@1.43.121	botocore@1.43.121 jmespath@1.1.0 s3transfer@0.19.3
+python-r-moneyprinterturbo	botocore@1.43.121	jmespath@1.1.0 python-dateutil@2.9.0.post0 urllib3@2.8.0
+python-r-moneyprinterturbo	certifi@2026.10.23	-
+python-r-moneyprinterturbo	cffi@2.1.0	pycparser@3.0
+python-r-moneyprinterturbo	charset-normalizer@3.4.7	-
+python-r-moneyprinterturbo	click@8.1.8	-
+python-r-moneyprinterturbo	cryptography@50.0.2	cffi@2.1.0
+python-r-moneyprinterturbo	ctranslate2@4.7.1	numpy@2.4.4 pyyaml@6.0.3 setuptools@84.1.0
+python-r-moneyprinterturbo	dashscope@1.20.14	aiohttp@3.14.5 requests@2.33.1 websocket-client@1.9.0
+python-r-moneyprinterturbo	decorator@5.2.1	-
+python-r-moneyprinterturbo	distro@1.9.0	-
+python-r-moneyprinterturbo	edge-tts@7.3.1	aiohttp@3.14.5 certifi@2026.10.23 tabulate@0.10.0 typing-extensions@4.15.0
+python-r-moneyprinterturbo	fastapi@0.136.3	annotated-doc@0.0.4 pydantic@2.12.5 starlette@1.3.1 typing-extensions@4.15.0 typing-inspection@0.4.2
+python-r-moneyprinterturbo	faster-whisper@1.1.0	av@17.0.0 ctranslate2@4.7.1 huggingface-hub@1.8.0 onnxruntime@1.24.4 tokenizers@0.22.2 tqdm@4.67.3
+python-r-moneyprinterturbo	fastuuid@0.14.0	-
+python-r-moneyprinterturbo	filelock@4.4.1	-
+python-r-moneyprinterturbo	flatbuffers@25.12.19	-
+python-r-moneyprinterturbo	freetype-py@2.5.1	-
+python-r-moneyprinterturbo	frozenlist@1.8.0	-
+python-r-moneyprinterturbo	fsspec@2026.9.0	-
+python-r-moneyprinterturbo	google-auth@2.55.2	cryptography@50.0.2 pyasn1-modules@0.4.2 requests@2.33.1
+python-r-moneyprinterturbo	google-genai@2.11.0	anyio@4.14.2 distro@1.9.0 google-auth@2.55.2 httpx@0.28.1 pydantic@2.12.5 requests@2.33.1 sniffio@1.3.1 tenacity@9.1.4 typing-extensions@4.15.0 websockets@16.0
+python-r-moneyprinterturbo	h11@0.16.0	-
+python-r-moneyprinterturbo	h2@4.4.1	hpack@4.2.0 hyperframe@6.1.0
+python-r-moneyprinterturbo	hf-xet@1.4.3	-
+python-r-moneyprinterturbo	hpack@4.2.0	-
+python-r-moneyprinterturbo	httpcore@1.0.9	certifi@2026.10.23 h11@0.16.0
+python-r-moneyprinterturbo	httpx@0.28.1	anyio@4.14.2 certifi@2026.10.23 h2@4.4.1 httpcore@1.0.9 idna@3.17
+python-r-moneyprinterturbo	huggingface-hub@1.8.0	filelock@4.4.1 fsspec@2026.9.0 hf-xet@1.4.3 httpx@0.28.1 packaging@24.2 pyyaml@6.0.3 tqdm@4.67.3 typer@0.26.5 typing-extensions@4.15.0
+python-r-moneyprinterturbo	hyperframe@6.1.0	-
+python-r-moneyprinterturbo	idna@3.17	-
+python-r-moneyprinterturbo	imageio-ffmpeg@0.6.0	-
+python-r-moneyprinterturbo	imageio@2.37.3	numpy@2.4.4 pillow@13.0.0
+python-r-moneyprinterturbo	importlib-metadata@8.5.0	zipp@3.23.1
+python-r-moneyprinterturbo	itsdangerous@2.2.0	-
+python-r-moneyprinterturbo	jinja2@3.1.6	markupsafe@3.0.3
+python-r-moneyprinterturbo	jiter@0.13.0	-
+python-r-moneyprinterturbo	jmespath@1.1.0	-
+python-r-moneyprinterturbo	jsonschema-specifications@2025.9.1	referencing@0.37.0
+python-r-moneyprinterturbo	jsonschema@4.23.0	attrs@26.1.0 jsonschema-specifications@2025.9.1 referencing@0.37.0 rpds-py@0.30.0
+python-r-moneyprinterturbo	khatt@0.4.0	freetype-py@2.5.1 moviepy@2.2.1 pillow@13.0.0 python-bidi@0.6.12 typer@0.26.5 uharfbuzz@0.56.3
+python-r-moneyprinterturbo	litellm@1.103.1	aiohttp@3.14.5 boto3@1.43.121 click@8.1.8 fastuuid@0.14.0 httpx@0.28.1 importlib-metadata@8.5.0 jinja2@3.1.6 jsonschema@4.23.0 openai@2.24.0 pydantic-settings@2.16.2 pydantic@2.12.5 python-dotenv@1.2.2 tiktoken@0.12.0 tokenizers@0.22.2
+python-r-moneyprinterturbo	loguru@0.7.3	-
+python-r-moneyprinterturbo	markdown-it-py@4.0.0	mdurl@0.1.2
+python-r-moneyprinterturbo	markupsafe@3.0.3	-
+python-r-moneyprinterturbo	mdurl@0.1.2	-
+python-r-moneyprinterturbo	moviepy@2.2.1	decorator@5.2.1 imageio-ffmpeg@0.6.0 imageio@2.37.3 numpy@2.4.4 pillow@13.0.0 proglog@0.1.12 python-dotenv@1.2.2
+python-r-moneyprinterturbo	mpmath@1.3.0	-
+python-r-moneyprinterturbo	multidict@6.9.1	-
+python-r-moneyprinterturbo	narwhals@2.18.1	-
+python-r-moneyprinterturbo	numpy@2.4.4	-
+python-r-moneyprinterturbo	onnxruntime@1.24.4	flatbuffers@25.12.19 numpy@2.4.4 packaging@24.2 protobuf@5.29.6 sympy@1.14.0
+python-r-moneyprinterturbo	openai@2.24.0	anyio@4.14.2 distro@1.9.0 httpx@0.28.1 jiter@0.13.0 pydantic@2.12.5 sniffio@1.3.1 tqdm@4.67.3 typing-extensions@4.15.0
+python-r-moneyprinterturbo	packaging@24.2	-
+python-r-moneyprinterturbo	pandas@2.3.3	numpy@2.4.4 python-dateutil@2.9.0.post0 pytz@2026.1.post1 tzdata@2025.3
+python-r-moneyprinterturbo	pillow@13.0.0	-
+python-r-moneyprinterturbo	proglog@0.1.12	tqdm@4.67.3
+python-r-moneyprinterturbo	propcache@0.4.1	-
+python-r-moneyprinterturbo	protobuf@5.29.6	-
+python-r-moneyprinterturbo	pyarrow@23.0.1	-
+python-r-moneyprinterturbo	pyasn1-modules@0.4.2	pyasn1@0.6.5
+python-r-moneyprinterturbo	pyasn1@0.6.5	-
+python-r-moneyprinterturbo	pycparser@3.0	-
+python-r-moneyprinterturbo	pydantic-core@2.41.5	typing-extensions@4.15.0
+python-r-moneyprinterturbo	pydantic-settings@2.16.2	pydantic@2.12.5 python-dotenv@1.2.2 typing-extensions@4.15.0 typing-inspection@0.4.2
+python-r-moneyprinterturbo	pydantic@2.12.5	annotated-types@0.7.0 pydantic-core@2.41.5 typing-extensions@4.15.0 typing-inspection@0.4.2
+python-r-moneyprinterturbo	pydeck@0.9.1	jinja2@3.1.6 numpy@2.4.4
+python-r-moneyprinterturbo	pydub@0.25.1	-
+python-r-moneyprinterturbo	pygments@2.20.0	-
+python-r-moneyprinterturbo	pyjwt@2.15.1	cryptography@50.0.2
+python-r-moneyprinterturbo	python-bidi@0.6.12	-
+python-r-moneyprinterturbo	python-dateutil@2.9.0.post0	six@1.17.0
+python-r-moneyprinterturbo	python-dotenv@1.2.2	-
+python-r-moneyprinterturbo	python-multipart@0.0.31	-
+python-r-moneyprinterturbo	pytz@2026.1.post1	-
+python-r-moneyprinterturbo	pyyaml@6.0.3	-
+python-r-moneyprinterturbo	redis@5.2.0	-
+python-r-moneyprinterturbo	referencing@0.37.0	attrs@26.1.0 rpds-py@0.30.0 typing-extensions@4.15.0
+python-r-moneyprinterturbo	regex@2026.4.4	-
+python-r-moneyprinterturbo	requests@2.33.1	certifi@2026.10.23 charset-normalizer@3.4.7 idna@3.17 urllib3@2.8.0
+python-r-moneyprinterturbo	rich@14.3.3	markdown-it-py@4.0.0 pygments@2.20.0
+python-r-moneyprinterturbo	rpds-py@0.30.0	-
+python-r-moneyprinterturbo	s3transfer@0.19.3	botocore@1.43.121
+python-r-moneyprinterturbo	setuptools@84.1.0	-
+python-r-moneyprinterturbo	shellingham@1.5.4	-
+python-r-moneyprinterturbo	six@1.17.0	-
+python-r-moneyprinterturbo	sniffio@1.3.1	-
+python-r-moneyprinterturbo	socksio@1.0.0	-
+python-r-moneyprinterturbo	starlette@1.3.1	anyio@4.14.2 typing-extensions@4.15.0
+python-r-moneyprinterturbo	streamlit-tour@1.1.0	streamlit@1.66.1
+python-r-moneyprinterturbo	streamlit@1.66.1	altair@5.5.0 anyio@4.14.2 click@8.1.8 itsdangerous@2.2.0 numpy@2.4.4 packaging@24.2 pandas@2.3.3 pillow@13.0.0 protobuf@5.29.6 pyarrow@23.0.1 pydeck@0.9.1 python-multipart@0.0.31 requests@2.33.1 starlette@1.3.1 typing-extensions@4.15.0 uvicorn@0.32.1 watchdog@6.0.0 websockets@16.0
+python-r-moneyprinterturbo	sympy@1.14.0	mpmath@1.3.0
+python-r-moneyprinterturbo	tabulate@0.10.0	-
+python-r-moneyprinterturbo	tenacity@9.1.4	-
+python-r-moneyprinterturbo	tiktoken@0.12.0	regex@2026.4.4 requests@2.33.1
+python-r-moneyprinterturbo	tokenizers@0.22.2	huggingface-hub@1.8.0
+python-r-moneyprinterturbo	toml@0.10.2	-
+python-r-moneyprinterturbo	tqdm@4.67.3	-
+python-r-moneyprinterturbo	typer@0.26.5	annotated-doc@0.0.4 rich@14.3.3 shellingham@1.5.4
+python-r-moneyprinterturbo	typing-extensions@4.15.0	-
+python-r-moneyprinterturbo	typing-inspection@0.4.2	typing-extensions@4.15.0
+python-r-moneyprinterturbo	tzdata@2025.3	-
+python-r-moneyprinterturbo	uharfbuzz@0.56.3	-
+python-r-moneyprinterturbo	urllib3@2.8.0	-
+python-r-moneyprinterturbo	uvicorn@0.32.1	click@8.1.8 h11@0.16.0
+python-r-moneyprinterturbo	watchdog@6.0.0	-
+python-r-moneyprinterturbo	websocket-client@1.9.0	-
+python-r-moneyprinterturbo	websockets@16.0	-
+python-r-moneyprinterturbo	yarl@1.25.1	idna@3.17 multidict@6.9.1 propcache@0.4.1
+python-r-moneyprinterturbo	zipp@3.23.1	-
+python-r-strix	aiohappyeyeballs@2.6.2	-
+python-r-strix	aiohttp@3.14.5	aiohappyeyeballs@2.6.2 aiosignal@1.4.0 attrs@26.1.0 frozenlist@1.8.0 multidict@6.7.1 propcache@0.5.2 typing-extensions@4.15.0 yarl@1.25.1
+python-r-strix	aiosignal@1.4.0	frozenlist@1.8.0 typing-extensions@4.15.0
+python-r-strix	annotated-doc@0.0.4	-
+python-r-strix	annotated-types@0.7.0	-
+python-r-strix	anyio@4.14.1	idna@3.18 typing-extensions@4.15.0
+python-r-strix	app	boto3@1.44.19 caido-sdk-client@0.2.0 cryptography@48.0.1 cvss@3.6 docker@7.1.0 google-auth@2.55.1 litellm@1.112.2 markdown-it-py@4.2.0 openai-agents@0.19.0 openai@2.53.0 pydantic-settings@2.14.2 pydantic@2.13.4 pypdf@6.14.2 pyyaml@6.0.3 reportlab@5.0.0 requests@2.34.2 rich@13.9.4
+python-r-strix	attrs@26.1.0	-
+python-r-strix	backoff@2.2.1	-
+python-r-strix	boto3@1.44.19	botocore@1.44.19 jmespath@1.1.0 s3transfer@0.19.0
+python-r-strix	botocore@1.44.19	jmespath@1.1.0 python-dateutil@2.9.0.post0 urllib3@2.7.0
+python-r-strix	caido-sdk-client@0.2.0	caido-server-auth@0.1.2 gql@4.0.0 pydantic@2.13.4
+python-r-strix	caido-server-auth@0.1.2	gql@4.0.0
+python-r-strix	certifi@2026.11.20	-
+python-r-strix	cffi@2.0.0	pycparser@3.0
+python-r-strix	charset-normalizer@3.4.7	-
+python-r-strix	click@8.4.2	-
+python-r-strix	cryptography@48.0.1	cffi@2.0.0
+python-r-strix	cvss@3.6	-
+python-r-strix	distro@1.9.0	-
+python-r-strix	docker@7.1.0	requests@2.34.2 urllib3@2.7.0
+python-r-strix	fastuuid@0.14.0	-
+python-r-strix	filelock@3.29.4	-
+python-r-strix	frozenlist@1.8.0	-
+python-r-strix	fsspec@2026.6.0	-
+python-r-strix	google-auth@2.55.1	cryptography@48.0.1 pyasn1-modules@0.4.2
+python-r-strix	gql@4.0.0	aiohttp@3.14.5 anyio@4.14.1 backoff@2.2.1 graphql-core@3.2.13 websockets@15.0.1 yarl@1.25.1
+python-r-strix	graphql-core@3.2.13	-
+python-r-strix	griffelib@2.1.0	-
+python-r-strix	h11@0.16.0	-
+python-r-strix	h2@4.4.1	hpack@4.2.0 hyperframe@6.1.0
+python-r-strix	hf-xet@1.5.1	-
+python-r-strix	hpack@4.2.0	-
+python-r-strix	httpcore@1.0.9	certifi@2026.11.20 h11@0.16.0
+python-r-strix	httpx-sse@0.4.3	-
+python-r-strix	httpx@0.28.1	anyio@4.14.1 certifi@2026.11.20 h2@4.4.1 httpcore@1.0.9 idna@3.18
+python-r-strix	huggingface-hub@1.21.0	click@8.4.2 filelock@3.29.4 fsspec@2026.6.0 hf-xet@1.5.1 httpx@0.28.1 packaging@26.2 pyyaml@6.0.3 tqdm@4.68.3 typer@0.25.1 typing-extensions@4.15.0
+python-r-strix	hyperframe@6.1.0	-
+python-r-strix	idna@3.18	-
+python-r-strix	importlib-metadata@8.9.0	zipp@4.1.0
+python-r-strix	jinja2@3.1.6	markupsafe@3.0.3
+python-r-strix	jiter@0.16.0	-
+python-r-strix	jmespath@1.1.0	-
+python-r-strix	jsonschema-specifications@2025.9.1	referencing@0.37.0
+python-r-strix	jsonschema@4.26.0	attrs@26.1.0 jsonschema-specifications@2025.9.1 referencing@0.37.0 rpds-py@2026.5.1
+python-r-strix	litellm@1.112.2	aiohttp@3.14.5 anyio@4.14.1 boto3@1.44.19 certifi@2026.11.20 click@8.4.2 fastuuid@0.14.0 filelock@3.29.4 httpx@0.28.1 huggingface-hub@1.21.0 importlib-metadata@8.9.0 jinja2@3.1.6 jsonschema@4.26.0 openai@2.53.0 packaging@26.2 pydantic-settings@2.14.2 pydantic@2.13.4 python-dotenv@1.2.2 pyyaml@6.0.3 tiktoken@0.13.0 tokenizers@0.23.1 typing-extensions@4.15.0
+python-r-strix	markdown-it-py@4.2.0	mdurl@0.1.2
+python-r-strix	markupsafe@3.0.3	-
+python-r-strix	mcp@1.28.1	anyio@4.14.1 httpx-sse@0.4.3 httpx@0.28.1 jsonschema@4.26.0 pydantic-settings@2.14.2 pydantic@2.13.4 pyjwt@2.13.0 python-multipart@0.0.32 sse-starlette@3.4.5 starlette@1.3.1 typing-extensions@4.15.0 typing-inspection@0.4.2 uvicorn@0.49.0
+python-r-strix	mdurl@0.1.2	-
+python-r-strix	multidict@6.7.1	-
+python-r-strix	openai-agents@0.19.0	griffelib@2.1.0 litellm@1.112.2 mcp@1.28.1 openai@2.53.0 pydantic@2.13.4 requests@2.34.2 typing-extensions@4.15.0 websockets@15.0.1
+python-r-strix	openai@2.53.0	anyio@4.14.1 distro@1.9.0 httpx@0.28.1 jiter@0.16.0 pydantic@2.13.4 sniffio@1.3.1 tqdm@4.68.3 typing-extensions@4.15.0
+python-r-strix	packaging@26.2	-
+python-r-strix	pillow@12.3.0	-
+python-r-strix	propcache@0.5.2	-
+python-r-strix	pyasn1-modules@0.4.2	pyasn1@0.6.4
+python-r-strix	pyasn1@0.6.4	-
+python-r-strix	pycparser@3.0	-
+python-r-strix	pydantic-core@2.46.4	typing-extensions@4.15.0
+python-r-strix	pydantic-settings@2.14.2	pydantic@2.13.4 python-dotenv@1.2.2 typing-inspection@0.4.2
+python-r-strix	pydantic@2.13.4	annotated-types@0.7.0 pydantic-core@2.46.4 typing-extensions@4.15.0 typing-inspection@0.4.2
+python-r-strix	pygments@2.20.0	-
+python-r-strix	pyjwt@2.13.0	cryptography@48.0.1
+python-r-strix	pypdf@6.14.2	-
+python-r-strix	python-dateutil@2.9.0.post0	six@1.17.0
+python-r-strix	python-dotenv@1.2.2	-
+python-r-strix	python-multipart@0.0.32	-
+python-r-strix	pyyaml@6.0.3	-
+python-r-strix	referencing@0.37.0	attrs@26.1.0 rpds-py@2026.5.1 typing-extensions@4.15.0
+python-r-strix	regex@2026.6.28	-
+python-r-strix	reportlab@5.0.0	charset-normalizer@3.4.7 pillow@12.3.0
+python-r-strix	requests@2.34.2	certifi@2026.11.20 charset-normalizer@3.4.7 idna@3.18 urllib3@2.7.0
+python-r-strix	rich@13.9.4	markdown-it-py@4.2.0 pygments@2.20.0
+python-r-strix	rpds-py@2026.5.1	-
+python-r-strix	s3transfer@0.19.0	botocore@1.44.19
+python-r-strix	shellingham@1.5.4	-
+python-r-strix	six@1.17.0	-
+python-r-strix	sniffio@1.3.1	-
+python-r-strix	sse-starlette@3.4.5	anyio@4.14.1 starlette@1.3.1
+python-r-strix	starlette@1.3.1	anyio@4.14.1 typing-extensions@4.15.0
+python-r-strix	tiktoken@0.13.0	regex@2026.6.28 requests@2.34.2
+python-r-strix	tokenizers@0.23.1	huggingface-hub@1.21.0
+python-r-strix	tqdm@4.68.3	-
+python-r-strix	typer@0.25.1	annotated-doc@0.0.4 click@8.4.2 rich@13.9.4 shellingham@1.5.4
+python-r-strix	typing-extensions@4.15.0	-
+python-r-strix	typing-inspection@0.4.2	typing-extensions@4.15.0
+python-r-strix	urllib3@2.7.0	-
+python-r-strix	uvicorn@0.49.0	click@8.4.2 h11@0.16.0
+python-r-strix	websockets@15.0.1	-
+python-r-strix	yarl@1.25.1	idna@3.18 multidict@6.7.1 propcache@0.5.2
+python-r-strix	zipp@4.1.0	-

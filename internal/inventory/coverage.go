@@ -75,7 +75,7 @@ func (f File) coverageSearch(raw json.RawMessage) map[string]any {
 	const pageBytes = 20 * 1024
 	size := 0
 	for i := range hits {
-		hits[i].CallChain = nil
+		hits[i].CallChain, hits[i].Route = nil, nil
 		hits[i].DependencyPath = nil
 		hits[i].Match = ""
 		hits[i].API = ""

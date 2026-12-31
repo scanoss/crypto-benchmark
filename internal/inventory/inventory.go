@@ -70,7 +70,23 @@ type Finding struct {
 	Reachability   string   `json:"reachability"`
 	DependencyPath []string `json:"dependency_path,omitempty"`
 	CallChain      []string `json:"call_chain,omitempty"`
-	EntryKind      string   `json:"entry_kind,omitempty"`
+	// Route replaces CallChain in a file built with routes.
+	Route     []Step `json:"route,omitempty"`
+	EntryKind string `json:"entry_kind,omitempty"`
+}
+
+// Step is one function of the first call chain, from the first one the export
+// names to the one that holds the finding.
+type Step struct {
+	Function string `json:"function"`
+	// File and Line are the function's declaration. Component is empty in the
+	// application's own code.
+	File      string `json:"file,omitempty"`
+	Line      int    `json:"line,omitempty"`
+	Component string `json:"component,omitempty"`
+	// CalledAt is the line of the call in the previous step's file. It is zero
+	// on the first step and where the export has no line, as for an import.
+	CalledAt int `json:"called_at,omitempty"`
 }
 
 // The decoding structs are lenient (unknown fields allowed) and declare only
@@ -106,6 +122,14 @@ type interimReport struct {
 
 type callgraph struct {
 	FindingGraphs []findingGraph `json:"finding_graphs"`
+	Functions     []struct {
+		FunctionName   string `json:"function_name"`
+		FilePath       string `json:"file_path"`
+		StartLine      int    `json:"start_line"`
+		DependencyInfo *struct {
+			PURL string `json:"purl"`
+		} `json:"dependency_info"`
+	} `json:"functions"`
 }
 
 type findingGraph struct {
@@ -120,12 +144,16 @@ type findingGraph struct {
 		} `json:"path"`
 	} `json:"dependency"`
 	CallChains [][]chainStep `json:"call_chains"`
+	// CallChainIndexes names the function of every step, the first included.
+	// A step alone names only the function a recorded call enters.
+	CallChainIndexes [][]int `json:"call_chain_indexes"`
 }
 
 type chainStep struct {
 	RootKind  string `json:"root_kind"`
 	EntryCall *struct {
 		FunctionName string `json:"function_name"`
+		Line         int    `json:"line"`
 	} `json:"entry_call"`
 	CryptoCall *struct {
 		FunctionName string `json:"function_name"`
@@ -138,7 +166,20 @@ var hex64 = regexp.MustCompile(`^[0-9a-fA-F]{64}$`)
 
 // Build normalizes an interim report and, when callgraphJSON is not empty,
 // its call graph export. Without a call graph every finding is "unknown".
+//
+// CallChain keeps the form of the first published inventories: it leaves out
+// the function a chain starts at, and every step without a recorded call.
+// BuildWithRoutes keeps them.
 func Build(entry string, interimJSON, callgraphJSON []byte) (File, error) {
+	return normalize(entry, interimJSON, callgraphJSON, false)
+}
+
+// BuildWithRoutes is Build with Finding.Route in place of Finding.CallChain.
+func BuildWithRoutes(entry string, interimJSON, callgraphJSON []byte) (File, error) {
+	return normalize(entry, interimJSON, callgraphJSON, true)
+}
+
+func normalize(entry string, interimJSON, callgraphJSON []byte, routes bool) (File, error) {
 	var rep interimReport
 	if err := json.Unmarshal(interimJSON, &rep); err != nil {
 		return File{}, fmt.Errorf("inventory: interim report: %w", err)
@@ -147,8 +188,8 @@ func Build(entry string, interimJSON, callgraphJSON []byte) (File, error) {
 		return File{}, fmt.Errorf("inventory: interim report tool.name is %q, want %q", rep.Tool.Name, "crypto-finder")
 	}
 	graphs := map[graphKey]findingGraph{}
+	var cg callgraph
 	if len(callgraphJSON) > 0 {
-		var cg callgraph
 		if err := json.Unmarshal(callgraphJSON, &cg); err != nil {
 			return File{}, fmt.Errorf("inventory: call graph: %w", err)
 		}
@@ -210,6 +251,13 @@ func Build(entry string, interimJSON, callgraphJSON []byte) (File, error) {
 			}
 			if g, ok := graphs[graphKey{a.FindingID, a.OccurrenceKey}]; ok {
 				applyGraph(&fd, g)
+				if routes {
+					route, err := cg.route(g)
+					if err != nil {
+						return File{}, fmt.Errorf("inventory: finding in %s:%d: %w", rf.FilePath, a.StartLine, err)
+					}
+					fd.CallChain, fd.Route = nil, route
+				}
 			}
 			f.Findings = append(f.Findings, fd)
 		}
@@ -253,6 +301,33 @@ func applyGraph(fd *Finding, g findingGraph) {
 	if len(fd.CallChain) > maxChainLen {
 		fd.CallChain = fd.CallChain[:maxChainLen]
 	}
+}
+
+// route is g's first call chain with every function the export names.
+func (cg *callgraph) route(g findingGraph) ([]Step, error) {
+	if len(g.CallChains) == 0 || len(g.CallChainIndexes) == 0 {
+		return nil, nil
+	}
+	chain, indexes := g.CallChains[0], g.CallChainIndexes[0]
+	if len(chain) != len(indexes) {
+		return nil, fmt.Errorf("call chain has %d steps and %d indexes", len(chain), len(indexes))
+	}
+	steps := make([]Step, 0, len(chain))
+	for i, index := range indexes {
+		if index < 0 || index >= len(cg.Functions) {
+			return nil, fmt.Errorf("call chain index %d is outside the %d functions", index, len(cg.Functions))
+		}
+		fn := cg.Functions[index]
+		s := Step{Function: fn.FunctionName, File: fn.FilePath, Line: fn.StartLine}
+		if fn.DependencyInfo != nil {
+			s.Component = fn.DependencyInfo.PURL
+		}
+		if i > 0 && chain[i].EntryCall != nil {
+			s.CalledAt = chain[i].EntryCall.Line
+		}
+		steps = append(steps, s)
+	}
+	return steps, nil
 }
 
 func appendName(chain []string, name string) []string {

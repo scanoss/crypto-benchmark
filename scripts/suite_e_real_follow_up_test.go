@@ -288,10 +288,12 @@ func TestRealTransitiveAudit(t *testing.T) {
 	if _, err := exec.LookPath("python3"); err != nil {
 		t.Skip("python3 unavailable")
 	}
-	const script = "results/agents/suite-e-real/2026-12-31-dependency-follow-up/transitive/test_analyze.py"
-	cmd := exec.Command("python3", "-B", script)
-	cmd.Dir = ".."
-	if out, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("replay transitive reachability: %v: %s", err, out)
+	const dir = "results/agents/suite-e-real/2026-12-31-dependency-follow-up/"
+	for _, script := range []string{"transitive/test_analyze.py", "transitive/java-python/test_audit.py", "routes/test_check.py"} {
+		cmd := exec.Command("python3", "-B", dir+script)
+		cmd.Dir = ".."
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Errorf("%s: %v: %s", script, err, out)
+		}
 	}
 }

@@ -1,0 +1,26 @@
+// Write the edges Gradle resolves for the application's runtime classpath,
+// and the modules on that classpath. No artifact of the scanner is read.
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+gradle.projectsLoaded {
+    def root = gradle.rootProject
+    root.tasks.create(name: 'cbenchEdges') {
+        doLast {
+            def app = root.allprojects.find { it.projectDir.path == System.getenv('CBENCH_MODULE') }
+            def runtime = app.configurations.runtimeClasspath.incoming
+            def name = { it instanceof ModuleComponentIdentifier ? "${it.group}:${it.module}@${it.version}" : 'app' }
+            def edges = new TreeSet()
+            runtime.resolutionResult.allComponents { from ->
+                from.dependencies.each { edge ->
+                    if (edge.constraint) return
+                    if (!edge.hasProperty('selected')) throw new GradleException("Unresolved ${edge}")
+                    def pair = [name(from.id), name(edge.selected.id)]
+                    if (pair[0] != pair[1]) edges << pair.join('\t')
+                }
+            }
+            new File('/results/edges.tsv').text = edges.join('\n') + '\n'
+            def modules = runtime.artifacts.artifacts.collect { name(it.id.componentIdentifier) }.findAll { it != 'app' } as TreeSet
+            new File('/results/classpath.txt').text = modules.join('\n') + '\n'
+        }
+    }
+}

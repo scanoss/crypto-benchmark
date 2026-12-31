@@ -534,6 +534,46 @@ Direct means one hop, transitive two or more. If an equality check fails, publis
 
 Conductor's archived hybrid inventory holds no dependency result. Report it as it is and, separately, on the [recovered inventory](results/agents/suite-e-real/2026-12-31-dependency-follow-up/java-recovery/) with its own agent runs. Do not combine the two.
 
+### Transitive evidence track
+
+Registered on 2026-12-31, before any session. This becomes the main track of suite E. It measures what an inventory mined ahead of time adds when the cryptography is inside a dependency's code, which the application's repository does not hold.
+
+**Question.** For the algorithms of the [real-dependency question](#suite-e-real-dependencies), list each use inside a dependency. For each, state whether the application reaches it. When it does, name the application function that starts the path, every call on the way with file and line, and the conditions that must hold.
+
+**Arms.** All have the application's repository and the same prompt, model, image and limits.
+
+| Arm | Dependency sources | Inventory with [routes](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/) |
+|---|---|---|
+| N | None prepared. The container can reach the public package registries of the application's ecosystem, and nothing else besides the model | No |
+| I | As in N | Yes |
+| A | Prepared on disk | No |
+| C | Prepared on disk | Yes |
+
+The main comparison is I against N, the case of a team that has only its own repository. C against A shows what the inventory adds when somebody has already collected the sources. Arm N is not blocked from doing the work. It has to find and download the code, and that cost is part of the result.
+
+**Applications.** Two sets, never pooled.
+
+1. *Known set:* the nine applications already used. Their Go sites served to improve the detection rules, so their results describe the change and cannot support a claim about new code.
+2. *Held-out set:* two new applications per language, Go, Java and Python. Repeat the [selection](#suite-e-real-dependencies) search on the day it starts, with the same filters, and take the first two that pass and that no earlier list examined. Examine at most 60 more per language and publish fewer if fewer pass. The annotators' draw takes up to 15 undetermined sites from transitive dependencies, before any direct one. Select the applications, build their keys and commit both after the scanner and ruleset below are released, and before scanning them. No rule, engine or prompt change may follow from them. The headline uses this set only.
+
+**Pins.** Use a released crypto-finder and ruleset, and record the date of the service's data. No local build. Start only when the fixes from this follow-up are released, and name them in the run set. Use `claude-sonnet-5-5`, three repetitions per arm, one session at a time.
+
+**Scoring.** The location and verdict rules do not change. Report each level on its own, by direct and transitive depth, with reachable and unreachable sites apart. Depth follows the registered audits of [Go](#transitive-reachability-in-the-real-go-builds) and [Java and Python](#transitive-reachability-in-the-real-java-and-python-builds).
+
+1. **Located.** The site, at the pinned version.
+2. **Verdict.** Located with the right verdict.
+3. **Entry.** A reachable site, with an application function and a line in it that names the first dependency function of the path.
+4. **Path.** Level 3, and every step names its callee at the stated file and line. The [step check](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/check.py) decides this for agents and scanner alike, always against the prepared sources.
+5. **Conditions.** Two annotators judge up to 15 sites per application that some arm brought to level 4, without seeing the arm. A condition counts when it is on the path and stated the right way round. Report wrong and omitted conditions.
+
+Report recall at every level. Report precision at levels 2 to 4 as the share of assessed claims that hold, including claims outside the key when their steps can be checked. A path with a false step is a wrong path, not a missing one.
+
+**Cost.** For each session report minutes, list price, tokens, tool calls and bytes downloaded. Report the scan's own time beside them, and I and C both with and without it. State whether the service already held the dependency's graph, because a graph mined ahead moves work elsewhere and does not remove it.
+
+**Reading it.** Give I minus N and C minus A per application with their counts. With at most six held-out applications there is no significance test. Publish the first complete run whatever it shows. If N or A is better at a level, say so in the headline table.
+
+Six applications, four arms and three repetitions make 72 sessions for the held-out set, and 108 for the known set. Run the held-out set first.
+
 ## Crypto Finder v1 replication
 
 Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
@@ -775,3 +815,6 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-31 | Specify a [Gradle version check](#gradle-version-check) after examining Conductor claim failures. | A scan of a whole multi-project build can pin another version from the runtime of the application being evaluated. |
 | 2026-12-31 | Specify a separate [version review](#explicit-version-review) after inspecting Conductor claims and Gradle resolution. | Measure how many citations receive credit at a different explicit version of the same dependency. |
 | 2026-12-31 | Specify [transitive reachability in the real Go builds](#transitive-reachability-in-the-real-go-builds) before grouping existing results by depth. | Assess evidence for indirect dependencies without using the scanner to define the denominator. |
+| 2026-12-31 | Specify [transitive reachability in the real Java and Python builds](#transitive-reachability-in-the-real-java-and-python-builds) before grouping their results by depth. | Cover the other four applications. Their package managers define depth, so the counts stay apart from the Go ones. |
+| 2026-12-31 | Report that the converter [dropped the application function](results/agents/suite-e-real/2026-12-31-dependency-follow-up/routes/) from every call chain, and add `agent-inventory --routes`. Found after all the comparisons of the real track. | The agents never had the evidence that this track should measure. Published inventories and scores stay as they are. |
+| 2026-12-31 | Register the [transitive evidence track](#transitive-evidence-track) as the main track of suite E, before any session. | Measure the entry function, path and conditions, and include an arm without prepared dependency sources. |
