@@ -114,6 +114,7 @@ func TestFollowUpTranscript(t *testing.T) {
 	var b bytes.Buffer
 	gz := gzip.NewWriter(&b)
 	for _, event := range []string{
+		`{"type":"system","subtype":"init","mcp_servers":[{"name":"inventory","status":"connected"}]}`,
 		`{"type":"result","subtype":"success","result":"{\"claims\":[]}","total_cost_usd":1}`,
 		`{"type":"system","subtype":"task_notification"}`,
 		`{"type":"result","subtype":"success","result":"done","total_cost_usd":2}`,
@@ -132,6 +133,11 @@ func TestFollowUpTranscript(t *testing.T) {
 	if err := checkFollowUpTranscript(dir, run); err != nil {
 		t.Fatal(err)
 	}
+	run.Record.APISeconds = 1
+	if err := checkFollowUpTranscript(dir, run); err == nil {
+		t.Fatal("accepted incorrect API time")
+	}
+	run.Record.APISeconds = 0
 	run.Record.CostReported = 1
 	if err := checkFollowUpTranscript(dir, run); err == nil {
 		t.Fatal("accepted old usage")

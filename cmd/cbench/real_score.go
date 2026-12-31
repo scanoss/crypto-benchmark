@@ -205,7 +205,11 @@ func checkFollowUpTranscript(dir string, run agentscore.Run) error {
 	if err != nil {
 		return err
 	}
+	if !out.Started || out.InventoryUp != (r.Arm != "A") {
+		return fmt.Errorf("real-score: transcript disagrees with inventory access in %s", run.Key().Dir())
+	}
 	if !out.HasResult || out.Answer != run.Answer || out.CostUSD != r.CostReported ||
+		out.Turns != r.Turns || out.APISeconds != r.APISeconds || out.Denials != r.Denials ||
 		!maps.Equal(out.Models, r.Tokens) || !maps.Equal(out.ToolCalls(), r.ToolCalls) {
 		return fmt.Errorf("real-score: transcript disagrees with saved answer or usage in %s", run.Key().Dir())
 	}
