@@ -10,12 +10,13 @@ tmp=$(mktemp -d "$out/tmp.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 edges() {
     local entry=$1 cand=$2 module=$3 image=$4
-    local pin
+    local pin cache
     pin=$(awk -v program="$entry:" '/^  [a-z]+-r-/ {active=($1==program)} active && /^    commit: /{print $2}' corpus/suite-e-real.yaml)
     test "$(git -C "$work/real/$entry/app" rev-parse HEAD)" = "$pin"
     mkdir -p "$out/$entry" "$tmp/$entry/app" "$tmp/$entry/home/.gradle"
     git -C "$work/real/$entry/app" archive "$pin" | tar -xf - -C "$tmp/$entry/app"
-    cp -a --reflink=auto "$work/cand-java/$cand/home/.gradle/"{caches,wrapper} "$tmp/$entry/home/.gradle/"
+    cache=$tmp/$entry/home
+    (cd "$work/cand-java/$cand/home" && cp -a --reflink=auto .gradle/caches .gradle/wrapper "$cache/.gradle/")
     docker run --rm --init --pull=never --network none --memory 3g --memory-swap 3g --cpus 2 --cpu-shares 128 \
         --cap-drop ALL --user "$(id -u):$(id -g)" -e HOME=/out/home -e GRADLE_USER_HOME=/out/home/.gradle \
         -e CBENCH_MODULE="/out/build/$module" -v "$tmp/$entry/home:/out/home" -v "$tmp/$entry/app:/out/build" \
