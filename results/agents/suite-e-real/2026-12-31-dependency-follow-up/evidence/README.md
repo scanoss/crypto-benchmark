@@ -16,6 +16,21 @@ The `inventory` field describes the dependency records a tool could have returne
 | `mixed` | The exact candidates include both unknown and contrary verdicts. |
 | `correct` | The matcher assigned an exact record with the right verdict. |
 
+## Calls in a represented dependency with no exact inventory match
+
+The [61-site list](gaps.tsv) joins the diagnostic site numbers to the frozen key. Run `go test ./internal/realscore -run TestCommittedInventoryGaps` to check every field. The list covers `no_file`, `no_overlap`, `other_family` and `assigned_elsewhere`. It excludes the 100 sites without any record assigned to the dependency. The counts below group gaps after observing the results. They do not change the key.
+
+| Call in the key | Sites | A exact over five runs | C exact over five runs |
+|---|---:|---:|---:|
+| Go `crypto/elliptic` or `crypto/ecdh` curve selectors (P224, P256, P384, P521) | 19 | 4 | 0 |
+| Java `KeyFactory.getInstance` | 10 | 20 | 0 |
+| Go `(*crypto/rsa.PrivateKey).Public` | 6 | 6 | 0 |
+| Go `crypto/rsa.EncryptOAEP` | 2 | 8 | 2 |
+| Other calls | 24 | 4 | 0 |
+| **Total** | **61** | **42** | **2** |
+
+The benchmark includes calls that create a cryptographic object. A scanner can report the operation that uses that object on a different line. For example, eight of ten factory sites had no overlapping record. Two had a key-material record with no family. Both `EncryptOAEP` sites had an algorithm record with an API name but no normalized algorithm family. The remaining mismatches include a Java `SHA` label compared with `SHA-1`. The matcher cannot recover missing family names from source or resolve an underspecified key. Keep these cases separate from a failed scan.
+
 ## Unknown verdicts
 
 [unknown.tsv](unknown.tsv) maps the 51 unknown sites to the 53 matching public inventory ordinals and the reason in the original callgraph. A site with multiple candidate records counts once. The candidates agree on the reason in every such case. `inventory_ordinals` lists the one-based integers from the [served inventory](../../inventory-v1.11.1-v2.0.18-hybrid/README.md), independent of the site's key number.
