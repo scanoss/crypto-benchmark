@@ -154,6 +154,8 @@ Median host time per repository question fell from 16.7 to 13.2 seconds with the
 
 The [real dependency experiment](results/agents/suite-e-real.md) uses nine applications, a question about reachability and 267 labelled dependency sites. Five repetitions per application and arm give 135 sessions. With code, inventory and both, respectively, recall requiring an **exact location and correct verdict** was 49.3% / 20.9% / 36.3%. The [scan log](results/agents/suite-e-real/inventory-v1.11.1-v2.0.18-hybrid/README.md) lists two missing target ecosystems and one memory kill. These cases stay in the results.
 
+The [follow-up investigation](results/agents/suite-e-real-diagnosis.md) traces the original 169 lost matches to individual sites. It compares two inventory tools on the same nine snapshots, then repeats the comparison on recovered inventories for Memos, rclone and Conductor. See the [replay instructions](results/agents/suite-e-real/2026-12-31-dependency-follow-up/README.md) to verify the scores without running an agent.
+
 #### First run sets, 2026-12-21
 
 The same agent (Claude Code 2.1.352, `claude-sonnet-5-5`) answers three post-quantum questions on the 10 suite C repositories and one reachability question on the 30 suite B fixtures, in three arms: the code alone, the crypto-finder inventory alone, and both. 540 runs, scored on 2026-12-21.
@@ -293,10 +295,15 @@ scripts/run-agent-suite-e.sh "$CF_BIN" "$WORK" "$RUN_ID" "$MODEL" \
 | `cbench score --tool NAME [--predictions DIR] [--format json] [--out FILE]` | Validates the benchmark, then scores the predictions. |
 | `cbench unique --run LABEL=DIR/TOOL --run ... [--out FILE]` | Counts, per run, the `pool` assets it matched and those no other compared run matched. |
 | `cbench agent-inventory --entry ID --input INTERIM [--callgraph FILE] --out FILE` | Suite E: turns one crypto-finder scan into the inventory file an agent arm reads, without rule ids. |
+| `cbench agent-additions --language L --deps DIR --inventory FILE --answer FILE` | Check an answer for missing source files, conflicting dependency names or mismatched versions. Propose additional calls with literal evidence in the versioned sources. The original answer stays intact. See the [example](results/agents/suite-e-real/2026-12-31-dependency-follow-up/README.md#adding-evidence-after-independent-search). |
 | `cbench agent-mcp --inventory FILE` | Suite E: serves one inventory file, read-only, over the Model Context Protocol on standard input and output. |
 | `cbench agent-run --out RUN_DIR --model MODEL --corpus DIR --deps DIR --inventory DIR [--stop-at-usage ...]` | Suite E: runs every entry, question, arm and repetition as a fresh agent session. Skips finished runs, so it is safe to rerun. |
 | `cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]` | Suite E: lists the crypto calls in a Go program's dependencies and whether the program reaches them, with the Go type checker and no tool under test. |
+| `cbench dep-key --dir DIR --function-literals` | Audit callbacks using the innermost function. The frozen key uses the default declaration-level analysis. |
 | `cbench real-score --require-complete --run DIR --deps DIR --inventory DIR` | Suite E: scores a run set of the real-dependencies track against its key and writes `runs.jsonl` and `score.md`. |
+| `cbench real-score --follow-up SET --run DIR --deps DIR --inventory DIR` | Verify and score the matched control or coverage runs. Choose `control` or `coverage` and use the `go-` or `java-` prefix for the separate recovery checks. |
+| `cbench real-score --inventory-entry ID --deps DIR --inventory DIR` | Measure the evidence available in one inventory without agent answers. |
+| `cbench real-score` with `--diagnose`, `--unlocated`, `--component-check` or `--supplement-check` | Add one flag to a scoring command with an inventory for read-only TSV output. The component check reports file-name collisions with missing dependencies and explicit version mismatches. The addition check requires a control follow-up. |
 | `cbench agent-proxy --allow HOST:PORT` | Suite E: the one way out of the network that `agent-run --container IMAGE` puts its agents in. |
 | `cbench agent-judge --run RUN_DIR --corpus DIR --model MODEL` | Suite E: adjudicates the claims the ground truth cannot decide and draws the agreement samples. |
 | `cbench agent-score --run RUN_DIR --corpus DIR` | Suite E: scores every run and writes `runs.jsonl`, `items.tsv` and `score.md`. |

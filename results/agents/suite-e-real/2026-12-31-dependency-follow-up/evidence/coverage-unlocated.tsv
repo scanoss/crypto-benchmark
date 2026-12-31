@@ -1,0 +1,12 @@
+entry	arm	repetition	claim	component_resolved	inventory_ordinals	valid_span
+go-r-gitea	C	2	21	false	966,967	true
+go-r-gitea	C	2	22	false	973,974	true
+go-r-gitea	C	2	23	false	979,980	true
+go-r-gitea	C	2	24	false	981,982	true
+go-r-gitea	C	2	208	false	1037	true
+go-r-gitea	C	2	209	false	1038	true
+go-r-prometheus	C	2	66	false	441	true
+go-r-prometheus	C	3	64	false	439	true
+go-r-prometheus	C	3	65	false	441	true
+go-r-prometheus	C	3	66	false	442	true
+go-r-prometheus	C	3	84	false	571,572	true

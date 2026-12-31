@@ -18,7 +18,7 @@ var purl = regexp.MustCompile(`^pkg:[a-z]+/`)
 
 // component resolves a claim's component to a module of the entry. rest is
 // what follows the module's name: the directory of a package inside it.
-func (e *Entry) component(c string) (module, rest string, ok bool) {
+func (e *sourceIndex) component(c string) (module, rest string, ok bool) {
 	c = strings.TrimPrefix(purl.ReplaceAllString(strings.TrimSpace(c), ""), "deps/")
 	c, _, _ = strings.Cut(c, "?")
 	c = strings.ReplaceAll(c, "%2F", "/")
@@ -51,13 +51,16 @@ func (e *Entry) component(c string) (module, rest string, ok bool) {
 	return "", "", false
 }
 
-func (e *Entry) holds(module, file string) bool { return slices.Contains(e.files[file], module) }
+func (e *sourceIndex) holds(module, file string) bool { return slices.Contains(e.files[file], module) }
 
 // Go archives can report the path below the module host, for example
 // a/sub@v2/c.go inside x.org/a/sub@v2. Check the full prefix against
 // the indexed source directory. Never match an arbitrary suffix or basename.
-func (e *Entry) goArchiveFile(module, component, file string) (string, bool) {
-	archive := e.goArchives[e.normal(module)]
+func (e *sourceIndex) goArchiveFile(module, component, file string) (string, bool) {
+	if e.Language != corpus.Go {
+		return "", false
+	}
+	archive := e.archives[e.normal(module)]
 	_, version, ok := strings.Cut(archive, "@")
 	if !ok {
 		return "", false
@@ -80,7 +83,7 @@ func (e *Entry) goArchiveFile(module, component, file string) (string, bool) {
 }
 
 // locate finds the dependency file a claim names.
-func (e *Entry) locate(c suitee.Claim) (place, bool) {
+func (e *sourceIndex) locate(c suitee.Claim) (place, bool) {
 	file := strings.TrimPrefix(c.File, "deps/")
 	if i := strings.Index(file, "site-packages/"); i >= 0 {
 		file = file[i+len("site-packages/"):]
@@ -113,7 +116,9 @@ func (e *Entry) locate(c suitee.Claim) (place, bool) {
 	if m, rest, ok := e.component(file); ok && e.holds(m, rest) {
 		return place{m, rest}, true
 	}
-	if ms := e.files[file]; len(ms) == 1 {
+	// The original scorer also took this path when a named component
+	// failed to resolve. The audit disables only that case.
+	if ms := e.files[file]; len(ms) == 1 && (c.Component == "" || !e.rejectUnresolvedNames) {
 		return place{ms[0], file}, true
 	}
 	return place{}, false

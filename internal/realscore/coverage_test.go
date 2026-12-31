@@ -66,4 +66,9 @@ func TestInventoryBreakdown(t *testing.T) {
 			t.Fatalf("missing %s in %s", want, got)
 		}
 	}
+
+	results = results[3:]
+	if got := report(); !strings.Contains(got, "| Inventory evidence | Sites | C |\n|---|---:|---:|") || !strings.Contains(got, "| No exact match | 1 | 1.000 (1/1) |\n") {
+		t.Fatalf("single-condition report includes other arms: %s", got)
+	}
 }

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "real",
+  "entry": "python-r-moneyprinterturbo",
+  "question": "dep-reach-real",
+  "arm": "A",
+  "repetition": 1,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-31T02:05:40.6088582Z",
+  "seconds": 92.619588762,
+  "api_seconds": 89.895,
+  "turns": 16,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 30,
+      "output": 13305,
+      "cache_write_5m": 0,
+      "cache_write_1h": 50067,
+      "cache_read": 462123
+    }
+  },
+  "cost_usd": 0.3795903,
+  "cost_usd_reported": 0.3795903,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 15
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 2,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

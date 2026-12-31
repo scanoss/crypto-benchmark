@@ -704,3 +704,33 @@ func TestUsageCap(t *testing.T) {
 		t.Errorf("no caps, got %v", err)
 	}
 }
+
+func TestResultAfterTaskNotification(t *testing.T) {
+	const answer = `{"type":"result","subtype":"success","result":"audit\n{\"claims\":[]}","num_turns":15,"duration_api_ms":2000,"modelUsage":{"m":{"outputTokens":42}}}`
+	const notice = `{"type":"system","subtype":"task_notification"}`
+	const trailing = `{"type":"result","subtype":"success","result":"That background job finished.","num_turns":1,"duration_api_ms":2300,"modelUsage":{"m":{"outputTokens":57}}}`
+	const next = `{"type":"result","subtype":"success","result":"revised\n{\"claims\":[]}"}`
+	const failed = `{"type":"result","subtype":"error","is_error":true,"result":"run failed"}`
+	for _, tc := range []struct {
+		name   string
+		events []string
+		want   string
+	}{
+		{"notice after answer", []string{answer, notice, `{"type":"system","subtype":"init"}`, trailing}, "audit\n{\"claims\":[]}"},
+		{"notice before answer", []string{notice, answer, trailing}, "That background job finished."},
+		{"revised claims", []string{answer, notice, next}, "revised\n{\"claims\":[]}"},
+		{"failure", []string{answer, notice, failed}, "run failed"},
+		{"no claims", []string{trailing, notice, trailing}, "That background job finished."},
+		{"plain second result", []string{answer, trailing}, "That background job finished."},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := (ClaudeCode{}).Parse(strings.NewReader(strings.Join(tc.events, "\n")))
+			if err != nil || got.Answer != tc.want {
+				t.Fatalf("answer %q, err %v, want %q", got.Answer, err, tc.want)
+			}
+			if tc.name == "notice after answer" && (got.Models["m"].Output != 57 || got.APISeconds != 2.3) {
+				t.Fatalf("lost cumulative usage: %+v", got)
+			}
+		})
+	}
+}

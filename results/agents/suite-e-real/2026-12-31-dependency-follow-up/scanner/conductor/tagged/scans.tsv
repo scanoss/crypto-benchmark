@@ -1,0 +1,2 @@
+entry	started_utc	gradle_seconds	seconds	findings	exit	peak_bytes	swap_peak_bytes	oom_kills
+java-r-conductor	2026-12-31T03:10:09Z	0	206	0	137	12884901888	0	1

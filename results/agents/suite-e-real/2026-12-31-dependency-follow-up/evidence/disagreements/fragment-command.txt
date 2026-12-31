@@ -1,0 +1,1 @@
+systemd-run --user --scope --quiet -p MemoryMax=2G -p MemorySwapMax=0 -p CPUQuota=75% -p CPUWeight=10 -p IOWeight=10 nice -n 17 env GOMEMLIMIT=1250MiB ${CF} scan --languages python --ruleset-version v2.0.18 --export-graph-fragment ${OUT}/fragment.json --output ${OUT}/report.json ${WORK}/real/python-r-strix/deps/reportlab@5.0.0

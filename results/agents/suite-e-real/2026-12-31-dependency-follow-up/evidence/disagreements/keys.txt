@@ -1,0 +1,10 @@
+go version go1.27.5 linux/amd64
+go-r-gitea .
+reachable=7 unreachable=26 undetermined=129 modules=23
+github.com/minio/md5-simd	md5.go	42	undetermined
+github.com/minio/minio-go/v7	utils.go	646	undetermined
+golang.org/x/oauth2	jws/jws.go	160	unreachable
+go-r-prometheus ./cmd/prometheus
+reachable=2 unreachable=23 undetermined=41 modules=17
+github.com/oracle/oci-go-sdk/v65	common/auth/federation_client.go	644	unreachable
+golang.org/x/oauth2	jws/jws.go	160	undetermined

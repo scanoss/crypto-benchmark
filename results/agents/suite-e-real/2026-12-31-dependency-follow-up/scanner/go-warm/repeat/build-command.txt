@@ -1,0 +1,1 @@
+go build -ldflags -X\ github.com/scanoss/crypto-finder/internal/version.Version=1.12.0+hybrid.4353df60\ -X\ github.com/scanoss/crypto-finder/internal/version.GitCommit=4353df60e6bd3758acc7e0266a226f404ca58d4d -o ${CF} ./cmd/crypto-finder

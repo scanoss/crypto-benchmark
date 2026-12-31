@@ -1,0 +1,3 @@
+entry	started_utc	gradle_seconds	seconds	findings	exit	peak_bytes	swap_peak_bytes	oom_kills
+go-r-memos	2026-12-31T04:19:04Z	0	75	1053	0	8924790784	0	0
+go-r-rclone	2026-12-31T04:20:39Z	0	150	2229	0	11131232256	0	0

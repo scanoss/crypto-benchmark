@@ -1,0 +1,21 @@
+entry	arm	repetition	claim	component_resolved	inventory_ordinals	valid_span
+java-r-conductor	A	1	13	true		true
+java-r-conductor	A	1	17	true		true
+java-r-conductor	A	1	30	true		true
+java-r-conductor	C	1	11	false	489	true
+java-r-conductor	C	1	12	false	490	true
+java-r-conductor	C	1	13	false	500	true
+java-r-conductor	C	1	37	false	3032,3033,3034	true
+java-r-conductor	C	1	38	false	3107,3108,3109,3110	true
+java-r-conductor	C	1	39	false	3104	true
+java-r-conductor	C	1	40	false	3105	true
+java-r-conductor	C	2	34	false	3032,3033,3034	true
+java-r-conductor	C	2	35	false	3107,3108,3109,3110	true
+java-r-conductor	C	2	45	false	3104	true
+java-r-conductor	C	2	46	false	3105	true
+java-r-conductor	C	2	54	false	489	true
+java-r-conductor	C	2	55	false	490	true
+java-r-conductor	C	2	56	false	500	true
+java-r-conductor	C	3	14	false	489	true
+java-r-conductor	C	3	15	false	490	true
+java-r-conductor	C	3	16	false	500	true

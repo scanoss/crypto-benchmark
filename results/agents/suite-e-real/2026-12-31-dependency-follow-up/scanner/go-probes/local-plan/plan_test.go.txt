@@ -1,0 +1,52 @@
+// Check local fallback selection using only the two public Go manifests.
+package cli
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	pr "github.com/scanoss/reach/cryptoreach"
+)
+
+func TestLocalRecoveryPlan(t *testing.T) {
+	t.Run("preparedGoCache", checkPlans)
+	t.Run("emptyGoCache", func(t *testing.T) {
+		t.Setenv("GOMODCACHE", t.TempDir())
+		checkPlans(t)
+	})
+}
+func checkPlans(t *testing.T) {
+	const pkg = "pkg:golang/google.golang.org/api"
+	base := os.Getenv("PUBLIC_TREES")
+	if base == "" {
+		t.Fatal("PUBLIC_TREES is required")
+	}
+	for _, e := range []string{"go-r-memos", "go-r-rclone"} {
+		plan, _, err := planGoReachability(t.Context(), nil, filepath.Join(base, e, "app"), nil)
+		if err != nil || plan == nil {
+			t.Fatalf("resolve %s: %v", e, err)
+		}
+		req, err := plan.closure.Request(nil, nil, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		in := pr.Request{SchemaVersion: req.SchemaVersion, CallSites: req.CallSites}
+		var all []string
+		var edges int
+		for _, d := range req.Dependencies {
+			in.Dependencies = append(in.Dependencies, pr.Dependency{Purl: d.Purl, Version: d.Version, Direct: d.Direct, Requires: d.Requires, Markers: d.Markers, Extras: d.Extras})
+			all = append(all, d.Purl)
+			edges += len(d.Requires)
+		}
+		resolved, rejected := pr.NewPlan(in, pr.DefaultLimits)
+		if rejected != nil {
+			t.Fatal("plan rejected")
+		}
+		missing := fallbackMineKeys(resolved, []string{pkg})
+		if len(missing) == 0 {
+			t.Fatal("pin not found")
+		}
+		t.Logf("%s pins=%d requires_edges=%d all_missing=%d one_missing=%d", e, len(all), edges, len(fallbackMineKeys(resolved, all)), len(missing))
+	}
+}

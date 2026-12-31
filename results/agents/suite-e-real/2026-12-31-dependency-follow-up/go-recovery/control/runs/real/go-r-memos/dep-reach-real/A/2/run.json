@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "track": "real",
+  "entry": "go-r-memos",
+  "question": "dep-reach-real",
+  "arm": "A",
+  "repetition": 2,
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "started_at": "2026-12-31T04:47:04.222694599Z",
+  "seconds": 137.741441809,
+  "api_seconds": 133.346,
+  "turns": 19,
+  "tokens": {
+    "claude-sonnet-5-5": {
+      "input": 36,
+      "output": 17960,
+      "cache_write_5m": 0,
+      "cache_write_1h": 52744,
+      "cache_read": 603528
+    }
+  },
+  "cost_usd": 0.4510008,
+  "cost_usd_reported": 0.45100080000000003,
+  "pricing_date": "2026-12-21",
+  "tool_calls": {
+    "Bash": 18
+  },
+  "permission_denials": 0,
+  "network_commands": 0,
+  "outside_path_calls": 4,
+  "container": "sha256:0d99bc9e0471f0227c37ad4d9a48367d4e931ff6c4e863ff2cd36c328290313c",
+  "workdir_dirty": false
+}

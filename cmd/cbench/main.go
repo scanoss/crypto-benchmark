@@ -30,10 +30,12 @@ const usage = `usage:
   cbench score --tool NAME [--root DIR] [--overlay DIR] [--predictions DIR] [--format md|json] [--out FILE]
   cbench unique --run LABEL=DIR/TOOL [--run ...] [--root DIR] [--overlay DIR] [--format md|json] [--out FILE]
   cbench agent-inventory --entry ID --input INTERIM.json [--callgraph CALLGRAPH.json] --out FILE
+  cbench agent-additions --language go|java|python --deps DIR --inventory FILE --answer FILE
   cbench agent-mcp --inventory FILE
   cbench agent-run --out DIR --model M --corpus DIR --deps DIR --inventory DIR [--agent NAME] [--effort E] [--track T,...] [--entry ID,...] [--question Q,...] [--arm A,...] [--repetitions N] [--parallel N] [--timeout D] [--max-budget-usd N] [--container IMAGE] [--root DIR] [--dry-run]
-  cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]
-  cbench real-score --run DIR --deps DIR
+  cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE] [--function-literals]
+  cbench real-score --run DIR --deps DIR [--inventory DIR] [--require-complete] [--diagnose|--unlocated|--component-check|--supplement-check] [--follow-up control|coverage|go-control|go-coverage|java-control|java-coverage] [--root DIR]
+  cbench real-score --inventory-entry ENTRY --inventory DIR --deps DIR [--root DIR]
   cbench agent-proxy --allow HOST:PORT [--listen ADDR]
   cbench agent-judge --run DIR --corpus DIR [--model M] [--parallel N] [--root DIR] [--dry-run]
   cbench agent-score --run DIR --corpus DIR [--inventory DIR] [--root DIR]
@@ -52,6 +54,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "agent-inventory":
 		return runAgentInventory(args[1:], stdout, stderr)
+	case "agent-additions":
+		return runAgentAdditions(args[1:], stdout, stderr)
 	case "agent-mcp":
 		return runAgentMCP(args[1:], os.Stdin, stdout, stderr)
 	case "agent-run":

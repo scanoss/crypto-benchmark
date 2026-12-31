@@ -20,7 +20,15 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		arm   map[string]*tally
 	}
 	groups := []group{{name: "No exact match"}, {name: "Exact, wrong or unknown verdict"}, {name: "Exact, correct verdict"}}
-	arms := []string{"A", "B", "C"}
+	var arms []string
+	for _, id := range []string{"A", "B", "C"} {
+		for _, r := range results {
+			if r.Record.Arm == id {
+				arms = append(arms, id)
+				break
+			}
+		}
+	}
 	for i := range groups {
 		groups[i].arm = map[string]*tally{}
 		for _, arm := range arms {
@@ -28,27 +36,9 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		}
 	}
 	for id, entry := range entries {
-		data, err := os.ReadFile(filepath.Join(dir, id+".json"))
+		claims, err := inventoryClaims(dir, id)
 		if err != nil {
 			return "", err
-		}
-		inv, err := inventory.Parse(data)
-		if err != nil {
-			return "", fmt.Errorf("inventory for %s: %w", id, err)
-		}
-		if inv.Entry != id {
-			return "", fmt.Errorf("inventory for %s belongs to %s", id, inv.Entry)
-		}
-		var claims []suitee.Claim
-		for _, f := range inv.Findings {
-			if f.Origin != inventory.OriginDependency {
-				continue
-			}
-			algorithm := f.Algorithm
-			if algorithm == "" {
-				algorithm = f.Family
-			}
-			claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
 		}
 		for i, hit := range entry.Score(claims).Hits {
 			g := &groups[0]
@@ -76,7 +66,7 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 	var b strings.Builder
 	b.WriteString("\n## Exact answers by inventory coverage\n\n" +
 		"Each cell counts answers with the exact site and correct verdict over all opportunities in that group. Sites are counted once, opportunities once per repetition. Arm A never saw the inventory. This breakdown does not tell us which findings an agent read.\n\n" +
-		"| Inventory evidence | Sites | A | B | C |\n|---|---:|---:|---:|---:|\n")
+		"| Inventory evidence | Sites | " + strings.Join(arms, " | ") + " |\n|---|---:|" + strings.Repeat("---:|", len(arms)) + "\n")
 	for _, g := range groups {
 		fmt.Fprintf(&b, "| %s | %d |", g.name, g.sites)
 		for _, arm := range arms {
@@ -86,4 +76,62 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		b.WriteByte('\n')
 	}
 	return b.String(), nil
+}
+
+func readInventory(dir, id string) (inventory.File, error) {
+	data, err := os.ReadFile(filepath.Join(dir, id+".json"))
+	if err != nil {
+		return inventory.File{}, err
+	}
+	inv, err := inventory.Parse(data)
+	if err != nil {
+		return inventory.File{}, fmt.Errorf("inventory for %s: %w", id, err)
+	}
+	if inv.Entry != id {
+		return inventory.File{}, fmt.Errorf("inventory for %s belongs to %s", id, inv.Entry)
+	}
+	return inv, nil
+}
+
+// CheckCoverage verifies the tool variant in the file whose digest was
+// recorded in the run. Both C and C+ have inventory access.
+func CheckCoverage(dir, id string, want bool) error {
+	inv, err := readInventory(dir, id)
+	if err != nil {
+		return err
+	}
+	if (inv.Coverage != nil) != want {
+		return fmt.Errorf("inventory for %s: unexpected coverage metadata for this cohort", id)
+	}
+	if want && !strings.HasPrefix(id, inv.Coverage.Target+"-r-") {
+		return fmt.Errorf("inventory for %s: target ecosystem does not match", id)
+	}
+	return nil
+}
+
+func inventoryClaims(dir, id string) ([]suitee.Claim, error) {
+	inv, err := readInventory(dir, id)
+	if err != nil {
+		return nil, err
+	}
+	claims, _ := dependencyClaims(inv)
+	return claims, nil
+}
+
+// IDs stay relative to the complete inventory, including project findings.
+func dependencyClaims(inv inventory.File) ([]suitee.Claim, []int) {
+	var ids []int
+	var claims []suitee.Claim
+	for _, f := range inv.Findings {
+		if f.Origin != inventory.OriginDependency {
+			continue
+		}
+		algorithm := f.Algorithm
+		if algorithm == "" {
+			algorithm = f.Family
+		}
+		ids = append(ids, f.ID)
+		claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
+	}
+	return claims, ids
 }

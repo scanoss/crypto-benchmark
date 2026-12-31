@@ -1,0 +1,1 @@
+CBENCH_MIN_AVAILABLE_MIB=24576 scripts/run-suite-e-real-follow-up.sh "$WORK/cbench" "$WORK/real" "$OUT" --go-recovery

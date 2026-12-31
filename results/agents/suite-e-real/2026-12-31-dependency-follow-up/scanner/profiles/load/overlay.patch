@@ -1,0 +1,40 @@
+--- a/cli/internal/offline/offline.go
++++ b/cli/internal/offline/offline.go
+@@ -22,0 +23 @@
++    "runtime/pprof"
+@@ -200 +201,9 @@
+-		for _, item := range staged {
++		EmitHeap("pre-decode")
++        for idx, item := range staged {
++            if idx<12 || idx%20==0 {
++                info,_:=os.Stat(p.opts.Cache.graphPath(item.key))
++                var ms runtime.MemStats
++                runtime.ReadMemStats(&ms)
++                fmt.Fprintf(os.Stderr,"DECODE i=%d count=%d compressed=%d heap=%d system=%d released=%d\n",idx,len(staged),info.Size(),ms.HeapAlloc>>20,ms.Sys>>20,ms.HeapReleased>>20)
++            }
++            if idx==2||idx==20||idx==100||idx==len(staged)-1 {EmitHeap(fmt.Sprintf("decode-%d",idx))}
+@@ -531,0 +541,12 @@
++}
++
++func EmitHeap(name string) {
++    path:="/out/scan/"+name+".pprof"
++    f,err:=os.Create(path)
++    if err!=nil{return}
++    defer f.Close()
++    runtime.GC()
++    pprof.WriteHeapProfile(f)
++    var ms runtime.MemStats
++    runtime.ReadMemStats(&ms)
++    fmt.Fprintf(os.Stderr,"PROFILE %s heap=%d system=%d released=%d\n",name,ms.HeapAlloc>>20,ms.Sys>>20,ms.HeapReleased>>20)
+--- a/cli/internal/cli/scan_offline.go
++++ b/cli/internal/cli/scan_offline.go
+@@ -187 +187,2 @@
+-	span := perf.Start("dependencies.offline_prepare")
++	offline.EmitHeap("pre-mine")
++    span := perf.Start("dependencies.offline_prepare")
+@@ -214 +215,2 @@
+-	stitchSpan := perf.Start("dependencies.offline_stitch")
++	offline.EmitHeap("pre-stitch")
++    stitchSpan := perf.Start("dependencies.offline_stitch")
+@@ -216,0 +219 @@
++    offline.EmitHeap("post-stitch")
