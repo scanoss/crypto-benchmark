@@ -158,6 +158,31 @@ def delta(x, y):
     return f"{100 * (a / b - c / d):+.1f}" if b and d else "n/a"
 
 
+def consistency(arms, comparisons):
+    """Descriptive checks for concentration and variation across repetitions."""
+    def changes(a, b, by, metric):
+        grouped = defaultdict(Counter)
+        for arm in (a, b):
+            for r in arms[arm]:
+                grouped[r[by]][arm] += r[metric]
+                if arm == a:
+                    grouped[r[by]]["expected"] += r["items_expected"]
+        return [100 * (d[a] - d[b]) / d["expected"] for _, d in sorted(grouped.items())]
+
+    def rows():
+        for a, b in comparisons:
+            for label, field in (("Exact", "items_exact"), ("Exact + verdict", "items_exact_right_verdict")):
+                app = changes(a, b, "entry", field)
+                rep = changes(a, b, "repetition", field)
+                yield [f"{a} − {b}", label, sum(x > 0 for x in app), app.count(0), sum(x < 0 for x in app),
+                       f"{sum(app) / len(app):+.1f}", ", ".join(f"{n:+.1f}" for n in rep)]
+
+    print("Descriptive checks in percentage points. The mean gives each application equal weight. "
+          "Each repetition pools its sites across applications in the same comparison. "
+          "These repeated measurements share sites and are not independent samples.\n")
+    table(["Arms", "Measure", "Apps higher", "Tied", "Lower", "Mean across apps", "By repetition"], rows())
+
+
 def report(arms, base, comparisons):
     rates = (("items_exact", "items_expected"), ("items_exact_right_verdict", "items_expected"),
              ("claims_supported", "claims"))
@@ -175,6 +200,7 @@ def report(arms, base, comparisons):
           ([f"{a} − {b}", *(delta(metric(arms[a], *m), metric(arms[b], *m)) for m in rates),
             *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+.{d}f}"
               for k, d in resources)] for a, b in comparisons))
+    consistency(arms, comparisons)
     table(["Arm", "No claims block", "Undefined precision", "Unlocated", "Ignored",
            "Inventory first", "Inventory replies / calls", "Replies saved to disk"],
           ([a, sum(not r["has_claims"] for r in rows), sum(not r["claims"] for r in rows),
