@@ -45,9 +45,11 @@ def inline_ids(body):
 
 
 def tool_results(path):
-    """Count inventory replies moved out of line, using matching tool IDs."""
+    """Join replies by tool ID. A recorded attempt can itself be an error."""
     calls = {}
     replies = {}
+    other_calls = set()
+    other_replies = {}
     inline = set()
     first = None
     with gzip.open(path / "transcript.jsonl.gz") as stream:
@@ -63,6 +65,12 @@ def tool_results(path):
                     first = first or name
                     if name.startswith("mcp__inventory__"):
                         calls[block["id"]] = name
+                    else:
+                        other_calls.add(block["id"])
+                elif block["type"] == "tool_result" and block["tool_use_id"] in other_calls:
+                    failed = bool(block.get("is_error"))
+                    unknown = failed and "No such tool available" in str(block.get("content", ""))
+                    other_replies[block["tool_use_id"]] = (failed, unknown)
                 elif block["type"] == "tool_result" and block["tool_use_id"] in calls:
                     body = str(block.get("content", ""))
                     call = block["tool_use_id"]
@@ -71,7 +79,10 @@ def tool_results(path):
                         "mcp__inventory__inventory_get", "mcp__inventory__inventory_search"
                     }:
                         inline.update(inline_ids(block.get("content")))
+    require(other_calls == other_replies.keys(), f"missing non-inventory reply in {path}")
     return Counter(queries=len(calls), replies=len(replies), saved=sum(replies.values()),
+                   other=len(other_calls), errors=sum(failed for failed, _ in other_replies.values()),
+                   unknown=sum(missing for _, missing in other_replies.values()),
                    first=int((first or "").startswith("mcp__inventory__"))), inline
 
 
@@ -131,6 +142,8 @@ def load(root, evidence, arms, reps, pins, sites, recovery=""):
         require(r["tools"]["queries"] == sum(n for k, n in r["tool_calls"].items()
                                             if k.startswith("mcp__inventory__")), f"tool count at {key}")
         r["other_tools"] = r["tool_calls_total"] - r["tools"]["queries"]
+        require(r["other_tools"] == r["tools"]["other"], f"non-inventory tool count at {key}")
+        r["other_without_error"] = r["other_tools"] - r["tools"]["errors"]
         r["located"] = r["claims"] - r["claims_unlocated"]
         require(0 <= r["claims_supported"] <= r["located"] <= r["claims"], f"location totals at {key}")
         r["sites"] = {}
@@ -245,6 +258,15 @@ def report(arms, base, comparisons):
           ([a, spread(rows, "other_tools", "g"), sum(r["claims_unlocated"] for r in rows),
             sum(r["located"] - r["claims_supported"] for r in rows),
             fraction(*metric(rows, "claims_supported", "located"))] for a, rows in arms.items()))
+    print("Tool counts include attempts. The next table checks non-inventory replies for an error flag. "
+          "Unknown tools are a subset of errors. Network and path flags are pattern matches in arguments. "
+          "They do not establish that a command accessed an external resource.\n")
+    table(["Arm", "Non-error / other attempts", "Errors", "Unknown tool", "Median non-error",
+           "Network flags", "Path flags"],
+          ([a, f'{t["other"] - t["errors"]}/{t["other"]}' if t["other"] else "—", t["errors"], t["unknown"],
+            f'{median(r["other_without_error"] for r in rows):g}', sum(r["network_commands"] for r in rows),
+            sum(r["outside_path_calls"] for r in rows)]
+           for a, rows in arms.items() for t in [sum((r["tools"] for r in rows), Counter())]))
     print("Unlocated claim subsets overlap. An inventory overlap alone earns no credit.\n")
     table(["Arm", "Unlocated", "Unresolved component", "Invalid span", "Inventory overlap"],
           ([a, t["total"], t["unknown"], t["invalid"], t["traced"]] for a, rows in arms.items()
