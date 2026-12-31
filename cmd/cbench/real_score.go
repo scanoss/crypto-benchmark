@@ -23,6 +23,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	run := fs.String("run", "", "run set directory (holds runs/)")
 	deps := fs.String("deps", "", "directory of the laid-out entries, <entry>/deps")
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
+	project := fs.String("inventory-entry", "", "measure inventory evidence for one entry without scoring agent runs")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
 	follow := fs.String("follow-up", "", "require the registered three-repetition control (A/C) or coverage (C+) cohort")
 	complete := fs.Bool("require-complete", false, "require the full protocol, fixed agent and matching inventories")
@@ -45,7 +46,12 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "real-score: --diagnose requires --inventory")
 		return 2
 	}
-	if *run == "" || *deps == "" {
+	if *project != "" {
+		if *run != "" || *complete || *diagnose || *inv == "" || *deps == "" {
+			fmt.Fprintln(stderr, "real-score: --inventory-entry takes only --deps, --inventory and an optional --root")
+			return 2
+		}
+	} else if *run == "" || *deps == "" {
 		fmt.Fprintln(stderr, "real-score: --run and --deps are required")
 		return 2
 	}
@@ -60,11 +66,21 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	}
 	entries := map[string]*realscore.Entry{}
 	for id, p := range proto.Programs {
+		if *project != "" && id != *project {
+			continue
+		}
 		e, err := realscore.LoadEntry(filepath.Join(*root, "groundtruth", "E", "real"), id, p.Language, filepath.Join(*deps, id, "deps"))
 		if err != nil {
 			return exitOn(err, stderr)
 		}
 		entries[id] = e
+	}
+	if *project != "" {
+		if entries[*project] == nil {
+			fmt.Fprintln(stderr, "real-score: unknown inventory entry", *project)
+			return 2
+		}
+		return exitOn(realscore.WriteInventoryEvidence(stdout, *inv, *project, entries[*project]), stderr)
 	}
 	rs, err := agentscore.LoadRunSet(*run)
 	if err != nil {

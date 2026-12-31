@@ -25,7 +25,7 @@ func TestEvidenceClassifiesGapsWithoutChangingMatches(t *testing.T) {
 		{[]suitee.Claim{found}, []string{"correct", "no_overlap", "no_component"}},
 		{[]suitee.Claim{found, wrong, claim("x.org/a", "b.go", 20, "SHA-1", "unknown")}, []string{"correct", "mixed", "no_component"}},
 	} {
-		if got := e.inventoryReasons(tc.in); !slices.Equal(got, tc.want) {
+		if got := e.inventoryReasons(tc.in, e.Score(tc.in).Hits); !slices.Equal(got, tc.want) {
 			t.Errorf("got %v, want %v", got, tc.want)
 		}
 	}
@@ -59,8 +59,12 @@ func TestInventoryAssignmentIsOneToOne(t *testing.T) {
 	c := claim("x.org/a", "b.go", 10, "SHA-1", reachable)
 	wrong := claim("x.org/a", "b.go", 10, "SHA-1", unreachable)
 	for _, cs := range [][]suitee.Claim{{c}, {c, wrong}, {wrong, c}} {
-		got := e.inventoryReasons(cs)
-		if got[0] != "correct" || got[1] != "assigned_elsewhere" {
+		got := e.inventoryReasons(cs, e.Score(cs).Hits)
+		second := "assigned_elsewhere"
+		if len(cs) > 1 {
+			second = "wrong"
+		}
+		if got[0] != "correct" || got[1] != second {
 			t.Fatal(got)
 		}
 	}
@@ -90,5 +94,24 @@ func TestCheckCoverage(t *testing.T) {
 	store()
 	if CheckCoverage(dir, id, true) == nil {
 		t.Fatal("wrong ecosystem accepted")
+	}
+}
+
+func TestWriteInventoryEvidence(t *testing.T) {
+	e := goEntry(t)
+	dir := t.TempDir()
+	data, err := inventory.Marshal(inventory.File{SchemaVersion: inventory.SchemaVersion, Entry: "e", Findings: []inventory.Finding{
+		{Origin: inventory.OriginDependency, Component: "pkg:golang/x.org/a@v1", File: "b.go", StartLine: 10, EndLine: 10, Family: "SHA-1", Reachability: reachable},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(dir, "e.json"), string(data))
+	var b bytes.Buffer
+	if err := WriteInventoryEvidence(&b, dir, "e", e); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := b.String(), "entry\tsite\tinventory\texact\texact_right\ne\t1\tcorrect\ttrue\ttrue\ne\t2\tno_overlap\tfalse\tfalse\ne\t3\tno_component\tfalse\tfalse\n"; got != want {
+		t.Fatal(got)
 	}
 }

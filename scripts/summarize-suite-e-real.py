@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Audit the archived real-dependency runs and compare the matched follow-up.
+
+Input evidence TSVs come from cbench real-score --diagnose. Count sites with
+the Go matcher. This script never inspects answers or computes new matches.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import gzip
+import json
+from pathlib import Path
+from statistics import median
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def table(header, rows):
+    print("| " + " | ".join(header) + " |")
+    print("|---|" + "---:|" * (len(header) - 1))
+    for row in rows:
+        print("| " + " | ".join(map(str, row)) + " |")
+    print()
+
+
+def tool_results(path):
+    """Count inventory replies moved out of line, using matching tool IDs."""
+    calls = set()
+    replies = {}
+    first = None
+    with gzip.open(path / "transcript.jsonl.gz") as stream:
+        for line in stream:
+            event = json.loads(line)
+            if event["type"] not in ("assistant", "user"):
+                continue
+            for block in event["message"]["content"]:
+                if not isinstance(block, dict):
+                    continue
+                if block["type"] == "tool_use":
+                    name = block["name"]
+                    first = first or name
+                    if name.startswith("mcp__inventory__"):
+                        calls.add(block["id"])
+                elif block["type"] == "tool_result" and block["tool_use_id"] in calls:
+                    body = str(block.get("content", ""))
+                    replies[block["tool_use_id"]] = ("<persisted-output>" in body or
+                                                    "exceeds maximum allowed tokens" in body)
+    return Counter(queries=len(calls), replies=len(replies), saved=sum(replies.values()),
+                   first=int((first or "").startswith("mcp__inventory__")))
+
+
+def run_key(r):
+    return r["entry"], r["arm"], int(r["repetition"])
+
+
+def load(root, evidence, arms, reps, pins, sites):
+    runs = {}
+    for line in (root / "runs.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        key = run_key(r)
+        require(key not in runs, f"duplicate run {key}")
+        require(r["track"] == "real" and r["question"] == "dep-reach-real", f"wrong track at {key}")
+        for field in ("agent", "model", "agent_version", "container", "pricing_date", "effort", "shell_sandbox"):
+            require(r.get(field) == pins.setdefault(field, r.get(field)), f"different {field} at {key}")
+        ref = r.get("inventory")
+        require(bool(ref) == (r["arm"] != "A"), f"unexpected inventory access at {key}")
+        if ref:
+            variant = arms[r["arm"]] == "C+"
+            digest_key = (r["entry"], variant)
+            require(ref["sha256"] == pins.setdefault(digest_key, ref["sha256"]), f"inventory changed at {key}")
+            if variant:
+                require(ref["sha256"] != pins[(r["entry"], False)], f"missing coverage data at {key}")
+            for field in ("tool", "tool_version", "ruleset_version", "ruleset_checksum"):
+                require(ref[field] == pins.setdefault(field, ref[field]), f"different {field} at {key}")
+        require(r["claims"] == r["claims_supported"] + r["claims_unsupported"], f"claim totals at {key}")
+        r["tools"] = tool_results(root / "runs/real" / r["entry"] / r["question"] / r["arm"] / str(key[2]))
+        r["sites"] = {}
+        runs[key] = r
+    entries = {k[0] for k in runs}
+    expected = {(e, arm, n) for e in entries for arm in arms for n in range(1, reps + 1)}
+    require(len(entries) == 9 and runs.keys() == expected, f"incomplete or unexpected cohort in {root}")
+    with evidence.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = run_key(row)
+            i = int(row["site"])
+            rec = runs[key]["sites"]
+            require(i not in rec, f"duplicate site {i} at {key}")
+            reason = row["inventory"]
+            require(reason in {"correct", "unknown", "wrong", "mixed", "no_component", "no_file",
+                               "assigned_elsewhere", "other_family", "no_overlap"}, f"unknown evidence at {key}")
+            require(reason == sites.setdefault((key[0], i), reason), f"different evidence at {key} {i}")
+            require({row["exact"], row["exact_right"]} <= {"true", "false"}, f"bad hit at {key}")
+            right = row["exact_right"] == "true"
+            hit = row["exact"] == "true"
+            require(hit or not right, f"right verdict without a hit at {key}")
+            rec[i] = (reason, hit, right)
+    by_arm = defaultdict(list)
+    for key, r in runs.items():
+        rec = r["sites"]
+        require(rec.keys() == set(range(1, r["items_expected"] + 1)), f"incomplete evidence at {key}")
+        require(sum(x[1] for x in rec.values()) == r["items_exact"] and
+                sum(x[2] for x in rec.values()) == r["items_exact_right_verdict"], f"score mismatch at {key}")
+        by_arm[arms[r["arm"]]].append(r)
+    for arm, rows in by_arm.items():
+        require(sum(r["items_expected"] for r in rows) == 267 * reps, f"wrong opportunities for {arm}")
+    require(len(sites) == 267, "different site sets across cohorts")
+    return by_arm
+
+
+def fraction(n, d):
+    return f"{n}/{d} ({100 * n / d:.1f}%)" if d else "n/a"
+
+
+def metric(rows, numerator, denominator):
+    return sum(r[numerator] for r in rows), sum(r[denominator] for r in rows)
+
+
+def delta(x, y):
+    (a, b), (c, d) = x, y
+    return f"{100 * (a / b - c / d):+.1f}" if b and d else "n/a"
+
+
+def report(arms, base, comparisons):
+    rates = (("items_exact", "items_expected"), ("items_exact_right_verdict", "items_expected"),
+             ("claims_supported", "claims"))
+    resources = (("cost_usd", 3), ("seconds", 1), ("tool_calls_total", 0))
+
+    def spread(rows, key, digits):
+        vals = [r[key] for r in rows]
+        return f"{median(vals):.{digits}f} [{min(vals):.{digits}f}, {max(vals):.{digits}f}]"
+
+    table(["Arm", "Runs", "Exact", "Exact + verdict", "Supported claims", "USD", "Seconds", "Calls"],
+          ([a, len(rows), *(fraction(*metric(rows, *m)) for m in rates),
+            *(spread(rows, *m) for m in resources)] for a, rows in arms.items()))
+    print("Differences in percentage points and differences of medians.\n")
+    table(["Arms", "Exact", "Exact + verdict", "Precision", "USD", "Seconds", "Calls"],
+          ([f"{a} − {b}", *(delta(metric(arms[a], *m), metric(arms[b], *m)) for m in rates),
+            *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+.{d}f}"
+              for k, d in resources)] for a, b in comparisons))
+    table(["Arm", "No claims block", "Undefined precision", "Unlocated", "Ignored",
+           "Inventory first", "Inventory replies / calls", "Replies saved to disk"],
+          ([a, sum(not r["has_claims"] for r in rows), sum(not r["claims"] for r in rows),
+            sum(r["claims_unlocated"] for r in rows), sum(r["claims_ignored"] for r in rows),
+            t["first"], f'{t["replies"]}/{t["queries"]}', t["saved"]]
+           for a, rows in arms.items() for t in [sum((r["tools"] for r in rows), Counter())]))
+
+    def counts(group, select):
+        out = defaultdict(Counter)
+        for a, rows in arms.items():
+            for r in rows:
+                for reason, hit, right in r["sites"].values():
+                    label = select(r["entry"], reason)
+                    out[label][a, "n"] += 1
+                    out[label][a, "hit"] += hit
+                    out[label][a, "right"] += right
+        def cells(label, tally):
+            n = tally[base, "n"]
+            require(all(tally[a, "n"] == n for a in arms), f"unequal opportunities for {label}")
+            return [label, n, *(tally[a, "hit"] for a in arms),
+                    *(tally[a, "hit"] - tally[b, "hit"] for a, b in comparisons),
+                    *(tally[a, "right"] for a in arms),
+                    *(tally[a, "right"] - tally[b, "right"] for a, b in comparisons)]
+        labels = [*arms, *(f"{a} − {b}" for a, b in comparisons)]
+        table([group, "Opportunities", *labels, *(a + " (verdict)" for a in labels)],
+              (cells(label, out[label]) for label in sorted(out)))
+
+    counts("Application", lambda entry, _: entry)
+    counts("Inventory evidence", lambda _, reason: reason)
+    counts("Exact inventory match", lambda _, reason: "Yes" if reason in
+           {"correct", "unknown", "wrong", "mixed"} else "No")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("original", type=Path)
+    parser.add_argument("evidence", type=Path, help="directory with original.tsv and optional control.tsv, coverage.tsv")
+    parser.add_argument("--follow-up", type=Path)
+    args = parser.parse_args()
+    pins, sites = {}, {}
+    original = load(args.original, args.evidence / "original.tsv", {"A": "A", "B": "B", "C": "C"}, 5, pins, sites)
+    ordered = {a: original[a] for a in ("A", "B", "C")}
+    print("# Real dependency diagnostics\n")
+    print("Each opportunity is one site in one session. Exact matches include either verdict. "
+          "Verdict columns require both location and verdict. Times exclude scans. "
+          "Resource cells show the median [minimum, maximum].\n")
+    print("## First score · five repetitions\n")
+    report(ordered, "A", [("C", "A")])
+    if args.follow_up:
+        control = load(args.follow_up / "control", args.evidence / "control.tsv", {"A": "A", "C": "C"}, 3, pins, sites)
+        coverage = load(args.follow_up / "coverage", args.evidence / "coverage.tsv", {"C": "C+"}, 3, pins, sites)
+        print("## Matched follow-up · three repetitions\n")
+        report({"A": control["A"], "C": control["C"], "C+": coverage["C+"]}, "A", [("C+", "C"), ("C+", "A")])
+
+
+if __name__ == "__main__":
+    main()

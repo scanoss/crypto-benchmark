@@ -33,7 +33,8 @@ const usage = `usage:
   cbench agent-mcp --inventory FILE
   cbench agent-run --out DIR --model M --corpus DIR --deps DIR --inventory DIR [--agent NAME] [--effort E] [--track T,...] [--entry ID,...] [--question Q,...] [--arm A,...] [--repetitions N] [--parallel N] [--timeout D] [--max-budget-usd N] [--container IMAGE] [--root DIR] [--dry-run]
   cbench dep-key --dir DIR [--main PACKAGE] [--out FILE] [--calls FILE]
-  cbench real-score --run DIR --deps DIR
+  cbench real-score --run DIR --deps DIR [--inventory DIR --diagnose] [--follow-up control|coverage]
+  cbench real-score --inventory-entry ENTRY --inventory DIR --deps DIR
   cbench agent-proxy --allow HOST:PORT [--listen ADDR]
   cbench agent-judge --run DIR --corpus DIR [--model M] [--parallel N] [--root DIR] [--dry-run]
   cbench agent-score --run DIR --corpus DIR [--inventory DIR] [--root DIR]

@@ -30,7 +30,7 @@ func WriteEvidence(out io.Writer, dir string, entries map[string]*Entry, results
 			if err != nil {
 				return err
 			}
-			reasons[id] = e.inventoryReasons(claims)
+			reasons[id] = e.inventoryReasons(claims, e.Score(claims).Hits)
 		}
 		for i, h := range r.Score.Hits {
 			if err := w.Write([]string{id, r.Record.Arm, strconv.Itoa(r.Record.Repetition), strconv.Itoa(i + 1), reasons[id][i], strconv.FormatBool(h.Exact), strconv.FormatBool(h.ExactRight)}); err != nil {
@@ -45,7 +45,7 @@ func WriteEvidence(out io.Writer, dir string, entries map[string]*Entry, results
 // Describe which part of the evidence is absent. A component with no
 // findings need not be absent from the scan. Duplicate claims cannot
 // turn a one-to-one miss into a hit.
-func (e *Entry) inventoryReasons(claims []suitee.Claim) []string {
+func (e *Entry) inventoryReasons(claims []suitee.Claim, hits []Hit) []string {
 	modules := map[string]bool{}
 	files := map[place][]suitee.Claim{}
 	for _, c := range claims {
@@ -58,7 +58,7 @@ func (e *Entry) inventoryReasons(claims []suitee.Claim) []string {
 		}
 	}
 	out := make([]string, len(e.Items))
-	for i, h := range e.Score(claims).Hits {
+	for i, h := range hits {
 		it := e.Items[i]
 		candidates := files[place{it.Module, it.File}]
 		switch {
@@ -85,10 +85,13 @@ func evidenceReason(it Item, h Hit, candidates []suitee.Claim) string {
 		if !share(it.families, agentscore.Families(c.Algorithm)) {
 			continue
 		}
-		// Exact claims with the right verdict take priority. If this
-		// matching candidate was lost, another site consumed it.
-		if !h.Exact || c.Verdict == it.Label {
+		if !h.Exact {
 			return "assigned_elsewhere"
+		}
+		// The matcher consumes correct verdicts first. A correct
+		// candidate for another site is not a contrary verdict here.
+		if c.Verdict == it.Label {
+			continue
 		}
 		switch c.Verdict {
 		case reachable, unreachable:
@@ -109,4 +112,27 @@ func evidenceReason(it Item, h Hit, candidates []suitee.Claim) string {
 	default:
 		return "no_overlap"
 	}
+}
+
+// WriteInventoryEvidence measures what one scan makes available without
+// ever loading an agent's answer or changing an existing score.
+func WriteInventoryEvidence(out io.Writer, dir, id string, e *Entry) error {
+	claims, err := inventoryClaims(dir, id)
+	if err != nil {
+		return err
+	}
+	hits := e.Score(claims).Hits
+	reasons := e.inventoryReasons(claims, hits)
+	w := csv.NewWriter(out)
+	w.Comma = '\t'
+	if err := w.Write([]string{"entry", "site", "inventory", "exact", "exact_right"}); err != nil {
+		return err
+	}
+	for i, hit := range hits {
+		if err := w.Write([]string{id, strconv.Itoa(i + 1), reasons[i], strconv.FormatBool(hit.Exact), strconv.FormatBool(hit.ExactRight)}); err != nil {
+			return err
+		}
+	}
+	w.Flush()
+	return w.Error()
 }
