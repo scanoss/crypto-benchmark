@@ -190,7 +190,7 @@ func TestGoModuleArchiveRejectsAmbiguousVersion(t *testing.T) {
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "x.org/a@v1/b.go"), "")
 	write(t, filepath.Join(dir, "x.org/a@v2/b.go"), "")
-	e := &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	e := &Entry{sourceIndex: newSourceIndex(corpus.Go)}
 	if err := e.indexFiles(dir); err != nil {
 		t.Fatal(err)
 	}
@@ -202,7 +202,7 @@ func TestGoModuleArchiveRejectsAmbiguousVersion(t *testing.T) {
 func TestGoModuleArchiveIgnoresCaseOnlyInUniqueModuleName(t *testing.T) {
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "x.org/Team/Example@v1/b.go"), "")
-	e := &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	e := &Entry{sourceIndex: newSourceIndex(corpus.Go)}
 	if err := e.indexFiles(dir); err != nil {
 		t.Fatal(err)
 	}
@@ -211,7 +211,7 @@ func TestGoModuleArchiveIgnoresCaseOnlyInUniqueModuleName(t *testing.T) {
 		t.Fatalf("unique normalized module lost: %+v", got)
 	}
 	write(t, filepath.Join(dir, "x.org/team/example@v1/b.go"), "")
-	e = &Entry{Language: corpus.Go, modules: map[string]string{}, files: map[string][]string{}}
+	e = &Entry{sourceIndex: newSourceIndex(corpus.Go)}
 	if err := e.indexFiles(dir); err != nil {
 		t.Fatal(err)
 	}

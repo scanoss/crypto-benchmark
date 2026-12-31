@@ -119,3 +119,34 @@ func TestRealDiagnosticTables(t *testing.T) {
 		}
 	}
 }
+
+func TestRealAdditionCounts(t *testing.T) {
+	if _, err := exec.LookPath("python3"); err != nil {
+		t.Skip("python3 unavailable")
+	}
+	const script = `
+import runpy, sys
+from pathlib import Path
+additions = runpy.run_path("summarize-suite-e-real.py")["additions"]
+additions(Path(sys.argv[1]), [dict(entry="example", repetition=1, items_expected=4, items_exact=2, items_exact_right_verdict=1, claims_supported=2, claims=3)])
+`
+	const header = "entry\trepetition\texpected\toriginal_exact\toriginal_right\toriginal_supported\toriginal_claims\tmerged_exact\tmerged_right\tmerged_supported\tmerged_claims\tadded\tadded_ignored\tinventory_ordinals\n"
+	const row = "example\t1\t4\t2\t1\t2\t3\t3\t2\t3\t4\t2\t1\t5,7\n"
+	path := filepath.Join(t.TempDir(), "additions.tsv")
+	for i, body := range []string{row, "", row + row,
+		"example\t1\t4\t2\t1\t2\t3\t3\t2\t3\t4\t2\t1\t7,5\n",
+		"example\t1\t4\t2\t1\t2\t3\t3\t2\t3\t4\t2\t0\t5,7\n",
+		"example\t1\t4\t1\t1\t2\t3\t3\t2\t3\t4\t2\t1\t5,7\n",
+	} {
+		if err := os.WriteFile(path, []byte(header+body), 0600); err != nil {
+			t.Fatal(err)
+		}
+		got, err := exec.Command("python3", "-c", script, path).CombinedOutput()
+		if i == 0 && (err != nil || !bytes.Contains(got, []byte("After − A | +25.0 | +25.0 | +8.3")) || !bytes.Contains(got, []byte("1/1 (100.0%)"))) {
+			t.Fatalf("addition audit: %v: %s", err, got)
+		}
+		if i > 0 && err == nil {
+			t.Errorf("accepted invalid addition record %d", i)
+		}
+	}
+}

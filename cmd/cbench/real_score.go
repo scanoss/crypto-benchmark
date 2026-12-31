@@ -26,6 +26,7 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	deps := fs.String("deps", "", "directory of the laid-out entries, <entry>/deps")
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
 	project := fs.String("inventory-entry", "", "measure inventory evidence for one entry without scoring agent runs")
+	additions := fs.Bool("supplement-check", false, "audit source-checked additions to code-only answers (TSV, read only, requires a control follow-up)")
 	unlocated := fs.Bool("unlocated", false, "trace claims without a matching source file to served inventory positions (TSV, read only)")
 	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
 	follow := fs.String("follow-up", "", "require control (A/C) or coverage (C+) runs, with go- prefix for the two-project recovery check")
@@ -40,6 +41,10 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 		*complete = true
 	default:
 		fmt.Fprintln(stderr, "real-score: --follow-up must be control, coverage, go-control or go-coverage")
+		return 2
+	}
+	if *additions && ((*follow != "control" && *follow != "go-control") || *diagnose || *unlocated || *project != "") {
+		fmt.Fprintln(stderr, "real-score: --supplement-check requires --follow-up control or go-control and no other diagnostic")
 		return 2
 	}
 	if *complete && *inv == "" {
@@ -115,6 +120,9 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 				return exitOn(err, stderr)
 			}
 		}
+	}
+	if *additions {
+		return exitOn(realscore.WriteAdditions(stdout, *inv, entries, rs), stderr)
 	}
 	if *unlocated {
 		return exitOn(realscore.WriteUnlocated(stdout, *inv, entries, rs), stderr)

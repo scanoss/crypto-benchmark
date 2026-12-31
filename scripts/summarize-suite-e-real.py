@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the archived real-dependency runs and compare the matched follow-up.
 
-Input evidence TSVs come from cbench real-score --diagnose. Count sites with
+Evidence TSVs come from the read-only cbench real-score audits. Count sites with
 the Go matcher. This script never inspects answers or computes new matches.
 """
 import argparse
@@ -227,6 +227,55 @@ def report(arms, base, comparisons):
            {"correct", "unknown", "wrong", "mixed"} else "No")
 
 
+def additions(path, controls):
+    """Check original A scores, ordinals and accounting before aggregation."""
+    source = {(r["entry"], r["repetition"]): r for r in controls}
+    rows = {}
+    with path.open() as stream:
+        for record in csv.DictReader(stream, delimiter="\t"):
+            key = record.pop("entry"), int(record.pop("repetition"))
+            require(key in source and key not in rows, f"invalid replay key {key}")
+            ordinals = [int(x) for x in record.pop("inventory_ordinals").split(",") if x]
+            d = {k: int(v) for k, v in record.items()}
+            rows[key] = d
+            require(all(v >= 0 for v in d.values()), f"negative counts at {key}")
+            for name, field in (("expected", "items_expected"), ("original_exact", "items_exact"),
+                                ("original_right", "items_exact_right_verdict"),
+                                ("original_supported", "claims_supported"), ("original_claims", "claims")):
+                require(d[name] == source[key][field], f"different A score for {field} at {key}")
+            require(len(ordinals) == d["added"] and ordinals == sorted(set(ordinals))
+                    and all(i > 0 for i in ordinals), f"invalid addition order at {key}")
+            assessed = d["added"] - d["added_ignored"]
+            require(0 <= assessed == d["merged_claims"] - d["original_claims"]
+                    and 0 <= d["merged_supported"] - d["original_supported"] <= assessed
+                    and d["merged_right"] <= d["merged_exact"] <= d["expected"],
+                    f"invalid addition counts at {key}")
+    require(rows.keys() == source.keys(), f"incomplete additions in {path}")
+    values = list(rows.values())
+    print("### Offline replay of additions to A\n")
+    print("Every original claim stays in the answer. No extra model session. "
+          "The final column measures support among the additions that count in scoring.\n")
+
+    def cells(name, records):
+        c = sum((Counter(r) for r in records), Counter())
+        return [name, c["added"], c["added_ignored"],
+                *(fraction(c[version + "_" + field], c["expected"])
+                  for field in ("exact", "right") for version in ("original", "merged")),
+                *(fraction(c[v + "_supported"], c[v + "_claims"]) for v in ("original", "merged")),
+                fraction(c["merged_supported"] - c["original_supported"], c["added"] - c["added_ignored"])]
+
+    entries = sorted({key[0] for key in rows})
+    table(["Application", "Added", "Ignored additions", "A exact", "After", "A + verdict", "After",
+           "A supported", "After", "Added supported"],
+          [*(cells(entry, [r for (e, _), r in rows.items() if e == entry]) for entry in entries),
+           cells("Total", values)])
+    table(["Change from A (pp)", "Exact", "Exact + verdict", "Supported claims"],
+          [["After − A", *(delta(metric(values, "merged_" + k, "expected"),
+                                metric(values, "original_" + k, "expected")) for k in ("exact", "right")),
+            delta(metric(values, "merged_supported", "merged_claims"),
+                  metric(values, "original_supported", "original_claims"))]])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("original", type=Path)
@@ -260,6 +309,7 @@ def matched(root, evidence, pins, sites, recovery):
     coverage = load(root / "coverage", evidence / "coverage.tsv", {"C": "C+"}, 3, pins, sites, recovery)
     report({"A": control["A"], "C": control["C"], "C+": coverage["C+"]}, "A",
            [("C", "A"), ("C+", "C"), ("C+", "A")])
+    additions(evidence / "additions.tsv", control["A"])
 
 
 if __name__ == "__main__":

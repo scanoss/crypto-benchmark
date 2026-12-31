@@ -37,15 +37,26 @@ type span struct{ from, to int }
 
 // Entry is the key of one application.
 type Entry struct {
-	ID         string
-	Language   corpus.Language
-	Items      []Item // labelled sites only
-	open       []Item // undetermined sites: a claim on one is neither right nor wrong
-	calls      map[string][]span
-	packages   map[string]bool // Go: the package directories of the build, by module/directory
-	modules    map[string]string
-	goArchives map[string]string   // unique Go module@version directory, empty if ambiguous
-	files      map[string][]string // file to the modules that hold it
+	ID string
+	sourceIndex
+	Items    []Item // labelled sites only
+	open     []Item // undetermined sites: a claim on one is neither right nor wrong
+	calls    map[string][]span
+	packages map[string]bool // Go: the package directories of the build, by module/directory
+}
+
+// sourceIndex is built solely from the prepared source tree. Candidate
+// selection has no access to labels, build membership or the call index.
+type sourceIndex struct {
+	Language corpus.Language
+	deps     string
+	modules  map[string]string
+	archives map[string]string   // unique module@version directory, empty if ambiguous
+	files    map[string][]string // file to the modules that hold it
+}
+
+func newSourceIndex(lang corpus.Language) sourceIndex {
+	return sourceIndex{Language: lang}
 }
 
 type site struct {
@@ -99,7 +110,7 @@ func LoadEntry(dir, id string, lang corpus.Language, deps string) (*Entry, error
 	if err != nil {
 		return nil, err
 	}
-	e := &Entry{ID: id, Language: lang, calls: map[string][]span{}, modules: map[string]string{}, files: map[string][]string{}}
+	e := &Entry{ID: id, sourceIndex: newSourceIndex(lang), calls: map[string][]span{}}
 	for _, s := range sites {
 		it := Item{Module: s.Module, Version: s.Version, File: s.File, Lines: s.Lines, Callee: s.Callee, Algorithm: s.Algorithm,
 			Label: s.Label, families: agentscore.Families(s.Algorithm)}
@@ -155,10 +166,13 @@ func (e *Entry) loadCalls(path string) error {
 }
 
 // indexFiles walks deps/<module>@<version>/.
-func (e *Entry) indexFiles(deps string) error {
-	e.goArchives = make(map[string]string)
+func (e *sourceIndex) indexFiles(deps string) error {
+	e.deps = deps
+	e.modules = make(map[string]string)
+	e.files = make(map[string][]string)
+	e.archives = make(map[string]string)
 	return filepath.WalkDir(deps, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || !d.IsDir() || !strings.Contains(d.Name(), "@") {
+		if err != nil || path == deps || !d.IsDir() || !strings.Contains(d.Name(), "@") {
 			return err
 		}
 		rel, _ := filepath.Rel(deps, path)
@@ -167,15 +181,16 @@ func (e *Entry) indexFiles(deps string) error {
 		module := name
 		if e.Language == corpus.Java {
 			i := strings.LastIndex(name, "/")
+			if i < 1 {
+				return fmt.Errorf("realscore: expected group/artifact in %q", dir)
+			}
 			module = name[:i] + ":" + name[i+1:]
 		}
-		if e.Language == corpus.Go {
-			key := e.normal(module)
-			if _, found := e.goArchives[key]; found {
-				e.goArchives[key] = ""
-			} else {
-				e.goArchives[key] = dir
-			}
+		key := e.normal(module)
+		if _, found := e.archives[key]; found {
+			e.archives[key] = ""
+		} else {
+			e.archives[key] = dir
 		}
 		e.modules[e.normal(name)] = module
 		err = filepath.WalkDir(path, func(p string, f fs.DirEntry, err error) error {
@@ -197,7 +212,7 @@ var pythonSeparators = regexp.MustCompile(`[-_.]+`)
 
 // normal is a module's name as claims are compared: with slashes, lower case,
 // and for Python with one separator.
-func (e *Entry) normal(name string) string {
+func (e *sourceIndex) normal(name string) string {
 	name = strings.ToLower(strings.ReplaceAll(name, ":", "/"))
 	if e.Language == corpus.Python {
 		name = pythonSeparators.ReplaceAllString(name, "-")
