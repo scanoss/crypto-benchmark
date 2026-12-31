@@ -216,5 +216,6 @@ func WriteProposals(out io.Writer, lang corpus.Language, deps string, inv invent
 	return json.NewEncoder(out).Encode(struct {
 		Entry     string     `json:"entry"`
 		Proposals []proposal `json:"proposals"`
-	}{inv.Entry, items})
+		sourceReview
+	}{inv.Entry, items, s.reviewSources(claims)})
 }

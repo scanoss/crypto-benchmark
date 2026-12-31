@@ -49,6 +49,10 @@ func TestCheckRealSet(t *testing.T) {
 
 func TestRealScoreOptions(t *testing.T) {
 	for _, args := range [][]string{
+		{"--component-check"}, {"--component-check", "--inventory", "unused", "--diagnose"},
+		{"--component-check", "--inventory", "unused", "--unlocated"},
+		{"--component-check", "--inventory-entry", "e", "--inventory", "unused"},
+		{"--component-check", "--supplement-check", "--follow-up", "control", "--inventory", "unused"},
 		{"--diagnose"}, {"--unlocated"}, {"--unlocated", "--diagnose", "--inventory", "unused"},
 		{"--follow-up", "control"}, {"--follow-up", "unknown", "--inventory", "unused"},
 		{"--supplement-check"}, {"--supplement-check", "--follow-up", "coverage", "--inventory", "unused"},

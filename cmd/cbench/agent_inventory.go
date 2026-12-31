@@ -80,7 +80,7 @@ func runAgentAdditions(args []string, stdout, stderr io.Writer) int {
 	lang := fs.String("language", "", "target ecosystem (go, java or python)")
 	deps := fs.String("deps", "", "directory of versioned dependency sources for this application")
 	path := fs.String("inventory", "", "normalized inventory for this application")
-	input := fs.String("answer", "", "completed code-only answer with a claims array")
+	input := fs.String("answer", "", "completed answer with a claims array to check against dependency sources")
 	if fs.Parse(args) != nil {
 		return 2
 	}

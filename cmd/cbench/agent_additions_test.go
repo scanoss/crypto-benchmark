@@ -17,9 +17,10 @@ func TestAgentAdditionsWithoutBenchmarkFiles(t *testing.T) {
    {"component":"pkg:golang/x.org/dep@v1","origin":"dependency","file":"a.go","start_line":1,"end_line":1,"algorithm":"SHA-1","asset_type":"algorithm","reachability":"reachable","match":"sha1.Sum(a)"},
    {"component":"pkg:golang/x.org/dep@v1","origin":"dependency","file":"dep@v1/a.go","start_line":2,"end_line":2,"algorithm":"SHA-1","asset_type":"algorithm","reachability":"unreachable","match":"sha1.Sum(b)"}
   ]}`,
-		"bad.md":     "search stopped",
-		"bad.json":   "{}",
-		"empty.json": `{"entry":"demo","schema_version":"1","findings":[]}`,
+		"bad.md":      "search stopped",
+		"mismatch.md": `{"claims":[{"component":"x.org/unrelated","file":"a.go","line":1},{"component":"x.org/unrelated","file":"z.go","line":1}]}`,
+		"bad.json":    "{}",
+		"empty.json":  `{"entry":"demo","schema_version":"1","findings":[]}`,
 	})
 	path := func(name string) string { return filepath.Join(dir, name) }
 	for _, tc := range []struct {
@@ -29,6 +30,7 @@ func TestAgentAdditionsWithoutBenchmarkFiles(t *testing.T) {
 	}{
 		{"go", "deps", "inv.json", "answer.md", 0, `{"entry":"demo","proposals":[{"inventory_ordinal":2,"component":"pkg:golang/x.org/dep@v1","file":"a.go","start_line":2,"end_line":2,"algorithm":"SHA-1","inventory_verdict":"unreachable"}]}`},
 		{"go", "deps", "empty.json", "answer.md", 0, `{"entry":"demo","proposals":[]}`},
+		{"go", "deps", "empty.json", "mismatch.md", 0, `{"entry":"demo","proposals":[],"unlocated_claims":[2],"component_conflicts":[1]}`},
 		{"go", "deps", "inv.json", "bad.md", 1, "claims"},
 		{"go", "missing", "inv.json", "answer.md", 1, "missing"},
 		{"go", "deps", "bad.json", "answer.md", 1, "schema_version"},

@@ -48,11 +48,13 @@ type Entry struct {
 // sourceIndex is built solely from the prepared source tree. Candidate
 // selection has no access to labels, build membership or the call index.
 type sourceIndex struct {
-	Language corpus.Language
-	deps     string
-	modules  map[string]string
-	archives map[string]string   // unique module@version directory, empty if ambiguous
-	files    map[string][]string // file to the modules that hold it
+	// Set only on a copy during the unresolved-component audit.
+	rejectUnresolvedNames bool
+	Language              corpus.Language
+	deps                  string
+	modules               map[string]string
+	archives              map[string]string   // unique module@version directory, empty if ambiguous
+	files                 map[string][]string // file to the modules that hold it
 }
 
 func newSourceIndex(lang corpus.Language) sourceIndex {

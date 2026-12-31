@@ -116,7 +116,9 @@ func (e *sourceIndex) locate(c suitee.Claim) (place, bool) {
 	if m, rest, ok := e.component(file); ok && e.holds(m, rest) {
 		return place{m, rest}, true
 	}
-	if ms := e.files[file]; len(ms) == 1 {
+	// The original scorer also took this path when a named component
+	// failed to resolve. The audit disables only that case.
+	if ms := e.files[file]; len(ms) == 1 && (c.Component == "" || !e.rejectUnresolvedNames) {
 		return place{ms[0], file}, true
 	}
 	return place{}, false
