@@ -12,6 +12,7 @@ import gzip
 import json
 from io import StringIO
 from pathlib import Path
+import shlex
 from statistics import median
 
 
@@ -50,11 +51,16 @@ def tool_results(path):
     replies = {}
     other_calls = set()
     other_replies = {}
+    normal_end = False
+    args = shlex.split((path / "command.txt").read_text())
+    budgets = [value for flag, value in zip(args, args[1:]) if flag == "--max-budget-usd"]
     inline = set()
     first = None
     with gzip.open(path / "transcript.jsonl.gz") as stream:
         for line in stream:
             event = json.loads(line)
+            if event["type"] == "result":
+                normal_end = event.get("subtype") == "success" and event.get("stop_reason") == "end_turn"
             if event["type"] not in ("assistant", "user"):
                 continue
             for block in event["message"]["content"]:
@@ -83,6 +89,7 @@ def tool_results(path):
     return Counter(queries=len(calls), replies=len(replies), saved=sum(replies.values()),
                    other=len(other_calls), errors=sum(failed for failed, _ in other_replies.values()),
                    unknown=sum(missing for _, missing in other_replies.values()),
+                   normal=int(normal_end), budget=int(budgets == ["10"]),
                    first=int((first or "").startswith("mcp__inventory__"))), inline
 
 
@@ -245,6 +252,12 @@ def report(arms, base, comparisons):
             *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+{fmt}}"
               for k, fmt in resources)] for a, b in comparisons))
     consistency(arms, comparisons)
+    print("The last result event records how each session ended. The client reports a separate cost "
+          "from the estimate based on the versioned price table. The budget comes from each recorded command.\n")
+    table(["Arm", "Successful end_turn", "USD 10 budget", "Highest client-reported USD"],
+          ([a, f'{t["normal"]}/{len(rows)}', f'{t["budget"]}/{len(rows)}',
+            f'{max(r["cost_usd_reported"] for r in rows):.3f}']
+           for a, rows in arms.items() for t in [sum((r["tools"] for r in rows), Counter())]))
     table(["Arm", "No claims block", "Undefined precision", "Unlocated", "Ignored",
            "Inventory first", "Inventory replies / calls", "Replies saved to disk"],
           ([a, sum(not r["has_claims"] for r in rows), sum(not r["claims"] for r in rows),
