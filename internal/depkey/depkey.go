@@ -65,6 +65,16 @@ type Key struct {
 // Build analyses the program of package pattern in dir, for the platform env
 // names (GOOS, GOARCH, CGO_ENABLED).
 func Build(dir, pattern string, env ...string) (Key, error) {
+	return build(dir, pattern, false, env...)
+}
+
+// BuildWithLiterals attributes each call to the innermost function that
+// contains it. Build keeps the original declaration-level labels for replay.
+func BuildWithLiterals(dir, pattern string, env ...string) (Key, error) {
+	return build(dir, pattern, true, env...)
+}
+
+func build(dir, pattern string, literals bool, env ...string) (Key, error) {
 	cfg := &packages.Config{Mode: packages.LoadAllSyntax | packages.NeedModule, Dir: dir, Env: append(os.Environ(), env...)}
 	pkgs, err := packages.Load(cfg, pattern)
 	if err != nil {
@@ -107,7 +117,7 @@ func Build(dir, pattern string, env ...string) (Key, error) {
 		own := p.Module.Path == "golang.org/x/crypto"
 		for _, file := range p.Syntax {
 			for _, decl := range file.Decls {
-				ast.Inspect(decl, func(n ast.Node) bool {
+				ast.PreorderStack(decl, nil, func(n ast.Node, parents []ast.Node) bool {
 					if call, ok := n.(*ast.CallExpr); ok {
 						if c, ok := r.cryptoCall(p, call); ok {
 							key.Calls = append(key.Calls, c)
@@ -115,7 +125,7 @@ func Build(dir, pattern string, env ...string) (Key, error) {
 						if own {
 							return true
 						}
-						if s, ok := r.site(p, decl, call); ok {
+						if s, ok := r.site(p, parents, call, literals); ok {
 							sites = append(sites, s)
 						}
 					}
@@ -221,7 +231,7 @@ func (r reach) walkAny(g *callgraph.Graph, roots []*ssa.Function) {
 	}
 }
 
-func (r reach) site(p *packages.Package, decl ast.Decl, call *ast.CallExpr) (Site, bool) {
+func (r reach) site(p *packages.Package, parents []ast.Node, call *ast.CallExpr, literals bool) (Site, bool) {
 	callee, _ := typeutil.Callee(p.TypesInfo, call).(*types.Func)
 	if callee == nil || callee.Pkg() == nil || Algorithms[callee.Pkg().Path()] == "" {
 		return Site{}, false
@@ -233,13 +243,31 @@ func (r reach) site(p *packages.Package, decl ast.Decl, call *ast.CallExpr) (Sit
 	}
 	s := Site{Module: p.Module.Path, Version: p.Module.Version, File: filepath.ToSlash(file), Lines: [2]int{from.Line, to.Line},
 		Function: p.PkgPath + ".init", Callee: callee.FullName(), Algorithm: Algorithms[callee.Pkg().Path()], Label: Reachable}
-	fn, ok := decl.(*ast.FuncDecl)
-	if !ok {
-		return s, true // a package variable: its initializer runs with the program
+	// A package initializer can store a callback without invoking it.
+	// SSA identifies a literal by its func keyword and a named function
+	// by its declaration name. Both can occur inside the same declaration.
+	owner := parents[0]
+	if literals {
+		for _, node := range slices.Backward(parents) {
+			if lit, ok := node.(*ast.FuncLit); ok {
+				owner = lit
+				break
+			}
+		}
 	}
-	def := p.TypesInfo.Defs[fn.Name].(*types.Func)
-	s.Function = def.FullName()
-	at := r.prog.Fset.Position(fn.Name.Pos()).String()
+	var at string
+	switch fn := owner.(type) {
+	case *ast.FuncDecl:
+		def := p.TypesInfo.Defs[fn.Name].(*types.Func)
+		s.Function = def.FullName()
+		at = r.prog.Fset.Position(fn.Name.Pos()).String()
+	case *ast.FuncLit:
+		pos := r.prog.Fset.Position(fn.Type.Func)
+		s.Function = fmt.Sprintf("%s.func@%s:%d:%d", p.PkgPath, s.File, pos.Line, pos.Column)
+		at = pos.String()
+	default:
+		return s, true // a top-level initializer
+	}
 	switch {
 	case r.static[at] != nil:
 		s.Path = r.static[at]

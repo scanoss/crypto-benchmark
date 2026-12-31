@@ -1,0 +1,8 @@
+entry	site	ordinal	module	version	file	line	key	scanner	provenance
+go-r-gitea	12	361	github.com/caddyserver/certmagic	v0.25.6	crypto.go	379	unreachable	reachable	annotated
+go-r-gitea	43	1186	github.com/minio/md5-simd	v1.1.2	md5.go	42	reachable	unreachable	computed
+go-r-gitea	44	1209	github.com/minio/minio-go/v7	v7.4.1	utils.go	646	reachable	unreachable	computed
+go-r-open-code-review	1	36	github.com/aws/aws-sdk-go-v2/credentials	v1.19.34	logincreds/dpop.go	65	reachable	unreachable	annotated
+python-r-strix	5	61	botocore	1.44.19	botocore/utils.py	3420	reachable	unreachable	annotated
+python-r-strix	12	810	pypdf	6.14.2	pypdf/_encryption.py	349	unreachable	reachable	annotated
+python-r-strix	14	830	reportlab	5.0.0	reportlab/lib/pdfencrypt.py	379	unreachable	reachable	annotated

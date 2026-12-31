@@ -21,6 +21,7 @@ func runDepKey(args []string, stdout, stderr io.Writer) int {
 	dir := fs.String("dir", "", "checkout of the program")
 	main := fs.String("main", ".", "its main package")
 	out := fs.String("out", "", "JSON file to write; empty prints the counts only")
+	literals := fs.Bool("function-literals", false, "diagnostic only: classify callbacks separately from enclosing declarations")
 	calls := fs.String("calls", "", "file to write every call into a cryptographic package to; FILE.packages gets the packages of the build")
 	if fs.Parse(args) != nil {
 		return 2
@@ -29,7 +30,11 @@ func runDepKey(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "dep-key: --dir is required")
 		return 2
 	}
-	key, err := depkey.Build(*dir, *main, "GOOS=linux", "GOARCH=amd64", "CGO_ENABLED=0", "GOWORK=off", "GOFLAGS=-mod=mod")
+	build := depkey.Build
+	if *literals {
+		build = depkey.BuildWithLiterals
+	}
+	key, err := build(*dir, *main, "GOOS=linux", "GOARCH=amd64", "CGO_ENABLED=0", "GOWORK=off", "GOFLAGS=-mod=mod")
 	if err != nil {
 		return exitOn(err, stderr)
 	}

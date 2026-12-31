@@ -120,3 +120,50 @@ func TestBuildRefusesBrokenProgram(t *testing.T) {
 		t.Error("a program that does not type-check has no key")
 	}
 }
+
+func TestBuildWithLiteralsDistinguishesConstructionAndInvocation(t *testing.T) {
+	dir := t.TempDir()
+	write(t, dir, map[string]string{
+		"app/go.mod": "module app\n\ngo 1.21\n\nrequire lib v1.0.0\n\nreplace lib => ../lib\n",
+		"app/main.go": `package main
+import "lib"
+func main() { lib.Use() }
+`,
+		"lib/go.mod": "module lib\n\ngo 1.21\n",
+		"lib/lib.go": `package lib
+import "crypto/md5"
+
+var direct = md5.Sum(nil)
+var idle = func(int) { md5.New() }
+var installed = map[string]func(){"k": func() { md5.Sum(nil) }}
+func Use() {
+	installed["k"]()
+	func() {
+		md5.Sum(nil)
+		_ = func() { md5.New() }
+	}()
+}
+`,
+	})
+	app := filepath.Join(dir, "app")
+	env := []string{"GOFLAGS=-mod=mod", "GOWORK=off", "GOPROXY=off"}
+	frozen, err := Build(app, ".", env...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := BuildWithLiterals(app, ".", env...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(frozen.Sites) != 5 || len(key.Sites) != 5 || len(key.Calls) != 5 {
+		t.Fatalf("site counts %d %d, calls %d", len(frozen.Sites), len(key.Sites), len(key.Calls))
+	}
+	// Taking a function value can keep the callback in RTA's conservative
+	// set. Only the immediately invoked literal has a static call chain.
+	for i, label := range []string{Reachable, Undetermined, Undetermined, Reachable, Unreachable} {
+		got, old := key.Sites[i], frozen.Sites[i]
+		if old.Label != Reachable || old.Lines != got.Lines || got.Label != label || (got.Function == old.Function) != (i == 0) {
+			t.Errorf("before %+v, with literals %+v, want %s", old, got, label)
+		}
+	}
+}
