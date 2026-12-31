@@ -1,0 +1,3 @@
+# crypto-finder 5ad00db6c1f9ae209313b29970fba759279af691
+# reach b99f540ce46e922df75f97a1dd89f8862b6aea54
+go build -ldflags -X\ github.com/scanoss/crypto-finder/internal/version.Version=1.12.0+local.5ad00db6.b99f540c\ -X\ github.com/scanoss/crypto-finder/internal/version.GitCommit=5ad00db6c1f9ae209313b29970fba759279af691 -o ${CF} ./cmd/crypto-finder

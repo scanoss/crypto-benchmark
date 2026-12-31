@@ -1,0 +1,11 @@
+{
+  "schema_version": "1",
+  "entry": "java-r-conductor",
+  "tool": {
+    "name": "crypto-finder",
+    "version": "1.12.0+local.36b6bf09.b99f540c",
+    "ruleset_version": "v2.0.18",
+    "ruleset_checksum": "sha256:5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4"
+  },
+  "findings": []
+}

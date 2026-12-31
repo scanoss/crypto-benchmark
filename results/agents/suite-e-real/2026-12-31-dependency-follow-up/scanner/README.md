@@ -1,6 +1,6 @@
 # Scanner diagnostics on three missing ecosystems
 
-These checks use the same public SHAs as the [first score](../../2026-12-22-claude-sonnet-5-5-container/README.md). The release checks were [registered separately](../../../../../METHODOLOGY.md#real-dependency-follow-up-on-2026-12-31). No scan here feeds the nine-application comparison. Only the two recovered Go inventories feed the separately registered Go check.
+These checks use the same public SHAs as the [first score](../../2026-12-22-claude-sonnet-5-5-container/README.md). The release checks were [registered separately](../../../../../METHODOLOGY.md#real-dependency-follow-up-on-2026-12-31). No scan here feeds the nine-application comparison. The two recovered Go inventories and the pinned Conductor export feed their own separately registered checks.
 
 ## Released client
 
@@ -12,9 +12,9 @@ The [v1.12.0 binary](release/version) was verified against its [checksum](releas
 | rclone | 37 | 0 | 209 | 0/36 |
 | Conductor | 57 | 137 | 0 | 0/39 |
 
-[Scan record](release/scans.tsv) · [Fallback cache](release/cache.tsv) · [Memos sites](release/go-r-memos-release.tsv) · [rclone sites](release/go-r-rclone-release.tsv) · [Conductor sites](release/java-r-conductor-release.tsv)
+[Scan record](release/scans.tsv) · [Normalized inventories](release/inventories.sha256) · [Fallback cache](release/cache.tsv) · [Memos sites](release/go-r-memos-release.tsv) · [rclone sites](release/go-r-rclone-release.tsv) · [Conductor sites](release/java-r-conductor-release.tsv)
 
-The two successful commands had results in other ecosystems. The service returned a request-level `NO_INFO` with an error reading the dependency graphs for Go. In this client, a local retry required a per-package response. The absence of all package rows left nothing to retry. The [Go probes](go-probes/README.md) isolated the trigger.
+Memos returned dependency records only for npm. rclone returned dependency records only for Python. The [rclone inventory](release/go-r-rclone.json) includes a 35-character private key opening marker from a public test script. It contains no key bytes. The service returned a request-level `NO_INFO` with an error reading the dependency graphs for Go. In this client, a local retry required a per-package response. The absence of all package rows left nothing to retry. The [Go probes](go-probes/README.md) isolated the trigger. The verbose release runs emitted no structured progress counters. Missing counters do not imply zero answered pins.
 
 Conductor spent a separate 578 seconds preparing its build. A cgroup memory kill then stopped the scan before dependency processing. Retain the failed scan in the denominator.
 
@@ -34,11 +34,19 @@ The [local v1.12.0 build](patched/version) at [4353df60](https://github.com/scan
 
 The scanner supplied eight unknown verdicts and one contrary verdict at the other nine exact sites. Both scans completed. rclone pressed against the cgroup limit, so this is not evidence that a smaller machine will handle either scan. A dependency can have an answer and zero relevant findings. The [progress counters](patched/dependencies/) include other ecosystems. Their 175 and 12 online answers came from Node and Python respectively. All locally answered pins were Go.
 
+The local path answered both problematic versions of `google.golang.org/api`. The [Memos](patched/go-r-memos.json) and [rclone](patched/go-r-rclone.json) inventories each contain 15 records for that dependency. None of the 61 labelled sites belongs to it. This can be checked against the `module` field of the [Memos](../../../../../groundtruth/E/real/go-r-memos.json) and [rclone](../../../../../groundtruth/E/real/go-r-rclone.json) keys. A path can pass through that module on the way to a different library. All 40 recovered matches are in other modules.
+
 These results demonstrate local recovery. They do not measure a server change or guarantee a faster scan. Local analysis took much longer than the two 37-second release attempts which returned no Go findings. The [isolated probes](go-probes/README.md) suggest that preserving healthy server responses could avoid rebuilding a large part of each graph.
 
 [Scan record](patched/scans.tsv) · [Cache record](patched/cache.tsv) · [Normalized inventories](patched/inventories.sha256) · [Binary digest](patched/binary.sha256) · [Build command](patched/build-command.txt)
 
 Build the recorded commit in a clean source checkout with Go 1.26.0 on Linux amd64. Set `CF` to an absolute path for the output and run the build command there. Prepare `WORK/real` as below. Start with a new `WORK/fixed/mined` and create `WORK/fixed/<entry>/{tmp,out}` before each attempt. Capture the combined output from each command in its private `scan.log`. The terminal progress event's `deps_answered_offline_list` and `deps_skipped_list` have 144 and 7 Go package URLs for Memos, 262 and 9 for rclone. Project the aggregate counters with `jq -Rn -f scripts/hybrid-stats.jq <scan.log`.
+
+The [repeat checks](go-warm/README.md) start with all 378 local graphs from these first two scans. Their outputs never enter the agent inputs.
+
+## Conductor memory tests
+
+The [Conductor experiments](conductor/README.md) isolate the effect of the Gradle process and graph construction at the same memory limit. They use local source builds. Only the [pinned warm export](conductor/final-tagged/) feeds the [supplemental Conductor comparison](../java-recovery/control/score.md).
 
 ## Reproduction
 

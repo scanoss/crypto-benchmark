@@ -216,11 +216,12 @@ def consistency(arms, comparisons):
 def report(arms, base, comparisons):
     rates = (("items_exact", "items_expected"), ("items_exact_right_verdict", "items_expected"),
              ("claims_supported", "claims"))
-    resources = (("cost_usd", 3), ("seconds", 1), ("tool_calls_total", 0))
+    # Keep half-call medians in the six-session Go groups.
+    resources = (("cost_usd", ".3f"), ("seconds", ".1f"), ("tool_calls_total", "g"))
 
-    def spread(rows, key, digits):
+    def spread(rows, key, fmt):
         vals = [r[key] for r in rows]
-        return f"{median(vals):.{digits}f} [{min(vals):.{digits}f}, {max(vals):.{digits}f}]"
+        return f"{median(vals):{fmt}} [{min(vals):{fmt}}, {max(vals):{fmt}}]"
 
     table(["Arm", "Runs", "Exact", "Exact + verdict", "Supported claims", "USD", "Seconds", "Calls"],
           ([a, len(rows), *(fraction(*metric(rows, *m)) for m in rates),
@@ -228,8 +229,8 @@ def report(arms, base, comparisons):
     print("Differences in percentage points and differences of medians.\n")
     table(["Arms", "Exact", "Exact + verdict", "Precision", "USD", "Seconds", "Calls"],
           ([f"{a} − {b}", *(delta(metric(arms[a], *m), metric(arms[b], *m)) for m in rates),
-            *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+.{d}f}"
-              for k, d in resources)] for a, b in comparisons))
+            *(f"{median(r[k] for r in arms[a]) - median(r[k] for r in arms[b]):+{fmt}}"
+              for k, fmt in resources)] for a, b in comparisons))
     consistency(arms, comparisons)
     table(["Arm", "No claims block", "Undefined precision", "Unlocated", "Ignored",
            "Inventory first", "Inventory replies / calls", "Replies saved to disk"],
@@ -241,7 +242,7 @@ def report(arms, base, comparisons):
     print("Exploratory breakdown. Non-inventory calls include shell commands that process inventory files. "
           "The last column conditions on finding the cited file. Unlocated claims remain unsupported in the score.\n")
     table(["Arm", "Non-inventory calls", "Unlocated claims", "Located, unsupported", "Supported / located"],
-          ([a, spread(rows, "other_tools", 0), sum(r["claims_unlocated"] for r in rows),
+          ([a, spread(rows, "other_tools", "g"), sum(r["claims_unlocated"] for r in rows),
             sum(r["located"] - r["claims_supported"] for r in rows),
             fraction(*metric(rows, "claims_supported", "located"))] for a, rows in arms.items()))
     print("Unlocated claim subsets overlap. An inventory overlap alone earns no credit.\n")
@@ -253,9 +254,17 @@ def report(arms, base, comparisons):
         for r in rows:
             by_entry[r["entry"]][a, "unlocated"] += r["claims_unlocated"]
             by_entry[r["entry"]][a, "saved"] += r["tools"]["saved"]
+            by_entry[r["entry"]][a, "ignored"] += r["claims_ignored"]
+            by_entry[r["entry"]][a, "all"] += r["claims_ignored"] + r["claims"]
     table(["Application", *(a + " unlocated" for a in arms), *(a + " replies on disk" for a in arms)],
           ([entry, *(c[a, "unlocated"] for a in arms), *(c[a, "saved"] for a in arms)]
            for entry, c in sorted(by_entry.items()) if sum(c.values())))
+
+    print("Out-of-scope claims remain outside the precision denominator. "
+          "Each fraction counts ignored claims over every claim in the answer blocks.\n")
+    table(["Application", *(a + " ignored / all" for a in arms)],
+          ([entry, *(fraction(c[a, "ignored"], c[a, "all"]) for a in arms)]
+           for entry, c in sorted(by_entry.items())))
 
     print("Matching inventory records in structured search pages or individual replies. "
           "The other column includes records saved to disk, which a later command could still read. "

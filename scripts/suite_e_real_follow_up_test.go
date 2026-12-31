@@ -85,6 +85,7 @@ func TestRealDiagnosticTables(t *testing.T) {
 	for _, want := range []string{"808/1335 (60.5%)", "639/1335 (47.9%)", "| No | 805 | 376 | 0 | 230 | -146 |", "| C | 1 | 1 | 210 | 1704 | 45 | 268/268 | 33 |",
 		"| C | 7 [0, 21] | 210 | 246 | 2010/2256 (89.1%) |",
 		"| java-r-halo | 0 | 0 | 0 | 0 | 9 | 20 |",
+		"| java-r-halo | 5/162 (3.1%) | 277/331 (83.7%) | 350/449 (78.0%) |",
 		"| C − A | Exact | 1 | 0 | 8 | -10.6 | -16.1, -3.0, -8.6, -24.3, -11.2 |",
 		"| C | 210 | 141 | 2 | 210 |",
 		"| C | correct | 214/240 (89.2%) | 210/214 (98.1%) | 209/214 (97.7%) |",
@@ -152,5 +153,82 @@ additions(Path(sys.argv[1]), [dict(entry="example", repetition=1, items_expected
 		if i > 0 && err == nil {
 			t.Errorf("accepted invalid addition record %d", i)
 		}
+	}
+}
+
+func TestRealRecoveryInventories(t *testing.T) {
+	if _, err := exec.LookPath("python3"); err != nil {
+		t.Skip("python3 unavailable")
+	}
+	const root = "../results/agents/suite-e-real/2026-12-31-dependency-follow-up"
+	const conductor = root + "/scanner/conductor"
+	for set, source := range map[string]string{
+		"go-recovery":   root + "/scanner/patched",
+		"java-recovery": conductor + "/final-tagged",
+	} {
+		dir := t.TempDir()
+		if out, err := exec.Command("python3", "suite-e-real-coverage.py", source, dir).CombinedOutput(); err != nil {
+			t.Fatalf("%s: %v: %s", set, err, out)
+		}
+		got, err := os.ReadFile(filepath.Join(dir, "inventories.sha256"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		expected, err := os.ReadFile(filepath.Join(root, set, "coverage-inventories.sha256"))
+		if err != nil || !bytes.Equal(got, expected) {
+			t.Fatalf("inventory manifest changed for %s: %v", set, err)
+		}
+	}
+	// Each capped Java attempt retains its independent hash, including OOMs.
+	// Rebuild every omitted copy and check that versions are the only difference.
+	entries, err := os.ReadDir(conductor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var reference json.RawMessage
+	var passed, failed int
+	for _, d := range entries {
+		if !d.IsDir() {
+			continue
+		}
+		path := filepath.Join(conductor, d.Name())
+		out, err := exec.Command("python3", root+"/scanner/restore.py", path, "java-r-conductor").Output()
+		if err != nil {
+			t.Fatalf("restore %s: %v", path, err)
+		}
+		var inv struct {
+			Findings json.RawMessage `json:"findings"`
+		}
+		if err := json.Unmarshal(out, &inv); err != nil || len(inv.Findings) == 0 {
+			t.Fatalf("invalid inventory for %s: %v", path, err)
+		}
+		if string(inv.Findings) == "[]" {
+			failed++
+			continue
+		}
+		passed++
+		if reference == nil {
+			reference = inv.Findings
+		}
+		if !bytes.Equal(reference, inv.Findings) {
+			t.Fatalf("findings differ for %s", path)
+		}
+	}
+	if passed < 3 || failed < 3 {
+		t.Fatalf("missing attempts: %d completed and %d empty", passed, failed)
+	}
+	bad := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bad, "version"), []byte("crypto-finder version changed\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	hash, err := os.ReadFile(conductor + "/final-tagged/inventories.sha256")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(bad, "inventories.sha256"), hash, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := exec.Command("python3", root+"/scanner/restore.py", bad, "java-r-conductor").Output(); err == nil || len(out) != 0 {
+		t.Fatal("emitted unverified inventory")
 	}
 }
