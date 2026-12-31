@@ -1,0 +1,91 @@
+package apiclient
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/scanoss/crypto-finder/internal/config"
+)
+
+func TestReadConsumerExample(t *testing.T) {
+	const service = "https://api.scanoss.com"
+	cfg := config.GetInstance()
+	if err := cfg.Initialize(config.InitOptions{APIURL: service}); err != nil {
+		t.Fatal("configuration unavailable")
+	}
+	if cfg.GetAPIURL() != service || cfg.GetAPIKey() == "" {
+		t.Fatal("CLI configuration unavailable")
+	}
+	c := &http.Client{Timeout: 120 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	for _, version := range []string{"0.293.0", "0.304.0", "0.317.0"} {
+		for _, trace := range []bool{false, true} {
+			query := map[string]any{"purl": "pkg:golang/google.golang.org/api", "requirement": "~" + version}
+			mode := "findings"
+			if trace {
+				query["include_call_chains"] = true
+				mode = "chains"
+			}
+			prefix := filepath.Join(os.Getenv("DIAG_OUT"), "v"+version, mode)
+			if _, err := os.Stat(prefix + ".summary"); err == nil {
+				t.Fatal("already done")
+			}
+			input, _ := json.Marshal(query)
+			if err := os.WriteFile(prefix+".request", input, 0600); err != nil {
+				t.Fatal(err)
+			}
+			req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, service+componentFindingsEndpoint, bytes.NewReader(input))
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set(headerAPIKey, cfg.GetAPIKey())
+			req.Header.Set(headerUserAgent, UserAgent())
+			req.Header.Set("Content-Type", "application/json")
+			start := time.Now().UTC()
+			resp, err := c.Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if resp.StatusCode != 200 {
+				resp.Body.Close()
+				t.Fatal("error status", resp.StatusCode)
+			}
+			var doc struct {
+				Status  string            `json:"info_code"`
+				Message string            `json:"info_message"`
+				Rules   string            `json:"rules_version"`
+				Missing []json.RawMessage `json:"missing_components"`
+				Data    []struct {
+					Version  string            `json:"version"`
+					Mined    string            `json:"actual_mined_version"`
+					Date     string            `json:"mined_at"`
+					Findings []json.RawMessage `json:"findings"`
+				} `json:"data"`
+			}
+			err = json.NewDecoder(io.LimitReader(resp.Body, 32<<20)).Decode(&doc)
+			resp.Body.Close()
+			if err != nil {
+				t.Fatal(err)
+			}
+			summary := map[string]any{"started": start.Format(time.RFC3339), "status": doc.Status, "http": resp.StatusCode, "rules": doc.Rules, "reason": doc.Message, "missing": len(doc.Missing), "duration_ms": time.Since(start).Milliseconds()}
+			if len(doc.Data) > 0 {
+				r := doc.Data[0]
+				summary["served"] = r.Version
+				summary["mined"] = r.Mined
+				summary["mined_at"] = r.Date
+				summary["files"] = len(r.Findings)
+			}
+			out, _ := json.Marshal(summary)
+			if err := os.WriteFile(prefix+".summary", out, 0600); err != nil {
+				t.Fatal(err)
+			}
+			fmt.Println(version, mode, string(out))
+		}
+	}
+}

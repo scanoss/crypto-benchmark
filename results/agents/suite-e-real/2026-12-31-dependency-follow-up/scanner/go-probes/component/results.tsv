@@ -1,0 +1,7 @@
+requested	mode	started_utc	http	info_code	reason	served	mined_at	rules_version	files	milliseconds
+v0.293.0	findings	2026-12-31T03:05:41Z	200	READY		v0.293.0	2026-12-17T16:59:48.850369Z	v2.0.15	6	228
+v0.293.0	chains	2026-12-31T03:05:41Z	200	NO_INFO	reachability computation failed					1148
+v0.304.0	findings	2026-12-31T03:05:42Z	200	READY		v0.304.0	2026-12-17T17:31:42.648561Z	v2.0.15	6	80
+v0.304.0	chains	2026-12-31T03:05:42Z	200	NO_INFO	reachability computation failed					4260
+v0.317.0	findings	2026-12-31T03:05:47Z	200	READY		v0.317.0	2026-12-23T09:03:45.37089Z	v2.0.18	6	127
+v0.317.0	chains	2026-12-31T03:05:47Z	200	READY		v0.317.0	2026-12-23T09:03:45.37089Z	v2.0.18	6	20099
