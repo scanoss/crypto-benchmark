@@ -1,6 +1,8 @@
 # Real dependencies · 31 December follow-up
 
-[Findings](../../suite-e-real-diagnosis.md) · [Tables](tables.md) · [Site and claim audit](evidence/README.md) · [Scan attempts](scanner/README.md) · [First score](../../suite-e-real.md) · [Transitive Go audit](transitive/)
+[Findings](../../suite-e-real-diagnosis.md) · [Tables](tables.md) · [Site and claim audit](evidence/README.md) · [Scan attempts](scanner/README.md) · [First score](../../suite-e-real.md) · [Transitive Go audit](transitive/) · [Transitive Java and Python audit](transitive/java-python/) · [Routes from the application](routes/)
+
+The inventories given to the agents here lack the application function where each call chain starts. The scanner exported it and [our converter dropped it](routes/).
 
 The [first comparison](../2026-12-22-claude-sonnet-5-5-container/README.md) motivated these experiments. This directory keeps the new observations separate. All comparisons use the [frozen key](../../../../groundtruth/E/real/) and the same exact matching rules. The site audit also checks the [seven verdict disagreements](evidence/disagreements/README.md).
 

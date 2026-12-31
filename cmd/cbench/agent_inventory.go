@@ -20,6 +20,7 @@ func runAgentInventory(args []string, stdout, stderr io.Writer) int {
 	entry := fs.String("entry", "", "manifest entry id the scan ran on")
 	input := fs.String("input", "", "crypto-finder interim report (scan --output)")
 	callgraph := fs.String("callgraph", "", "crypto-finder call graph export (scan --export-callgraph); without it every finding's reachability is unknown")
+	routes := fs.Bool("routes", false, "write each finding's route, from the application function that starts it, in place of its call chain")
 	out := fs.String("out", "", "inventory file to write")
 	if fs.Parse(args) != nil {
 		return 2
@@ -38,7 +39,11 @@ func runAgentInventory(args []string, stdout, stderr io.Writer) int {
 			return exitOn(err, stderr)
 		}
 	}
-	f, err := inventory.Build(*entry, interim, graph)
+	build := inventory.Build
+	if *routes {
+		build = inventory.BuildWithRoutes
+	}
+	f, err := build(*entry, interim, graph)
 	if err != nil {
 		return exitOn(err, stderr)
 	}

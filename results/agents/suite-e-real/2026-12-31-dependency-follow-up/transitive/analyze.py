@@ -84,11 +84,11 @@ def verdict(pin, label, reason, hits):
     return "unknown", False
 
 
-def evidence(path, sites, arms, reps):
+def evidence(path, sites, arms, reps, programs="go-"):
     rows = {}
     with path.open() as stream:
         for r in csv.DictReader(stream, delimiter="\t"):
-            if not r["entry"].startswith("go-"):
+            if not r["entry"].startswith(programs):
                 continue
             k = (r["entry"], int(r["site"]), r["arm"], int(r["repetition"]))
             if k in rows or r["exact_right"] not in ("true", "false"):

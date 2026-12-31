@@ -29,7 +29,7 @@ const usage = `usage:
   cbench adapt cbom --tool NAME --tool-version V --entry ID --input BOM.json --out FILE [--source-root DIR] [--cdxgen] [--root DIR] [--overlay DIR]
   cbench score --tool NAME [--root DIR] [--overlay DIR] [--predictions DIR] [--format md|json] [--out FILE]
   cbench unique --run LABEL=DIR/TOOL [--run ...] [--root DIR] [--overlay DIR] [--format md|json] [--out FILE]
-  cbench agent-inventory --entry ID --input INTERIM.json [--callgraph CALLGRAPH.json] --out FILE
+  cbench agent-inventory --entry ID --input INTERIM.json [--callgraph CALLGRAPH.json] [--routes] --out FILE
   cbench agent-additions --language go|java|python --deps DIR --inventory FILE --answer FILE
   cbench agent-mcp --inventory FILE
   cbench agent-run --out DIR --model M --corpus DIR --deps DIR --inventory DIR [--agent NAME] [--effort E] [--track T,...] [--entry ID,...] [--question Q,...] [--arm A,...] [--repetitions N] [--parallel N] [--timeout D] [--max-budget-usd N] [--container IMAGE] [--root DIR] [--dry-run]
