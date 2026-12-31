@@ -18,6 +18,8 @@ Two individual versions reproduced the request failure without application call 
 
 The [paired component checks](component/README.md) found stored results for all three versions. Asking for call chains reproduced the same two failures.
 
+The [local plan check](local-plan/README.md) shows why even a single missing answer can require more than one local graph.
+
 ## Replay
 
 [probes.tsv](probes.tsv) includes all thirty requests, in collection order, with the SHA-256 of every manifest. The `L` and `R` letters take the left and right halves of the preceding subset, splitting before the middle element for an odd size. The Memos split `RRRRRLR` isolates the single pin. The last rclone split retained two pins. A separate single-pin test isolated the suspected version. A subset containing only indirect pins uses its first pin as direct because the service requires a direct dependency.
