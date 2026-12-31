@@ -501,6 +501,12 @@ While reviewing unsupported citations in the Go recovery sessions, we found clai
 
 Before counting these assignments across all sessions, register a separate diagnostic. Disable only the final unique-file fallback when the claim names a component that did not resolve. Retain the fallback for a claim with no component, and retain independent paths that identify a module. For every run, publish the affected claim positions and check how the stricter lookup changes support, exclusions, named and exact matches and their verdicts. Do not remove any claim. Keep the published scores, inventory evidence and addition selection frozen. This check is exploratory and follows inspection of both the original and the Go recovery results.
 
+#### Gradle version check
+
+After all the agent scores were available, we saw that some Conductor inventory locations named a different artifact version from the server's runtime sources. In particular, Commons Codec was at 1.15 in the inventory and 1.21.0 in the server. This is a post-hoc check of build scope.
+
+Reproduce the Gradle dependency export from the scanner on the same commit using the prepared build cache with network access disabled. Compare the workspace's version choices with those on `server`'s own runtime classpath. Test a separate export scoped to that project. Report disagreements in the original inventory, including records for dependencies that are absent from the prepared source tree. Check claims against that original inventory. This uses no further agent sessions, scans, label changes or replacement of any agent input. A better aligned build manifest cannot establish a change in agent performance.
+
 ## Crypto Finder v1 replication
 
 Registered on 2026-12-30 before collecting the new scores. Use the published Linux amd64 executable from crypto-finder **v1.11.1** after checking its archive against the release checksums. Pin the remote ruleset to **v2.0.18**, SHA-256 `5b13bae0ec8fe34641f68a0dfdfba6d7e464f2006607d21513bbbcb6003ba9e4`. The released binary and this checksum are required. Development builds are useful for capacity tests only. A change to either pin requires a dated amendment before starting the series.
@@ -739,3 +745,4 @@ Every change applied to every tool, and every tool was scored again from its sto
 | 2026-12-31 | Register the [warm Go cache check](#warm-go-graph-cache-check) after inspecting the first fallback scans and local file sizes. | Separate the one-time analysis cost from the work left on subsequent scans. No change to agent inputs or scores. |
 | 2026-12-31 | Specify a [third-party Go call audit](#third-party-go-call-audit) after examining unsupported additions in the nine-application replay. | Check the effect of a gap in the precision index on all arms using typed call sites. Preserve every frozen score. |
 | 2026-12-31 | Specify a separate [check for unresolved dependencies](#review-of-unresolved-dependencies) after inspecting the Go recovery results. | A file in a different dependency can have the same relative path. Measure the effect without rescoring the benchmark in place. |
+| 2026-12-31 | Specify a [Gradle version check](#gradle-version-check) after examining Conductor claim failures. | A scan of a whole multi-project build can pin another version from the runtime of the application being evaluated. |
