@@ -1,0 +1,2 @@
+CGO_ENABLED=0 go build -o "$WORK/cbench" ./cmd/cbench
+CBENCH_MIN_AVAILABLE_MIB=24576 scripts/run-suite-e-real-follow-up.sh "$WORK/cbench" "$WORK/real" "$OUT"
