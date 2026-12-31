@@ -1,7 +1,12 @@
 package main
 
 import (
+	"bytes"
+	"compress/gzip"
+	"io"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/scanoss/crypto-benchmark/internal/agentrun"
@@ -39,5 +44,86 @@ func TestCheckRealSet(t *testing.T) {
 	rs.Runs = rs.Runs[1:]
 	if err := checkRealSet(p, rs); err == nil {
 		t.Fatal("incomplete set passed")
+	}
+}
+
+func TestRealScoreOptions(t *testing.T) {
+	for _, args := range [][]string{{"--diagnose"}, {"--follow-up", "control"}, {"--follow-up", "unknown", "--inventory", "unused"}} {
+		var err bytes.Buffer
+		if status := runRealScore(args, io.Discard, &err); status != 2 || !strings.Contains(err.String(), args[0]) && !strings.Contains(err.String(), "--inventory") {
+			t.Errorf("%v returned %d and %s", args, status, err.String())
+		}
+	}
+}
+
+func TestFollowUpPlans(t *testing.T) {
+	rep := &check.Report{}
+	p := suitee.LoadFile(suitee.RealProtocolPath(filepath.Join("..", "..")), rep)
+	for name, n := range map[string]int{"control": 54, "coverage": 27} {
+		q := followUpProtocol(p, name)
+		plan, err := agentrun.BuildPlan(q, agentrun.Filter{})
+		if rep.HasErrors() || err != nil || len(plan) != n {
+			t.Fatalf("%s: %v, %d", name, err, len(plan))
+		}
+		var rs agentscore.RunSet
+		for _, k := range plan {
+			if k.Repetition > 3 || (k.Arm != "C" && !(name == "control" && k.Arm == "A")) {
+				t.Fatal(k)
+			}
+			r := suitee.Record{RunKey: k}
+			if k.Arm == "C" {
+				r.Inventory = &suitee.InventoryRef{ToolVersion: "1"}
+			}
+			rs.Runs = append(rs.Runs, agentscore.Run{Record: r})
+		}
+		if err := checkRealSet(q, rs); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkRealSet(p, rs); err == nil {
+			t.Fatal("follow-up accepted as the original cohort")
+		}
+		rs.Runs[0].Record.Repetition = 4
+		if err := checkRealSet(q, rs); err == nil {
+			t.Fatal("wrong repetition accepted")
+		}
+	}
+}
+
+func TestFollowUpTranscript(t *testing.T) {
+	dir := t.TempDir()
+	k := suitee.RunKey{Track: "real", Entry: "app", Arm: "C", Repetition: 1, Question: "test"}
+	path := filepath.Join(dir, k.Dir())
+	if err := os.MkdirAll(path, 0700); err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	gz := gzip.NewWriter(&b)
+	for _, event := range []string{
+		`{"type":"result","subtype":"success","result":"{\"claims\":[]}","total_cost_usd":1}`,
+		`{"type":"system","subtype":"task_notification"}`,
+		`{"type":"result","subtype":"success","result":"done","total_cost_usd":2}`,
+	} {
+		if _, err := io.WriteString(gz, event+"\n"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(path, suitee.TranscriptFile), b.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	run := agentscore.Run{Record: suitee.Record{RunKey: k, CostReported: 2}, Answer: `{"claims":[]}`}
+	if err := checkFollowUpTranscript(dir, run); err != nil {
+		t.Fatal(err)
+	}
+	run.Record.CostReported = 1
+	if err := checkFollowUpTranscript(dir, run); err == nil {
+		t.Fatal("accepted old usage")
+	}
+	run.Record.CostReported = 2
+	run.Answer = "done"
+	if err := checkFollowUpTranscript(dir, run); err == nil {
+		t.Fatal("accepted notification as answer")
 	}
 }

@@ -28,27 +28,9 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		}
 	}
 	for id, entry := range entries {
-		data, err := os.ReadFile(filepath.Join(dir, id+".json"))
+		claims, err := inventoryClaims(dir, id)
 		if err != nil {
 			return "", err
-		}
-		inv, err := inventory.Parse(data)
-		if err != nil {
-			return "", fmt.Errorf("inventory for %s: %w", id, err)
-		}
-		if inv.Entry != id {
-			return "", fmt.Errorf("inventory for %s belongs to %s", id, inv.Entry)
-		}
-		var claims []suitee.Claim
-		for _, f := range inv.Findings {
-			if f.Origin != inventory.OriginDependency {
-				continue
-			}
-			algorithm := f.Algorithm
-			if algorithm == "" {
-				algorithm = f.Family
-			}
-			claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
 		}
 		for i, hit := range entry.Score(claims).Hits {
 			g := &groups[0]
@@ -86,4 +68,54 @@ func InventoryBreakdown(dir string, entries map[string]*Entry, results []Result)
 		b.WriteByte('\n')
 	}
 	return b.String(), nil
+}
+
+func readInventory(dir, id string) (inventory.File, error) {
+	data, err := os.ReadFile(filepath.Join(dir, id+".json"))
+	if err != nil {
+		return inventory.File{}, err
+	}
+	inv, err := inventory.Parse(data)
+	if err != nil {
+		return inventory.File{}, fmt.Errorf("inventory for %s: %w", id, err)
+	}
+	if inv.Entry != id {
+		return inventory.File{}, fmt.Errorf("inventory for %s belongs to %s", id, inv.Entry)
+	}
+	return inv, nil
+}
+
+// CheckCoverage verifies the tool variant in the file whose digest was
+// recorded in the run. Both C and C+ have inventory access.
+func CheckCoverage(dir, id string, want bool) error {
+	inv, err := readInventory(dir, id)
+	if err != nil {
+		return err
+	}
+	if (inv.Coverage != nil) != want {
+		return fmt.Errorf("inventory for %s: unexpected coverage metadata for this cohort", id)
+	}
+	if want && !strings.HasPrefix(id, inv.Coverage.Target+"-r-") {
+		return fmt.Errorf("inventory for %s: target ecosystem does not match", id)
+	}
+	return nil
+}
+
+func inventoryClaims(dir, id string) ([]suitee.Claim, error) {
+	inv, err := readInventory(dir, id)
+	if err != nil {
+		return nil, err
+	}
+	var claims []suitee.Claim
+	for _, f := range inv.Findings {
+		if f.Origin != inventory.OriginDependency {
+			continue
+		}
+		algorithm := f.Algorithm
+		if algorithm == "" {
+			algorithm = f.Family
+		}
+		claims = append(claims, suitee.Claim{Component: f.Component, File: f.File, Start: f.StartLine, End: f.EndLine, Algorithm: algorithm, Verdict: f.Reachability})
+	}
+	return claims, nil
 }

@@ -1,12 +1,15 @@
 package main
 
 import (
+	"compress/gzip"
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 
+	"github.com/scanoss/crypto-benchmark/internal/agentrun"
 	"github.com/scanoss/crypto-benchmark/internal/agentscore"
 	"github.com/scanoss/crypto-benchmark/internal/check"
 	"github.com/scanoss/crypto-benchmark/internal/realscore"
@@ -20,9 +23,26 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	run := fs.String("run", "", "run set directory (holds runs/)")
 	deps := fs.String("deps", "", "directory of the laid-out entries, <entry>/deps")
 	inv := fs.String("inventory", "", "verify served inventory digests against this directory")
+	diagnose := fs.Bool("diagnose", false, "write site evidence as TSV to stdout without changing the saved score (requires --inventory)")
+	follow := fs.String("follow-up", "", "require the registered three-repetition control (A/C) or coverage (C+) cohort")
 	complete := fs.Bool("require-complete", false, "require the full protocol, fixed agent and matching inventories")
 	root := fs.String("root", ".", "benchmark repository root")
 	if fs.Parse(args) != nil {
+		return 2
+	}
+	if *follow != "" {
+		if *follow != "control" && *follow != "coverage" {
+			fmt.Fprintln(stderr, "real-score: --follow-up must be control or coverage")
+			return 2
+		}
+		*complete = true
+	}
+	if *complete && *inv == "" {
+		fmt.Fprintln(stderr, "real-score: a complete run set requires --inventory")
+		return 2
+	}
+	if *diagnose && *inv == "" {
+		fmt.Fprintln(stderr, "real-score: --diagnose requires --inventory")
 		return 2
 	}
 	if *run == "" || *deps == "" {
@@ -34,6 +54,9 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 	if rep.HasErrors() {
 		printReport(rep, stderr)
 		return 1
+	}
+	if *follow != "" {
+		proto = followUpProtocol(proto, *follow)
 	}
 	entries := map[string]*realscore.Entry{}
 	for id, p := range proto.Programs {
@@ -48,10 +71,6 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 		return exitOn(err, stderr)
 	}
 	if *complete {
-		if *inv == "" {
-			fmt.Fprintln(stderr, "real-score: --require-complete needs --inventory")
-			return 2
-		}
 		if err := checkRealSet(proto, rs); err != nil {
 			return exitOn(err, stderr)
 		}
@@ -61,9 +80,24 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 			return exitOn(err, stderr)
 		}
 	}
+	if *follow != "" {
+		for _, run := range rs.Runs {
+			if err := checkFollowUpTranscript(rs.Dir, run); err != nil {
+				return exitOn(err, stderr)
+			}
+		}
+		for id := range entries {
+			if err := realscore.CheckCoverage(*inv, id, *follow == "coverage"); err != nil {
+				return exitOn(err, stderr)
+			}
+		}
+	}
 	results, err := realscore.ScoreRuns(rs, entries)
 	if err != nil {
 		return exitOn(err, stderr)
+	}
+	if *diagnose {
+		return exitOn(realscore.WriteEvidence(stdout, *inv, entries, results), stderr)
 	}
 	md := realscore.Render(rs.ID, results, entries, proto.Arms)
 	if *complete {
@@ -86,4 +120,46 @@ func runRealScore(args []string, stdout, stderr io.Writer) int {
 // checkRealSet keeps partial or mixed-version data out of a published score.
 func checkRealSet(p suitee.Protocol, rs agentscore.RunSet) error {
 	return checkRunPlan(p, rs, nil)
+}
+
+// followUpProtocol narrows the run plan, leaving all key and scoring rules
+// unchanged. C+ has the same access permissions and run key as C.
+func followUpProtocol(p suitee.Protocol, cohort string) suitee.Protocol {
+	p.Repetitions = 3
+	var arms []suitee.Arm
+	for _, arm := range p.Arms {
+		if arm.ID == "C" || (arm.ID == "A" && cohort == "control") {
+			if cohort == "coverage" {
+				arm.Name = "code and coverage-aware inventory (C+)"
+			}
+			arms = append(arms, arm)
+		}
+	}
+	p.Arms = arms
+	return p
+}
+
+// The follow-up can have a notification after a valid answer. Re-parse the
+// stream with the same rule and check both the answer and final usage.
+func checkFollowUpTranscript(dir string, run agentscore.Run) error {
+	r := run.Record
+	f, err := os.Open(filepath.Join(dir, run.Key().Dir(), suitee.TranscriptFile))
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		return err
+	}
+	defer gz.Close()
+	out, err := (agentrun.ClaudeCode{}).Parse(gz)
+	if err != nil {
+		return err
+	}
+	if !out.HasResult || out.Answer != run.Answer || out.CostUSD != r.CostReported ||
+		!maps.Equal(out.Models, r.Tokens) || !maps.Equal(out.ToolCalls(), r.ToolCalls) {
+		return fmt.Errorf("real-score: transcript disagrees with saved answer or usage in %s", run.Key().Dir())
+	}
+	return nil
 }
