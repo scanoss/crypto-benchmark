@@ -1,0 +1,6 @@
+# crypto-finder 36b6bf099ae9a694c22860a8a72b426411b97c78
+# reach 5c88683492b5d056c44cbc90851e42fa30d75f3f
+cp go.mod "${WORK}/cf-exp.mod"
+cp go.sum "${WORK}/cf-exp.sum"
+go mod edit -modfile="${WORK}/cf-exp.mod" -replace="github.com/scanoss/reach=${REACH}"
+go build -modfile=${WORK}/cf-exp.mod -ldflags -X\ github.com/scanoss/crypto-finder/internal/version.Version=1.12.0+local.36b6bf09.5c886834\ -X\ github.com/scanoss/crypto-finder/internal/version.GitCommit=36b6bf099ae9a694c22860a8a72b426411b97c78 -o ${CF} ./cmd/crypto-finder

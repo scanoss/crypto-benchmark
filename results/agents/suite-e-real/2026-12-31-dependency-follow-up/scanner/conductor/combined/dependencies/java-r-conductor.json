@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "phase_ms": 1466385,
+  "ecosystems": [
+    "java",
+    "node",
+    "python"
+  ],
+  "skipped_ecosystems": [],
+  "skip_details": [],
+  "api": 816,
+  "local": 91,
+  "unanswered": 99,
+  "total": 1006
+}

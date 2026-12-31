@@ -216,8 +216,8 @@ func TestRealRecoveryInventories(t *testing.T) {
 			t.Fatalf("findings differ for %s", path)
 		}
 	}
-	if passed < 3 || failed < 3 {
-		t.Fatalf("missing attempts: %d completed and %d empty", passed, failed)
+	if passed != 4 || failed != 3 {
+		t.Fatalf("expected four completed attempts and three empty, got %d and %d", passed, failed)
 	}
 	bad := t.TempDir()
 	if err := os.WriteFile(filepath.Join(bad, "version"), []byte("crypto-finder version changed\n"), 0600); err != nil {

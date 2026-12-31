@@ -16,12 +16,17 @@ The cache column counts local graph entries before each run. Single-use refers t
 | [36b6bf09](single-cold/build-command.txt) | 051657ba | 0 | Yes | [Completed](single-cold/scans.tsv) | 1,572 | [23/39](single-cold/java-r-conductor.tsv) | 12/39 |
 | [36b6bf09](final-tagged/build-command.txt) | v0.88.0 | 298 | Yes | [Completed](final-tagged/scans.tsv) | 268 | [23/39](final-tagged/java-r-conductor.tsv) | 12/39 |
 | [36b6bf09](cli-cold/build-command.txt) | v0.88.0 | 0 | Yes | [Killed](cli-cold/scans.tsv) | 1,584 | [0/39](cli-cold/java-r-conductor.tsv) | 0/39 |
+| [36b6bf09](combined/build-command.txt) | 5c886834 | 0 | Yes | [Completed](combined/scans.tsv) | 1,564 | [23/39](combined/java-r-conductor.tsv) | 12/39 |
 
-The three successful exports each contained 3,539 findings. Removing only `tool.version` yielded identical normalized inventories. Their [site records](single-cold/java-r-conductor.tsv) matched byte for byte. Of 39 labelled sites, 12 had a matching verdict, 10 had an exact location with an unknown verdict and one had a contrary verdict. Ten sites had no overlapping record and six lacked a matching algorithm family.
+The four successful exports each contained 3,539 findings. Removing only `tool.version` yielded identical normalized inventories. Their [site records](single-cold/java-r-conductor.tsv) matched byte for byte. Of 39 labelled sites, 12 had a matching verdict, 10 had an exact location with an unknown verdict and one had a contrary verdict. Ten sites had no overlapping record and six lacked a matching algorithm family.
 
 Each successful run [reported](single-cold/dependencies/java-r-conductor.json) 816 online answers, 91 local answers and 99 unanswered dependencies across Java, Node and Python. These totals count response rows across ecosystems. The 298 files in the local graph cache also include graphs needed to analyse those dependencies. A count of cached files is a different measure.
 
-The CLI at `5ad00db6` adds a test to `5c606f57` and has identical production code. With the released engine on warm input it ran out of memory. The later CLI at `36b6bf09` and that same released engine finished on warm input. The [earlier samples](tagged/memory.tsv) show a persistent Gradle JVM. In the [later samples](final-tagged/memory.tsv), the JVM exits before graph analysis. In a [cold attempt with that same binary](cli-cold/scans.tsv), the scanner filled the 298-entry cache and still ran out of memory after 1,584 seconds. Its [last observed JVM sample](cli-cold/memory.tsv) was 28 seconds after setup started. Releasing Gradle alone was insufficient for this cold run. These are individual checks close to the limit. They cannot establish a minimum RAM requirement or guarantee that another run will succeed.
+The CLI at `5ad00db6` adds a test to `5c606f57` and has identical production code. With the released engine on warm input it ran out of memory. The later CLI at `36b6bf09` and that same released engine finished on warm input. The [earlier samples](tagged/memory.tsv) show a persistent Gradle JVM. In the [later samples](final-tagged/memory.tsv), the JVM exits before graph analysis. In a [cold attempt with that same binary](cli-cold/scans.tsv), the scanner filled the 298-entry cache and still ran out of memory after 1,584 seconds. Its [last observed JVM sample](cli-cold/memory.tsv) was 28 seconds after setup started. Releasing Gradle alone was insufficient for this cold run.
+
+With that same CLI and the latest [engine patch](https://github.com/scanoss/reach/commit/5c88683492b5d056c44cbc90851e42fa30d75f3f), the [empty-cache attempt](combined/scans.tsv) finished in 1,564 seconds. The scanner populated 298 graphs, reported the same 3,539 findings and matched the other successful site tables byte for byte. The container used no swap and recorded no memory kills. Its reported cgroup peak was 12,884,975,616 bytes, 72 KiB above the nominal 12 GiB limit. It had effectively no headroom.
+
+These are individual checks close to the limit. They cannot establish a minimum RAM requirement or guarantee that another run will succeed.
 
 ## What used the memory
 
@@ -53,6 +58,7 @@ The times below are seconds since `started_utc` in each `scans.tsv`. This timest
 | [single-cold](single-cold/memory.tsv) | 9 | 1579 | 19 | 0.72 | 11.71 |
 | [final-tagged](final-tagged/memory.tsv) | 8 | 273 | 18 | 0.91 | 11.78 |
 | [cli-cold](cli-cold/memory.tsv) | 13 | 1593 | 28 | 0.90 | 11.89 |
+| [combined](combined/memory.tsv) | 6 | 1566 | 16 | 1.02 | 11.75 |
 
 ### Verify the normalized inventory
 
