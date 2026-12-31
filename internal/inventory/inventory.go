@@ -31,10 +31,11 @@ const (
 
 // File is the normalized inventory of one entry: what the inventory tool serves.
 type File struct {
-	SchemaVersion string    `json:"schema_version"`
-	Entry         string    `json:"entry"`
-	Tool          Tool      `json:"tool"`
-	Findings      []Finding `json:"findings"`
+	Coverage      *DependencyCoverage `json:"dependency_coverage,omitempty"`
+	SchemaVersion string              `json:"schema_version"`
+	Entry         string              `json:"entry"`
+	Tool          Tool                `json:"tool"`
+	Findings      []Finding           `json:"findings"`
 }
 
 // Tool identifies the scanner and the ruleset version that made the inventory.
@@ -333,6 +334,11 @@ func Parse(data []byte) (File, error) {
 	if f.SchemaVersion != SchemaVersion {
 		return File{}, fmt.Errorf("inventory: schema_version %q, want %q", f.SchemaVersion, SchemaVersion)
 	}
+	if f.Coverage != nil {
+		if err := f.Coverage.validate(); err != nil {
+			return File{}, err
+		}
+	}
 	return f, nil
 }
 
@@ -362,6 +368,10 @@ func normName(s string) string { return nameCleaner.Replace(strings.ToLower(s)) 
 // Select returns the page of findings matching q and the number of matches
 // before paging.
 func (f File) Select(q Query) (matches []Finding, total int) {
+	return f.selectPage(q, "")
+}
+
+func (f File) selectPage(q Query, prefix string) (matches []Finding, total int) {
 	limit := q.Limit
 	if limit <= 0 {
 		limit = defaultLimit
@@ -371,6 +381,9 @@ func (f File) Select(q Query) (matches []Finding, total int) {
 	algo := normName(q.Algorithm)
 	matches = []Finding{}
 	for _, fd := range f.Findings {
+		if prefix != "" && (fd.Origin != OriginDependency || !strings.HasPrefix(fd.Component, prefix)) {
+			continue
+		}
 		if algo != "" && !strings.Contains(normName(fd.Algorithm), algo) &&
 			!strings.Contains(normName(fd.Family), algo) && !strings.Contains(normName(fd.Hash), algo) {
 			continue

@@ -36,7 +36,7 @@ type toolDef struct {
 
 func str(desc string) map[string]any { return map[string]any{"type": "string", "description": desc} }
 
-func tools() []toolDef {
+func (f File) tools() []toolDef {
 	search := map[string]any{
 		"algorithm":    str("Algorithm name, matched case-insensitively as a substring of the algorithm, family or hash, ignoring '-', '_' and spaces (sha1 matches SHA-1)."),
 		"file":         str("Substring of the file path (case-sensitive)."),
@@ -49,12 +49,18 @@ func tools() []toolDef {
 		"limit":        map[string]any{"type": "integer", "description": "Page size, default 50, at most 200.", "minimum": 1, "maximum": 200},
 		"offset":       map[string]any{"type": "integer", "description": "Number of matches to skip.", "minimum": 0},
 	}
+	description := toolDescription
+	if f.Coverage != nil {
+		description = "a partial static inventory. " + f.Coverage.guidance()
+		search["ecosystem"] = str("Optional dependency ecosystem (go, java, python, node, rust, csharp or ruby). Omit to include all origins and ecosystems.")
+		search["limit"].(map[string]any)["description"] = "Maximum records, default 50, up to 200. Pages also have a byte budget. Continue at next_offset until it is absent. Use inventory_get for a full record."
+	}
 	return []toolDef{
-		{"inventory_summary", "Counts of the findings by asset type, primitive, algorithm, origin, component, reachability and post-quantum status. The inventory is " + toolDescription,
+		{"inventory_summary", "Counts of the findings by asset type, primitive, algorithm, origin, component, reachability and post-quantum status. The inventory is " + description,
 			map[string]any{"type": "object", "properties": map[string]any{}}},
-		{"inventory_search", "List the findings that match every given filter. The inventory is " + toolDescription,
+		{"inventory_search", "List the findings that match every given filter. The inventory is " + description,
 			map[string]any{"type": "object", "properties": search}},
-		{"inventory_get", "Return one finding in full, with its call chain. The inventory is " + toolDescription,
+		{"inventory_get", "Return one finding in full, with its call chain. The inventory is " + description,
 			map[string]any{"type": "object", "properties": map[string]any{"id": map[string]any{"type": "integer", "description": "Finding id from inventory_search."}}, "required": []string{"id"}}},
 	}
 }
@@ -98,7 +104,7 @@ func Serve(f File, in io.Reader, out io.Writer) error {
 		case "ping":
 			err = reply(req.ID, map[string]any{}, nil)
 		case "tools/list":
-			err = reply(req.ID, map[string]any{"tools": tools()}, nil)
+			err = reply(req.ID, map[string]any{"tools": f.tools()}, nil)
 		case "tools/call":
 			err = reply(req.ID, f.call(req.Params), nil)
 		default:
@@ -153,8 +159,11 @@ func (f File) call(params json.RawMessage) map[string]any {
 		if err := decodeArgs(p.Arguments, &none); err != nil {
 			return textResult("bad arguments: "+err.Error(), true)
 		}
-		return textResult(map[string]any{"tool": f.Tool.Name, "version": f.Tool.Version, "summary": f.Summary()}, false)
+		return f.withCoverage(map[string]any{"tool": f.Tool.Name, "version": f.Tool.Version, "summary": f.Summary()})
 	case "inventory_search":
+		if f.Coverage != nil {
+			return f.coverageSearch(p.Arguments)
+		}
 		var q Query
 		if err := decodeArgs(p.Arguments, &q); err != nil {
 			return textResult("bad arguments: "+err.Error(), true)
